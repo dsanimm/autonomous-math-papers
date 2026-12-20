@@ -1,0 +1,93 @@
+[
+  {
+    "m": 4,
+    "p": 1,
+    "b": 1,
+    "patterns": 1001,
+    "total": 14641,
+    "deficient": 3416,
+    "ties": 0,
+    "exact": [],
+    "least": 790
+  },
+  {
+    "m": 6,
+    "p": 1,
+    "b": 1,
+    "patterns": 8008,
+    "total": 1771561,
+    "deficient": 101400,
+    "ties": 120,
+    "exact": [
+      [
+        [
+          -500,
+          -500,
+          -500,
+          0,
+          0,
+          500
+        ],
+        -1,
+        null
+      ],
+      [
+        [
+          -500,
+          0,
+          0,
+          500,
+          500,
+          500
+        ],
+        null,
+        1
+      ]
+    ],
+    "least": 710
+  },
+  {
+    "m": 8,
+    "p": 1,
+    "b": 1,
+    "patterns": 12870,
+    "total": 43046721,
+    "deficient": 515760,
+    "ties": 0,
+    "exact": [],
+    "least": 743
+  },
+  {
+    "m": 12,
+    "p": 2,
+    "b": 1,
+    "patterns": 455,
+    "total": 16777216,
+    "deficient": 132,
+    "ties": 0,
+    "exact": [],
+    "least": 574
+  },
+  {
+    "m": 12,
+    "p": 2,
+    "b": 3,
+    "patterns": 455,
+    "total": 16777216,
+    "deficient": 132,
+    "ties": 0,
+    "exact": [],
+    "least": 570
+  },
+  {
+    "m": 18,
+    "p": 3,
+    "b": 1,
+    "patterns": 190,
+    "total": 387420489,
+    "deficient": 306,
+    "ties": 0,
+    "exact": [],
+    "least": 558
+  }
+]

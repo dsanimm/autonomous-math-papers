@@ -1,0 +1,954 @@
+{
+  "papers": [
+    {
+      "tier": "tier-s",
+      "slug": "01-joint-spectral-radius",
+      "bundle_id": "c11_autonomous_paper",
+      "review_id": "#1",
+      "rank_label": "Tier S #1",
+      "title": "Sharp periodic truncation bounds for triangular switching with rank-one resets",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 15,
+      "total_bytes": 163911,
+      "files": [
+        {
+          "rel_path": "auto_certifier.py",
+          "bytes": 1329,
+          "sha256": "2b831c71439d40cec8651b4172cc31012e1de689cc1f0ab0a293053c19ab3abc"
+        },
+        {
+          "rel_path": "certificate.json",
+          "bytes": 4045,
+          "sha256": "c726c5d167054c0d34b0c164bf71ea430700088aba81bb709f5d46f813578e24"
+        },
+        {
+          "rel_path": "discover.py",
+          "bytes": 1141,
+          "sha256": "8de647847da02d3985673f9514fece5393dc734e731d78e4c9572106cd161910"
+        },
+        {
+          "rel_path": "discover.rs",
+          "bytes": 1462,
+          "sha256": "b97bd680139b8010f6e34e912add09c6225e0da03da6198ee8c543c80e804ecd"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1720,
+          "sha256": "6536e857ab57ddfa927a3ab5e32ad58a1f3213dbdc66f156193cc7cee4bb61d8"
+        },
+        {
+          "rel_path": "paper.md",
+          "bytes": 14278,
+          "sha256": "636b4f03528a0d9508eef12c052c528337996a4203cc77e37724490c25433c3b"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 66899,
+          "sha256": "6caa241a09a6fc9fd9f609fb13f5b03ae938eb66982eb081cc5832d85d10dc17"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 14890,
+          "sha256": "670811094445f4d39c7484b5024f94a7f3a78c6645cafe409126fbd3a868aca9"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 4887,
+          "sha256": "4f08e6b1bcb204b0d8867288cad97495f1a08a4e2b77d83f5fb235429ec70f22"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 2999,
+          "sha256": "e8b7f566c3af08026178e2402e12e1df11dbd65567d4f0f940f4bd39b7c08776"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1686,
+          "sha256": "ce8128eb51b0464a803f8dcefc5d700e1e5e46f053eeb67a6d75ca8efff9ffe1"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 6976,
+          "sha256": "704d4a771ba340cf24cb86c4bf43a736f12a260c174ec3fead0cef61a8909d10"
+        },
+        {
+          "rel_path": "search.csv",
+          "bytes": 39366,
+          "sha256": "4472f735076f58f556ce3b5cc0593c4881e29cff13240dbe54ee49b10b01fd31"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 717,
+          "sha256": "50d4ee1022d019e98d0c9a6c6a37321b82cd056e0b0df45270a6aeffd24cb1b1"
+        },
+        {
+          "rel_path": "typeset.py",
+          "bytes": 1516,
+          "sha256": "8f02a6e5f417e0371851450f59f7f1dd9aa9b9e97e319b503f5de635de361c3b"
+        }
+      ]
+    },
+    {
+      "tier": "tier-s",
+      "slug": "02-delay-equation-stability",
+      "bundle_id": "c9_s07_delay_stability",
+      "review_id": "#2",
+      "rank_label": "Tier S #2",
+      "title": "Opposite stability with matching cyclic histories in a scalar delay equation",
+      "verifier": "verify_theorem.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 4,
+      "total_bytes": 63814,
+      "files": [
+        {
+          "rel_path": "paper.md",
+          "bytes": 7668,
+          "sha256": "13230cd56315215a4e2d9ce2f05ef4c75e994665138595fbcb47f8991eade662"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 46789,
+          "sha256": "bbaaeec3f677a485e373bc3842cbfd8580941f936f9e0075efb0c0f0eda4463a"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 8296,
+          "sha256": "71c53ce380de0e35510ad4356dfce08975cbead6da47e1dbb1fd5a7cffbb0bc7"
+        },
+        {
+          "rel_path": "verify_theorem.py",
+          "bytes": 1061,
+          "sha256": "a2270362c965b7f18cea37b47c45285d4189ee1ca491635d3c3fd3e72ae522a4"
+        }
+      ]
+    },
+    {
+      "tier": "tier-s",
+      "slug": "03-quantized-departure-ranks",
+      "bundle_id": "c14_paper_online_alg",
+      "review_id": "#12",
+      "rank_label": "Tier S #3",
+      "title": "Quantized departure ranks in online load balancing",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 14,
+      "total_bytes": 143708,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 4492,
+          "sha256": "0e62d7f5bf9c2b4eddbbbf2148415b27f15087ae7acbcc2f4fab22c6ff997402"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1262,
+          "sha256": "f709de2397ccc445a975d82a9dcb12d269f83b0039f961e797a28ba397c1e0a0"
+        },
+        {
+          "rel_path": "exact.py",
+          "bytes": 2636,
+          "sha256": "186409aec9c0dee9fd7bb16124a23260ff841a246a52cca572734ceaaf8203aa"
+        },
+        {
+          "rel_path": "paper.md",
+          "bytes": 15189,
+          "sha256": "6ecb92e6a6b205bbd541936fbb1c23015d993eb3a1df86b37b28913d74731a24"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 68049,
+          "sha256": "f4c906962f808ff0c50adf0fd325283e27cbcb63ca63c0c535fc1e3770a574c2"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 15620,
+          "sha256": "1bf6163fa136bf4dac62ee9d6e2e2d105024fd0576814087087c7948c388c3f5"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 5972,
+          "sha256": "a9ef3af465b968fc037ff8a4859a2fcc01fae61cc0a74cb1350810d1e830453d"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 8090,
+          "sha256": "107712346adee222268bdb549bce8ad3471906bf1536d530395a1fab5369bd80"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1639,
+          "sha256": "136555c51ae8617cc237301b0150308d340e29fb230bd61260f313d4ac8667a2"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 6241,
+          "sha256": "5839cdfa101b760f3eb9356f3a0305b6d8d2cf8c5795595036a5694907003bc9"
+        },
+        {
+          "rel_path": "search.csv",
+          "bytes": 10300,
+          "sha256": "7c96a82b531066955368bfc52090e6fd932db8002fb7f214dbbc2b22b21b5928"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 1546,
+          "sha256": "c576a8f28c8210cb0c9ff8140c72f94df90ff25512b827ea2d0c37c31e626cef"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 1156,
+          "sha256": "c31c94294fc2f36b7396776dd3c8e9bb744186f8699184a93dfc9847a5de713b"
+        },
+        {
+          "rel_path": "typeset.py",
+          "bytes": 1516,
+          "sha256": "8f02a6e5f417e0371851450f59f7f1dd9aa9b9e97e319b503f5de635de361c3b"
+        }
+      ]
+    },
+    {
+      "tier": "tier-s",
+      "slug": "04-order-three-positivity",
+      "bundle_id": "c15_open_frontier_a08_positivity",
+      "review_id": "#6",
+      "rank_label": "Tier S #4",
+      "title": "A sharp order-three positivity bound at a fixed ratio of endpoint to pole",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 9,
+      "total_bytes": 104671,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 1193,
+          "sha256": "7bc1ca29832d5fad7703c41c53167256136cf46b57eb4423e9872d5269982e4f"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1888,
+          "sha256": "e13036ed05a62c836da86e65983229b1468a18c78c306bd80d993bd662d0eafa"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 69196,
+          "sha256": "86f8a8ee71809445efbddfb95347091efc0cc6a77fddc965cc7904a4e0b5b1b5"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 11640,
+          "sha256": "1ed78c5e3b95cb1be77814aff133554aeb4c250076515f645b13959ce6f87859"
+        },
+        {
+          "rel_path": "r1.json",
+          "bytes": 2299,
+          "sha256": "2f7e43918920e94a633814010301e3c4e9d6f76f6b87e5c8ffb3c7df5b80a424"
+        },
+        {
+          "rel_path": "r2.json",
+          "bytes": 2299,
+          "sha256": "43495c9a2a67ce25f828a4701ed01910595f161d92d42cedc604ebf56b3b6934"
+        },
+        {
+          "rel_path": "r3.json",
+          "bytes": 2278,
+          "sha256": "f14a1673f2ec57f2c692dc4a39bf3461b5f6b9a9e32845d2725f87600b10dc03"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 6943,
+          "sha256": "94d63fe89126693f8bd0d91a8b0782226eb624b425dd21afbb0d629d5d42b9ea"
+        },
+        {
+          "rel_path": "source.zip",
+          "bytes": 6935,
+          "sha256": "18278ea0a3c61637c5436d192feb1c6e3d90c9b55999f6b7fa1e3cb0efd3ea91"
+        }
+      ]
+    },
+    {
+      "tier": "tier-s",
+      "slug": "05-periodic-media-trace-twins",
+      "bundle_id": "c16_paper_num_pde",
+      "review_id": "#8",
+      "rank_label": "Tier S #5",
+      "title": "When six layers hide their positions: Universal trace coincidences in binary periodic media",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 16,
+      "total_bytes": 149001,
+      "files": [
+        {
+          "rel_path": "brief.txt",
+          "bytes": 2285,
+          "sha256": "88e743e2f82fda590c4d40e40a2abe41b1c2e230ba1da98e2bc251b0f27ebf43"
+        },
+        {
+          "rel_path": "certificate.json",
+          "bytes": 3996,
+          "sha256": "d448af02222fe81c8daf94325a189dbb96be547f91dfa05a65c6c018d4033ae3"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 2128,
+          "sha256": "9af9a98e91aeb44c1c6b6cc982bc81264e47c2619b66b6a858bd5cbdbb2b71ca"
+        },
+        {
+          "rel_path": "falsification.json",
+          "bytes": 316,
+          "sha256": "b1f44838f5fb609cb9fe3d6436e15592de47bc5b15b1a5737af216fc11840b8a"
+        },
+        {
+          "rel_path": "falsify.py",
+          "bytes": 3609,
+          "sha256": "8bc5cdb4d890d5b2d5624f15bf6039f4cc177c6c5c51c6a5ddbadbe552f45025"
+        },
+        {
+          "rel_path": "ledger.json",
+          "bytes": 3247,
+          "sha256": "a5e1bb13b69e50ba00f49fd2aa797dd6daeee20abc8c81541abaca38f02ded64"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 76289,
+          "sha256": "8074b1142b6ec5f7f9c4d70a7726fa6ece59caa6996d22978bb970c60f880662"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 16764,
+          "sha256": "ecdb318306357ec57c09e483fdb7f6665f2fcb07abe2622dc9e750b00abfec32"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 6732,
+          "sha256": "b452435a9f1945e2d671c8e50202c60bffd6ea2f9b6215fd108b9759dab8be6d"
+        },
+        {
+          "rel_path": "referee.py",
+          "bytes": 1334,
+          "sha256": "a7f2705409521b83de95e36b7e349bda0e7793ecfdc926e3b2dea185025ec581"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 9735,
+          "sha256": "3c2ea3b1267cd144011f6b836f401f666866163335cd2bec8f646ae923855f9b"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1621,
+          "sha256": "d745f68247652ac9bbcb456c3447144b1610233a70776f8d0d08238e68b8c7c4"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 10066,
+          "sha256": "3ee28849af2f1a1da75d750f1621c466a8ee577e5a8f651ca9dc4a7a9db264f9"
+        },
+        {
+          "rel_path": "search.csv",
+          "bytes": 4189,
+          "sha256": "7fd2513612f006b128e0eb0b049f61f05e622ab9771533e4955addad278f5e76"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 3618,
+          "sha256": "a49d192ae0d04b26fd68b6ba85262c9d18b0ca50c18c1cccb64ad2484977a38c"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 3072,
+          "sha256": "58379937a2b674afdbc293078f1d050bd369c0fe48b117452628414b7e5269cc"
+        }
+      ]
+    },
+    {
+      "tier": "tier-s",
+      "slug": "06-monochromatic-rectangles",
+      "bundle_id": "c15_paper_combinatorics",
+      "review_id": "#21",
+      "rank_label": "Tier S #6",
+      "title": "Monochromatic rectangles at fixed even height and simultaneous convex minimization",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 17,
+      "total_bytes": 147239,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 614,
+          "sha256": "b2ab6dadaebbcdba9b8b81246c7a292e23d799f2d2347b6a8fba943306dea86c"
+        },
+        {
+          "rel_path": "discovery.txt",
+          "bytes": 4759,
+          "sha256": "34162f7da7af4801378c23e7b0fe0305f7efafaeb7a1b3aefc76d192577a78a6"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1218,
+          "sha256": "ab2a83337dd42f97e4fe270adadbe6bb228b2ba4ca02b8fac979c3c5929d42ec"
+        },
+        {
+          "rel_path": "exhaustive.csv",
+          "bytes": 127,
+          "sha256": "98e6c69d7398f387f41a184d420b5e3488624152770310e2bfd13a3c17494eb1"
+        },
+        {
+          "rel_path": "exhaustive.rs",
+          "bytes": 2729,
+          "sha256": "a2acfeb76dd2770ff806ca793f6fcd6cf1f9e71daccd3d050c3bec4698675ecb"
+        },
+        {
+          "rel_path": "falsification.json",
+          "bytes": 661,
+          "sha256": "be24e5568974ac0d17a3a0d7468d078993512b4af8e152dd400523a06d0ce75f"
+        },
+        {
+          "rel_path": "falsify.py",
+          "bytes": 4516,
+          "sha256": "5a1c4c7c8ef0910b1f3ad4034efea695bb59023480eea188e89d0bf5b2ecbd3f"
+        },
+        {
+          "rel_path": "ledger.json",
+          "bytes": 3835,
+          "sha256": "e89ba0dfa18d05ef0410bc29c6fb321ba892fee5e52d37481fe291ae1df9f2ef"
+        },
+        {
+          "rel_path": "make_certificate.py",
+          "bytes": 238,
+          "sha256": "7f9017325bd02f14d913f99def5fcebf792c3e7848617b36f69a0aed1fdd10eb"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 81940,
+          "sha256": "83144d27c118217d9bca3069ae0dce1889db0d0703cb01cbf8b2dcb2f37dcacc"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 17483,
+          "sha256": "3311dd74b752c90b254687e0443d3d458710614d609b66cd7b052f4b6cd5a468"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 5125,
+          "sha256": "fc8a35503e9bb869bfac5a234e4e445ad9968748012fc38b81ed639553dd0002"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 9951,
+          "sha256": "ee6f8efbf67bb5870b80b9ec5bb57180b63d54ba0c47635a929a451782a4046c"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1095,
+          "sha256": "4f5bd5f44154718db0417274db7fad23f42a12a04db95ed7af7d4fc7b9d005f4"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 8372,
+          "sha256": "11224b411793819e157122245e5599de97a0e7b48c9cb704c971b2cc1f540af9"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 3871,
+          "sha256": "a611b81c5ac5740bba9feaf1f32d017b614a596c3e9a82cd84db30f66b23d104"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 705,
+          "sha256": "d91435b2f47943131e590e3a007acedc1bfc88ddd50d5667dd2858d2ebbbc219"
+        }
+      ]
+    },
+    {
+      "tier": "tier-a",
+      "slug": "07-martingale-extreme-ranks",
+      "bundle_id": "c15_open_frontier_a04_martingale",
+      "review_id": "#14",
+      "rank_label": "Tier A #7",
+      "title": "Extreme payoff ranks of dyadic martingales with a pathwise square budget",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 9,
+      "total_bytes": 96436,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 530,
+          "sha256": "0af93ed4bb5d023298f9ab020872941401dcdb3bbcfbca96ea58ff50a0fdac2d"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1399,
+          "sha256": "5254ce9cd3fa4d1bf47ac4ee0554b61c2991f75292d2321fe8bec6e7c9ba5252"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 66092,
+          "sha256": "684ca2d4b60173b6d03759f8374b748e6c2dc33078100050ac024333a62534fe"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 9489,
+          "sha256": "1c04153deedfd39f743e508e009124649d9524899d452e4df5f77f6743b71b07"
+        },
+        {
+          "rel_path": "r1.json",
+          "bytes": 2198,
+          "sha256": "07f68a7ed8822ebc51370e76218e810a74747996922dfb30cd432cf95ff2109d"
+        },
+        {
+          "rel_path": "r2.json",
+          "bytes": 2256,
+          "sha256": "8d337825f0d679dd9d9af80e4147d2af236636cb25a5f2fcc45b59231bff13b8"
+        },
+        {
+          "rel_path": "r3.json",
+          "bytes": 2176,
+          "sha256": "8eb2d7ac4608d2da7f9aba4a85062f2a5da81bcfbd6ff54db4508e5a3e7e6c14"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 6581,
+          "sha256": "18ff1ae843d4834adc49ba1cbd79f39d11b6b9ff72018ca0a06d8e829294bac9"
+        },
+        {
+          "rel_path": "source.zip",
+          "bytes": 5715,
+          "sha256": "ada5a2fc0ad1c0eb8dc950f32c827ba439272de52f3d798407926b06a0dd0608"
+        }
+      ]
+    },
+    {
+      "tier": "tier-a",
+      "slug": "08-kuramoto-path-closure",
+      "bundle_id": "c16_paper_control_dyn",
+      "review_id": "#7",
+      "rank_label": "Tier A #8",
+      "title": "How much load survives closing a Kuramoto path? Sharp radii for multiple windings",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 18,
+      "total_bytes": 149292,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 1166,
+          "sha256": "5ef7e4c438f8bebb07f72b8b64e7072b4d22178d5b2ca0be9175ae0218d1de8f"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1576,
+          "sha256": "f480d006afefb1763ce9cc2ef119e5601bb9b841177769ed6e914c570ebcea6d"
+        },
+        {
+          "rel_path": "falsification.json",
+          "bytes": 941,
+          "sha256": "878d38ce6e684d05402c8385e4a1d1a7b0d3d5f61f957180b6e7ed5af9dfc478"
+        },
+        {
+          "rel_path": "falsify.py",
+          "bytes": 4113,
+          "sha256": "d708d30b854a8d9d60407c530afc49281341f03e1249f7159cf046288bdb0d8c"
+        },
+        {
+          "rel_path": "grid_check.json",
+          "bytes": 1370,
+          "sha256": "db765a47c9b8020ba8540b6cb061ae65299f49a588a8c2fc759e3defe0d021b5"
+        },
+        {
+          "rel_path": "grid_check.py",
+          "bytes": 1936,
+          "sha256": "95f5d479f49e7241e0b530060d5834627ea666daf6cd5c9670d9018d8ebe82ec"
+        },
+        {
+          "rel_path": "ledger.json",
+          "bytes": 4395,
+          "sha256": "20dbf0a82404e2c448c5ab754ab4ad4b61f3f5c2a68d4802372764a6398f5e6e"
+        },
+        {
+          "rel_path": "make_certificate.py",
+          "bytes": 621,
+          "sha256": "4edfacd6b226f2e44843e795b74ffe85ad529ad2c24ae40a5cbaa1387888f791"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 77615,
+          "sha256": "5948b7320582189aeed947391fd6d7d1e470d8cb8589ea64a3dd3d5468f9c8cf"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 17649,
+          "sha256": "170cede9c3273db83d34413f07967dc518a9b8323949c97e5514580499f5cb10"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 5815,
+          "sha256": "11c478663ee76ddbbe14f250c796f8d1c9a678bac04479e53d2408086d5669b6"
+        },
+        {
+          "rel_path": "referee.py",
+          "bytes": 4134,
+          "sha256": "0dc69cf8cb0f64f51e00c326bf5a3f2412ae24e4e04da5a682f1f9004fd53b7f"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 11662,
+          "sha256": "77a4420254024c756629923f35cbe730851a5ad74d96dd4a172d86bcfbd12dc0"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1160,
+          "sha256": "b7e1e452b9d5f4a1c392023c38240404c8d10b95bbfd9f0b342f063407c44d12"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 9410,
+          "sha256": "bd8231137f2d7d1ed7b74463c4464caf8b1934f62c39732cb305f7847dde6004"
+        },
+        {
+          "rel_path": "search.csv",
+          "bytes": 844,
+          "sha256": "a02ea6a3c80a76b26cb24bdfec11a71579d6967edf7ee845c87e36f7ea80f9e9"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 4275,
+          "sha256": "0609611001044ee4263efd472d99e549ec53364558e1a73784aebfbfd9575750"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 610,
+          "sha256": "37abf99c3a87ba2fb5792030ed0e0a6b281995fe8cf03d185b17bd8c7ba0b4ad"
+        }
+      ]
+    },
+    {
+      "tier": "tier-a",
+      "slug": "09-heavy-ball-period-three",
+      "bundle_id": "c13_w03_heavy_ball",
+      "review_id": "#4",
+      "rank_label": "Tier A #9",
+      "title": "Selection of a period-three orbit by scalar heavy-ball dynamics",
+      "verifier": "verify_theorem.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 6,
+      "total_bytes": 66207,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 256,
+          "sha256": "9e929ab2488518a30d04211352d6fe29c89bb549c051406a6a7b549d95bbc249"
+        },
+        {
+          "rel_path": "paper.md",
+          "bytes": 7029,
+          "sha256": "6f006f8cd589c0c0075df74a214144afd51194ca0f40e6417f68fef4036722e0"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 41711,
+          "sha256": "02517160bb51e747fbf871afcbf840b176782d92388a42d20208164f4d042530"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 7306,
+          "sha256": "47eeaa1533a2592b800596fb8f940f0b9a7eb6f5dde02ed19814892cb974ed8f"
+        },
+        {
+          "rel_path": "referee_3rounds.md",
+          "bytes": 8053,
+          "sha256": "edb9876595e453e11750fb38f522a3b02369a68f88e4259489873898f1cb844c"
+        },
+        {
+          "rel_path": "verify_theorem.py",
+          "bytes": 1852,
+          "sha256": "989f2e3e85476ac572cf6dccde4df62a53667f9f48a60d94aa5a102609db7bb4"
+        }
+      ]
+    },
+    {
+      "tier": "tier-a",
+      "slug": "10-erased-gradient-steps",
+      "bundle_id": "c18_paper_optimization",
+      "review_id": "C18",
+      "rank_label": "Post-Index Verified",
+      "title": "Variable gradient steps under bare-majority erasures",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 16,
+      "total_bytes": 219518,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 94598,
+          "sha256": "3e9159650c6c575b167146d0da8ea1c70930201f7c9d4ad80c21a31f982cad14"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1570,
+          "sha256": "3949ca032a73416ddda75c1ee0a4ccbe55ea4ca0e9f9834d0300af2e575bbec5"
+        },
+        {
+          "rel_path": "falsification.json",
+          "bytes": 141,
+          "sha256": "326c55f072f5fa231cdcf08d996e736dbccd6050a0b184c2aaecb79f575a3dc2"
+        },
+        {
+          "rel_path": "falsify.py",
+          "bytes": 2295,
+          "sha256": "d5a8e1df2537be6ce975a16957dceb8e845d675b4da86d8ad0bb786dde9f63a4"
+        },
+        {
+          "rel_path": "ledger.json",
+          "bytes": 3987,
+          "sha256": "c9dcc5dbe12cf66ec21325dd68afb71a96d4298a1a29f0c4f90bc9ccf603c85b"
+        },
+        {
+          "rel_path": "make_certificate.py",
+          "bytes": 1096,
+          "sha256": "6e3f65226bbc7a77e867ea481a6bf9997b6123fc70f886d200b4820783ed1df8"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 71527,
+          "sha256": "be6fe06a9bf68fc833f9ee44bb213e677aa11892551f08fde8214552c28028a0"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 16436,
+          "sha256": "892e3493f699bf6502e73165890b45bada0eba6406feaa3cad4c46c7675e77f6"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 6527,
+          "sha256": "dde383d9f984fe26e69a6c83b5224cc6864dff349c8ddf25176b66f7220ae116"
+        },
+        {
+          "rel_path": "referee.py",
+          "bytes": 1532,
+          "sha256": "523bc2661bf0ffef1369027729b5f56d341e45fa7672245e4a17f4deba77061b"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 6017,
+          "sha256": "41de3d98215e7b202f6c3bb9f91bb2926c54cccfd4e1b5afc1d5cb391674b43e"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1222,
+          "sha256": "01917389993432b58073bd4aee4f1944593f300420123d811517eea9456135e7"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 7065,
+          "sha256": "0b256fa6cf5f50c31bd2c1a392bf75b4e79239bae3b01977e9bad8400106dab8"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 3486,
+          "sha256": "9402d7bf99b98a6d1ac1c9cab41dcd2b403fe7bd42225e1e8b1b0749ba6ad2f5"
+        },
+        {
+          "rel_path": "search.txt",
+          "bytes": 342,
+          "sha256": "c090d4828a03c885cae1bc06c215e27a36ad30f3ed097f42c8c4675249fc265f"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 1677,
+          "sha256": "8a737eb748b772e710b3e8605e69c588c050158fdfb6e539c8ffbd107b819ebd"
+        }
+      ]
+    },
+    {
+      "tier": "tier-a",
+      "slug": "11-approximate-local-dp",
+      "bundle_id": "c19_paper_diff_priv",
+      "review_id": "C19",
+      "rank_label": "Post-Index Verified",
+      "title": "Optimal approximate local differential privacy channels",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 15,
+      "total_bytes": 360761,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 166242,
+          "sha256": "a18217b2ec1477868031b574f24c8f205bf84d3a2fd734db22d258050b230049"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1473,
+          "sha256": "c3a21152ca9f0b5c62e9ba0e5637cd6dec4798ad25a194ee759bef875d940559"
+        },
+        {
+          "rel_path": "falsification.json",
+          "bytes": 64821,
+          "sha256": "2ccf2a1f55b23ceb4a63800dad18920339a8de2dd7874e7d3cb470dc3aa1213b"
+        },
+        {
+          "rel_path": "falsify.py",
+          "bytes": 2450,
+          "sha256": "158f14b94b0ed73f61157c8864707c410d6ee49a3b1328cd916c3482b27d2207"
+        },
+        {
+          "rel_path": "ledger.json",
+          "bytes": 3964,
+          "sha256": "79eca9942bf2a396fd9ce8a0229a028468f8606d273d144db694909f36b90ad1"
+        },
+        {
+          "rel_path": "outline.txt",
+          "bytes": 1838,
+          "sha256": "ba4a9efb595be758d1ef00f3d61052a9b0ee6a3571a3d127d8fbb6453e24e670"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 77672,
+          "sha256": "6508cc8ae5e48ea345f3ad8b5867c7779abe7190674e67998b39b426ba60e4d7"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 13200,
+          "sha256": "73d1ada452202007f8a628e2e85aea64ab0296f4792778ddbe250107ee9ead95"
+        },
+        {
+          "rel_path": "prior_art.py",
+          "bytes": 5975,
+          "sha256": "d202faa67240c98cf4884679b5d17c23c4cef8a9e130153869b1865ec0e435ac"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 7243,
+          "sha256": "a7cc542b9d81e43098961c0b26075fa7cd76bd2d5b60907e2a2af7d9c987bef6"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1785,
+          "sha256": "3ed07d68059e5aa1d2580d7097741106dbcf4ab876d71f064c0cfebeec4a0a36"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 7736,
+          "sha256": "0bd3b53407746602a04c8a919ea88baa91b97e3fd247d2cf4aaa6d357c7be783"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 4099,
+          "sha256": "531b7ed581963105a679add570e43df85732e380c0d5bfa830863b495ec106f6"
+        },
+        {
+          "rel_path": "search.txt",
+          "bytes": 143,
+          "sha256": "207fea5da55db81b143b55a8de6cf01c4516bb7d9e6f3c1d2d745a6efebf4685"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 2120,
+          "sha256": "aa8742cf0f9d1ab8cad22613a0f37eb867d81fb4d5469bb55dd5dd18ed07a167"
+        }
+      ]
+    },
+    {
+      "tier": "tier-a",
+      "slug": "12-cycle-xor-bell-game",
+      "bundle_id": "c19_paper_quantum_comp",
+      "review_id": "C19",
+      "rank_label": "Post-Index Verified",
+      "title": "Dimension-four transition intervals in a two-range cycle XOR Bell game",
+      "verifier": "dumb_verifier.py",
+      "verifier_rc": 0,
+      "verifier_ok": true,
+      "file_count": 15,
+      "total_bytes": 154524,
+      "files": [
+        {
+          "rel_path": "audit.py",
+          "bytes": 5623,
+          "sha256": "ee132772df4e816527af3e4798a61e66bbafd6c9cadb606466ca59fad04dec8e"
+        },
+        {
+          "rel_path": "certificate.json",
+          "bytes": 5164,
+          "sha256": "b3ade80316cc99e832f386c283a41be0a9b9cb8d92884992c5f0271814802a80"
+        },
+        {
+          "rel_path": "dumb_verifier.py",
+          "bytes": 1281,
+          "sha256": "a2b7edd7ec47290ed366687e1e74ca19c1a41040cc6cf45ef626b4bed4cfd622"
+        },
+        {
+          "rel_path": "falsification.json",
+          "bytes": 10365,
+          "sha256": "8101569c9152f215c6ae8d2660675f1fa9fbcaef562719961debbbb3be4f230e"
+        },
+        {
+          "rel_path": "falsify.py",
+          "bytes": 2933,
+          "sha256": "80a5b1be8a0725feb5affda7aaecd2b4f04a1647456d193ad1c2b413ca3b5c6a"
+        },
+        {
+          "rel_path": "ledger.json",
+          "bytes": 5821,
+          "sha256": "8ca083ccdbc568a75d1c5c60fb5399af6db047921eb73b9037f1e9eec1b3671c"
+        },
+        {
+          "rel_path": "make_certificate.py",
+          "bytes": 408,
+          "sha256": "7b6d12f1282aada8f49634e155fa57de6155654287d47a0c25f67572fbf322a6"
+        },
+        {
+          "rel_path": "paper.pdf",
+          "bytes": 87298,
+          "sha256": "bb10d3e9d618c0b8024b44095d057471721468fce0898910cd8aab81cfef461e"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 17159,
+          "sha256": "0dc726e176a33782bcd5419813f707a601059505158c084daeaba017f3896753"
+        },
+        {
+          "rel_path": "referee_rounds.md",
+          "bytes": 5428,
+          "sha256": "9494360c45a22bb42aafb456a70119371a3f7c98f772e5e41165a01163e3ee37"
+        },
+        {
+          "rel_path": "replay.py",
+          "bytes": 1150,
+          "sha256": "91f80cad1084847a163b2129885f1c1f399b1253f65dfbedd75531685a58e1b8"
+        },
+        {
+          "rel_path": "REPORT.md",
+          "bytes": 8493,
+          "sha256": "b70961815fc559fc032d802c40fc5bf078087abb8b22b55de5af5fdc2c6b95ca"
+        },
+        {
+          "rel_path": "search.rs",
+          "bytes": 2680,
+          "sha256": "3b68548d0b45178116d97b8066986aedbe1d8663be8cc7439ba9ec6154c189d2"
+        },
+        {
+          "rel_path": "search.txt",
+          "bytes": 188,
+          "sha256": "8791db0b6d75dc2f3174548c0890364d4a31427af4ea7fedde9175398b485691"
+        },
+        {
+          "rel_path": "timing.json",
+          "bytes": 533,
+          "sha256": "1f069b4896c209692e0abe5bd80d5db87e0fcaf76e3e2ffeb65cf15b21da9dbc"
+        }
+      ]
+    }
+  ]
+}

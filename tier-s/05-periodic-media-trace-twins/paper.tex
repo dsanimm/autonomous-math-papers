@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When six layers hide their positions\par}
+\vspace{5pt}
+{\large Universal trace coincidences in binary periodic media\par}
+\end{center}
+\begin{abstract}
+Can the dispersion relation determine the order of a binary cell if both
+phase delays and the impedance contrast can be varied? Up to rotation
+and reflection the answer is yes with at most five copies of one layer.
+With six, we classify every ambiguity by two complementary pairs
+of integers. All arise by substitution into a single six-letter reversal.
+A finite elimination over linear forms proves completeness for unbounded
+layer counts. Excluding material exchange, the shortest coincidences have
+length 15, or 18 under balance. We also give a finite sampling test for
+universal trace equality.
+\end{abstract}
+\section{A sharp reconstruction threshold}
+Fix two elementary layers $A,B$. Count each occurrence separately even
+when neighboring layers coalesce physically. A bracelet identifies cyclic
+rotations and reflections. A cell with $m$ copies of $A$ and $k>0$ of $B$
+can be written
+\[
+ W(x)=A^{x_0}B\, A^{x_1}B\cdots A^{x_{k-1}}B,\qquad
+ x_i\in\mathbb Z_{\ge0},\qquad \sum_i x_i=m .
+\]
+Cutting before a different gap rotates $x$ and reflection reverses it up
+to a shift. Thus the gap bracelet is an exact encoding, including zero
+gaps. Call cells \emph{twins} when they are distinct bracelets with equal
+transfer trace for every choice of the two phases and positive impedances.
+The material labels are fixed unless stated otherwise.
+
+\begin{theorem}\label{main}
+There are no twins for $k\le5$. For $k=6$ every unordered twin pair has,
+up to separate dihedral actions, exactly one description
+\begin{equation}\label{pattern}
+ P=(u,v,h,u,h,z),\qquad Q=(u,v,h,z,u,h),
+\end{equation}
+where $u+h=v+z=t$, $u<h$, $v\le z$, and $u\ne v$, with all entries
+nonnegative integers. Both cells are primitive, meaning that neither is
+a proper power. Each has exactly one twin. The number of pairs is zero
+unless $m=3t$, in which case it is $\lfloor t^2/4\rfloor$.
+\end{theorem}
+
+For example the two pairs at $(m,k)=(9,6)$ come from
+$(u,v,h,z)=(0,1,3,2)$ and $(1,0,2,3)$. In general the count gives the
+exact correction to counting trace classes by bracelets alone. The
+proof splits into a trace criterion, a symbolic exhaustion and an
+explicit realization of every surviving family.
+
+\newpage
+\section{From the wave model to finite data}
+Use the real lossless transfer matrix
+\[
+ L(\theta,Z)=
+ \begin{pmatrix}\cos\theta&\sin\theta/Z\\-Z\sin\theta&\cos\theta\end{pmatrix},
+ \quad A=L(\alpha,1),\quad B=L(\beta,r),\qquad r>0 .
+\]
+A diagonal change of basis normalizes the first impedance. A cell of
+trace $T$ has Floquet multipliers solving $\lambda^2-T\lambda+1=0$.
+Thus $|T|<2$ and $|T|>2$ describe pass and stop regions respectively,
+with $|T|=2$ the limiting case. See \cite{SB} for the laminate dispersion
+setting. Trace identity preserves the full multiplier polynomial,
+including the boundary. We make no inference about finite-stack
+transmission, eigenvectors or recovery from pass/stop labels alone.
+
+\begin{lemma}\label{open}
+Universal trace equality for the layers above is equivalent to trace
+equality for arbitrary complex $2$ by $2$ matrices.
+\end{lemma}
+\begin{proof}
+Setting either phase to zero shows that both letter counts must agree,
+by equality of the functions $2\cos(m\alpha)$ and likewise for $k$.
+For determinant-one matrices the trace of any positive word is a
+polynomial in $a=\tr A,b=\tr B,c=\tr(AB)$. Indeed use $A^2=aA-I$ and
+its $B$ analogue cyclically until only single letters, the identity or
+alternating even cycles remain. Powers of $AB$ obey the same recurrence.
+For the physical matrices the three coordinates are
+\[
+ 2\cos\alpha,\qquad 2\cos\beta,\qquad
+ 2\cos\alpha\cos\beta-(r+r^{-1})\sin\alpha\sin\beta .
+\]
+Their Jacobian is nonsingular when the sines are nonzero and $r>1$.
+Equality on this open image forces polynomial identity. Divide each
+invertible matrix by a square root of its determinant, then restore the
+common scalar factor. Density covers singular matrices. The converse
+follows by specialization.
+\end{proof}
+
+\begin{lemma}\label{deck}
+Two gap lists with the same counts have identical universal trace exactly
+when their subsets $S$ of cyclic indices have the same joint histogram of
+\[
+ s=|S|,\quad q=\#\{i\in S:i+1\notin S\},\quad e=\sum_{i\in S}x_i .
+\]
+\end{lemma}
+\begin{proof}
+Take $A=\operatorname{diag}(w,1)$ and $B=(b_{ij})$ indeterminate.
+In the trace expansion choose state 1 precisely at gaps in $S$. There
+are $q$ transitions each way, so the term is
+$w^e b_{11}^{s-q}b_{22}^{k-s-q}(b_{12}b_{21})^q$.
+Distinct triples give distinct monomials. These tests suffice since a
+generic $A$ is diagonalizable with both eigenvalues nonzero. Simultaneous
+conjugation and scaling reduce it to this form, and density finishes.
+\end{proof}
+
+\newpage
+\section{Exhaustion over linear forms}
+Write a \emph{deck} for a multiset of sums, retaining repeated entries.
+By Lemma~\ref{deck} singletons give the multiset of all gaps. In
+particular $k\le3$ is settled since all permutations are dihedral.
+For $4\le k\le6$ the following additional decks suffice.
+\begin{itemize}
+\item For all three sizes take the $k$ adjacent pair sums.
+\item For six gaps also take the two alternating triple sums and the
+six consecutive triple sums, separately.
+\end{itemize}
+Indeed complements send $(s,q,e)$ to $(k-s,q,m-e)$. Among pairs only
+neighbors have $q=1$. At size three on a hexagon $q=3$ singles out
+alternating triples and $q=1$ consecutive triples. All remaining sums
+follow by subtracting these multiplicities from the unrestricted subset
+sums of the same size. These data also prove reflection invariance.
+
+\paragraph{Finite reduction.}
+Start with $x$ the $k$ independent coordinate forms, and compare to
+$y_i=x_{p(i)}$ for a permutation $p$. Relabeling the coordinates by
+a dihedral permutation and reordering $y$ dihedrally loses no solutions.
+Use the lexicographically first representative in each resulting double
+coset. At a node the gaps are linear forms on $\mathbb Q^d$ with integer
+coefficient rows. Apply the following rules in order.
+\begin{enumerate}
+\item Close if $y$ is formally a rotation or reflection of $x$.
+\item Visit the additional decks in the order above. At the first
+unequal pair cancel common formal rows with multiplicities. Choose a
+leftover row $a$ on the left. For every distinct remaining row $b$ on
+the right recurse on the hyperplane $(a-b)\cdot \xi=0$.
+\item If all decks agree formally, require $k=6$ and a choice of
+orientations, starts and order giving \eqref{pattern} with
+$u+h=v+z$ as an identity of forms. Fail if there is no such choice.
+\end{enumerate}
+Cancellation is valid after any specialization. Every numerical solution
+must match the chosen row somewhere on the remaining right side, including
+when several rows acquire the same value. For $D=a-b$ pivot at its first
+nonzero component $D_j$. Replace every row $R$ by
+\[
+       (D_j R_i-R_j D_i)_{i\ne j}.
+\]
+This parametrizes the whole hyperplane over the rationals by setting
+$\xi_i=D_j\eta_i$ for $i\ne j$ and $\xi_j=-\sum_{i\ne j}D_i\eta_i$.
+Dimension drops, and no numerical bound or distinctness assumption on
+gaps enters. Consequently a successful tree covers all integer solutions.
+
+\newpage
+\section{Certificate and realization of all pairs}
+The accompanying \texttt{dumb\_verifier.py} implements the preceding
+exhaustion with integer tuples. It visits cyclic starts in index order
+and picks the first surplus in left insertion order. The table records
+all visits, including roots and closed nodes, without memoization.
+\begin{center}
+\begin{tabular}{c|r|rrrrrr|r}
+$k$ & roots & $d=6$ & 5 & 4 & 3 & 2 & 1 & total\\ \hline
+4 & 2  & -- & -- & 2 & 2 & 0 & 0 & 4\\
+5 & 4  & -- & 4 & 10 & 20 & 26 & 7 & 67\\
+6 & 12 & 12 & 41 & 105 & 202 & 250 & 117 & 727
+\end{tabular}
+\end{center}
+No node failed. Rule 1 closed $3,37,411$ leaves at $k=4,5,6$
+respectively. The only other leaves were three applications of rule 3,
+all at $k=6$, $d=3$. These are branch counts, not distinct families.
+For each root permutation, \texttt{certificate.json} records three arrays
+indexed by dimension starting at zero, for all visits, rule 1 and rule 3,
+respectively. Run \texttt{python dumb\_verifier.py} beside that file.
+The verifier reconstructs the trees, testing leaf identities directly
+before comparing counts. This is the computer-assisted part of the
+classification.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+First we prove sufficiency independently. For arbitrary nonnegative
+$u+h=v+z$, choose an integer $a$ with
+$\max(0,v-h)\le a\le\min(u,v)$, possible since $v\le u+h$.
+Put $b=v-a$, $c=h-b$, $d=u-a$, so $c+d=z$. Form the blocks
+\[
+             X=A^a B A^b,\qquad Y=A^c B A^d .
+\]
+The gaps of $XXYXYY$ are $P$. Those of its block reversal $YYXYXX$
+are $(h,z,u,h,u,v)$, a rotation of $Q$. Reversal of a word on any
+two matrices preserves trace by Lemma~\ref{deck} applied to the block
+alphabet, or by \cite{G}. Thus every surviving identity is a substitution
+into the same reversal.
+
+Exchanging $v,z$ reflects each list up to rotation. Exchanging $u,h$
+interchanges the two bracelets by reflection and rotation. If $u=h$,
+reading $P$ backwards from index 2 gives $Q$. If the two complementary
+pairs overlap we can take $v=u,z=h$, and reading $P$ backwards from
+index 1 gives $Q$. This handles the degenerate symbolic leaves.
+Otherwise normalize as in the statement. The two occurrences of $u$
+are opposite only in $P$, those of $h$ only in $Q$. Hence the bracelets
+differ. A proper repetition must repeat twice because $u$ occurs twice.
+It would put both repeated values opposite, which is impossible.
+
+The multiset identifies $u,h$ as the doubled values when $v<z$. When
+$v=z$ it identifies them as the extremes of three doubled values.
+Thus there is no third bracelet. The total is $3t$. There are
+$\lfloor(t+1)/2\rfloor$ choices of $u$ and $\lfloor t/2\rfloor$ choices
+of $v$ after excluding $u$, proving the count.
+\end{proof}
+
+\newpage
+\section{Shortest cells and a finite measurement test}
+\begin{corollary}
+The minimum total length is 12. Requiring the two cells to remain
+distinct even after global material exchange raises the minimum to 15,
+or to 18 if the cells must also be balanced ($m=k$). There are primitive
+balanced examples of every length $18j$ for $j\ge1$.
+\end{corollary}
+\begin{proof}
+Put the less frequent material in the role of $B$. At length 12 the
+unique pair has $(u,v,h,z)=(0,1,2,1)$. Exchanging letters in
+$\mathtt{BABAABBAABAB}$ and rotating left by eight gives
+$\mathtt{BABAABABBAAB}$. At lengths 13 and 14 the six-copy case
+fails divisibility. At 15 the examples on page one have unequal counts,
+so exchange cannot identify them.
+
+For the remaining balanced exclusions use the unnormalized matrices
+\[
+ A_*=\begin{pmatrix}3&4\\-4&3\end{pmatrix},\qquad
+ B_*=\begin{pmatrix}77&12\\-108&77\end{pmatrix}.
+\]
+Dividing by 5 and 85 respectively gives allowed layers. At each length
+enumerate all binary strings with half ones and first bit one. Keep the
+lexicographic maximum of each dihedral orbit. Group by the integer trace
+of the product with $1=B_*$. The verifier checks that every member of
+each group lies in the dihedral orbit of its first member or its complement.
+The numbers of bracelets and distinct integer traces respectively are
+$(50,49),(133,132),(440,436)$ at lengths $12,14,16$.
+Different integers rule out a universal identity.
+
+For $X=A$, $Y=ABABB$ take $XXYXYY$ and $YYXYXX$. Their least dihedral
+representatives in alphabet order are
+\[
+ \mathtt{AAABABBAABABBABABB},\qquad
+ \mathtt{AAABABBABABBAABABB}.
+\]
+Both have a unique triple $A$ and no triple $B$, certifying primitivity
+and excluding exchange. Scaling every cyclic run length by $j$ preserves
+these distinctions by division, and trace equality follows by substituting
+$A^j,B^j$ in the original identity.
+\end{proof}
+
+\paragraph{Sampling consequence.}
+For fixed counts and $k\ge2$, use any $k-1$ distinct ratios $r>1$.
+At each, take $\alpha=\pi l/N,\ \beta=(m+1)\alpha$ for $0\le l<N$,
+$N=(m+1)(k+1)$. Equality of signed traces on this grid suffices.
+Indeed the trace is Laurent of degree at most $k$ in $r$, invariant
+under inversion by simultaneous conjugation by $L(\pi/2,1)$. It is
+therefore polynomial of degree at most $k$ in $r+1/r$. At $r=\pm1$
+the matrices commute, giving two additional roots of the difference
+(the negative value is purely algebraic). After removing the common
+factor $e^{-i(m\alpha+k\beta)}$, the phase terms are
+$e^{2i(p\alpha+q\beta)}$ for $0\le p\le m,0\le q\le k$.
+The indices $p+(m+1)q$ fill $0,\ldots,N-1$ once, so discrete Fourier
+inversion recovers all coefficients. This is an exact identifiability
+test with no noise guarantee.
+
+\newpage
+\section{Relation to earlier work and independent checks}
+Trace polynomials for two generators have a long history
+\cite{H,S}. Southcott's Theorem 6.6 restricts syllable data. In the
+positive setting the singleton deck recovers gap lengths, and the
+higher decks determine which reorderings can survive. Lawton, Louder
+and McReynolds \cite[p.~181]{LLM} already give the first positive
+non-reversal pair at length 12 and pose classification and growth
+questions. Bochi and Laskawiec \cite[Secs.~3.2--3.3]{BL} discuss
+two-dimensional isospectrality and obtain that pair by substitution.
+Equal counts make determinants agree, so equality of traces here also
+gives their spectral equality. Our contribution is the converse under
+a multiplicity bound. Up to six copies of one letter, every exceptional
+pair comes from their reversal mechanism with exactly one occurrence
+of that letter per block. The formula in Theorem~\ref{main} counts
+these exceptions for arbitrary multiplicity of the other letter.
+
+The six-copy restriction matters. For instance
+$\mathtt{AAABABBABABBBABB}$ and $\mathtt{AAABABBBABBABABB}$
+are twins with seven $A$'s and nine $B$'s. Their distinct bracelets
+have the same histogram in Lemma~\ref{deck}. This also explains why
+the length-16 exclusion on the previous page must require balance.
+
+\paragraph{Independent arithmetic.}
+A supplementary search used 16 Rust workers with checked integer
+products at $A_*,B_*$. It visited the labelled cells
+with $2\le n\le38$, $1\le k\le\min(6,\lfloor n/2\rfloor)$, plus the
+balanced lengths 14 and 16, for $19\,326\,672$ cells in total. All six-or-fewer
+collision sets agreed exactly with the parametrization at this test
+point. A separate Python check covered all $296\,009$ rooted gap lists
+with $1\le k\le6$, $0\le m\le20$. It multiplied
+\[
+ A=\operatorname{diag}(2^{k+1},1),\qquad
+ B=\begin{pmatrix}R&1\\1&R^{k+1}\end{pmatrix},
+ \qquad R=2^{(k+1)(m+1)} .
+\]
+In base $2^{k+1}$ the digit index is
+$e+(m+1)[s-q+(k+1)(k-s-q)]$. This encodes the triple injectively,
+and at most $2^k$ terms prevent carries. All 22 pairs agreed.
+Neither bounded search is needed for the symbolic exhaustion.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{BL} J. Bochi and P. Laskawiec. Spectrum maximizing products are not generically unique (2024). \doi{10.1137/23M1550621}.
+\bibitem{G} J. Greene. Traces of matrix products (2014). \doi{10.13001/1081-3810.1999}.
+\bibitem{H} R. D. Horowitz. Characters of free groups represented in the two-dimensional special linear group (1972). \doi{10.1002/cpa.3160250602}.
+\bibitem{LLM} S. Lawton, L. Louder and D. B. McReynolds. Decision problems, complexity, traces, and representations (2017). \doi{10.4171/GGD/393}.
+\bibitem{SB} G. Shmuel and R. Band. Universality of the frequency spectrum of laminates (2016). \doi{10.1016/j.jmps.2016.04.001}.
+\bibitem{S} J. B. Southcott. Trace polynomials of words in special linear groups (1979). \doi{10.1017/S1446788700012544}.
+\end{thebibliography}
+\endgroup
+\end{document}

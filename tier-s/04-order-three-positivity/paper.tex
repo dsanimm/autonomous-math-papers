@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\author{Anonymous}
+\date{}
+\title{A sharp order-three positivity bound at a fixed\\ratio of endpoint to pole}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rational approximation to the exponential with numerator degree at most eight and denominator $(1-z/b)^8$, we prescribe $r/b=19/20$ and require absolute monotonicity on $[-r,0]$. The largest such $r$ at order at least three is the real root near $16.91836$ of an explicit cubic. The constant and five further Taylor coefficients at the left endpoint yield the obstruction. A rationally parametrized family realizes every radius in an interval up to the bound. The active constraints persist for all sufficiently close ratios. Taking scaled powers gives exact radii in every degree divisible by eight.
+\end{abstract}
+
+\section{The constrained extremum}
+For a real rational function $f$ analytic at zero let $R(f)$ be the supremum of $r\ge0$ such that $f$ is analytic and $f^{(j)}\ge0$ on $[-r,0]$ for every $j\ge0$. We require $f(z)=e^z+O(z^4)$, and say the order is exactly three when the fourth coefficients differ. This is a scalar approximation problem. It does not assert the existence of a nonlinear Runge--Kutta realization with the same radius.
+
+L\'oczi and Ketcheson \cite{lk} obtained exact results in low-dimensional families. Ait-Haddou \cite{ah} constructs order-three repeated-pole functions of exact radius $2s-1$ for degree $s\ge5$. At $s=8$ that benchmark is 15. Sunil \cite{sun} reports quadratic asymptotic growth even for a single repeated pole. Thus a linear lower bound along a subsequence alone is a weak asymptotic comparison. Our main point is an exact finite optimization with a prescribed ratio, including an upper certificate.
+
+\begin{theorem}\label{main}
+Let $t=19/20$ and
+\[
+ p(r)=5355500r^3-223710900r^2+3174815010r-15614006499.
+\]
+Write $\rho$ for the unique root in $(16.918,16.919)$. For $r>0$ consider functions
+\[
+ f(z)=\frac{P(z)}{(1-tz/r)^8},\qquad \deg P\le8.
+\]
+If $f$ has order at least three and $R(f)\ge r$, then $r\le\rho$.
+For every $16.9\le r\le\rho$ there is a function in this class of exact order three with $R(f)=r$. At $\rho$ the optimizer is unique.
+\end{theorem}
+The choice $19/20$ comes from a rational grid search in $t$ that yielded a feasible order-three example at $r=16.9$. Fixing that ratio lets us quantify exactly the remaining gain from optimizing the numerator along this slice. Here $b=r/t$ varies with the tested endpoint. The inequality does not bound the optimum when $b$ and $r$ may be varied independently.
+
+\section{Coordinates and a dual obstruction}
+Put $x=1+z/r$ and $y=x/(1+t-tx)$. Write $f=\sum_{j=0}^8 a_j y^j$. This parametrizes the entire class since clearing the denominator gives nine polynomials with distinct lowest powers of $x$. The pole in $x$ is at $1+1/t>1$. Therefore $R(f)\ge r$ is equivalent to nonnegativity of the Taylor coefficients in $x$ at zero. The forward implication follows by continuity at $-r$ even at the supremum. For the converse differentiate the convergent power series on $[0,1]$.
+
+The constant term is $a_0$. For $k\ge1$ the coefficient is $(t/(1+t))^k L_k a$, with row
+\[
+ L_k=\left(0,\binom{k-1}{0}t^{-1},\ldots,\binom{k-1}{7}t^{-8}\right).
+\]
+Using $z/r$ as variable after clearing the denominator, define
+\begin{align*}
+ M_{ij}&=\sum_{h=0}^i\binom{j}{h}\binom{8-j}{i-h}(-t)^{i-h},\\
+ b_i(r)&=\sum_{h=0}^i\binom{8}{h}(-t)^h r^{i-h}/(i-h)! .
+\end{align*}
+Out-of-range binomial coefficients vanish. The order equations are $M_i a=b_i(r)$ for $0\le i\le3$. The next residual is $r^4([z^4]f-1/24)$.
+
+Stack $M_0,\ldots,M_3,L_1,L_2,L_3,L_5,L_9$ in this order into a square matrix $A$. It is nonsingular by rational elimination (a reproducible procedure is given below). Alternatively the five active rows are independent by their distinct last nonzero positions for indices $1,2,3,5,9$ (positions $1,2,3,5,8$). The verified columns below lie in their four-dimensional kernel. Their images under the order rows are the columns of the coefficient matrix of $(1+u)^3 b_i(r(u))$, $0\le i\le3$, defined below. A row dependence would give a polynomial combination $\sum_i c_i b_i(r)$ vanishing on an interval after division by $(1+u)^3$. As the $b_i$ have distinct degrees $0,1,2,3$, all $c_i$ vanish. Thus the images span four dimensions. This proves nonsingularity directly from the certificate. Let $B=(b_0,b_1,b_2,b_3,0,0,0,0,0)^T$ and $\lambda=e_0^T A^{-1}$, indexing from zero. Direct multiplication gives
+\[
+ \lambda B=-p(r)/15614006499,\qquad
+ \lambda_{4:8}=-\frac{1}{53907660800000}
+ \begin{pmatrix}
+ 20976627926421\\
+ 64\cdot119126960019\\
+ 8\cdot474167148927\\
+ 2\cdot514402138953\\
+ 16983563041
+ \end{pmatrix}^{\!T}.
+\]
+Here $4{:}8$ denotes the last five entries inclusive. Consequently
+\[
+ 0\le a_0=\lambda A a\le \lambda B.
+\]
+The values of $p$ at the two stated isolating endpoints have opposite signs, negative then positive, and $p',p''$ are positive at $16.9$ with $p''' >0$. This proves the upper bound. Equality forces all five selected positive-index coefficients to vanish and hence $a=A^{-1}B$. The negative multipliers are essential for this uniqueness conclusion.
+
+\section{Matching the obstruction}
+Set $a(r)=A^{-1}B(r)$. Rational $r$ give rational coefficients. We give the finite sign calculations in detail since positivity at a handful of consecutive indices without a tail argument would not suffice.
+Use the substitution
+\[
+ r=\frac{169/10+(423/25)u}{1+u},\qquad
+ (1+u)^3 a(r)=\sum_{j=0}^3 V_j u^j .
+\]
+The half-line $u\ge0$ covers $[16.9,16.92)$, including the root. For each column $V_j$ the following exact inequalities hold, where $\Delta$ takes forward differences in $k$:
+\begin{align*}
+ (-1)^i(V_j)_i&>0\quad(4\le i\le8),\\
+ L_k V_j&>0\quad(k=4,6,7,8),\\
+ L_k V_j&=0\quad(k=1,2,3,5,9),\\
+ (\Delta^\ell L)_{10}V_j&>0\quad(0\le\ell\le7).
+\end{align*}
+For the fourth residual, direct substitution gives
+\[
+ M_4a-b_4=-\frac{r}{902472000}
+ (37603000r^3-1368564450r^2+14745611070r-40632586851).
+\]
+The cubic in parentheses is negative throughout $[16.9,16.92]$ (its second derivative is positive there and both endpoint values are negative).
+
+Here is reproducible pseudocode for all small matrix and sign calculations. Polynomial coefficient extraction and row operations use rational arithmetic.
+\begin{quote}\small\ttfamily
+Augment A by the identity. For each column i in order,\\
+swap in the first available nonzero pivot at or below i,\\
+divide that row by the pivot, eliminate in every other row.\\
+All nine pivots exist. Call the right block H.\\
+For j from 0 to 3 take V[j] = H times coefficient j\\
+of (1+u)\^{}3 B(r(u)). Check entry 8 positive.\\
+Form the list L[k] V[j] for k = 1,...,17. Check its\\
+minimum nonnegative and entry at k = 4 positive.\\
+Retain entries 10,...,17. Until empty, check the first\\
+entry nonnegative and replace by adjacent differences.
+\end{quote}
+The companion certificate stores the four columns and the dual row. Its checker verifies the linear identities by substitution at five integers after clearing denominators, namely $u=0,1,2,3,4$. The cleared order equations have degree at most three and the fourth residual identity has degree at most four. Five distinct zeros force each difference polynomial to vanish identically. The checker uses the displayed cubic and its convexity to verify the fourth residual for real parameters.
+
+Since $L_k$ is polynomial in $k$ of degree at most seven, Newton expansion from 10 with nonnegative binomial coefficients proves $L_k a\ge0$ for all integer $k\ge10$. The small indices were tested directly. The remaining condition $a_0\ge0$ follows from $p(r)\le0$ on the claimed interval. Since $a_8>0$ the denominator has no cancellation at its pole. At $x=0$ the coefficients at indices one through three vanish and the fourth is positive. The third derivative is therefore negative immediately to the left. This proves exactness of the radius and completes Theorem~\ref{main}.
+
+\section{Stability of the optimizing constraints}
+\begin{corollary}
+For $t$ in some open neighborhood of $19/20$, the corresponding sharp endpoint $\rho(t)$ is real analytic and the unique optimizer is obtained using the same five active indices and zero constant term.
+\end{corollary}
+\begin{proof}
+Replace $19/20$ by $t$ in $A,B,\lambda$ and in the construction of the four columns, keeping the substitution for $r$ fixed. These data depend analytically on $t$ near the base point by nonsingularity. All five dual multipliers stay negative. At the base point the cubic $\lambda B$ changes sign from positive to negative between $16.918$ and $16.919$. Its first three derivatives are strictly negative at $16.9$. These strict conditions persist, so there is exactly one root above $16.9$, simple and analytic in $t$, and larger endpoints remain excluded.
+ 
+For feasibility, the column checks above hold strictly for every index $1\le k\le9$ outside the five prescribed zeros, and every tested forward difference at 10 is strictly positive. The checker verifies these stronger finite inequalities. The prescribed zeros persist by the equations. Thus positivity of the infinite tail persists by the very same finite tests. The eighth entries stay positive and the fourth residual stays positive on the compact interval $[16.9,16.92]$ by continuity. At the root the constant term vanishes, proving feasibility and exact radius as before. Strict dual signs give uniqueness.
+\end{proof}
+
+\section{Propagation to higher degrees}
+\begin{corollary}
+For every positive integer $m$ and $r\in[16.9,\rho]$ there exists a type $(8m,8m)$ rational function of exact order three with one pole of multiplicity $8m$ and exact radius $mr$.
+\end{corollary}
+\begin{proof}
+Take $g(z)=f(z/m)^m$ from the construction. Its fourth-order error coefficient is that of $f$ divided by $m^3$. Products preserve absolute monotonicity by Leibniz's rule. In the local coordinate $1+z/(mr)$ the first nonconstant term has degree four when $a_0>0$ and degree $4m$ when $a_0=0$. Its coefficient is positive, so the derivative one order lower becomes negative to the left. Pole multiplicities add. The numerator has degree exactly $8m$ as well. Indeed $y$ tends to $-1/t$ at infinity, so $f$ has a strictly positive limit by $a_0\ge0$, $a_1=a_2=a_3=0$ and $(-1)^i a_i>0$ for $4\le i\le8$.
+\end{proof}
+This improves the numerical benchmark $16m-1$ from \cite{ah} along these degrees. The constrained uniqueness proof applies only to degree eight. It leaves both the free pole problem in degree eight and sharp higher-degree bounds open here.
+
+\begin{thebibliography}{9}
+\bibitem{lk} L. L\'oczi and D. I. Ketcheson. Rational functions with maximal radius of absolute monotonicity. \emph{LMS J. Comput. Math.} 17 (2014), 159--205. \doi{10.1112/s1461157013000326}.
+\bibitem{ah} R. Ait-Haddou. Maximal absolute monotonicity of balanced rational functions with a single repeated pole. Preprint (2026). \doi{10.48550/arXiv.2611.06941}.
+\bibitem{sun} J. Sunil. Threshold factors of rational approximations to the exponential grow quadratically. Zenodo preprint (2026). \doi{10.5281/zenodo.25159358}.
+\end{thebibliography}
+\end{document}

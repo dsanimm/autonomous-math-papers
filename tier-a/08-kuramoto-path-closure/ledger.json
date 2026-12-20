@@ -1,0 +1,121 @@
+{
+  "models": [
+    {
+      "id": "MOD-0",
+      "version": 1,
+      "goal": "Prove and test a sharp infinite-family law on an unpapered control problem, with a local manuscript.",
+      "user_hard_constraints": [
+        "Only C16-01 outputs, no external submission, additional spend or git writes",
+        "16-worker Rust search of at least ten million configurations and an independent attack",
+        "Short fast verifier and at least 25 rejected mutations",
+        "At least 80 Crossref and DataCite searches, provisional priority",
+        "Five to eight compiled pages and blind Astra High review"
+      ],
+      "solver_assumed_constraints": [
+        "Unit path weights, finite closing weight at least one, strict principal angles and multiplicity modulo rotation"
+      ],
+      "default_oracle": "Proof and constructive equality, exact integer bounds, adversarial endpoint search, blind mathematical assessment"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-1",
+      "statement": "Closing a path always preserves strict cohesion at the same injections.",
+      "oracle": "Test the signed four-edge path.",
+      "status": "FALSIFIED",
+      "evidence": "paper.tex Theorem 3 and grid_check.json show failure at m=4, b=1, r=0.790.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-2",
+      "statement": "The winding interval extremal radius has a parity factor for m>=6p and one-state closure is hardest at six edges.",
+      "oracle": "Convex endpoint comparison, explicit sharp examples, blind inspection.",
+      "status": "VERIFIED",
+      "evidence": "paper.tex Theorems 1 and 3, Corollary 4 and referee_rounds.md.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-3",
+      "statement": "Ordered grid enumeration and independent endpoint classification agree on all six grids.",
+      "oracle": "16 Rust workers, permutation quotient, 80-digit phase reconstruction, signed interval arithmetic.",
+      "status": "VERIFIED",
+      "evidence": "search.csv, grid_check.json and falsification.json give 465807844 configurations with zero violations.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-4",
+      "statement": "Strict interval brackets pass and adjacent bracket substitutions fail with the corrected cosine denominator.",
+      "oracle": "Integer arithmetic with directed rounding and fresh process replay.",
+      "status": "VERIFIED",
+      "evidence": "certificate.json, dumb_verifier.py and timing.json cover 42 brackets and 49 mutations.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-5",
+      "statement": "All seven manuscript DOIs are present in the live search archive.",
+      "oracle": "Compare case-folded DOI strings against all returned items.",
+      "status": "VERIFIED",
+      "evidence": "prior_art.json holds 112 successful searches and 1382 distinct DOI strings. This is a coverage check only.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CND-1",
+      "version": 1,
+      "summary": "Use path feasibility alone.",
+      "family": "capacity",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1"
+      ]
+    },
+    {
+      "id": "CND-2",
+      "version": 1,
+      "summary": "Optimize the two endpoint sums jointly over gaps in the winding lattice.",
+      "family": "convex displacement",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-2",
+        "CLM-3",
+        "CLM-4",
+        "CLM-5"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "candidate_id": "CND-1",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Exact grid obstruction",
+      "status": "FAIL",
+      "reason": "Flow capacity alone misses the winding constraint.",
+      "next_route": "Endpoint means"
+    },
+    {
+      "id": "DEC-2",
+      "candidate_id": "CND-2",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Matching analytic bounds and independent numerical checks",
+      "status": "PASS",
+      "reason": "The theorem and checks establish the scoped radius. No historical priority inferred.",
+      "next_route": "Local report"
+    }
+  ]
+}

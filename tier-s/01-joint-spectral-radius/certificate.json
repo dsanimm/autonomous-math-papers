@@ -1,0 +1,251 @@
+{
+  "h": 2,
+  "N": 17,
+  "rows": [
+    {
+      "r": 1,
+      "beta": "0",
+      "normalizer": "1",
+      "short": 3,
+      "short_gaps": [
+        2
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "0",
+      "right": "0"
+    },
+    {
+      "r": 1,
+      "beta": "3/5",
+      "normalizer": "25/54",
+      "short": 5,
+      "short_gaps": [
+        4
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "24/35",
+      "right": "17/25"
+    },
+    {
+      "r": 1,
+      "beta": "2/3",
+      "normalizer": "27/80",
+      "short": 6,
+      "short_gaps": [
+        5
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "16/21",
+      "right": "34/45"
+    },
+    {
+      "r": 1,
+      "beta": "4/5",
+      "normalizer": "78125/589824",
+      "short": 10,
+      "short_gaps": [
+        9
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "32/35",
+      "right": "68/75"
+    },
+    {
+      "r": 1,
+      "beta": "1",
+      "normalizer": "1/120",
+      "short": 17,
+      "short_gaps": [
+        16
+      ],
+      "T": 45,
+      "power": "473/60",
+      "long_gaps": [
+        44
+      ],
+      "left": "22/21",
+      "right": "45/43"
+    },
+    {
+      "r": 2,
+      "beta": "0",
+      "normalizer": "1",
+      "short": 6,
+      "short_gaps": [
+        2,
+        2
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "0",
+      "right": "0"
+    },
+    {
+      "r": 2,
+      "beta": "3/5",
+      "normalizer": "625/2916",
+      "short": 10,
+      "short_gaps": [
+        4,
+        4
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "4/5",
+      "right": "4/5"
+    },
+    {
+      "r": 2,
+      "beta": "2/3",
+      "normalizer": "729/6400",
+      "short": 12,
+      "short_gaps": [
+        5,
+        5
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "8/9",
+      "right": "8/9"
+    },
+    {
+      "r": 2,
+      "beta": "4/5",
+      "normalizer": "48828125/2466250752",
+      "short": 17,
+      "short_gaps": [
+        7,
+        8
+      ],
+      "T": 20,
+      "power": "6912/6125",
+      "long_gaps": [
+        9,
+        9
+      ],
+      "left": "36/35",
+      "right": "1"
+    },
+    {
+      "r": 2,
+      "beta": "1",
+      "normalizer": "1/588",
+      "short": 17,
+      "short_gaps": [
+        7,
+        8
+      ],
+      "T": 44,
+      "power": "75",
+      "long_gaps": [
+        21,
+        21
+      ],
+      "left": "21/19",
+      "right": "11/10"
+    },
+    {
+      "r": 3,
+      "beta": "0",
+      "normalizer": "1",
+      "short": 9,
+      "short_gaps": [
+        2,
+        2,
+        2
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "0",
+      "right": "0"
+    },
+    {
+      "r": 3,
+      "beta": "3/5",
+      "normalizer": "15625/157464",
+      "short": 15,
+      "short_gaps": [
+        4,
+        4,
+        4
+      ],
+      "T": 17,
+      "power": "1",
+      "long_gaps": null,
+      "left": "1",
+      "right": "1"
+    },
+    {
+      "r": 3,
+      "beta": "2/3",
+      "normalizer": "2187/51200",
+      "short": 17,
+      "short_gaps": [
+        4,
+        5,
+        5
+      ],
+      "T": 18,
+      "power": "10/9",
+      "long_gaps": [
+        5,
+        5,
+        5
+      ],
+      "left": "10/9",
+      "right": "1"
+    },
+    {
+      "r": 3,
+      "beta": "4/5",
+      "normalizer": "15625/1572864",
+      "short": 17,
+      "short_gaps": [
+        4,
+        5,
+        5
+      ],
+      "T": 27,
+      "power": "2877292544/732421875",
+      "long_gaps": [
+        8,
+        8,
+        8
+      ],
+      "left": "16/15",
+      "right": "36/35"
+    },
+    {
+      "r": 3,
+      "beta": "1",
+      "normalizer": "1/600",
+      "short": 17,
+      "short_gaps": [
+        4,
+        5,
+        5
+      ],
+      "T": 42,
+      "power": "19773/25",
+      "long_gaps": [
+        13,
+        13,
+        13
+      ],
+      "left": "13/11",
+      "right": "7/6"
+    }
+  ]
+}

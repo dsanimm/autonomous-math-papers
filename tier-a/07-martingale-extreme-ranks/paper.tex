@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\author{Anonymous}
+\date{}
+\title{Extreme payoff ranks of dyadic martingales\\with a pathwise square budget}
+\begin{document}
+\maketitle
+\begin{abstract}
+How high can the $k$th largest leaf of a fair binary martingale be when the sum of squared stakes never exceeds one? We determine the limiting deficit from the squared single-leaf maximum for every fixed $k$. The deficit increases to four, with gap asymptotic to $16/k$. A split isolating a single leaf is asymptotically optimal at each step. At the different scale of a fixed threshold, we certify the first horizon at which the strict upper tail above $\sqrt2$ exceeds a quarter. The separation holds on an interval of thresholds.
+\end{abstract}
+
+\section{Two regimes of the same problem}
+Let $\epsilon_1,\ldots,\epsilon_n$ be independent uniform signs and let
+$X=\sum_{i=1}^n b_i(\epsilon_1,\ldots,\epsilon_{i-1})\epsilon_i$,
+with real stakes satisfying $\sum_i b_i^2\le1$ on every path. A zero stake still reveals a sign. Write $U_n(k)$ for the maximum $k$th largest value, counting multiplicities among all $2^n$ leaves. The parameter set is compact and order statistics are continuous. In particular $U_n(k)>t$ exactly when some admissible tree has at least $k$ leaves strictly above $t$. Zero stakes give $U_n(k)\ge0$, and Cauchy--Schwarz gives $U_n(1)=\sqrt n$, attained by equal stakes along one path for $n>0$.
+
+Sharp estimates with a bounded square function have been obtained for general discrete martingales by Stolyarov et al.~\cite{short,long}. Fixing the branching probabilities, depth and rank leads to a different extremal question. Even a sharp estimate at fixed threshold need not resolve events of mass $k2^{-n}$ at thresholds growing like $\sqrt n$. For instance, even an exponential bound $C e^{-ct}$ with fixed $c,C>0$ gives a bound of order $e^{-c\sqrt n}$ at our extreme ranks, exponentially larger than $k2^{-n}$. Even the dyadic estimate $e^{-t^2/2}$ (iterate $\cosh y\le e^{y^2/2}$ with the path budget and apply Chernoff) gives $e^{-n/2+O(1)}$ at fixed rank. The deterministic-coefficient problem at $\sqrt2$ is also distinct \cite{fixed}.
+
+\begin{theorem}\label{th}
+Set $c_1=0$ and $c_{k+1}=c_k+(1-c_k/4)^2$. Whenever $1\le k\le2^n$,
+\[
+ n-U_n(k)^2\ge c_k,\qquad
+ \lim_{n\to\infty}(n-U_n(k)^2)=c_k\quad(k\text{ fixed}).
+\]
+Moreover $4-c_k\sim16/k$. Successively splitting off one leaf attains the limiting deficit.
+\end{theorem}
+For example the first three deficits are $0,1,25/16$. The asymptotic statement takes the depth limit first. We make no uniform assertion for growing ranks.
+
+\begin{theorem}\label{finite}
+For every $\sqrt2\le t\le1.4146$, the first depth with
+$\max\Pr(X>t)>1/4$ is ten. There the maximum is $257/1024$.
+At $t=\sqrt2$ the optimal counts at depths eight through eleven are
+$64,128,257,514$, respectively.
+\end{theorem}
+A deterministic coefficient vector has a symmetric distribution with second moment at most one. Thus its strict upper tail at these thresholds is at most $1/(2t^2)\le1/4$. The first crossing in Theorem~\ref{finite} concerns the constant quarter. For $\sqrt2<t\le1.4146$, depth nine already beats the smaller $1/(2t^2)$. We do not claim sharpness of either deterministic bound.
+
+\section{An inverse Bellman equation}
+For $n\ge1$ consider $i+j=k$, $0\le j\le i\le 2^{n-1}$, and put $a=U_{n-1}(i)$, $b=U_{n-1}(j)$ when $j>0$. For $j=0$ define $F(a,\varnothing)=\sqrt{1+a^2}$. For $j>0$ define
+\[
+ F(a,b)=
+ \begin{cases}
+ \sqrt{1+a^2}, & a(b-a)\ge2,\\
+ (a+b)/\sqrt{4+(b-a)^2},&\text{otherwise}.
+ \end{cases}
+\]
+Then $U_n(k)$ is the maximum of $F$ over the stated splits, starting with $U_0(1)=0$.
+
+Indeed, by relabelling signs the root stake is $x\in[0,1]$. Each child has scale $s=\sqrt{1-x^2}$. The larger count has the smaller child value. Placing it on the plus side weakly improves the minimum since the opposite placement is bounded by $-x+sa$. For a nonempty pair one therefore maximizes $\min(x+sa,-x+sb)$. The second expression decreases, and the first peaks at $x=1/\sqrt{1+a^2}$. The peak is feasible exactly in the first case of the formula. Otherwise the crossing gives the answer. With one empty child only the peak matters. Child optimizers can be joined independently, which also proves attainability. This maximization is nondecreasing in both child values on ordered pairs.
+
+\section{The deficit inequality}
+For $u\ge v$ put
+\[
+ G(u,v)=u+\big(1-(u-v)/4\big)_+^2,\qquad z_+=\max(z,0).
+\]
+This map is coordinatewise nondecreasing on its domain, as follows by differentiation on either side of $u-v=4$.
+For a split with $j>0$, if $u=n-1-a^2$, $v=n-1-b^2$, then
+\begin{equation}\label{bell}
+ n-F(a,b)^2\ge G(u,v).
+\end{equation}
+For $d=u-v\ge4$ this follows from the peak bound. For $d<4$ we have $a(b-a)\le d/2<2$. Write $s=a+b$, $w=b-a$. Direct expansion gives
+\[
+ \frac{a^2+b^2}{2}-F^2
+ =\frac{w^2}4+\frac{d^2}{16+4w^2}
+ \ \ge\ \frac{d^2}{16}.
+\]
+Indeed the difference is $w^2(1-d^2/(16+4w^2))/4$. This proves \eqref{bell}, with vanishing slack if $d$ stays below four and $s\to\infty$, since $sw=d$.
+
+\begin{lemma}\label{split}
+For integers $i\ge j\ge1$, $c_{i+j}\le G(c_i,c_j)$, with equality for $j=1$.
+\end{lemma}
+\begin{proof}
+Write $h_i=4-c_i$, so $h_1=4$ and $h_{i+1}=h_i-h_i^2/16$ stays positive and decreases. Since the increments of $c$ decrease, it suffices that
+$\sqrt{j}\,h_i\le h_i+c_j$.
+For $j\ge6$, it is enough to show $\sqrt{j}\,h_j\le4$.
+Direct iteration gives $6h_6^2<16$. The map $x\mapsto x-x^2/16$ increases on $[0,4]$, and
+\[
+ 1-\frac1{4\sqrt j}\le 1-\frac1{2j}\le (1+1/j)^{-1/2}\quad(j\ge6),
+\]
+which proves the bound inductively. For $2\le j\le5$ and $i\ge6$, use $h_i\le h_6<8/5$ and $c_j\ge1,25/16,19/10,11/5$ respectively. These imply $(\sqrt j-1)h_i\le c_j$.
+For $2\le j\le i\le5$ the ten exact substitutions give
+$h_{i+j}-h_i+(h_i+4-h_j)^2/16>1/16$.
+For reproducibility the minimum is at $(2,2)$ and equals $271/4096$.
+The case $j=1$ is the defining recurrence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th}]
+Induct on depth using \eqref{bell}, monotonicity and Lemma~\ref{split}. An empty child simply transmits the previous deficit of rank $k$. This proves the lower bound including the depth-zero base. For sharpness induct on rank. Use the split $(k-1,1)$ at all sufficiently large depths, recursively using this construction for the larger child and the single-path optimizer for the smaller. The child deficits tend to $c_{k-1}$ and zero, so their difference tends to a number strictly below four and both child payoffs diverge. The crossing formula and vanishing slack in \eqref{bell} give limiting deficit $G(c_{k-1},0)=c_k$ for the guaranteed level. Finally $h_k$ decreases to zero and $1/h_{k+1}-1/h_k=1/(16-h_k)\to1/16$. Averaging gives the stated equivalent.
+\end{proof}
+
+\section{A finite strict-tail certificate}
+For an integer $D=10^8$ enclose each rank in $[L/D,H/D]$. Start both arrays at zero at depth zero. For each split apply $F$ separately to the two lower and the two upper endpoints and take the maximum on each side. On the lower side use $\lfloor DF\rfloor$ and on the upper side use $1+\lfloor DF\rfloor$. These arrays remain nonincreasing in rank by induction. To reduce the required count by one, decrease the smaller positive count when both are positive. Its rounded child value can only increase, or its constraint disappears when that count becomes zero. For a split already having an empty child, decrease the other count. Maximizing and rounding preserve this comparison. Integer square roots after flooring the squared expression implement these operations exactly. Retaining ranks through 515 suffices since a child rank never exceeds its parent rank.
+
+\begin{center}
+\begin{tabular}{r r r r}
+Depth & $k$ & $L(k)$ & $H(k+1)$\\ \hline
+8&64&141520500&140758436\\
+9&128&141653808&141279559\\
+10&257&141466432&141279560\\
+11&514&141479479&141386078
+\end{tabular}
+\end{center}
+Each lower endpoint exceeds $\sqrt2$ and each displayed upper endpoint lies below it. The middle two lower endpoints exceed $1.4146$. Padding with zero stakes preserves probabilities, so depth nine excludes all earlier crossings. This proves Theorem~\ref{finite}. The companion checker reconstructs the table and checks the finite inequalities in Lemma~\ref{split}. Its role is confined to integer and rational computations. The limit proof is independent of the table.
+
+\begin{thebibliography}{9}
+\bibitem{short} D. M. Stolyarov, V. Vasyunin, P. Zatitskiy and I. Zlotnikov. Distribution of martingales with bounded square functions. \emph{C. R. Math.} (2019), 671--675. \doi{10.1016/j.crma.2019.08.003}.
+\bibitem{long} D. Stolyarov, V. Vasyunin, P. Zatitskiy and I. Zlotnikov. Sharp moment estimates for martingales with uniformly bounded square functions. \emph{Math. Z.} (2022), 181--217. \doi{10.1007/s00209-022-03064-x}.
+\bibitem{fixed} R. Barritz. Coefficient regimes and tail compensation for Rademacher sums at $\sqrt2$. Zenodo record (2026). \doi{10.5281/zenodo.22773903}.
+\end{thebibliography}
+\end{document}

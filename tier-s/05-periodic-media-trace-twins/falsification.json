@@ -1,0 +1,13 @@
+{
+  "rooted_gaps": 296009,
+  "bracelets": 27732,
+  "pairs": 22,
+  "compositions": 126,
+  "balanced_nonexchange_pairs_14": 0,
+  "balanced_nonexchange_pairs_16": 0,
+  "balanced_nonexchange_pairs_18": 10,
+  "balanced_dilations": 50,
+  "negative_controls": 9,
+  "block_realizations": 6,
+  "violations": 0
+}

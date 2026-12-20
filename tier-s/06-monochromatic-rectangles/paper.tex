@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ch}[2]{\binom{#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{Monochromatic rectangles at fixed even height\\and simultaneous convex minimization}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How few monochromatic rectangles can a binary grid contain? For every
+fixed even height we give an exact formula for all sufficiently large
+widths. A single coloring simultaneously minimizes the number of constant
+$2\times t$ submatrices for every $t$, and more generally every increasing
+convex cost of the colored pair counts. Odd widths introduce two distinct
+obstructions to rounding the average. The second is a degree parity
+condition that costs exactly one additional rectangle in the affected
+residue classes. We realize the optimal profiles by signed block
+decomposition followed by uniform translation. At height eight the
+rectangle formula is explicit at every width, and simultaneous optimality
+holds from width eight on.
+\end{abstract}
+
+\section{The problem and the answer}
+Choose two rows and two columns, without any adjacency requirement.
+The four entries at their intersections form a monochromatic rectangle
+if all have one color. Write $\rho(m,n)$ for the least possible number
+in a red-blue $m\times n$ array. More generally, for each unordered row
+pair $ij$ let $R_{ij},B_{ij}$ count columns red, respectively blue, on
+both rows. Write $x$ for the list of all these counts, retaining zeros.
+Then
+\[
+ F_f(x)=\sum_\ell f(x_\ell),\qquad f(s)=\ch{s}{t}
+\]
+counts constant submatrices on two rows and $t$ columns. We count
+each choice of rows and columns once and keep the two sides distinguished.
+Columns may repeat. Throughout, increasing means nondecreasing and
+convexity means nondecreasing first differences on the nonnegative integers.
+
+Put $m=2k$, $k\ge2$, and $n\ge1$. Define
+\[
+ M=2k(2k-1),\quad P=k(k-1),\quad a=(k-1)/2,\quad
+ b=\text{nearest integer to }\frac{na}{2k-1}
+\]
+with ties rounded down. Set $d=na-(2k-1)b$, $S=2kd$ and
+\begin{equation}\label{eq:L}
+ L=\begin{cases}
+ P+2{\bf1}_{\{k(a+d)\ {\rm odd}\}},&n\text{ odd and }|d|<a,\\
+ |S|,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In the first branch $a+d$ is integral. Write $p=(L+S)/2$,
+$r=(L-S)/2$. Our target list $T$ has $r$ copies of $b-1$, $M-L$
+copies of $b$ and $p$ copies of $b+1$. Here $S$ and $L$ are even.
+When $b=0$ we have $r=0$ and omit that term.
+
+\begin{theorem}\label{th:main}
+Every binary $2k\times n$ array satisfies $F_f(x)\ge F_f(T)$
+for every increasing convex $f$. For each fixed $k$ and all sufficiently
+large $n$, one array attains all these bounds simultaneously. In particular,
+in that range
+\begin{equation}\label{eq:rho}
+ \rho(2k,n)=M\ch b2+bS+r.
+\end{equation}
+\end{theorem}
+
+For instance at height six and $n=10j+5$ we have $b=2j+1$, $d=0$.
+The average is integral. Rounding alone would predict $30\ch b2$,
+whereas odd width adds three rectangles and degree parity adds one more,
+for all sufficiently large $j$.
+
+\begin{theorem}\label{th:eight}
+For eight rows the target is attainable for every $n\ge8$.
+In particular, if $12n=56q+h$, $0\le h<56$, then for $n\ge8$
+\[
+ \rho(8,n)=56\ch q2+hq+4{\bf1}_{\{h=4\ \text{or}\ h=52\}} .
+\]
+For $n=1,\ldots,7$ the respective minima are $0,0,2,4,12,18,30$.
+The onset eight for the target list is sharp.
+\end{theorem}
+
+\paragraph{Context.}
+The avoidance problem and higher-dimensional box counts have been
+studied by Fenner et al.~\cite{fg} and Cooper et al.~\cite{cfp}.
+Alm and Miller~\cite{am} use precisely $\rho$ to bound the number of
+layers in a box-free coloring. Their Section 3 and Table 2 give, in
+particular, the values for $3\le n\le8$ at height eight. They also
+use convexity of pair counts and examine equality. We include these
+values to give a complete formula. A separate computational classification
+concerns the $9\times9$ square~\cite{nine}. Our question fixes one side
+and allows the other to grow.
+
+The even-width construction has the concurrence pattern of a regular
+graph design~\cite{wallis}, with replications equal and pair counts
+differing by at most one. We use the classical integral design framework
+of Graver and Jurkat~\cite{gj} and Wilson~\cite{wilson}. We give an
+elementary proof of the needed lattice statement. The contribution
+proposed here is the joint optimization of the two complementary color
+profiles, including the odd-width correction and the finite onset at
+height eight. Priority beyond the comparisons above remains provisional.
+
+\section{Two obstructions to equalizing pair counts}
+
+A column with $k+w$ red entries contributes $P+w^2$ to the sum of
+the counts. Thus
+\begin{equation}\label{eq:mass}
+ \sum_\ell(x_\ell-b)=S+\Delta,\qquad
+ \Delta=\sum_{\rm columns} w^2\ge0.
+\end{equation}
+For $j\ge0$ put $H_j(x)=\sum_\ell(x_\ell-j)_+$, with $y_+=\max(y,0)$.
+For $j<b$, \eqref{eq:mass} gives $H_j(x)\ge M(b-j)+S=H_j(T)$.
+For $j>b$ the target hinge is zero. It remains to prove $H_b(x)\ge p$.
+This suffices since any increasing convex $f$ on $\{0,\ldots,n\}$ is a
+constant plus a nonnegative combination of $(s-j)_+$, with coefficients
+the initial slope and successive slope increments.
+
+If $L=|S|$ the assertion follows from $H_b(x)\ge\max(0,S)$.
+Suppose now that $n$ is odd and $|d|<a$. Let $z_i$ be the number of
+red entries in row $i$ minus $n/2$. These are nonzero half-integers.
+Inclusion-exclusion gives
+\begin{equation}\label{eq:diff}
+ R_{ij}-B_{ij}=z_i+z_j.
+\end{equation}
+If $s$ of the $z_i$ are positive, each like-sign pair contributes at
+least one in the following bound:
+\[
+ \sum_\ell |x_\ell-b|
+ \ \ge\ \sum_{i<j}|z_i+z_j|
+ \ \ge\ \ch s2+\ch{2k-s}2=P+(s-k)^2.
+\]
+Since $2H_b(x)=\sum|x_\ell-b|+S+\Delta$, we obtain
+$H_b(x)\ge(P+S)/2$.
+
+Equality would force balanced columns, $k$ rows of each sign and
+$|z_i|=1/2$ for every row, since each row has a like-sign partner.
+It would also force both counts on each opposite-sign pair to equal
+$b$. In a balanced column each red entry has $k-1$ red companions.
+Consequently the sum of $R_{ij}-b$ over $j\ne i$ at each positive row is
+\[
+ (k-1)(n+1)/2-(2k-1)b=a+d.
+\]
+Summing over the positive rows counts each internal deviation twice
+and all other deviations vanish. If $k(a+d)$ is odd this is impossible.
+Integrality therefore raises the hinge bound by one, as in
+\eqref{eq:L}. Finally, evaluating $\ch{s}{2}$ on the target gives
+\eqref{eq:rho} whenever the target is realized.
+
+\paragraph{Rigidity of the optimum profile.}
+Whenever $b\ge2$ and $T$ is attainable, every rectangle minimizer
+has this same list up to permutation. Indeed,
+$\ch{s}{2}=\sum_{j=1}^{n-1}(s-j)_+$ for $0\le s\le n$,
+so all positive-index hinge bounds must be tight. Since $T$ has no
+zeros, $H_1(T)=Mb+S-M$. Equality at this hinge forces $\Delta=0$
+and no zero entries, as $H_1(x)=Mb+S+\Delta-M+\#\{\ell:x_\ell=0\}$.
+Thus $H_0$ agrees as well. The differences $H_j-H_{j+1}$ recover the
+numbers of entries exceeding $j$. In particular, at height eight and
+width at least eight, minimizing rectangles alone already minimizes
+all the stated convex costs.
+
+\section{Building the prescribed pair counts}
+
+We first build integer tables and then realize them as column counts.
+Choose $z_i=0$ for even $n$. For odd $n$ split the rows into two groups
+$U,V$ of size $k$ with deviations $+1/2,-1/2$, respectively. Specify a
+symmetric red deviation $A_{ij}=R_{ij}-b$ on unordered pairs and put
+$B_{ij}=b+A_{ij}-z_i-z_j$. The required red degree equations are
+\begin{equation}\label{eq:degrees}
+ \sum_{j\ne i} A_{ij}=d+(k-1)z_i.
+\end{equation}
+All unspecified entries of $A$ are zero. We use simple $e$-regular
+graphs on $h$ vertices whenever $0\le e<h$ and $he$ is even.
+In cyclic order take distances $1,\ldots,\lfloor e/2\rfloor$, adding
+the antipodal matching if $e$ is odd.
+
+\paragraph{Even width.}
+Here $d$ is integral and $|d|\le(2k-1)/2$. On a regular graph of
+degree $|d|$ on the $2k$ rows put $A=\operatorname{sgn}(d)$ on its
+edges. Both colors have the same deviations, all of one weak sign.
+
+\paragraph{Odd width outside the central range.}
+For $d\ge a$ take $A=1$ within $U$ and on a regular bipartite graph
+between $U,V$ of degree $d-a$. The latter is an integer between zero
+and $k$, so take that many disjoint cyclic matchings. The two degrees
+are $d+a,d-a$. Blue has the same cross edges and the internal ones
+move to $V$. For $d\le-a$ use the construction for $-d$, interchange
+$U,V$ and negate the deviations. Again all deviations have one weak
+sign, so their absolute sum is $|S|$.
+
+\paragraph{Odd width inside the central range.}
+Set $u=a+d$ and $v=a-d$, positive integers with $u+v=k-1$.
+If $ku$ is even then so is $kv$. Put $A=1$ on a $u$-regular graph in
+$U$ and $A=-1$ on a $v$-regular graph in $V$. Each internal pair
+contributes exactly one unit of absolute deviation over the two colors,
+and all cross pairs contribute zero.
+
+If $ku$ is odd then $k,u,v$ are odd. Designate one vertex in each group.
+We need a graph in $U$ with degrees $u$ except for degree $u-1$ at
+the designated vertex. Start with cyclic distances $1,\ldots,(u-1)/2$.
+The unused distance $(k-1)/2$ generates a Hamilton cycle because it is
+coprime to $k$. Deleting the designated vertex from this cycle leaves
+a path of even order. Add a perfect matching of that path. On $V$ take
+a copy of the complement of this graph, identifying designated vertices
+under the copy. Its degrees are $v$ except for one $v+1$. Assign signs
+$+1,-1$ as before and put $A=1$ on the cross pair joining the designated
+vertices. This restores both degree equations. Each color contributes
+one unit on this extra pair and the absolute sum becomes $P+2$.
+
+In all cases \eqref{eq:degrees} holds. Since $\sum z_i=0$, the two
+tables together have deviation sum $S$, absolute sum $L$ and entries
+in $\{b-1,b,b+1\}$. This proves the desired multiplicities at the
+level of pair tables.
+
+\section{From integer tables to grids}
+
+\begin{lemma}\label{lem:lattice}
+On $2k$ vertices, any integer edge weights of total $n\ch{k}{2}$ and
+degrees divisible by $k-1$ are an integer combination of the edge
+indicators of $k$-cliques. Coefficients may be negative.
+\end{lemma}
+\begin{proof}
+Begin with $n$ copies of an arbitrary $k$-set. To transfer one unit of
+vertex replication from $i$ to $j$, subtract a block $D\cup\{i\}$ and
+add $D\cup\{j\}$ with $D$ any $k-1$ other vertices. Desired replications
+are the prescribed degrees divided by $k-1$ and sum to $nk$. Thus such
+transfers leave an edge discrepancy with all degrees zero.
+
+Write $ij$ for a unit edge. For four distinct vertices the trade
+$ij+pq-ip-jq$ lies in the block span. Adjoin a common set of $k-2$
+other vertices to each edge and take the same signed sum of the four
+blocks. All auxiliary incidences cancel.
+
+Fix pivots $p,q$. For each nonpivot pair $ij$ subtract the appropriate
+multiple of this trade to clear $ij$. The residual has coefficients
+$c_i,-c_i$ on $ip,iq$ by zero degree at $i$. The two pivot equations
+give zero on $pq$ and $\sum c_i=0$. Fix one nonpivot $j$.
+The remainder is the sum over $i\ne j$ outside the pivots of
+$c_i(ip+jq-iq-jp)$, again a sum of trades.
+\end{proof}
+
+The red table has degrees $(k-1)(n/2+z_i)$, so its total is
+$n\ch{k}{2}$. Apply Lemma~\ref{lem:lattice}. Let $D=\ch{2k}{k}$.
+For each $n_0=1,\ldots,D$ take one signed realization. Adding every
+$k$-set once increases width by the even number $D$ and every red pair
+count by
+\[
+ \lambda=\ch{2k-2}{k-2}=\frac{Da}{2k-1}.
+\]
+Thus $b$ increases by $\lambda$, with the same tie convention, while
+$d$, the parity of $n$ and the prescribed deviations are unchanged.
+After finitely many additions all coefficients are nonnegative and stay
+so. Each block is now a red set of a column with its complement blue.
+The red degrees force the prescribed replications, so \eqref{eq:diff}
+also realizes the blue table. Taking the maximum over the finitely many
+residues proves Theorem~\ref{th:main}.
+
+\paragraph{An effective, coarse bound.}
+For a representative $n_0$ the initial transfers require at most $kD$
+steps since the target replications are nonnegative. The coefficient
+$\ell_1$ norm is then at most $C=(1+2k)D$. Each prescribed red weight
+has absolute value at most $D+1$, so the discrepancy norm is at most
+$E=\ch{2k}{2}(D+1)+C\ch{k}{2}$. Clearing nonpivot pairs uses at most
+$E$ unit trades, leaving norm at most $3E$ since each cleared unit
+introduces at most three others. The final pivot step uses at most
+$3E$ more. Each trade costs four signed blocks. Hence
+$n\ge D(1+C+16E)$ suffices. This bound makes no claim of a sharp onset.
+
+\section{A short certificate for eight rows}
+
+Here $M=56$ and $P=12$. With $12n=56q+h$ the ordinary rounded list
+has $56-h$ copies of $q$ and $h$ copies of $q+1$. For odd $n$, $h$ runs
+through $4,12,20,28,36,44,52$. The central branch of \eqref{eq:L}
+applies only at $4$ and $52$, and $k=4$ makes its extra parity term
+zero. The two corrected lists, written with multiplicities, are
+\[
+ \begin{array}{c|ccc}
+ h=4 &(q-1)^4&q^{44}&(q+1)^8\\
+ h=52&q^8&(q+1)^{44}&(q+2)^4 .
+ \end{array}
+\]
+Each costs four more rectangles than ordinary rounding.
+
+The following witnesses are strings of hexadecimal bytes, one per
+column. Bit $i$ indicates red in row $i$, starting from bit zero.
+For each string, each pair of bit positions gives the red count by
+counting bytes with both bits set and the blue count by counting bytes
+with neither set. For widths $8$ through $21$ this directly checks the
+corrected lists above and the ordinary lists for the other residues.
+For example, at width nine the counts are eight ones, 44 twos and
+four threes, giving 56 rectangles instead of the rounded bound 52.
+\begin{center}\small
+\begin{tabular}{rll}
+$n$&Columns&$\rho(8,n)$\\ \hline
+1&\texttt{0f}&0\\
+2&\texttt{2799}&0\\
+3&\texttt{1765aa}&2\\
+4&\texttt{39668ed1}&4\\
+5&\texttt{39728ec3e4}&12\\
+6&\texttt{1b475ca9b4e2}&18\\
+7&\texttt{1b2d4e95a6c3f0}&30\\
+8&\texttt{17394d669aacc3f0}&40\\
+9&\texttt{1d2b364e7187b8d2e4}&56\\
+10&\texttt{273a4e59748b95acd2e1}&72\\
+11&\texttt{0f2b36555a6c99acb2c6e1}&96\\
+12&\texttt{1d273a4b71748b96acc6d8e1}&120\\
+13&\texttt{172b3c4b6c718e99a5b2c5d8e2}&144\\
+14&\texttt{1e2b364b5565788d93acb1c6d8e2}&168\\
+15&\texttt{1d2b3a475a666c719596a3acc9caf0}&204\\
+16&\texttt{1e273339475c6a71878d9aaab4c9d2e4}&240\\
+17&\texttt{0f1b355c6566697287a3acb2b8c9cad1d4}&276\\
+18&\texttt{1e2b2e355659636578878d93b2b8c9cad4e4}&312\\
+19&\texttt{1b2d2e35474d595a66728b9596a3b8ccd4e1e8}&356\\
+20&\texttt{171d333a474b666974788e969aa5a9acccd1d1e2}&400\\
+21&\texttt{0f1e272e3a4d536971747895999aa3a9b4c6ccd2e2}&448\\
+\end{tabular}
+\end{center}
+At width 14 each of the 56 counts equals three. Appending that string
+adds three everywhere and increments $q$ by three without changing $h$.
+The fourteen consecutive widths $8,\ldots,21$ therefore prove attainment
+for every $n\ge8$.
+
+For $2\le n\le7$, transpose the array. There are now $m'=n(n-1)$
+colored pairs, of total count at least $8\lfloor(n-1)^2/4\rfloor$ by
+balancing each original row. Writing this minimum total as $m'Q+H$,
+$0\le H<m'$, convexity gives $m'\ch Q2+HQ$ rectangles as a lower
+bound. These are exactly the displayed counts. Width one is immediate.
+At width seven the target would cost 28, below the true 30, proving
+sharpness of the onset in Theorem~\ref{th:eight}.
+
+\paragraph{Scope of computation.}
+A parallel local search supplied the strings. An independent enumeration
+checked all 62,020,671 row multisets for widths one through five combined.
+At widths six and seven it pruned once a partial rectangle count exceeded
+the displayed witness cost. None of this enumeration is needed to
+establish the bounds. The accompanying verifier checks the strings, the
+small transposed bounds and the uniform increment. The general
+inequality and signed realization are mathematical proofs.
+
+\begin{thebibliography}{9}\small
+\bibitem{am} J. F. Alm and A. Miller, Constructive and computational methods
+for extremal and near-extremal box colorings (2026).
+\url{https://doi.org/10.48550/arXiv.2611.19635}.
+\bibitem{cfp} J. Cooper, S. Fenner and S. Purewal,
+Monochromatic boxes in colored grids (2011).
+\url{https://doi.org/10.1137/080740702}.
+\bibitem{nine} dark-clever, Complete classification of two-colorings of the
+$9\times9$ grid with 80 monochromatic rectangles, Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.24596137}.
+\bibitem{fg} S. Fenner, W. Gasarch, C. Glover and S. Purewal,
+Rectangle free coloring of grids (2010).
+\url{https://doi.org/10.48550/arXiv.1005.3750}.
+\bibitem{gj} J. E. Graver and W. B. Jurkat, The module structure of integral
+designs (1973). \url{https://doi.org/10.1016/0097-3165(73)90037-X}.
+\bibitem{wallis} W. D. Wallis, Regular graph designs (1996).
+\url{https://doi.org/10.1016/0378-3758(95)00091-7}.
+\bibitem{wilson} R. M. Wilson, A diagonal form for the incidence matrices of
+$t$-subsets vs.\ $k$-subsets (1990).
+\url{https://doi.org/10.1016/S0195-6698(13)80046-7}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "id": "MOD-0",
+      "version": 1,
+      "goal": "Exact finite reconstruction risk for approximate local privacy with two positive error costs",
+      "user_hard_constraints": [
+        "Disjoint from C17 voting, matching constructive and converse proof",
+        "16 Rust workers and at least ten million rational LP checks",
+        "Independent falsification and under 50 lines of stdlib verification, subsecond median and 30 mutation rejections",
+        "90 live registry searches, 5 to 8 pages and three blind Astra high assessments",
+        "Local output only, no paid runs or submission"
+      ],
+      "solver_assumed_constraints": [
+        "Equal part sizes, within-part costs between one and two",
+        "Single input, all-pairs event privacy"
+      ],
+      "default_oracle": "Analytic proof and exact LP duality with independent unrestricted LP comparisons"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-1",
+      "statement": "Mixing truth with the best pure channel always attains optimum.",
+      "oracle": "Exact counterexample",
+      "evidence": "paper.tex page 2, 164/195 versus 168/195",
+      "status": "FALSIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-2",
+      "statement": "The risk and sharp mixture gap hold for every parameter in the stated family.",
+      "oracle": "Analytic primal and dual bounds with blind review",
+      "evidence": "paper.tex Theorem 1 and Corollary 3, referee_rounds.md",
+      "status": "VERIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-3",
+      "statement": "Exact replay and independent checks satisfy computational thresholds.",
+      "oracle": "Rust integer search and Python verification",
+      "evidence": "search.txt, timing.json, falsification.json and certificate.json",
+      "status": "VERIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-4",
+      "statement": "The registry audit satisfies the query count.",
+      "oracle": "Distinct source and query pairs",
+      "evidence": "prior_art.json contains 116 pairs and 1041 distinct DOI values",
+      "status": "VERIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-5",
+      "statement": "Six-page manuscript and three positive blind reviews are present.",
+      "status": "VERIFIED",
+      "oracle": "PyMuPDF render and reviewer receipts",
+      "evidence": "paper.pdf and referee_rounds.md contain the final manuscript and all three reports.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CND-1",
+      "version": 1,
+      "summary": "Always use the truthful mixture",
+      "family": "Independent mixture",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1"
+      ]
+    },
+    {
+      "id": "CND-2",
+      "version": 1,
+      "summary": "Choose the tight event pair for the requested error costs",
+      "family": "Orbit LP",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-2",
+        "CLM-3",
+        "CLM-4",
+        "CLM-5"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "candidate_id": "CND-1",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Exact construction and duality in paper.tex with certificate.json and referee_rounds.md",
+      "status": "FAIL",
+      "reason": "The worked example in paper.tex strictly beats the mixture."
+    },
+    {
+      "id": "DEC-2",
+      "candidate_id": "CND-2",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Exact construction and duality in paper.tex with certificate.json and referee_rounds.md",
+      "status": "PASS",
+      "reason": "The primal and dual witnesses coincide for every branch."
+    }
+  ]
+}

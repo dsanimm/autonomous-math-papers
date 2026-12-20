@@ -1,0 +1,57 @@
+{
+  "dps": 80,
+  "grids": [
+    {
+      "m": 4,
+      "b": 1,
+      "p": 1,
+      "multisets": 1001,
+      "words": 14641,
+      "endpoint_ties": 0
+    },
+    {
+      "m": 6,
+      "b": 1,
+      "p": 1,
+      "multisets": 8008,
+      "words": 1771561,
+      "endpoint_ties": 120
+    },
+    {
+      "m": 8,
+      "b": 1,
+      "p": 1,
+      "multisets": 12870,
+      "words": 43046721,
+      "endpoint_ties": 0
+    },
+    {
+      "m": 12,
+      "b": 1,
+      "p": 2,
+      "multisets": 455,
+      "words": 16777216,
+      "endpoint_ties": 0
+    },
+    {
+      "m": 12,
+      "b": 3,
+      "p": 2,
+      "multisets": 455,
+      "words": 16777216,
+      "endpoint_ties": 0
+    },
+    {
+      "m": 18,
+      "b": 1,
+      "p": 3,
+      "multisets": 190,
+      "words": 387420489,
+      "endpoint_ties": 0
+    }
+  ],
+  "patterns": 22979,
+  "roots": 42,
+  "attacks": 600,
+  "violations": 0
+}

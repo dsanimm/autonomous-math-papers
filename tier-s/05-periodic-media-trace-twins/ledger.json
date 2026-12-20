@@ -1,0 +1,107 @@
+{
+ "models": [
+  {
+   "id": "MOD-0",
+   "version": 1,
+   "goal": "Classify universal binary layer identities through six copies and find sharp exchange-free thresholds",
+   "user_hard_constraints": [
+    "No live project edits, spend, submission or git changes",
+    "Rust 1.99.0 with 16 workers and at least ten million labelled cells",
+    "Exact certificate under 50 lines and one second, at least 25 rejected mutations",
+    "At least 80 Crossref and DataCite queries, three blind Astra High reviews, 5-8 page PDF"
+   ],
+   "solver_assumed_constraints": [
+    "Fixed primitive layer units, independent phases, signed traces"
+   ],
+   "default_oracle": "Symbolic integer elimination, independent matrix products and blind mathematical review"
+  }
+ ],
+ "claims": [
+  {
+   "id": "CLM-1",
+   "statement": "All collisions through six B copies have the complementary-pair description.",
+   "oracle": "integer hyperplane elimination and exact coefficient encoding",
+   "status": "VERIFIED",
+   "evidence": "paper.tex Theorem 1, certificate.json, falsification.json",
+   "depends": [
+    "MOD-0@v1"
+   ]
+  },
+  {
+   "id": "CLM-2",
+   "statement": "After excluding exchange the minima are 15 overall and 18 with balance.",
+   "oracle": "balanced integer product census plus constructive proof",
+   "status": "VERIFIED",
+   "evidence": "paper.tex Corollary 4, search.csv and dumb_verifier.py",
+   "depends": [
+    "CLM-1"
+   ]
+  },
+  {
+   "id": "CLM-3",
+   "statement": "The equal-phase length-16 C12 collision persists under independent phases.",
+   "oracle": "carry-free matrix product",
+   "status": "FALSIFIED",
+   "evidence": "falsify.py, C12 negative control",
+   "depends": [
+    "MOD-0@v1"
+   ]
+  },
+  {
+   "id": "CLM-4",
+   "statement": "The final verifier meets the line, replay and mutation limits.",
+   "oracle": "13 subprocess replays and 66 deliberately altered certificates",
+   "status": "VERIFIED",
+   "evidence": "timing.json and replay.py",
+   "depends": [
+    "MOD-0@v1"
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "id": "CND-1",
+   "version": 1,
+   "summary": "Classify by cyclic subset sums and transition counts",
+   "family": "trace coefficients",
+   "depends": [
+    "CLM-1",
+    "CLM-2",
+    "CLM-4"
+   ]
+  },
+  {
+   "id": "CND-2",
+   "version": 1,
+   "summary": "Dilate the C12 equal-phase witness directly",
+   "family": "equal-phase dilation",
+   "depends": [
+    "CLM-3"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "DEC-1",
+   "candidate_id": "CND-1",
+   "candidate_version": 1,
+   "model_id": "MOD-0",
+   "model_version": 1,
+   "oracle_used": "exact certificate replay and independent Rust and Python searches",
+   "status": "PASS",
+   "reason": "All 798 symbolic nodes closed and all finite cases checked in the stated regimes agree",
+   "next_route": "retain bounded-multiplicity theorem only"
+  },
+  {
+   "id": "DEC-2",
+   "candidate_id": "CND-2",
+   "candidate_version": 1,
+   "model_id": "MOD-0",
+   "model_version": 1,
+   "oracle_used": "direct polynomial computation",
+   "status": "FAIL",
+   "reason": "Original C12 example separates under independent phases",
+   "next_route": "retain as a negative control"
+  }
+ ]
+}

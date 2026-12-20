@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\opt}{\mathcal V_k(K)}
+\newcommand{\dd}{\mathrm d}
+\title{When do variable gradient steps help\\ if only a bare majority survive?}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive definite quadratic with spectrum in $[1,K]$, choose
+$2k$ gradient steps in advance. An adversary erases exactly $k-1$ of
+them. We determine the minimax final error factor. Four scheduled
+steps always admit a strict improvement over the best constant step.
+Six admit one exactly for $1<K<K_*$, where
+$1.233703757<K_*<1.233703758$. From eight steps onward the constant
+schedule is uniquely minimax for every $K$. The result also holds
+when the adversary may erase up to $k-1$ slots. A compression argument reduces the
+arbitrary schedule to two repeated steps. Three scalar quadratic
+examples then suffice to certify the optimum. The proof uses no
+semidefinite relaxation.
+\end{abstract}
+
+\section{A deletion problem for gradient schedules}
+Consider $f(x)=\tfrac12 x^\top Mx-b^\top x$, with $M$ real symmetric
+and $I\preceq M\preceq KI$, $K>1$. At slot $i$ take the update
+$x\gets x-s_i\nabla f(x)$ if the slot survives, and leave $x$ unchanged
+otherwise. The $s_i>0$ are fixed before seeing $M$ or the erasures.
+A skipped slot consumes its step. There is no feedback or rescheduling.
+An interval $[\mu,L]$ reduces to this setting by taking $K=L/\mu$
+and dividing our steps by $\mu$.
+
+For $k\ge2$ an integer, let $\opt$ be the infimum over $2k$ steps
+of the largest ratio of final to initial Euclidean distance to
+$M^{-1}b$, for nonoptimal starts and exactly $k+1$ surviving slots.
+Diagonalization gives the loss of a schedule $s$ as
+\begin{equation}\label{eq:loss}
+ W(s)=\max_{1\le\lambda\le K}\ \max_{|S|=k+1}
+       \prod_{i\in S}|1-s_i\lambda|.
+\end{equation}
+Every term is attained by $f(x)=\lambda x^2/2$ from $x=1$.
+Thus order is immaterial. Put
+\[
+ h=\frac2{K+1},\qquad \rho=\frac{K-1}{K+1},\qquad B_0=\rho^{k+1}.
+\]
+Equalizing the two endpoint residuals gives $h$ as the best constant
+step, with loss $B_0$.
+
+\begin{theorem}\label{main}
+There is a unique threshold $K_*$ specified in Section~\ref{sec:test}.
+The strict inequality $\opt<B_0$ holds exactly in the following cases:
+\[
+ k=2\quad\text{or}\quad (k=3\ \text{and}\ K<K_*).
+\]
+In all other cases $\opt=B_0$. In the strict cases an optimal schedule
+uses $k$ copies each of two distinct steps. Section~\ref{sec:value}
+gives their exact defining equations and the value.
+\end{theorem}
+
+The survivor count is critical for this question. Among any $2k$
+steps, at least $k$ are weakly on the same side of $h$. If only
+$m\le k$ slots survive, the adversary can keep $m$ such steps and use
+$\lambda=1$ for the smaller side or $\lambda=K$ for the larger side.
+This proves the sharp constant-step value $\rho^m$ for that problem.
+With $k+1$ survivors the adversary may have to take one step from the
+other side. Even this small change permits a gain at short horizons.
+
+\paragraph{Relation to earlier work.}
+The complete product in Richardson iteration and its Chebyshev
+acceleration are classical. Scheduled relaxation and variable gradient
+steps give closely related formulations \cite{srj,takabe}. A key
+distinction is which products must be small. Agarwal, Goel and Zhang
+\cite[Theorems 8--10]{fractal} study prefixes, suffixes and contiguous
+infixes of an ordered Chebyshev schedule. Here every subset of a given
+size is tested, and the factors themselves are chosen for that test.
+Kalantzis et al.\ \cite{stragglers} treat randomly missing entries of
+matrix-vector products and convergence in expectation. Asynchronous
+semi-iteration \cite{async} also changes how information reaches an
+update. In our model an entire slot disappears and all surviving
+gradients are exact at the current iterate. Our claim concerns this
+specific finite minimax problem. We have no claim of priority for the
+spectral formulation or for the use of repeated relaxation parameters.
+
+\section{Compression and the exact value}\label{sec:value}
+
+\begin{lemma}\label{compress}
+For the infimum in \eqref{eq:loss} it suffices to take $k$ copies of
+$\alpha$ and $k$ copies of $\beta$, where $1/K\le\beta\le\alpha\le1$.
+\end{lemma}
+\begin{proof}
+Clip every step to $[1/K,1]$. This moves it toward every possible
+$1/\lambda$ and cannot increase loss. If $k+1$ steps are weakly on
+one side of $h$, the endpoint argument gives at least $B_0$ and we
+can use the constant schedule. Otherwise there are exactly $k$ steps
+strictly on each side. Let $\alpha$ be the smallest above $h$ and
+$\beta$ the largest below. Replace each side by its representative.
+
+At $\lambda=1$ the new worst subset uses all $k$ smaller steps and
+one $\alpha$. Originally one could keep the same $\alpha$ and all
+the original smaller steps, whose residuals were at least as large.
+At $K$ use all the larger steps and one $\beta$ instead. On
+$[1/\alpha,1/\beta]$ each replacement weakly decreases each absolute
+residual. To the left of this interval every new product decreases
+weakly with $\lambda$, and to the right every new product increases
+weakly. The two endpoint comparisons therefore cover everything else.
+The reduced schedules are themselves admissible, giving equality of
+the infima.
+\end{proof}
+
+Write
+\[
+ A=1-\alpha,\quad B=1-\beta,\quad C=K\alpha-1,\quad D=K\beta-1,
+ \qquad c_k=\frac{k^k}{(k+1)^{k+1}} .
+\]
+For a reduced schedule with $t=\alpha/\beta$ its loss is
+\begin{equation}\label{eq:three}
+ \max\{L,R,I(t)\},\qquad
+ L=AB^k,\quad R=C^kD,\quad I(t)=c_k\frac{(t-1)^{k+1}}{t}.
+\end{equation}
+Indeed, each survivor set uses from one to $k$ large steps. At a
+fixed $\lambda$ the product is largest at one of these two extreme
+multiplicities, by comparing the two residuals. The endpoints give
+$L,R$. Between the roots the product with $k$ large steps peaks at
+\[
+ \lambda_p=\frac{k/\beta+1/\alpha}{k+1},\qquad
+ (\alpha\lambda_p-1)^k(1-\beta\lambda_p)
+ = c_k\frac{(\alpha-\beta)^{k+1}}{\alpha\beta^k}.
+\]
+This follows by differentiating, or maximizing $z^k(1-z)$ on the
+unit interval. The other peak has denominator $\alpha^k\beta$ and
+is no larger. Equality of the steps gives a zero interior term.
+In particular all three tests in \eqref{eq:three} have actual
+one-dimensional witnesses.
+
+For fixed $1\le t\le K$, increase $\beta$ from $1/K$ to $1/t$ with
+$\alpha=t\beta$. Then $L$ decreases and $R$ increases, from $R=0$
+to $L=0$. Their unique balance defines $E(t)=L=R$, including the
+singleton at $t=K$. Since $I$ is independent of the scale,
+\begin{equation}\label{eq:opt}
+ \opt=\min_{1\le t\le K}\max\{E(t),I(t)\}.
+\end{equation}
+The balance varies continuously by uniqueness and compactness.
+
+\begin{lemma}\label{shape}
+$E$ increases strictly from $B_0$ to one maximum and then decreases
+strictly to zero. In particular there is exactly one $t_0>1$ with
+$E(t_0)=B_0$.
+\end{lemma}
+\begin{proof}
+On the balance curve one may vary $\alpha$ from $h$ to $1$, solving
+for $\beta$ from $h$ down to $1/K$. Indeed $L-R$ decreases strictly
+in each variable in the interior, and has opposite weak signs at
+$\beta=1/K$ and $\beta=h$ for each such $\alpha$. Hence $t$ increases.
+Implicit differentiation gives
+\[
+ \frac{\dd E}{\dd\alpha}=
+ \frac{K B^{k-1}C^{k-1}(k^2AD-BC)}
+      {kAB^{k-1}+KC^k}.
+\]
+The ratio $BC/(AD)$ increases strictly from $1$ to infinity.
+This proves the assertion.
+\end{proof}
+
+Since $I$ increases strictly, a strict gain occurs exactly when
+$I(t_0)<B_0$. Indeed all $t\le t_0$ pay at least $B_0$, and if the
+test holds, moving just to the right of $t_0$ improves both bounds.
+In that case take the unique $t_*\in(t_0,K)$ solving
+$E(t_*)=I(t_*)$. The optimum is $I(t_*)$, attained at the balanced
+steps for $t_*$. Before the crossing the endpoint bound suffices,
+and afterwards the interior bound suffices. When $I(t_0)=B_0$ the
+constant schedule and the balanced pair at $t_0$ both attain $B_0$.
+
+\paragraph{All minimizers and an erasure budget.}
+Up to permutation, the schedules just given exhaust the minimizers.
+To see this, if at least $k+1$ steps are weakly on one side of $h$,
+any strictly one-sided member of that group would give a product
+strictly above $B_0$ at the adverse endpoint. Hence the entire group
+equals $h$. Any remaining unequal step would now violate the same
+bound with $k$ of these copies at one endpoint.
+
+In the strict split case, compression preserves optimality for any
+minimizer. The shape argument forces the compressed ratio to be $t_*$
+in the gain case, or $t_0$ in the tie case. When $I(t_0)>B_0$ no
+strict split can be optimal. At either admissible ratio the scale must
+be balanced, since moving it in either direction strictly raises one
+endpoint above the optimum. Both endpoint losses are positive.
+Therefore any larger original step above $\alpha$ would make the
+$K$ witness strictly worse, and any smaller one below $\beta$ would
+do the same at $1$. This reasoning applies first after clipping.
+Since both balanced steps are strictly interior, clipping cannot
+have changed any step of a minimizer.
+
+Allowing \emph{up to} $k-1$ erasures gives the same value and the
+same minimizers. The exact-count adversary is still available.
+Conversely each schedule listed above has at least $k$ steps at or
+below $h$, with residual at most one throughout $[1,K]$. From any
+longer product one can remove such factors until $k+1$ remain
+without decreasing the product.
+
+\section{Why the transition occurs at six slots}\label{sec:test}
+
+We now eliminate the moving point $t_0$ from the gain test. At that
+point define $u=B/\rho$ and $v=C/\rho$. Both exceed one, and balance
+forces $A=\rho u^{-k}$ and $D=\rho v^{-k}$. Since $KA+C=KB+D=K-1$,
+\begin{equation}\label{eq:uv}
+ v-1=K(1-u^{-k}),\qquad K(u-1)=1-v^{-k}.
+\end{equation}
+Put $F(z)=\sum_{j=1}^k z^{-j}$, $z_0=F^{-1}(1)$ and $w=F^{-1}(1/k)$
+on $z\ge1$. Multiplying \eqref{eq:uv} gives $F(u)F(v)=1$. Moreover
+$v>u$ since otherwise $K=(v-1)/(1-u^{-k})\le1/F(u)\le1$.
+Consequently we can use the parameter
+\[
+ 1<f<k,\qquad u=F^{-1}(f),\quad v=F^{-1}(1/f),\quad
+ K=\frac{1-v^{-k}}{u-1}.
+\]
+The last expression increases continuously from $1$ to infinity,
+so it parametrizes all instances without ambiguity.
+
+Set $H(z)=(z-1)/(z+1)$. Using $(K+1)\alpha=u^{-k}+v$ and
+$(K+1)\beta=u+v^{-k}$ gives
+\begin{align*}
+ X&=\frac{\alpha-\beta}{\rho\beta}=(1+f)H(uv^k),\\
+ Y&=\frac{\alpha-\beta}{\rho\alpha}=(1+1/f)H(vu^k),\\
+ J(f)&=I(t_0)/B_0=c_kX^kY .
+\end{align*}
+For example, $(K+1)(u-u^{-k})=(1+f)(u-v^{-k})$ by
+\eqref{eq:uv}, giving the first equality for $X$. We need $J<1$.
+
+\begin{lemma}
+For $k\ge3$, $J$ is strictly increasing on $[1,k]$ with endpoint
+values interpreted by continuity.
+\end{lemma}
+\begin{proof}
+Let $m(z)=\sum_{j=1}^k jz^{-j}/F(z)$. Its derivative in $\log z$
+is minus the variance of $j$ under these weights, so $m$ decreases.
+The logarithmic derivatives of $u,v$ in $\log f$ are respectively
+$-1/m(u)$ and $1/m(v)$. Since $1<m(z)<k$, the product $uv^k$
+increases and $vu^k$ decreases, also for $k=2$.
+
+For $k\ge3$ we have $u\le z_0<2$ and $m(u)\ge m(2)\ge11/7$,
+the last bound coming from the first three terms. Also $vu^k\ge
+w>7/2$ since $F(7/2)>1/k$ already from the first two terms.
+Consequently
+\[
+ \frac{\dd\log(vu^k)}{\dd\log f}
+ =\frac1{m(v)}-\frac{k}{m(u)}
+ \ge-\frac{k-1}{m(u)},\qquad
+ \frac{\dd\log H(z)}{\dd\log z}=\frac{2z}{z^2-1}<\frac{11}{14}
+ \quad(z\ge7/2).
+\]
+The negative contribution from $H(vu^k)$ to the log slope of $J$
+thus has magnitude less than $(k-1)/2$. The prefactor
+$(1+f)^k(1+1/f)$ contributes $(kf-1)/(1+f)\ge(k-1)/2$,
+and $H(uv^k)^k$ increases.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+At $f=1$ we have $z_0^{-k}=2-z_0$, hence
+$J(1)=c_k[2(z_0-1)]^{k+1}$. For $k\ge4$ we have $z_0>1.9$
+by summing the first four terms of $F(1.9)$. The lower bound
+$c_k(1.8)^{k+1}$ exceeds one at $k=4$ and increases thereafter:
+its log derivative in real $k$ is $\log(1.8k/(k+1))>0$.
+
+For $k=3$, $z_0<1.85$ gives $J(1)<1$. At $f=3$ we have $u=1$
+and $v=w>7/2$, so
+\[
+ J(3)>\frac{27}{256}\,[4H((7/2)^3)]^3\,
+              \frac43 H(7/2)>1.
+\]
+Define $K_*$ by the unique root $J(f)=1$ for $k=3$ and the above
+map from $f$ to $K$.
+
+Finally for $k=2$, direct substitution gives $z_0<1.62$ and $w<2.75$.
+The two product monotonicities give
+$H(uv^2)\le H(w^2)<0.77$ and $H(vu^2)\le H(z_0^3)<0.62$.
+The prefactor increases up to $27/2$, so
+$J\le(4/27)(27/2)(0.77)^2(0.62)<1$ throughout.
+\end{proof}
+
+\section{Rational enclosures and checks}
+
+One arbitrary pair $1/K<\beta<\alpha<1$ supplies both sides of a
+certificate. At its ratio $t$, the balance value $E(t)$ is between
+$L$ and $R$. By Lemma~\ref{shape}, every ratio $s\le t$ has
+$E(s)\ge\min\{B_0,E(t)\}$. Every $s\ge t$ has $I(s)\ge I(t)$.
+Together with the two feasible schedules this yields
+\begin{equation}\label{eq:cert}
+ \min\{B_0,L,R,I(t)\}\ \le\ \opt\ \le\
+ \min\{B_0,\max\{L,R,I(t)\}\}.
+\end{equation}
+Thus there is no need to certify root-finder convergence. If all
+three tests are strictly above $B_0$, then $E(t)>B_0$ implies
+$1<t<t_0$ and $I(t_0)>B_0$. If all three are strictly below $B_0$,
+the pair itself proves strict gain.
+
+For a short reproducible bracket at $k=3$, the table gives integers
+$a,b$ for $\alpha=a/10^{12}$, $\beta=b/10^{12}$. The last column
+encloses all three quantities $10^{12}(Z/B_0-1)$ for
+$Z\in\{L,R,I\}$, by substitution in \eqref{eq:three} and clearing
+positive denominators.
+\[
+\begin{array}{c|rr|c}
+ K & a & b & \text{enclosure}\\ \hline
+ 1.233703757 &978966611392&821399058486&(-44,-7)\\
+ 1.233703758 &978966611285&821399057858&(280,352)
+\end{array}
+\]
+The opposite strict signs give the stated bracket without using
+a floating point root as evidence.
+
+The accompanying higher-precision rational records apply \eqref{eq:cert} to 72
+instances, with upper-to-lower ratio at most $1+10^{-18}$. At $k=3$
+they certify the strict bracket in the abstract by testing the two
+rational endpoints. Selected values below are rounded for display.
+\[
+\begin{array}{c|rrrr}
+ &K=1.1&K=1.2&K=2&K=10\\ \hline
+ k=2\quad \opt/B_0 &0.63965&0.65277&0.74142&0.94240\\
+ k=3\quad \opt/B_0 &0.95285&0.98881&1&1\\
+ k=4\quad \opt/B_0 &1&1&1&1
+\end{array}
+\]
+An exact integer search checked the three compression witnesses on
+54,765,315 schedule multisets over four grids. An independent check
+enumerated survivor sets for 16,548 further schedule tests. It
+isolated critical points between consecutive distinct roots using
+the decreasing logarithmic derivative of the absolute product.
+Neither check found a violation. These tests supply finite evidence.
+The reduction and sign analysis above prove the universal statement.
+
+For a guaranteed survivor count greater than $k+1$ the endpoint
+argument need no longer force equal group sizes. Determining the
+first such count that admits strict gain for each $K$ and $k\ge4$
+remains open here.
+
+\begin{thebibliography}{9}\small
+\bibitem{srj} J.~E. Adsuara et al.
+On the equivalence between the Scheduled Relaxation Jacobi method
+and Richardson's non-stationary method.
+\emph{J. Comput. Phys.} (2017). \url{doi:10.1016/j.jcp.2016.12.020}.
+\bibitem{fractal} N. Agarwal, S. Goel and C. Zhang.
+Acceleration via fractal learning rate schedules.
+\emph{ICML} (2021). \url{doi:10.48550/arXiv.2103.01338}.
+\bibitem{stragglers} V. Kalantzis, Y. Xi, L. Horesh and Y. Saad.
+Straggler-tolerant stationary methods for linear systems.
+Preprint (2024). \url{doi:10.48550/arXiv.2407.01098}.
+\bibitem{takabe} S. Takabe and T. Wadayama.
+Convergence acceleration via Chebyshev step: plausible interpretation
+of deep-unfolded gradient descent.
+\emph{IEICE Trans. Fundamentals} (2022).
+\url{doi:10.1587/transfun.2021EAP1139}.
+\bibitem{async} J. Wolfson-Pou and E. Chow.
+Asynchronous semi-iterative methods and the asynchronous Chebyshev
+method with multigrid preconditioning.
+\emph{SIAM J. Sci. Comput.} (2025). \url{doi:10.1137/24M1669669}.
+\end{thebibliography}
+\end{document}

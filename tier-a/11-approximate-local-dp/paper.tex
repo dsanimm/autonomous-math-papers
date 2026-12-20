@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\delta}
+\newcommand{\R}{R^\star}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\mix}{R_{\rm mix}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{When revealing the input is suboptimal\\under approximate local privacy}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+One way to spend an additive privacy allowance is to tell the truth with probability $\delta$ and otherwise use an optimal pure mechanism. We determine exactly when this prescription loses for a family of finite metric losses. Partition the alphabet into equal parts of size $m$. Errors across parts cost one and errors within a part cost $1+w$, where $0\le w\le1$. For $0<\delta<1$, revealing the input in this way is strictly suboptimal precisely when $1<e^\varepsilon<w(m-1)$. We give the exact minimax risk and an optimal channel. A change of binding output event determines the additive allowance at which the absolute gain is largest.
+\end{abstract}
+
+\section{A single private reconstruction}
+Let $X$ consist of $r\ge2$ parts of size $m\ge2$. A channel $P$ observes $x\in X$ and reports $y\in X$. The loss $\ell(x,y)$ is zero on the diagonal, one across parts and $1+w$ for distinct vertices of the same part. This is a metric since every nonzero distance is between one and two. At $w=1$ it is shortest-path distance on a balanced complete multipartite graph. At $w=0$ it is Hamming loss on one symbol.
+
+Write $A=e^\varepsilon\in[1,\infty)$ and $\dd\in[0,1]$. Privacy means that
+\begin{equation}\label{eq:dp}
+ P(S\mid x)\le A P(S\mid z)+\dd
+ \qquad(x,z\in X,\ S\subseteq X).
+\end{equation}
+In particular vertices in the same part receive the same protection as adjacent vertices. The graph specifies the loss alone. We seek
+\[
+ \R(A,\dd)=\min_{P\text{ satisfying }\eqref{eq:dp}}
+ \max_{x\in X}\sum_{y\in X}P(y\mid x)\ell(x,y).
+\]
+The minimum exists by compactness. Any auxiliary message followed by a randomized decoder induces such a channel by postprocessing. Thus restricting the released reconstruction to $X$ entails no further communication constraint.
+
+\newpage
+\section{Exact value and construction}
+Put $h=m-1$, $k=(r-1)m$ and $s=wh$. There are $h$ costly alternatives and $k$ cross-part alternatives per input. The following formula uses only two candidate channels for each fixed $(r,m,A,\dd)$ as $w$ varies.
+\begin{theorem}\label{th:main}
+Define
+\[
+ F=h+(k+1)A,\qquad
+ B=(h-A)F+kA(A-1).
+\]
+Choose the per-output probability $c$ by
+\begin{equation}\label{eq:c}
+ c=\begin{cases}
+ \displaystyle\frac{1-\dd}{A+k+h},&A\ge s,\\[6pt]
+ \displaystyle\max\left\{
+ \underbrace{\frac{1-\dd-k\dd/h}{F}}_{c_E},
+ \underbrace{\frac{(h-A)(1-\dd)}{B}}_{c_U}
+ \right\},& A<s .
+ \end{cases}
+\end{equation}
+The second case has $h>A$ and $B>0$. Set
+\[
+ a=\dd+Ac,\qquad b=\frac{1-a-hc}{k}.
+\]
+Reporting the truth with probability $a$, each cross-part alternative with probability $b$, and each remaining alternative with probability $c$ is optimal. The risk is
+\begin{equation}\label{eq:risk}
+ \boxed{\displaystyle\R(A,\dd)=1-\dd+(s-A)c.}
+\end{equation}
+\end{theorem}
+
+For $A\ge s$ this is randomized response mixed with truthful release. At $A<s$ and $\dd=0$ it assigns the same probability $A/F$ to the truth and to each cross-part alternative. It sacrifices exact matches to avoid the more expensive mistakes. The two terms in the maximum arise from different events for the \emph{same} ordered input pair.
+
+\paragraph{Example.}
+Take two parts of size four, $w=1$ and $A=2$. Then $s=h=3$, $F=13$, $B=21$. At $\dd=1/5$ the two candidates are $8/195$ and $4/105$, respectively. The former wins and
+\[
+ (a,b,c)=\frac1{195}(55,29,8),\qquad
+ \R=\frac{164}{195}.
+\]
+The pure optimum costs $14/13$, so the truthful mixture costs $168/195$. In the optimal channel the event consisting of the three other members of the second input's part uses exactly $3(29-16)/195=1/5$. Adding the first input would decrease the excess.
+
+\newpage
+\section{Four privacy inequalities}
+Average over permutations of parts and arbitrary permutations within each part, acting simultaneously on inputs and outputs. Each relabelled channel satisfies \eqref{eq:dp}, hence so does the average. Transitivity makes its risk at every input the original uniform average risk, bounded by the original worst risk. The three orbits of ordered input-output pairs give the form $(a,b,c)$ of Theorem~\ref{th:main}. For now these letters denote arbitrary orbit probabilities. They satisfy
+\[
+ a+kb+hc=1,\qquad R=kb+(1+w)hc=1-a+sc.
+\]
+Thus it suffices to maximize $a-sc$.
+
+\begin{lemma}\label{lem:events}
+Every private orbit channel satisfies
+\begin{align}
+ a-Ac&\le\dd, \tag{S}\label{S}\\
+ a-Ab&\le\dd, \tag{T}\label{T}\\
+ h(b-Ac)&\le\dd, \tag{E}\label{E}\\
+ a-Ab+h(b-Ac)&\le\dd. \tag{U}\label{U}
+\end{align}
+For $a\ge b\ge c$ these four inequalities suffice.
+\end{lemma}
+\begin{proof}
+For distinct inputs $x,z$ the event $\{x\}$ gives \eqref{S} within a part and \eqref{T} across parts. In the latter case take $E$ to consist of the members of $z$'s part except $z$. Its size is $h$. The events $E$ and $E\cup\{x\}$ give \eqref{E} and \eqref{U}.
+
+The largest excess over all events is the sum of the positive entries of $P(\cdot\mid x)-A P(\cdot\mid z)$. With the stated order, for inputs in one part only $x$ can contribute. Across parts, only $x$ and members of $E$ can contribute. The entry at $z$ is $b-Aa$, at the other members of $x$'s part it is $c-Ab$, and elsewhere it is $(1-A)b$ outside those two parts. Thus the two largest excesses are
+\[
+ \pos{a-Ac},\qquad \pos{a-Ab}+h\pos{b-Ac}.
+\]
+The second is the maximum of zero and the three left sides of \eqref{T}--\eqref{U}.
+\end{proof}
+
+\paragraph{The relaxation.}
+We use necessity without any order hypothesis. Eliminating $b$ gives a two-variable linear program with the following rows, in the order above:
+\begin{equation}\label{eq:rows}
+ \begin{pmatrix}
+ 1&-A\\ k+A&Ah\\ -h&-h(h+kA)\\ H&-G
+ \end{pmatrix}
+ \binom ac\le
+ \begin{pmatrix}\dd\\ k\dd+A\\ k\dd-h\\ k\dd-h+A\end{pmatrix},
+ \quad
+ \begin{aligned}
+ H&=k-h+A,\\
+ G&=h(h+(k-1)A).
+ \end{aligned}
+\end{equation}
+Even after dropping nonnegativity this relaxation will give a sharp upper bound on $a-sc$.
+
+\newpage
+\section{Attainment and converse}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If $A\ge s$, inequalities \eqref{S} and \eqref{T} imply $b,c\ge(a-\dd)/A$. Normalization gives $a\le(A+(k+h)\dd)/(A+k+h)$, and
+\[
+ a-sc\le (1-s/A)a+s\dd/A .
+\]
+The coefficient of $a$ is nonnegative. The first branch of \eqref{eq:c} has $b=c$, attains both bounds, and satisfies Lemma~\ref{lem:events} with $a\ge b=c\ge0$.
+
+Now let $A<s$. First establish feasibility. On the line $a=\dd+Ac$, the last two rows of \eqref{eq:rows} reduce respectively to
+\[
+ Fc\ge 1-\dd-k\dd/h,\qquad
+ (G-AH)c\ge(h-A)(1-\dd).
+\]
+Expansion gives $G-AH=B$. Both hold by construction. Moreover
+$0\le c\le(1-\dd)/F$, since $c_U\ge0$ and $B\ge(h-A)F$. Hence
+\[
+ b-Ac=(1-\dd-Fc)/k\ge0,\qquad
+ b\le Ac+\dd/h\le a.
+\]
+This proves nonnegativity, the required order and \eqref{T}. The lemma gives privacy.
+
+For the converse, consider any point of \eqref{eq:rows}. Combining \eqref{S} with \eqref{E} yields $c\ge c_E$ by substitution of the upper bound on $a$ in the third row, whose first coefficient is negative. Consequently
+\[
+ a-sc\le\dd+(A-s)c_E.
+\]
+Independently, \eqref{S} and \eqref{U} give
+\[
+ a-sc\le\min\left\{\dd+(A-s)c,\ 
+ (k\dd-h+A)/H+(G/H-s)c\right\}.
+\]
+Here $H>0$ and $G/H>h\ge s$, because
+$h+(k-1)A-H=2h-k+(k-2)A\ge 2h-2>0$.
+The decreasing and increasing lines meet at $c_U$. Their minimum is at most $\dd+(A-s)c_U$. The tighter bound uses the larger of $c_E,c_U$, proving the result.
+\end{proof}
+
+\paragraph{Explicit dual weights.}
+Let $(u,v)$ be the left side coefficients of the second, third or fourth row of \eqref{eq:rows} according as the winning branch is randomized response, $c_E$ or $c_U$. Give this row weight $t=(A-s)/(v+Au)$ and the first row weight $1-ut$. All other weights vanish. The denominators are $A(h+k+A),-hF,-B$ respectively. The weights are nonnegative by the slope inequalities above (in the first branch $1-ut=(Ah+s(k+A))/(A(h+k+A))$). Their combined normal is $(1,-s)$ and both selected rows are tight.
+
+\newpage
+\section{The cost of mixing}
+Consider mechanisms that, with probability $1-\dd$, run a pure $A$-private channel and otherwise run an arbitrary channel. The coin is independent of the input and the result may be postprocessed. Such mechanisms satisfy \eqref{eq:dp}. Even disclosing the coin cannot improve their optimal reconstruction risk beyond
+\[
+ \mix=(1-\dd)\R(A,0).
+\]
+Indeed the decoder conditional on the pure branch still gives a pure channel. At its worst input the other branch has nonnegative loss. Conversely one can use an optimal pure channel and report the truth on the other branch.
+
+\begin{corollary}\label{cor:gap}
+The gain $\mix-\R(A,\dd)$ vanishes for $A\ge s$. For $A<s$ it is
+\begin{equation}\label{eq:gap}
+ \frac{(s-A)k}{F}
+ \min\left\{\frac{\dd}{h},\
+ \frac{A(A-1)(1-\dd)}{B}\right\}.
+\end{equation}
+It is positive exactly for $1<A<s$ and $0<\dd<1$. For fixed $1<A<s$ the unique maximum occurs at
+\[
+ \dd_*=\frac{hA(A-1)}{B+hA(A-1)}.
+\]
+\end{corollary}
+\begin{proof}
+The first branch of \eqref{eq:c} scales linearly in $1-\dd$. In the second branch the pure channel has $c=1/F$. Subtract $c_E$ and $c_U$ separately from $(1-\dd)/F$ and multiply the smaller difference by $s-A$. This gives \eqref{eq:gap}. The two terms cross at the stated point and have strictly opposite slopes when $A>1$.
+\end{proof}
+
+Below the switch, \eqref{E} binds and the singleton contribution $a-Ab$ is nonpositive. Above it, \eqref{U} binds and $a-Ab$ is nonnegative. At the switch the singleton contribution is zero. For the example on page two, $\dd_*=2/9$. Thus a larger additive allowance eventually reduces the advantage over mixing, even though both optimal risks continue to fall.
+
+\paragraph{Endpoints.}
+When $A=1$ the gain is zero, including for $s>1$ where $B=(h-1)F$. At $\dd=1$ the construction is the identity. For $m=2$ one always has $s\le1$. At $A=s$ the objective on the line $a=\dd+Ac$ is constant. The formula selects a feasible optimizer without requiring uniqueness.
+
+\newpage
+\section{Scope and checks}
+\paragraph{Relation to prior work.}
+Kalantari, Sankar and Sarwate \cite{kal} study robust distortion under pure privacy for a discrete source. Zhong and Bu \cite[Proposition 8(2)]{zb} give the local approximate-privacy tradeoff for Hamming loss for their Class I, which includes the set of all priors. Maximizing over all priors is equivalent to taking worst input risk. Inverting their expression for $n=rm$ symbols gives $(n-1)(1-\dd)/(A+n-1)$, exactly our $w=0$ case.
+
+Kairouz, Oh and Viswanath \cite{kov} develop staircase mechanisms and linear programming for pure local privacy. Their Theorem 18 establishes the optimality of a quaternary mechanism for binary inputs and utilities obeying data processing. The mechanism flags a truthful branch and otherwise uses randomized response. Our comparison concerns the best such mixture with \emph{any} pure channel on an alphabet of at least four symbols. Alvim et al.\ \cite{alvim} use graph symmetries for utility based on identity gain. Here all ordered pairs have identical privacy requirements, while the metric distinguishes two kinds of error.
+
+The proposed contribution is the exact two-cost formula and the strict mixture gap, including its switch point. The Hamming endpoint, symmetry method and linear programming approach are established ideas. A targeted literature search cannot establish priority.
+
+\paragraph{Finite checks.}
+An integer-arithmetic search tried pairs of rows of \eqref{eq:rows} until it found matching feasible primal and dual witnesses. For $r=2,\ldots,17$, $m=2,\ldots,81$, $8A=8,\ldots,135$, $64\dd=0,\ldots,64$ and $w\in\{0,1/2,1\}$ it verified all $31\,948\,800$ optima. A separate rational certificate covers 1,215 instances. For 600 small examples an unrestricted numerical LP used one nonnegative slack for each ordered input pair and output, bounding their sum for each pair by $\dd$. The largest absolute discrepancy was below $6\cdot10^{-15}$. These checks provide diagnostics. The proof for real parameters is analytic.
+
+\begin{thebibliography}{9}\small
+\bibitem{alvim} M. S. Alvim et al. On the information leakage of differentially-private mechanisms. \emph{J. Computer Security}. \url{https://doi.org/10.3233/JCS-150528}.
+\bibitem{kov} P. Kairouz, S. Oh and P. Viswanath. Extremal mechanisms for local differential privacy. \emph{JMLR} 17 (2016). \url{https://jmlr.org/papers/v17/15-135.html}.
+\bibitem{kal} K. Kalantari, L. Sankar and A. D. Sarwate. Robust privacy-utility tradeoffs under differential privacy and Hamming distortion. \emph{IEEE TIFS} (2018). \url{https://doi.org/10.1109/TIFS.2018.2831619}.
+\bibitem{zb} H. Zhong and K. Bu. Privacy-utility trade-off. \url{https://arxiv.org/abs/2204.12057}.
+\end{thebibliography}
+\end{document}
+

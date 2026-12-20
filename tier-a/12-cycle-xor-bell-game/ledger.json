@@ -1,0 +1,179 @@
+{
+  "models": [
+    {
+      "id": "MOD-0",
+      "version": 1,
+      "goal": "Derive the two optimal biases and exact minimum dimension on weighted squares of cycles, with reproducible finite checks.",
+      "user_hard_constraints": [
+        "Disjoint infinite family, matching bounds, independent falsification",
+        "Rust 1.99.0, 16-way search, at least 10 million configurations",
+        "Exact certificate under 50 verifier lines and 1 second median, at least 30 mutation rejections",
+        "At least 90 live registry searches, 5 to 8 pages, three blind assessments",
+        "Only assigned output folder, no submission, spend, commit or live pipeline edits"
+      ],
+      "solver_assumed_constraints": [
+        "16 logical processors available on eight cores",
+        "n divisible by four, positive relative weight, finite complex tensor products"
+      ],
+      "default_oracle": "Analytic proof checked by blind reviewers, exact finite enumeration, rational checks and independent unreduced SDP.",
+      "objectives": [
+        {
+          "name": "proved_targets",
+          "direction": "max"
+        }
+      ],
+      "revision_note": "Initial contract for C19-08"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-1",
+      "statement": "Both biases and the dimension intervals follow from the two-step chord polygon and Clifford interpolation.",
+      "oracle": "Independent Astra proof review and algebraic derivation",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "evidence": "paper.tex Sections 1-4 and referee_rounds.md round 2",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-2",
+      "statement": "The finite checks meet verifier rejection and latency thresholds.",
+      "oracle": "Rust integer enumeration, exact Schur complements, independent Pauli and SDP checks",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "evidence": "search.txt, timing.json, falsification.json",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-3",
+      "statement": "First publication of this precise theorem.",
+      "oracle": "Crossref and DataCite metadata with targeted reading",
+      "status": "INCONCLUSIVE",
+      "confidence": "low",
+      "evidence": "prior_art.json covers 130 queries with incomplete abstracts and finite result windows.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-4",
+      "statement": "The hardware offers 16 logical processors on 8 physical cores. The 16-worker integer search covered 33554432 configurations with no violation.",
+      "oracle": "Win32_Processor and rustc 1.99.0 checked run",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "evidence": "search.txt and REPORT.md",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-5",
+      "statement": "There are 130 successful live query records and 1507 distinct DOI keys.",
+      "oracle": "JSON query and DOI membership checks",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "evidence": "prior_art.json",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-6",
+      "statement": "Six pages compiled and the last blind assessment accepted the paper.",
+      "oracle": "PyMuPDF and three independent Astra sessions",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "evidence": "paper.pdf and referee_rounds.md",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CND-1",
+      "version": 1,
+      "summary": "transition counting",
+      "family": "transition counting",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1"
+      ],
+      "scores": {
+        "proved_targets": 1
+      },
+      "pareto_status": "UNRANKED"
+    },
+    {
+      "id": "CND-2",
+      "version": 1,
+      "summary": "fixed harmonic",
+      "family": "fixed harmonic",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1"
+      ],
+      "scores": {
+        "proved_targets": 1
+      },
+      "pareto_status": "UNRANKED"
+    },
+    {
+      "id": "CND-3",
+      "version": 1,
+      "summary": "spectral polygon and Clifford interpolation",
+      "family": "spectral polygon and Clifford interpolation",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1",
+        "CLM-2",
+        "CLM-4",
+        "CLM-5",
+        "CLM-6"
+      ],
+      "scores": {
+        "proved_targets": 3
+      },
+      "pareto_status": "NON_DOMINATED"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "candidate_id": "CND-1",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Fourier proof and independent blind review",
+      "status": "FAIL",
+      "reason": "Gets the classical value but cannot exclude higher dimensional strategies.",
+      "next_route": "Use joint method"
+    },
+    {
+      "id": "DEC-2",
+      "candidate_id": "CND-2",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Fourier proof and independent blind review",
+      "status": "FAIL",
+      "reason": "Misses strict interior mixtures, as at n=12, w squared 7/5.",
+      "next_route": "Use joint method"
+    },
+    {
+      "id": "DEC-3",
+      "candidate_id": "CND-3",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Fourier proof and independent blind review",
+      "status": "PASS",
+      "reason": "Matches upper and lower bounds with a dimension witness, supported by exact finite checks.",
+      "next_route": "Report restricted scope and unresolved priority"
+    }
+  ]
+}

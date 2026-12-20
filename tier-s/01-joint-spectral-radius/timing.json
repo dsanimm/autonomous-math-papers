@@ -1,0 +1,38 @@
+{
+  "python": "3.12.7",
+  "host": "Windows-11-10.0.26300-SP0",
+  "sha256": "c726c5d167054c0d34b0c164bf71ea430700088aba81bb709f5d46f813578e24",
+  "lines": 45,
+  "result": "PASS 15 exact cases; N=17 h=2 r=3 beta=1: (19773/25)^(1/42)",
+  "elapsed_ms": [
+    285.946,
+    299.876,
+    325.393,
+    324.253,
+    397.775,
+    461.426,
+    436.137,
+    544.103,
+    411.7
+  ],
+  "median_ms": 397.775,
+  "min_ms": 285.946,
+  "max_ms": 544.103,
+  "rejected": [
+    "empty",
+    "truncated",
+    "extra",
+    "duplicate",
+    "r",
+    "beta",
+    "normalizer",
+    "short",
+    "short_gaps",
+    "T",
+    "power",
+    "long_gaps",
+    "left",
+    "right"
+  ],
+  "under_one_second": true
+}

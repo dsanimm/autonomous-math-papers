@@ -1,0 +1,11 @@
+Question: single-symbol approximate local DP, all ordered input pairs, output a vertex of the balanced complete r-partite graph with r>=2 parts of size m>=2. Minimize the maximum expected shortest-path error. A=exp(epsilon)>=1 finite, 0<=d=delta<=1. 
+Average the channel over all automorphisms, which preserve privacy and cannot raise maximum risk. Entries a (truth), b (each cross-part vertex, k=(r-1)m), c (each other same-part vertex, h=m-1) satisfy a+kb+hc=1. Maximize a-hc = 1-risk. For every such channel without order assumptions:
+a-Ac<=d (same-part singleton),
+a-Ab<=d (cross singleton),
+h(b-Ac)<=d (cross event: other members of second input's part),
+a-Ab+h(b-Ac)<=d (union with first input).
+For a>=b>=c>=0 these suffice as same-part hockey stick is [a-Ac]+ and cross hockey stick is [a-Ab]+ +h[b-Ac]+.
+If A>=h, a<=(A+(k+h)d)/(A+k+h) by both singleton bounds. Then a-hc<=(1-h/A)a+h*d/A. Equality with b=c=(1-d)/(A+k+h), a=d+Ac.
+For A<h let F=h+(k+1)A,H=k-h+A,G=h(h+(k-1)A), B=G-AH=(h-A)F+kA(A-1)>0. Set
+c=max((1-d-k*d/h)/F,(h-A)(1-d)/B), a=d+Ac, b=(1-a-hc)/k.
+Indeed h(b-Ac)<=d and a-Ab+h(b-Ac)<=d at a=d+Ac are precisely the two lower bounds on c. Since c<=(1-d)/F, b>=Ac>=c and b<=Ac+d/h<=a. Thus feasible. For arbitrary symmetric channels the first of these constraints and a<=d+Ac give c>=(1-d-k*d/h)/F, certifying the claimed objective when this term wins as A<h. Eliminating b in the union gives Ha-Gc<=kd-(h-A); G/H>h since h+(k-1)A-H=2h-k+(k-2)A>=2h-2>0. The upper lines for a from union and same-part singleton intersect at c=(h-A)(1-d)/B; subtract hc to get opposite slopes so their minimum peaks there. Thus tight when this term wins. In particular for 1<A<h,0<d<1 both terms strictly below (1-d)/F, beating the d truth + (1-d) optimal pure channel mixture. Exact LP dual by line combinations. Priority provisional.

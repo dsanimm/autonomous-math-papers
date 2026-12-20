@@ -1,0 +1,2 @@
+workers=16 classical_n24=16777216 vector_n12=16777216 total=33554432
+classical_optima_w_1/4_1/2_3/4=[2, 103684, 4] supporting_line_ties=16 quantum_optima=8 violations=0 seconds=0.129935

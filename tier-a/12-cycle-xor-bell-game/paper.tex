@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{21,60,82}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Dimension transitions in a two-range XOR game on a cycle}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\pagestyle{myheadings}
+\markright{\small\textsc{Two-range XOR games}\hfill\textit{Quantum information}\qquad}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\linespread{1.08}\selectfont
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Dimension transitions in a two-range\\[3pt] XOR game on a cycle\par}
+\end{center}
+\begin{abstract}
+In a binary game on the square of a cycle, one player sees an edge and
+the other sees one of its endpoints. For cycles of length $4m$ we compute
+both biases as a function of the relative weight of the two edge lengths.
+The classical optimizer changes type once. In contrast, the minimum
+complex local dimension for the quantum optimum rises from two to four
+and back on exactly $m-1$ disjoint open intervals. We obtain the value
+from a polygon of squared chord lengths. Interpolation on at most four
+Fourier frequencies then forces every optimal vector configuration to
+have the same Gram matrix, including at the transition weights.
+\end{abstract}
+
+\sect{1. The game and its exact values}
+Fix $n=4m$, $m\ge2$, and $w>0$. All subscripts are taken modulo $n$.
+Choose $i$ uniformly and independently choose $s=1,2$ with probabilities
+$1/(1+w),w/(1+w)$. Bob receives $(i,s)$, the edge from $i$ to $i+s$.
+Alice receives either endpoint with equal probability. Their signs must
+multiply to $+1$ at the tail and $-1$ at the head.
+Write $\beta=2\Pr(\mathrm{win})-1$. We allow shared randomness classically
+and arbitrary finite-dimensional tensor-product strategies quantumly.
+
+Put $x_k=2-2\cos(2\pi k/n)$, $y_k=x_k(4-x_k)$ and $P_k=(x_k,y_k)$.
+Let $\mathcal P$ be the polygonal \emph{arc} joining $P_m,\ldots,P_{2m}$ in order.
+For $m\le k<2m$ put $a_k=x_k+x_{k+1}-4>0$, $b_k=x_kx_{k+1}$, and
+\[
+ I_k=\left(\frac{\sqrt{y_{k+1}/x_{k+1}}}{a_k},
+           \frac{\sqrt{y_k/x_k}}{a_k}\right).
+\]
+\begin{theorem}\label{main}
+The optimal biases are
+\[
+ \beta_{\rm C}=\frac{\max\{1,\frac12+w\}}{1+w},\qquad
+ \beta_{\rm Q}=\frac{\displaystyle\max_{(X,Y)\in\mathcal P}
+              (\sqrt X+w\sqrt Y)}{2(1+w)}>\beta_{\rm C}.
+\]
+On segment $k$ take $X=b_k/(a_k+a_k^2w^2)$ clipped to
+$[x_k,x_{k+1}]$, and $Y=b_k-a_kX$. The global maximizing point is unique.
+It lies inside segment $k$ exactly for $w\in I_k$.
+The least local Hilbert space dimension on either side is four on
+$\bigcup_{k=m}^{2m-2} I_k$ and two everywhere else.
+\end{theorem}
+\noindent
+This game retains just two ranges from the complete-graph distance
+expression of V\'ertesi and P\'al \cite{vp1,vp2}. The main issue is whether
+these sparse data still force the dimension at equality.
+
+The dimension statement concerns exact attainment. It includes binary
+POVMs and makes no assertion about robustness under experimental noise.
+
+\newpage
+\sect{2. From signs to squared chords}
+For deterministic Alice signs $u_i$, Bob can optimize separately on each edge.
+An edge with unlike signs can always be won, while like signs give bias zero.
+If $d$ and $e$ count unequal pairs at steps one and two, respectively, the
+best bias against these signs is $(d+we)/(n(1+w))$. Randomization cannot
+increase the maximum.
+
+Set $c_i=\mathbf1_{\{u_i\ne u_{i+1}\}}$. Then $d=\sum c_i$, and $e$ counts
+transitions in the cyclic binary string $c$. Each occurrence of its less
+frequent symbol is incident to at most two transitions. Thus
+\[
+ d+we\le d+2w\min(d,n-d)\le n\max(1,\tfrac12+w).
+\]
+The alternating signs and the repeated block $++--$ attain the two
+expressions. For $w<1/2$ the former are forced. For $w>1/2$ we need $e=n$,
+which forces the latter up to translation. At equality of the weights
+of these two scores ($w=1/2$), the maximizing strings $c$ are precisely
+those with no consecutive zeros, subject to even $d$ for cyclic closure.
+Indeed each zero must have two neighboring ones, and conversely these
+give $e=2(n-d)$.
+
+\subsection*{The vector optimization}
+In a quantum strategy we may first take a pure state $\psi$ by linearity.
+Binary measurements give Hermitian contractions by subtracting their
+two effects. When optimizing in fixed dimensions we can replace them
+one at a time by reflections, operators squaring to the identity.
+With everything else fixed, a term $\tr(HA)$ for Hermitian $H$ is maximized
+by taking the sign of $H$, assigning $+1$ on its kernel.
+
+The vectors $u_i=(A_i\otimes I)\psi$ and $v_{i,s}=(I\otimes B_{i,s})\psi$
+are real unit vectors upon taking real parts of inner products. Their
+cross products give the correlations. Define $D_{i,s}=u_i-u_{i+s}$ and
+\[
+ X=\frac1n\sum_i\|D_{i,1}\|^2,\qquad
+ Y=\frac1n\sum_i\|D_{i,2}\|^2 .
+\]
+Writing $w_1=1$, $w_2=w$, we have
+\begin{equation}\label{bound}
+ 2(1+w)\beta
+ =\frac1n\sum_{i,s} w_s\langle D_{i,s},v_{i,s}\rangle
+ \le\frac1n\sum_{i,s}w_s\|D_{i,s}\|
+ \le\sqrt X+w\sqrt Y.
+\end{equation}
+The last step uses Cauchy--Schwarz separately for each range.
+Equality requires constant lengths within each range and, at every
+nonzero difference, $v_{i,s}=D_{i,s}/\|D_{i,s}\|$.
+Section 4 gives an explicit realization of the vectors needed below.
+
+\newpage
+\sect{3. The upper boundary and all equality cases}
+Take $\widehat u_k=n^{-1}\sum_j u_j\exp(-2\pi\mathrm i jk/n)$ in the
+complexification of the real vector space. Parseval gives
+\[
+ \sum_{k=0}^{n-1}\|\widehat u_k\|^2=1,\qquad
+ (X,Y)=\sum_{k=0}^{n-1}\|\widehat u_k\|^2P_k .
+\]
+Indeed the squared multipliers at steps one and two are $x_k$ and
+$4\sin^2(2\pi k/n)=y_k$. Conjugate modes have the same $P_k$.
+The point $P_m=(2,4)$ dominates every point with $x_k<2$.
+The remaining distinct points lie on a strictly concave parabola with
+decreasing ordinate. Their upper hull is exactly $\mathcal P$.
+Since both coordinates are rewarded, the optimum is on this arc.
+Strict concavity of $\sqrt X+w\sqrt Y$ on the convex hull gives uniqueness.
+
+Every point of the arc is attained in the vector problem.
+For each active $k$ use
+$h_k(i)=(\cos(2\pi ki/n),\sin(2\pi ki/n))$, replacing $h_{2m}(i)$
+by the single coordinate $(-1)^i$. For barycentric masses $p_k$ take
+\[
+ u_i=\bigoplus_{k:p_k>0}\sqrt{p_k}\,h_k(i).
+\]
+These unit vectors give constant chord lengths of both kinds. Choosing
+Bob along the differences saturates \eqref{bound}. On segment $k$ the line
+is $Y=b_k-a_kX$. Differentiating in $X$ gives the rule in Theorem~\ref{main}.
+The stationary point is interior exactly on $I_k$ and then globally
+optimal by concavity of the objective along the upper boundary as a
+function of $X$. Each interior point selects just one weight
+$\sqrt{Y/X}/a_k$. Successive intervals have a positive gap because
+$a_{k+1}>a_k$ and $y_{k+1}>0$ for $k+1<2m$.
+
+At $P_m$ the score $\sqrt2+2w$ exceeds the classical branch $1+2w$.
+Near $P_{2m}$ the score at $X=4-\epsilon$ is
+$\sqrt{4-\epsilon}+w\sqrt{a_{2m-1}\epsilon}>2$ for small $\epsilon>0$.
+This proves strict separation and excludes the sole vertex with zero
+second chord.
+
+\begin{lemma}\label{gram}
+Every optimal unit-vector solution has the same full Gram matrix.
+Its rank $r$ is the sum of the dimensions of the active $h_k$.
+\end{lemma}
+\begin{proof}
+An exposed edge of the hull allows only its two endpoints in Parseval's
+average, and a vertex allows only itself. Hence each row of the Alice
+Gram matrix, as a function of the column, uses at most four frequencies
+(counting conjugates). Its entries at offsets $0,\pm1,\pm2$ are fixed by
+unit norms and equality in \eqref{bound}. Any $q$ consecutive samples
+determine a sum on $q$ distinct frequencies by the Vandermonde determinant.
+Thus these rows agree with the construction. Its coordinate columns
+are orthogonal and nonzero by Fourier orthogonality. Bob's vectors are
+forced linear combinations, so the rank is unchanged.
+\end{proof}
+
+\newpage
+\linespread{1.0}\selectfont
+\sect{4. Why four real directions force four complex dimensions}
+We give the operator argument to make the exact dimension conclusion
+independent of any general classification of extremal correlations.
+
+\subsection*{Construction}
+Let $\sigma_x,\sigma_y,\sigma_z$ be the Pauli matrices. For $r=2,3$
+take the first $r$ of them. For $r=4$ use
+\[
+ \sigma_x\otimes I,\quad \sigma_y\otimes I,\quad
+ \sigma_z\otimes\sigma_x,\quad \sigma_z\otimes\sigma_y .
+\]
+In either case the matrices $\Gamma_j$ are pairwise anticommuting
+Hermitian reflections of size $d=2^{\lfloor r/2\rfloor}$.
+Write $\Gamma(u)=\sum_j u_j\Gamma_j$. Then $\Gamma(u)^2=\|u\|^2 I$ and
+$d^{-1}\tr(\Gamma(u)\Gamma(v))=u\cdot v$ by cyclicity of trace.
+The maximally entangled state $d^{-1/2}\sum_{\ell=1}^d|\ell,\ell\rangle$
+with observables $\Gamma(u_i)$ and $\Gamma(v_{i,s})^{\mathsf T}$ realizes
+all the required correlations. This proves attainment.
+
+\subsection*{Necessity}
+Suppose an optimum is obtained, possibly by a mixed state and POVMs.
+Choose a pure component attaining the same optimum and compress both
+sets of observables to its Schmidt supports. Compression preserves the
+correlations and gives contractions. Replace these by reflections as in
+Section 2, keeping the state fixed. Write $D$ for its Schmidt rank.
+The map $M\mapsto(M\otimes I)\psi$ is injective on matrices of size $D$
+since all Schmidt coefficients on the support are positive.
+
+For $j=i+s$, put $L=(A_i-A_j)/\|u_i-u_j\|$.
+Equality in \eqref{bound} gives $(L\otimes I)\psi=(I\otimes B_{i,s})\psi$;
+equality of realified vectors is also equality of the complex vectors.
+The two operators commute and Bob's squares to the identity. Thus
+$(L^2\otimes I)\psi=\psi$, whence $L^2=I$. Expanding shows
+\[
+ \tfrac12\{A_i,A_j\}=\langle u_i,u_j\rangle I
+ \qquad(j-i=0,\pm1,\pm2).
+\]
+Each real linear dependence of the $u_j$ holds for the $A_j$ by
+injectivity. In particular the sequence of matrices has the same
+Fourier support restriction (apply this to the real sine and cosine
+coefficients of each missing mode). For fixed $i$ the displayed identity
+therefore extends to every $j$ by the same interpolation as in
+Lemma~\ref{gram}.
+
+Consequently $u_i\mapsto A_i$ extends real-linearly to their span and
+takes an orthonormal basis to $r$ anticommuting Hermitian reflections
+$F_1,\ldots,F_r$. The $\lfloor r/2\rfloor$ operators
+$\mathrm i F_{2j-1}F_{2j}$ are commuting Hermitian reflections.
+Starting with any common eigenvector, applying $F_{2j-1}$ flips just
+its $j$th sign. All sign patterns occur in orthogonal subspaces. Hence
+$D\ge2^{\lfloor r/2\rfloor}$, bounding both original local dimensions.
+
+A single active circle gives $r=2$. A mixture with the alternating
+mode gives $r=3$, and every other two-mode mixture gives $r=4$.
+The alternating mode alone was excluded. This finishes the proof of
+Theorem~\ref{main}. \hfill$\square$
+
+\newpage
+\sect{5. A twelve-vertex example}
+At $n=12$ the four abscissas are $2,3,2+\sqrt3,4$. The three open
+intervals below are listed in increasing order of weight. At every
+positive endpoint and in each intervening gap a single circle suffices.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Modes & Weight interval & Gram rank & Local dimension\\
+\midrule
+$5,6$ & $(0,\sqrt{2-\sqrt3}/(2+\sqrt3))$ & 3 & 2\\
+$4,5$ & $(\sqrt{2-\sqrt3}/(1+\sqrt3),1/(1+\sqrt3))$ & 4 & 4\\
+$3,4$ & $(1,\sqrt2)$ & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The diagram shows both dimension-four intervals on the same weight
+axis. Open circles denote weights where the minimum is already two.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,63)
+\put(10,20){\line(1,0){370}}
+\multiput(10,17)(120,0){4}{\line(0,1){6}}
+\put(10,5){\makebox(0,0){\small $0$}}
+\put(130,5){\makebox(0,0){\small $1/2$}}
+\put(250,5){\makebox(0,0){\small $1$}}
+\put(370,5){\makebox(0,0){\small $3/2$}}
+\put(388,20){\makebox(0,0){$w$}}
+\color{ink}
+\linethickness{2pt}
+\put(58,34){\line(1,0){28}}
+\put(253,34){\line(1,0){93.4}}
+\linethickness{0.8pt}
+\put(55.48,34){\circle{5}}
+\put(87.85,34){\circle{5}}
+\put(250,34){\circle{5}}
+\put(349.41,34){\circle{5}}
+\put(71.7,49){\makebox(0,0){\small $I_4$}}
+\put(299.7,49){\makebox(0,0){\small $I_3$}}
+\end{picture}
+\end{center}
+The first interval lies below the classical transition $1/2$ and the
+second lies above it. At $w=\sqrt{7/5}$ the two circles $3,4$ have equal mass,
+$(X,Y)=(5/2,7/2)$, and the squared raw score
+$[2(1+w)\beta_{\rm Q}]^2$ is $72/5$.
+
+\subsection*{A rational certificate for the last interval}
+Let $S$ be cyclic shift on twelve coordinates and $L_s=2I-S^s-S^{-s}$.
+For any Alice Gram matrix $G$, $\tr(L_1G)/12=X$ and $\tr(L_2G)/12=Y$.
+The matrix $H=6I-L_1-L_2$ is positive semidefinite. Hence
+\[
+ (\sqrt X+w\sqrt Y)^2\le(1+w^2)(X+Y)\le6(1+w^2).
+\]
+For $j=0,\ldots,32$ take $X=3-j/32$, $Y=6-X$, $w^2=Y/X$.
+The certificate contains the first row of $64G$ for each mixture.
+Exact Schur complements verify positivity and ranks of $H$ and $G$.
+The checks $HG=0$, unit diagonal, circulant chords and $w^2=Y/X$
+certify equality in both inequalities. These finite checks provide
+independent bounds at the sampled weights.
+
+We also ran 58 solves of the full $3n$-vector semidefinite program
+without symmetry constraints. They cover 56 distinct settings for
+$n=8,12,16,20$, including transition weights ($w=1$ was sampled twice
+up to rounding at $n=8,12$). The largest absolute bias discrepancy was
+below $1.6\cdot10^{-8}$. These numerical checks do not establish rank or
+exact equality.
+
+\newpage
+\sect{6. Scope and related work}
+The complete-graph precursor is the $Z_n$ family of V\'ertesi and
+P\'al \cite{vp1,vp2}. In particular, setting $\gamma=0$ in
+\cite[Eq.~(19)]{vp2} gives the sum of all pair differences after exchanging
+the players, and optimizing the edge observables gives a sum of Euclidean
+distances. Here only two cyclic ranges survive, with a variable relative
+weight. This sparsity changes the equality problem: constant distances
+are imposed on just two diagonals of the Gram matrix. The Fourier support
+restriction supplies the remaining entries.
+
+Wehner \cite{weh} gives semidefinite bounds for chained inequalities;
+the extra range here creates triangles on the underlying vertex set.
+Spectral bounds and their tightness as dimension witnesses are studied
+by Epping, Kampermann and Bru{\ss} \cite{ekb}. Tsirelson \cite{tsi}
+and Slofstra \cite{slo} provide the general background connecting
+optimal correlations to Clifford algebras. A recent repository record
+\cite{eri} describes signed-Laplacian tests for classical exactness and
+weighted chained-game transitions. Our question is where the \emph{least
+dimension} changes within a family with strict advantage throughout.
+We claim no priority for the distance reduction or Clifford mechanism.
+
+\subsection*{Checks and limitations}
+An integer enumeration covered all $2^{24}$ Alice strings at $n=24$
+for $w=1/4,1/2,3/4$. It found respectively $2,103684,4$ maximizing
+strings. At $n=12$ a second search fixed the third-root circle, gave
+each vertex an arbitrary fourth root in the other circle, and used equal
+masses. Of $4^{12}$ labeled configurations, 16 saturated $X+Y=6$ and
+eight attained the game optimum at $w=\sqrt{7/5}$. These are restricted
+searches. The continuous bounds and dimension statements rely on the proof.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{vp1} T. V\'ertesi and K. F. P\'al, Generalized Clauser-Horne-Shimony-Holt inequalities maximally violated by higher-dimensional systems, Phys. Rev. A \textbf{77} (2008), 042106. \doi{10.1103/PhysRevA.77.042106}.
+\bibitem{vp2} T. V\'ertesi and K. F. P\'al, Bounding the dimension of bipartite quantum systems, Phys. Rev. A \textbf{79} (2009), 042106. \doi{10.1103/PhysRevA.79.042106}.
+\bibitem{weh} S. Wehner, Tsirelson bounds for generalized Clauser-Horne-Shimony-Holt inequalities, Phys. Rev. A \textbf{73} (2006), 022110. \doi{10.1103/PhysRevA.73.022110}.
+\bibitem{ekb} M. Epping, H. Kampermann and D. Bru{\ss}, Designing Bell inequalities from a Tsirelson bound, Phys. Rev. Lett. \textbf{111} (2013), 240404. \doi{10.1103/PhysRevLett.111.240404}.
+\bibitem{tsi} B. S. Tsirel'son, Quantum analogues of the Bell inequalities. The case of two spatially separated domains, J. Soviet Math. \textbf{36} (1987), 557--570. \doi{10.1007/BF01663472}.
+\bibitem{slo} W. Slofstra, Lower bounds on the entanglement needed to play XOR non-local games, J. Math. Phys. \textbf{52} (2011), 102202. \doi{10.1063/1.3652924}.
+\bibitem{eri} L. Eriksson, Exact effective-resistance criteria for quantum-classical collapse, weighted chained-Bell phase transitions, and signed-Laplacian duality in nonlocal XOR games. Zenodo (2026). \doi{10.5281/zenodo.25305979}.
+\end{thebibliography}
+\endgroup
+\end{document}

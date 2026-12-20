@@ -1,0 +1,36 @@
+{
+  "lifts": {
+    "4": {
+      "residues": 6,
+      "max_translations": 0,
+      "parity_cases": 0
+    },
+    "6": {
+      "residues": 20,
+      "max_translations": 10,
+      "parity_cases": 2
+    },
+    "8": {
+      "residues": 70,
+      "max_translations": 65,
+      "parity_cases": 0
+    },
+    "10": {
+      "residues": 252,
+      "max_translations": 406,
+      "parity_cases": 28
+    },
+    "12": {
+      "residues": 924,
+      "max_translations": 2352,
+      "parity_cases": 0
+    }
+  },
+  "replacements": 153510,
+  "odd_6x5": {
+    "multisets": 2324784,
+    "minimum": 4,
+    "minimizers": 120
+  },
+  "failures": 0
+}

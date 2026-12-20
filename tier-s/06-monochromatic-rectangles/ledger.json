@@ -1,0 +1,110 @@
+{
+  "models": [
+    {
+      "id": "MOD-0",
+      "version": 1,
+      "goal": "Give a disjoint exact infinite-family extremal theorem with reproducible evidence and a local paper.",
+      "user_hard_constraints": [
+        "No external submission, new spend, live edits, commits or pushes",
+        "16-worker Rust search over at least ten million configurations",
+        "Matching bounds, adversarial tests, short certificate and registry audit",
+        "Five to eight pages and three blind Astra High assessments"
+      ],
+      "solver_assumed_constraints": [
+        "Two colors, unrestricted repeated columns and a fixed even row count"
+      ],
+      "default_oracle": "Mathematical proof, exact enumeration, witness replay and independent model assessment"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-1",
+      "statement": "Ordinary integer rounding alone is always attainable at height eight from width eight.",
+      "status": "FALSIFIED",
+      "oracle": "Hinge lower bound and explicit 8 by 9 coloring",
+      "evidence": "paper.tex Sections 2 and 5 give 56 versus 52.",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-2",
+      "statement": "The parity-corrected lower bound holds for increasing convex pair costs and signed translation attains it eventually at each fixed even height at least four.",
+      "status": "VERIFIED",
+      "oracle": "Direct proof, blind referee reports and signed-lift replay",
+      "evidence": "paper.tex Sections 2 to 4, referee_rounds.md and falsification.json",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    },
+    {
+      "id": "CLM-3",
+      "statement": "Balanced eight-row witnesses attain the prescribed corrected list from width eight onward, with the rectangle minima below eight settled separately.",
+      "status": "VERIFIED",
+      "oracle": "Exact bit count replay, transposed convexity and uniform append",
+      "evidence": "certificate.json, dumb_verifier.py, exhaustive.csv and timing.json",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-2"
+      ]
+    },
+    {
+      "id": "CLM-4",
+      "statement": "The exhaustive Rust prefix covered over ten million distinct configurations.",
+      "status": "VERIFIED",
+      "oracle": "Independent row multiset enumeration and binomial coefficient totals",
+      "evidence": "exhaustive.csv rows 1 through 5, totaling 62020671 complete leaves",
+      "depends": [
+        "MOD-0@v1"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CND-1",
+      "version": 1,
+      "summary": "Equalize the color counts using only total mass.",
+      "family": "scalar rounding",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1"
+      ]
+    },
+    {
+      "id": "CND-2",
+      "version": 1,
+      "summary": "Use complementary row equations, a parity correction and signed clique translation with a short eight-row lift.",
+      "family": "integral block designs",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-2",
+        "CLM-3",
+        "CLM-4"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "candidate_id": "CND-1",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "8 by 9 obstruction",
+      "status": "FAIL",
+      "reason": "Ignores odd-width pairing.",
+      "next_route": "degree constraints"
+    },
+    {
+      "id": "DEC-2",
+      "candidate_id": "CND-2",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Mathematical proof, finite replay and blind assessment",
+      "status": "PASS",
+      "reason": "Matching optima follow with the stated scope. No priority claim is certified.",
+      "next_route": "local report"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "models": [
+    {
+      "id": "MOD-0",
+      "version": 1,
+      "goal": "Local certified optimization theorem independent of the w03 dynamics paper",
+      "user_hard_constraints": [
+        "Owned directory only, zero spend, no external submission or git history changes",
+        "Exact infinite-family matching bounds and independent falsification",
+        "At least ten million cases in 16-way Rust 1.99.0 search",
+        "Under 50 Python lines, subsecond exact replay and at least 30 mutation rejections",
+        "90 or more live Crossref and DataCite queries and a 5-8 page paper with three blind Astra High rounds"
+      ],
+      "solver_assumed_constraints": [
+        "Predetermined positive scalar steps on SPD quadratics with 2k slots and k-1 erasures"
+      ],
+      "default_oracle": "Algebraic proof, exact witness tests and independent subset enumeration"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-1",
+      "statement": "A fixed constant step is minimax at every bare majority horizon.",
+      "status": "FALSIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ],
+      "oracle": "Strict rational witness",
+      "evidence": "paper.tex section 4, k=3 lower bracket endpoint"
+    },
+    {
+      "id": "CLM-2",
+      "statement": "The optimum reduces to a pair of repeated steps and a one-dimensional endpoint balance.",
+      "status": "VERIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ],
+      "oracle": "Compression and peak comparison",
+      "evidence": "paper.tex section 2, search.txt, falsification.json and referee_rounds.md"
+    },
+    {
+      "id": "CLM-3",
+      "statement": "Strict improvement holds for k=2 and precisely below a unique threshold for k=3, never for k>=4.",
+      "status": "VERIFIED",
+      "depends": [
+        "CLM-2"
+      ],
+      "oracle": "Logarithmic derivative and exact sign tests",
+      "evidence": "paper.tex sections 3-4, certificate.json and referee_rounds.md"
+    },
+    {
+      "id": "CLM-4",
+      "statement": "The finite verifier meets the replay and tamper thresholds.",
+      "status": "VERIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ],
+      "oracle": "Fresh process trials",
+      "evidence": "replay.py and timing.json"
+    },
+    {
+      "id": "CLM-5",
+      "statement": "Registry receipts cover 148 successful distinct URLs and 2102 distinct DOIs.",
+      "status": "VERIFIED",
+      "depends": [
+        "MOD-0@v1"
+      ],
+      "oracle": "Set equality of ordered-hit union and deduplicated record keys",
+      "evidence": "prior_art.json"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "CND-1",
+      "version": 1,
+      "family": "Stationary relaxation",
+      "summary": "Extend the half-survival endpoint bound unchanged",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-1"
+      ]
+    },
+    {
+      "id": "CND-2",
+      "version": 1,
+      "family": "Two-level minimax design",
+      "summary": "Balance the endpoint products against the surviving interior peak",
+      "depends": [
+        "MOD-0@v1",
+        "CLM-2",
+        "CLM-3",
+        "CLM-4",
+        "CLM-5"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "candidate_id": "CND-1",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Rational strict witness",
+      "status": "FAIL",
+      "reason": "The weak-side pigeonhole bound fails at short horizons.",
+      "next_route": "Compression"
+    },
+    {
+      "id": "DEC-2",
+      "candidate_id": "CND-2",
+      "candidate_version": 1,
+      "model_id": "MOD-0",
+      "model_version": 1,
+      "oracle_used": "Proof, search and direct product checks",
+      "status": "PASS",
+      "reason": "Matching quadratic witnesses and upper bounds establish the minimax theorem under the model.",
+      "next_route": "Local manuscript only, priority provisional"
+    }
+  ]
+}

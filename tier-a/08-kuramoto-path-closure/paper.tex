@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\arcsin}
+\linespread{1.05}
+\setlength{\emergencystretch}{2em}
+\title{How much load survives closing a Kuramoto path?\\Sharp radii for multiple windings}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a path of unit sine couplings carrying arbitrary signed flows
+of magnitude at most $r<1$. Close it by an edge of weight $b\ge1$,
+keeping the injections fixed. We determine the exact radius below which
+every such closure admits at least $p$ strictly cohesive equilibria, up to
+rotation, for paths with $m\ge6p$ edges. We also settle every shorter
+path for $p=1$. At first failure the long path has two opposite extreme
+flows and a common residual flow, zero precisely for even $p$.
+The proof bounds the displacement of mean endpoint angles by convexity
+and locates the most restrictive gap in the winding lattice. For one
+equilibrium the worst length is always six edges. Across all lengths and
+finite closing weights the sharp inclusive load limit is about $0.672873$.
+\end{abstract}
+
+\section{The uniform closure problem}
+In the incidence convention with $+1$ at each tail, write the first-order
+oscillator system in a rotating frame as
+\[
+ \dot\theta=\omega-E\,\operatorname{diag}(w)\sin(E^\top\theta),
+ \qquad \theta\in(\R/2\pi\Z)^{m+1}.
+\]
+Take the directed path $0\to1\to\cdots\to m$, $m\ge2$, with unit
+weights and incidence matrix $E_0$. Fix $\omega=E_0 f$,
+$f\in[-r,r]^m$, $0\le r<1$. We orient only to record signs. The
+couplings act in both directions. The path admits the differences
+$\A f_i$. Now add $m\to0$ of finite weight $b\ge1$ and keep $\omega$
+unchanged. How large can the load box be if \emph{every} injection
+profile in it must retain a solution?
+
+We count only equilibria whose principal edge differences all lie in
+$(-\pi/2,\pi/2)$, identifying common rotations. Call their number
+$N_b(f)$. Every such equilibrium is locally exponentially stable on
+relative phases since the negative Jacobian is a connected Laplacian
+with strictly positive edge weights. Failure of this criterion leaves
+open other stable states, including those with a large angle. We make
+no assertion about basins or the trajectory after switching.
+
+\paragraph{What is known.}
+Loss of synchrony on adding a link is a familiar Braess phenomenon
+\cite{WT}. Coletta and Jacquod \cite[Sec.~II]{CJ} study a chain with
+one source and downstream loads under a perturbative link addition.
+Arches et al.\ \cite[Sec.~IV]{AF} use critical-coupling sensitivity
+and examine finite additions on chains. Ring winding numbers and
+critical-coupling calculations go back at least to Ochab and
+G\'ora \cite{OG}. Delabays, Coletta and Jacquod \cite{DCJ} study
+single-loop multistability, including stability beyond the strict
+angle condition used here.
+
+Ottino-L\"offler and Strogatz \cite{OS} directly compare matched
+rings and chains. They bound a ratio of locking thresholds from
+above and discuss large-system recovery of chain locking on the ring.
+We ask for the worst finite path load compatible with a prescribed
+number of strictly cohesive windings, allowing a different weight
+on the closing edge. Our one-state radius concerns all loads up to a
+given size. It does not assume that locking along an individual ray
+of injections is monotone.
+
+The closest counting comparison is Manik, Timme and Witthaut
+\cite[Lemma 12 and Corollaries 3--4]{MTW}. Their winding interval
+counts solutions for given injections and their bounds involve the
+maximum partial net power. On the homogeneous cycle here that quantity
+is the range of $(f,0)$, at most $2r$, by telescoping. For example,
+their Eq.~(104) gives a sufficient two-state condition at $b=1$ if
+$r<1-2\pi/(m+1)$. We optimize the location as well as the length
+of the interval over the entire path box. This yields a necessary and
+sufficient guarantee and all profiles at first failure. The
+contribution proposed here concerns this extremal question. Priority
+remains provisional.
+
+\section{Sharp radius and first failures}
+Set $h=1-r$. For any integer $p\ge1$ and $m\ge6p$ put
+\[
+ q=m-2,\qquad
+ \delta=\begin{cases}0 &p\text{ even},\\ \pi &p\text{ odd},\end{cases}
+ \qquad C(h)=\arccos(1-2h)+\A(h/b),\qquad B(h)=p\pi-C(h).
+\]
+\begin{theorem}\label{main}
+There is a unique $h_*\in(0,1)$ with $B(h_*)\ge0$ satisfying
+\begin{equation}\label{root}
+ h_*=\cos(\delta/q)\sin(B(h_*)/q).
+\end{equation}
+Writing $r_*=1-h_*$, one has
+\[
+ \min_{\|f\|_\infty\le r} N_b(f)\ \ge p
+ \quad\Longleftrightarrow\quad r<r_* .
+\]
+At $r=r_*$ all profiles with fewer than $p$ solutions are, up to
+permutation and overall sign,
+\begin{equation}\label{profile}
+ (-r_*,r_*,x,\ldots,x),\qquad
+ x=\sin(\delta/q)\cos(B(h_*)/q).
+\end{equation}
+They have exactly $p-1$ solutions.
+\end{theorem}
+
+The right side of \eqref{root} decreases strictly while $B\ge0$
+since $p\pi/q<\pi/2$. It starts positive and falls below the diagonal
+by $h=1$ or by the first zero of $B$, whichever comes first.
+This proves the root assertion. The parity term is essential. For odd
+$p$ a gap between the relevant lattice points cannot be centered at
+zero. Its displacement costs the factor $\cos(\pi/q)$.
+
+\subsection{The interval and its endpoints}
+Conservation gives precisely the edge flows $(f_1+t,\ldots,f_m+t,t)$
+since the cycle space is one-dimensional. Define
+\[
+ d=\min(b,1+\min_i f_i),\quad e=\min(b,1-\max_i f_i),\qquad
+ H(t)=\A(t/b)+\sum_{i=1}^m\A(f_i+t).
+\]
+Both $d,e$ are at least $h$. Strict cohesion requires $-d<t<e$.
+Integrating the principal differences around the cycle gives phases
+exactly when $H(t)\in2\pi\Z$. Each such integration is unique up to
+rotation. As $H$ is continuous on $[-d,e]$ and strictly increasing,
+\begin{equation}\label{interval}
+ L=H(-d),\quad U=H(e),\qquad N_b(f)=\#\big((L,U)\cap 2\pi\Z\big).
+\end{equation}
+This standard reduction \cite{OG,DCJ,MTW} explains why equality at an
+endpoint must be excluded.
+
+Suppose $N_b(f)<p$. Taking $2\pi k$ to be the largest lattice point
+at most $L$ yields $U\le2\pi(k+p)$. Thus
+\begin{equation}\label{slab}
+  [L,U]\subseteq[D-p\pi,D+p\pi],\qquad D=(2k+p)\pi .
+\end{equation}
+Negating $f$ reflects the interval, so we can take $D\ge\delta$.
+Put $s=d+e$. If $s\ge1$, every path term increases by at least
+$2\A(s/2)\ge\pi/3$, since the sine difference over an angular
+interval of length $\ell$ is at most $2\sin(\ell/2)$. The closing
+term also increases strictly. This contradicts $U-L\le2p\pi$.
+Hence $s<1$, and the two limits come from distinct extreme path edges.
+
+Remove one minimum and one maximum. Together with the closing edge
+they contribute respectively
+\[
+ -\arccos(1-s)-\A(d/b)\le-C(h),\qquad
+ \arccos(1-s)+\A(e/b)\ge C(h)
+\]
+to $L,U$. Write $a,c$ for the means of the remaining $q$ lower and
+upper angles. From \eqref{slab}, abbreviating $B=B(h)$, we obtain
+\begin{equation}\label{means}
+ (D-B)/q\le a<c\le(D+B)/q.
+\end{equation}
+In particular $B>0$.
+
+\subsection{Convexity and the winding lattice}
+\begin{lemma}\label{convex}
+For $0<s<1$ and any list of lower angles $y_i$ and upper angles
+$z_i$ in $[-\pi/2,\pi/2]$ with $\sin z_i-\sin y_i=s$, their
+respective means $a,c$ satisfy
+\[
+ s\le \sin c-\sin a.
+\]
+Equality requires all $y_i$ equal.
+\end{lemma}
+\begin{proof}
+The map $g(y)=\A(\sin y+s)$ is continuous on
+$[-\pi/2,\A(1-s)]$. In the interior,
+\[
+ g''(y)=\frac{s(1+\sin y\,\sin g(y))}{\cos^3 g(y)}>0 .
+\]
+Strict convexity gives $c\ge g(a)$ with equality only for a constant
+list. Sine is strictly increasing on the principal interval.
+\end{proof}
+
+For feasible $D\ge0$, the lower bound in \eqref{means} exceeds
+$-\pi/2$, and is below $\pi/2$. Lemma~\ref{convex} gives
+\[
+ 2h\le s\le\sin c-\sin a
+ \le F(D):=\sin\!\left(\min\{\pi/2,(D+B)/q\}\right)
+             -\sin((D-B)/q).
+\]
+Before the upper angle reaches $\pi/2$, $F(D)=2\cos(D/q)\sin(B/q)$
+decreases strictly on the nonnegative range. Afterwards the first
+sine stays fixed and the subtracted sine increases strictly. At
+$D=\delta$ there is no clipping because $q\ge2(p+1)$ and $B<p\pi$.
+Consequently
+\[
+ h\le F(\delta)/2=\cos(\delta/q)\sin(B/q),
+\]
+so failure requires $h\le h_*$.
+
+\begin{proof}[Attainment and equality in Theorem~\ref{main}]
+At $h=h_*$ every inequality must be tight. Then $d=e=h_*$,
+$D=\delta$ and both means equal their bounds. Strict convexity
+makes all remaining angles equal at each endpoint. Their two sines
+have midpoint $x$ in \eqref{profile} and half-difference $h_*$.
+
+Conversely start with \eqref{profile}. The identities
+\[
+ x\pm h_*=\sin\big((\delta\pm B(h_*))/q\big)
+\]
+have angles strictly inside the principal interval. Thus $|x|<r_*$
+and $d=e=h_*$. Substitution gives $L=\delta-p\pi$ and
+$U=\delta+p\pi$. Exactly $p-1$ lattice points lie strictly between
+these two lattice endpoints. The same profile belongs to every
+larger box, completing the proof.
+\end{proof}
+
+For fixed $p,b$, \eqref{root} also gives $q h_*\to p\pi$ as
+$m\to\infty$. Indeed $0<h_*\le p\pi/q$ forces $C(h_*)\to0$,
+and the assertion follows from $\sin v/v\to1$. Thus the guarantee
+eventually covers any fixed box of radius below one.
+
+\section{The worst path length}
+\begin{theorem}\label{short}
+For $p=1$ the two-edge path always succeeds. For $3\le m\le5$ the
+conclusion about the radius in Theorem~\ref{main} holds with $h_*$
+the unique root in $(0,1/3)$ of
+\begin{equation}\label{small}
+ (m-1)\A(1-2h_*)=\pi/2+\A(h_*/b).
+\end{equation}
+At first failure precisely one edge carries $-r_*$ and all others
+$r_*$, up to permutation and sign.
+\end{theorem}
+\begin{proof}
+After sign reversal if needed, failure implies $L\ge0$.
+Thus $d<1$, since otherwise every lower path angle is negative.
+A minimum contributes $-\pi/2$, while each remaining angle is at most
+$\A(1-2h)$. The closing contribution is at most $-\A(h/b)<0$.
+This rules out $m=2$ and shows the left side of \eqref{small} must be
+at least its right side at $h$. The difference decreases strictly
+from a positive value at zero to a negative value at $1/3$, since
+$4\A(1/3)<\pi/2$.
+Equality forces the stated pattern. For this pattern at the root,
+$L=0$ and
+\[
+ U=(m-1)\pi/2-\A(1-2h_*)+\A(h_*/b)<2\pi
+\]
+because $h_*<1/3$. This also proves sharpness for all larger boxes.
+\end{proof}
+
+\begin{corollary}\label{worst}
+For every fixed $b\ge1$ the smallest one-state radius occurs uniquely
+at $m=6$. Uniformly over all $m\ge2$ and all finite $b\ge1$,
+one state is guaranteed exactly for $r\le 1-\eta$, where $\eta$
+is the unique root in $(0,1/2)$ of
+\[
+ 16\eta^4-8\eta^2-\eta+1=0.
+\]
+\end{corollary}
+\begin{proof}
+The short-path $h_*$ increases with $m$. For $m\ge6$ and fixed
+$0<B<\pi$, $\cos(\pi/q)\sin(B/q)$ decreases strictly with $q\ge4$.
+Indeed, writing $t=\pi/q$, $v=B/q$, the logarithmic derivative
+with respect to $1/q$, multiplied by $1/q$, is
+$v\cot v-t\tan t>0$, since $v<t\le\pi/4$ and $v\cot v$ decreases.
+Thus the long-path $h_*$ decreases with $m$.
+
+To compare five and six, let $A=\A(1-2h_*)$ at the five-edge
+root. Then $\pi/8<A<\pi/6$, since $4A=\pi/2+\A(h_*/b)$ and
+$\A(h_*/b)<A$. Here $C=3A$. The six-edge right side of
+\eqref{root} exceeds this five-edge $h_*=(1-\sin A)/2$ iff
+\[
+ G(A)=\sqrt2\sin((\pi-3A)/4)+\sin A-1>0 .
+\]
+This concave function is positive at both ends. At $\pi/6$ this
+uses $\sqrt2\sin(\pi/8)>1/2$. At $\pi/8$ use
+$\sin(5\pi/32)\ge(3\sin(\pi/8)+\sin(\pi/4))/4$ and
+$\sin(\pi/8)>3/8$. This proves the strict comparison.
+
+Increasing $b$ strictly increases the six-edge root by \eqref{root}.
+Its limit satisfies $\eta=2^{-1/2}\sin(\arccos(2\eta-1)/4)$ by
+continuity. This equation gives $0<\eta<1/2$.
+Taking the cosine of the quadruple angle gives the
+quartic, strictly decreasing on $(0,1/2)$ with opposite endpoint
+signs. Every finite weight has $h_*<\eta$, which includes the
+limiting radius in the uniform guarantee. Any larger radius fails at
+some sufficiently large finite weight.
+\end{proof}
+
+\section{Numerical checks and scope}
+Table~\ref{tab} compares continuous radii with a discrete search.
+For $m=8$ one minimizing deficient grid profile has opposite extremes
+$\pm0.743$ and six copies of $0.477$. At $m=12,p=2,b=1$ the first deficient grid
+profile found has opposite extremes $\pm0.574$ and ten zeros.
+The sharp radius $0.572576\ldots$ here exceeds the sufficient
+$1-2\pi/13=0.516678\ldots$ discussed above.
+
+\begin{table}[ht]
+\centering
+\caption{Continuous first failure and least deficient grid load.
+The last column counts ordered path-flow vectors tested.}
+\label{tab}
+\begin{tabular}{rrrcrr}
+\toprule
+$m$ & $p$ & $b$ & $r_*$ (rounded) & Grid & Vectors\\
+\midrule
+4&1&1&0.781143&0.790&14\,641\\
+6&1&1&0.707920&0.710&1\,771\,561\\
+8&1&1&0.741997&0.743&43\,046\,721\\
+12&2&1&0.572576&0.574&16\,777\,216\\
+12&2&3&0.550418&0.570&16\,777\,216\\
+18&3&1&0.556489&0.558&387\,420\,489\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each grid is a Cartesian power. Reading across each line below gives
+the alphabets in table order, multiplied by 1000.
+\[
+\begin{array}{ll}
+ \{0,\pm700,\pm770,\pm790,\pm800,\pm950\}, & 
+ \{0,\pm500,\pm645,\pm705,\pm710,\pm820\},\\
+ \{0,\pm477,\pm741,\pm743,\pm800\}, &
+ \{-574,-572,0,574\},\\
+ \{-570,-548,0,570\}, & \{-558,174,558\}.
+\end{array}
+\]
+A 16-worker Rust enumeration evaluated \eqref{interval} for
+465\,807\,844 vectors on six chosen grids, with no deficient vector
+strictly below its radius. Permutations give different labeled
+injections but the same count. An independent 80-digit implementation
+reconstructed flows from injections and evaluated angles with
+$\operatorname{atan2}$ on all 22\,979 grid multisets. Multiplicity
+weighting reproduced the totals, including 120 vectors with a lattice
+endpoint. Separate numerical endpoint solves and perturbations test
+the transition and the equality patterns.
+
+\paragraph{Resolving exact ties.}
+The Rust search snaps endpoints within $10^{-11}$ turns of a lattice
+point. A separate integer pass resolves every endpoint on every grid.
+For each sorted vector it sums the outward arcsine bounds described
+below, using odd symmetry for negative inputs. It certifies a unique
+open lattice cell by comparing both ends with bounds on consecutive
+multiples of $2\pi$. When all inputs at an endpoint belong to
+$\{0,\pm1/2,\pm1\}$ it can instead sum exact multiples of $\pi/6$.
+No undecided comparisons remain. The only ties come from
+$(-1/2,-1/2,-1/2,0,0,1/2)$ at $b=1$, with $L=-2\pi$, and its
+permutations and sign reversals. These account for
+$2\cdot6!/(3!2!)=120$ vectors. The integer pass also reproduces
+every least deficient load in Table~\ref{tab}.
+
+\paragraph{What the certificate checks.}
+Each row $(m,p,b,k)$ brackets $h_*$ strictly between $k/T$ and
+$(k+1)/T$, $T=10^{12}+1$. For the long family the checker bounds
+\[
+ p\pi-2\A\sqrt h-\A(h/b)-q\A\big(h/\cos(\delta/q)\big)
+\]
+from below at the left and above at the right. Its signs locate
+\eqref{root} by monotonicity. For the short family it uses
+\eqref{small} directly. Integer arithmetic rounds inward for the
+test arguments and outward for the residual bounds at scale $10^{26}$.
+Two half-angle reductions bring each nonnegative arcsine argument
+to $y\le1/2$. After 24 terms the omitted series is bounded by
+$2y^{49}$ since its coefficients are at most one. Twice the arcsine
+of one bounds $\pi$ in both directions. Alternating cosine sums of
+12 and 13 terms bound $\cos(\pi/q)$. The 42 brackets certify
+numerical instances. The infinite statement rests on the proof.
+
+The restriction $m\ge6p$ excludes saturation of the added edge in
+a deficient interval by a width estimate. We leave shorter paths for
+$p>1$, weaker closing edges and equilibria beyond the cohesive branch
+open.
+
+\raggedright\begin{thebibliography}{9}
+\bibitem{WT} D. Witthaut and M. Timme.
+Braess's paradox in oscillator networks, desynchronization and power outage.
+\emph{New J. Phys.} 14 (2012), 083036. doi:10.1088/1367-2630/14/8/083036.
+\bibitem{CJ} T. Coletta and P. Jacquod.
+Linear stability and the Braess paradox in coupled-oscillator networks and electric power grids.
+\emph{Phys. Rev. E} 93 (2016), 032222. doi:10.1103/PhysRevE.93.032222.
+\bibitem{AF} J. Arches, E. Fleurantin, M. Holzer, S. Sood and S. Uddin.
+Predicting the occurrence of Braess paradox in the synchronization threshold of coupled oscillator systems.
+Preprint (2026). doi:10.48550/arXiv.2608.03594.
+\bibitem{OS} B. Ottino-L\"offler and S. H. Strogatz.
+Comparing the locking threshold for rings and chains of oscillators.
+\emph{Phys. Rev. E} 94 (2016), 062203. doi:10.1103/PhysRevE.94.062203.
+\bibitem{OG} J. Ochab and P. F. G\'ora.
+Synchronization of coupled oscillators in a local one-dimensional Kuramoto model.
+Preprint (2009). doi:10.48550/arXiv.0909.0043.
+\bibitem{DCJ} R. Delabays, T. Coletta and P. Jacquod.
+Multistability of phase-locking and topological winding numbers in locally coupled Kuramoto models on single-loop networks.
+\emph{J. Math. Phys.} 57 (2016), 032701. doi:10.1063/1.4943296.
+\bibitem{MTW} D. Manik, M. Timme and D. Witthaut.
+Cycle flows and multistability in oscillatory networks.
+\emph{Chaos} 27 (2017), 083123. doi:10.1063/1.4994177.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,114 @@
+{
+ "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+ "args": [
+  "-I",
+  "-S",
+  "-B",
+  "-O",
+  "dumb_verifier.py"
+ ],
+ "times_ms": [
+  125.23,
+  113.335,
+  101.071,
+  92.104,
+  111.984,
+  102.595,
+  110.951,
+  112.793,
+  101.307
+ ],
+ "median_ms": 110.951,
+ "rejected": [
+  [
+   0,
+   "capacity up",
+   1
+  ],
+  [
+   0,
+   "capacity down",
+   1
+  ],
+  [
+   0,
+   "shift price",
+   1
+  ],
+  [
+   0,
+   "shift assignment",
+   1
+  ],
+  [
+   0,
+   "shift boundary",
+   1
+  ],
+  [
+   0,
+   "drop row",
+   1
+  ],
+  [
+   1,
+   "capacity up",
+   1
+  ],
+  [
+   1,
+   "capacity down",
+   1
+  ],
+  [
+   1,
+   "shift price",
+   1
+  ],
+  [
+   1,
+   "shift assignment",
+   1
+  ],
+  [
+   1,
+   "shift boundary",
+   1
+  ],
+  [
+   1,
+   "drop row",
+   1
+  ],
+  [
+   2,
+   "capacity up",
+   1
+  ],
+  [
+   2,
+   "capacity down",
+   1
+  ],
+  [
+   2,
+   "shift price",
+   1
+  ],
+  [
+   2,
+   "shift assignment",
+   1
+  ],
+  [
+   2,
+   "shift boundary",
+   1
+  ],
+  [
+   2,
+   "drop row",
+   1
+  ]
+ ]
+}

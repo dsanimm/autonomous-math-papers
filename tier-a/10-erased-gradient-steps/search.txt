@@ -1,0 +1,4 @@
+k=2 K=2/1 n=64 workers=16 schedules=1098240 compressed_strict_wins=10613 violations=0
+k=3 K=11/10 n=33 workers=16 schedules=32463200 compressed_strict_wins=315 violations=0
+k=3 K=3/2 n=30 workers=16 schedules=7638400 compressed_strict_wins=0 violations=0
+k=4 K=3/1 n=27 workers=16 schedules=13565475 compressed_strict_wins=0 violations=0
