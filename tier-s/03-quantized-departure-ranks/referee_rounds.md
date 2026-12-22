@@ -4,7 +4,7 @@ Three separate Codex gpt-6.3-astra sessions ran sequentially at high reasoning e
 
 ## 1. Priority and novelty
 
-[Blind referee on online load balancing priority](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3A6494689d-a7e0-46ea-947c-565d21a0078f%3Adelegate-task%3Aedafcd60-eedc-4398-9aaf-c8eb00018707)
+Blind referee on online load balancing priority
 
 The referee received the proposed claims and the live DOI results then available in the three query batches, subsequently consolidated into prior_art.json.
 
@@ -26,17 +26,17 @@ The asymptotic separation offers the strongest independent contribution. Priorit
 
 ## 2. Proof and counterexample attack
 
-[Blind proof and counterexample audit](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3A6494689d-a7e0-46ea-947c-565d21a0078f%3Adelegate-task%3Ad8d68a2a-c889-45a8-b803-047ca4191cb5)
+Blind proof and counterexample audit
 
 The referee received the manuscript and the exact constructor, checker and certificate. The line numbers below describe that draft.
 
 **Verdict — ACCEPT.** No material mathematical gap or counterexample found.
 
-- [Lines 19–25](<local-path>). Randomized minimax is sound. Tape averaging works pointwise against oblivious permutations by convexity. Relabeling preserves worst-case feasibility and yields uniform survivor allocations through the history stabilizer. Last-survivor loads and LP duality follow.
-- [Lines 27–45](<local-path>). The exchange argument correctly prioritizes smallest survivor counts. Fractional exports, integer ties, excess suffix capacity and negative outputs all check out. Continuity establishes strict feasibility. Monotonicity justifies retaining only maximal suffix allowance, proving the all-design optimum. Affine branch roots give finite exact termination.
-- [Lines 49–75](<local-path>). Integral comparisons hold across both piecewise boundaries. Rounding loses bounded output. The normalized recurrence has geometrically summable errors, and unboundedness excludes zero limiting constant.
-- [Lines 77–85](<local-path>). Continuous optimization gives the stated \(V_j\). The product tail and uniform discrete error induction are valid, including small states. Splitting at half the horizon correctly yields \(ALa^k+O_c(a^{k/2})\). No unjustified interchange of maxima and limits.
-- [Finite witnesses](<local-path>). [Verifier](<local-path>) passed. Independently enumerated compositions using direct rational job-by-job exports. All three witnesses are uniquely optimal among 253, 1,771 and 245,157 compositions respectively. [Constructor](<local-path>) reproduced every certificate exactly. The example gives \(49/20\) versus \(98638663/61261200=1.610132727\ldots\).
+- Lines 19–25. Randomized minimax is sound. Tape averaging works pointwise against oblivious permutations by convexity. Relabeling preserves worst-case feasibility and yields uniform survivor allocations through the history stabilizer. Last-survivor loads and LP duality follow.
+- Lines 27–45. The exchange argument correctly prioritizes smallest survivor counts. Fractional exports, integer ties, excess suffix capacity and negative outputs all check out. Continuity establishes strict feasibility. Monotonicity justifies retaining only maximal suffix allowance, proving the all-design optimum. Affine branch roots give finite exact termination.
+- Lines 49–75. Integral comparisons hold across both piecewise boundaries. Rounding loses bounded output. The normalized recurrence has geometrically summable errors, and unboundedness excludes zero limiting constant.
+- Lines 77–85. Continuous optimization gives the stated \(V_j\). The product tail and uniform discrete error induction are valid, including small states. Splitting at half the horizon correctly yields \(ALa^k+O_c(a^{k/2})\). No unjustified interchange of maxima and limits.
+- Finite witnesses. Verifier passed. Independently enumerated compositions using direct rational job-by-job exports. All three witnesses are uniquely optimal among 253, 1,771 and 245,157 compositions respectively. Constructor reproduced every certificate exactly. The example gives \(49/20\) versus \(98638663/61261200=1.610132727\ldots\).
 
 **Optional clarification.** The verifier independently checks certificate arithmetic but shares the generator’s strict-DP recurrence. Distinguish implementation independence from mathematical independence. The separate enumeration above corroborates both.
 
@@ -46,7 +46,7 @@ The referee received the manuscript and the exact constructor, checker and certi
 
 ## 3. Final disposition
 
-[Independent final mathematical referee](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3A6494689d-a7e0-46ea-947c-565d21a0078f%3Adelegate-task%3A798a05ae-8b32-470f-b455-629f329e7a69)
+Independent final mathematical referee
 
 The referee received the updated manuscript in three formats, the consolidated DOI archive, the certificate and the checker.
 

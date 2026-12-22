@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 493" width="880" height="493" role="img" aria-label="When mixing step sizes beats a constant step. Best achievable final error when almost half the steps can be lost, relative to the best constant step" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="492" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">When mixing step sizes beats a constant step</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Best achievable final error when almost half the steps can be lost, relative to the best constant step</text>
+<line x1="80" y1="365" x2="640" y2="365" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="369.5" font-size="12.5" fill="#666666" text-anchor="end">0.6</text>
+<line x1="80" y1="308.18" x2="640" y2="308.18" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="312.68" font-size="12.5" fill="#666666" text-anchor="end">0.7</text>
+<line x1="80" y1="251.36" x2="640" y2="251.36" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="255.86" font-size="12.5" fill="#666666" text-anchor="end">0.8</text>
+<line x1="80" y1="194.55" x2="640" y2="194.55" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="199.05" font-size="12.5" fill="#666666" text-anchor="end">0.9</text>
+<line x1="80" y1="137.73" x2="640" y2="137.73" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="142.23" font-size="12.5" fill="#666666" text-anchor="end">1.0</text>
+<line x1="80" y1="365" x2="80" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="80" y="385" font-size="12.5" fill="#666666" text-anchor="middle">1</text>
+<line x1="126.66" y1="365" x2="126.66" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="126.66" y="385" font-size="12.5" fill="#666666" text-anchor="middle">1.23</text>
+<line x1="245.18" y1="365" x2="245.18" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="245.18" y="385" font-size="12.5" fill="#666666" text-anchor="middle">2</text>
+<line x1="469.96" y1="365" x2="469.96" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="469.96" y="385" font-size="12.5" fill="#666666" text-anchor="middle">5</text>
+<line x1="640" y1="365" x2="640" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="640" y="385" font-size="12.5" fill="#666666" text-anchor="middle">10</text>
+<line x1="80" y1="365" x2="640" y2="365" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="360" y="407" font-size="13.5" fill="#666666" text-anchor="middle">condition number (log scale)</text>
+<path d="M80 348.39L92.44 344.24L104.89 340.27L117.33 335.69L129.78 331.35L142.22 326.65L154.67 321.81L167.11 316.94L179.56 311.9L192 306.65L204.44 301.73L216.89 296.34L229.33 291.2L241.78 286L254.22 280.61L266.67 275.6L279.11 270.42L291.56 265.28L304 260.33L316.44 255.26L328.89 250.53L341.33 245.57L353.78 241.13L366.22 236.56L378.67 232.17L391.11 227.93L403.56 223.81L416 219.8L428.44 215.94L440.89 212.11L453.33 208.63L465.78 205.18L478.22 201.74L490.67 198.59L503.11 195.69L515.56 192.77L528 190.06L540.44 187.32L552.89 184.77L565.33 182.4L577.78 180.21L590.22 177.94L602.67 175.95L615.11 174L627.56 172.05L640 170.36" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650" y="174.36" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">4 steps: always helps</text>
+<path d="M80 182.5L83.19 179.4L86.34 176.3L89.45 173.2L92.52 170.17L95.56 167.39L98.55 164.28L101.51 161.58L104.44 158.7L107.33 155.83L110.19 153.11L113.01 150.44L115.8 147.78L118.56 145.13L121.29 142.58L123.99 140.14L126.66 137.73" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="80" y1="137.73" x2="640" y2="137.73" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="650" y="142.73" font-size="13.5" fill="#191919" text-anchor="start">8 or more: never helps</text>
+<text x="107.29" y="183.5" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">6 steps: helps only up to 1.2337</text>
+<circle cx="126.66" cy="137.73" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="32" y="441" font-size="12.5" fill="#666666">Exact optimum from the paper: 2k steps are planned and any k−1 may be erased. With 6 steps, mixing helps only for condition numbers below</text>
+<text x="32" y="458" font-size="12.5" fill="#666666">about 1.2337.</text>
+</svg>

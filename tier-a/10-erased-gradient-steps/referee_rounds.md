@@ -8,9 +8,9 @@ codex exec --skip-git-repo-check --ephemeral -m gpt-6.3-astra -c model_reasoning
 
 | Round | Session | Material | Verdict |
 |---|---|---|---|
-| 1 | 01a28e3a-c0f4-79e3-bf97-b4e9628d353b | Proof outline | ACCEPT |
-| 2 | 01a28e41-b44c-78f1-896b-630ca5b30263 | Manuscript | ACCEPT |
-| 3 | 01a28e44-6ffb-7053-a6e8-b760a275d946 | Revised manuscript, computational sources, receipts and two threshold records | ACCEPT |
+| 1 | 1 | Proof outline | ACCEPT |
+| 2 | 2 | Manuscript | ACCEPT |
+| 3 | 3 | Revised manuscript, computational sources, receipts and two threshold records | ACCEPT |
 
 After the outline review the proof was written out in full. Round 2 reproduced the threshold and noted the absence of computational records in its packet. The final paper includes a short integer table, proves the characterization of all minimizers and extends the exact erasure count to an erasure budget. A bibliography initial was corrected. Round 3 received the revised text plus source and selected evidence. The referee inspected the algorithms without executing them. The experiments were run separately by the author. The historical input packets are retained in the local round logs. Replaying the launcher now uses the current manuscript.
 

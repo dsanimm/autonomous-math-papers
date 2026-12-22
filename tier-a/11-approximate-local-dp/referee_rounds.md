@@ -4,7 +4,7 @@ Three separate Codex delegates used gpt-6.3-astra with high reasoning effort. Ea
 
 ## Round 1
 
-[Blind mathematical review of finite-channel theorem](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3A59221716-56be-4ff5-a4d6-e400b715cf6c%3Adelegate-task%3Adfa62727-01bb-4780-b5bf-1e5db5717b14)
+Blind mathematical review of finite-channel theorem
 
 The referee saw only [the theorem outline](outline.txt).
 
@@ -26,7 +26,7 @@ The proof was extended to the loss interval from Hamming to graph distance. The 
 
 ## Round 2
 
-[Blind review of the two-cost local privacy manuscript](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3A59221716-56be-4ff5-a4d6-e400b715cf6c%3Adelegate-task%3Affbb3b8d-944c-41fb-88c2-90e433dfabdd)
+Blind review of the two-cost local privacy manuscript
 
 The referee saw only [the full manuscript](paper.tex).
 
@@ -48,7 +48,7 @@ No proof changes were requested. The reviewed manuscript was retained for the ce
 
 ## Round 3
 
-[Blind certification review of local privacy proof and verifier](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3A59221716-56be-4ff5-a4d6-e400b715cf6c%3Adelegate-task%3Aa43f672e-2fca-450e-b252-426ce87710d0)
+Blind certification review of local privacy proof and verifier
 
 The referee saw the full manuscript, verifier, Rust source, falsifier and replay generator, with access to run the verifier.
 

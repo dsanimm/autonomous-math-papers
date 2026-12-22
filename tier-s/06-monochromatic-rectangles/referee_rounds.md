@@ -10,7 +10,7 @@ The first assessment concerned the proof plan. The second reviewed the manuscrip
 
 ## Round 1 | Proof plan
 
-Session `01a28e0e-b5cb-72f2-859a-9bb0f58fdf6a`
+Session `1`
 
 **Response to the report.** Added the explicit Hamilton-cycle matching and complementary construction. The proof of Lemma 3 now performs both pivot elimination steps and includes the common auxiliary set.
 
@@ -40,7 +40,7 @@ Finally, hinges below \(b\) follow from the total-sum bound and those above \(b\
 
 ## Round 2 | Full draft and finite witnesses
 
-Session `01a28e12-5477-7232-9cd9-376c1eaac948`
+Session `2`
 
 **Response to the report.** Restricted the pair-list check to widths 8 through 21 and replaced the equivalence wording with a one-way implication. Added a separate rigidity proof showing that equality in the rectangle minimum determines every hinge when the target is attainable and the center is at least two.
 
@@ -71,7 +71,7 @@ The reported search and enumeration runs themselves remain independently unverif
 
 ## Round 3 | Final independent assessment
 
-Session `01a28e14-a276-7400-8a9d-4e8d4f6a09e8`
+Session `3`
 
 **Response to the report.** No mathematical change requested. Sharp onset refers to target-list attainment. The finite checker does not certify the search history, the general mathematical proof or publication priority.
 

@@ -1,6 +1,6 @@
 # C18-01 · Gradient steps under adversarial erasures
 
-[Five-page paper](paper.pdf) · [Source](paper.tex) · [Exact certificate](certificate.json) · [Verifier](dumb_verifier.py) · [Reviews](referee_rounds.md) · [Registry audit](prior_art.json)
+[Five-page paper](paper.pdf) · [Source](paper.tex) · [Exact certificate](certificate.json) · [Verifier](dumb_verifier.py) · [Reviews](referee_rounds.md) · Registry audit
 
 ## The result
 
@@ -12,7 +12,7 @@ Fix $2k$ positive gradient steps before seeing a symmetric positive definite qua
 
 In the gain regime the unique optimal multiset has $k$ copies of $\alpha$ and $k$ copies of $\beta$. For $t=\alpha/\beta$ fix the scale by equalizing $(1-\alpha)(1-\beta)^k=(K\alpha-1)^k(K\beta-1)=E(t)$ on $1/K\le\beta\le\alpha\le1$. The exact optimum is $I(t_*)=k^k(t_*-1)^{k+1}/[(k+1)^{k+1}t_*]$ at the unique crossing $E=I$ after $E$ has returned to $B_0$ on its decreasing branch. The competing worst cases are scalar quadratics with curvatures $1,K,(k/\beta+1/\alpha)/(k+1)$ and suitable surviving multiplicities. The proof compresses arbitrary schedules, establishes the single maximum of $E$, then determines the sign at its return using a monotone parametrization. All claims are about fixed positive schedules on quadratics with exact surviving gradients.
 
-The local [w03 paper](../c13_math_papers_w2/papers/w03_heavy_ball/paper.tex) concerns selection of period-three heavy-ball cycles for a scalar piecewise quadratic with a momentum state. Here the Hessian is fixed, the iteration has no momentum, and the question is a finite minimax over surviving subproducts. No cycling or interpolation construction is used.
+The local w03 paper concerns selection of period-three heavy-ball cycles for a scalar piecewise quadratic with a momentum state. Here the Hessian is fixed, the iteration has no momentum, and the question is a finite minimax over surviving subproducts. No cycling or interpolation construction is used.
 
 ## Evidence
 
@@ -24,7 +24,7 @@ The local [w03 paper](../c13_math_papers_w2/papers/w03_heavy_ball/paper.tex) con
 
 ## Priority limits
 
-The [search archive](prior_art.json) contains 148 distinct successful registry requests (56 Crossref, 92 DataCite), 136 nonempty responses, 2,575 hits and 2,102 distinct lowercased DOIs, including every cited DOI. It retains query, URL, receipt time, ordered hits and deduplicated metadata with available abstracts clipped to 2,500 characters. Rate-limited Crossref queries were retried, including one on a second pass. The [replay](prior_art.py) uses the public registries only. Neither OpenAlex nor the arXiv export API was queried.
+The search archive contains 148 distinct successful registry requests (56 Crossref, 92 DataCite), 136 nonempty responses, 2,575 hits and 2,102 distinct lowercased DOIs, including every cited DOI. It retains query, URL, receipt time, ordered hits and deduplicated metadata with available abstracts clipped to 2,500 characters. Rate-limited Crossref queries were retried, including one on a second pass. The [replay](prior_art.py) uses the public registries only. Neither OpenAlex nor the arXiv export API was queried.
 
 [Adsuara et al.](https://doi.org/10.1016/j.jcp.2016.12.020) and [Takabe and Wadayama](https://doi.org/10.1587/transfun.2021EAP1139) give context for scheduled relaxation and gradient steps. The closest product comparison is [Agarwal, Goel and Zhang, Theorems 8–10](https://proceedings.mlr.press/v139/agarwal21a/agarwal21a.pdf), which bound ordered prefixes, suffixes and contiguous infixes. The adversary here may keep any subset of prescribed size. [Kalantzis et al.](https://doi.org/10.48550/arXiv.2407.01098) study random missing matrix-vector entries and expected convergence. [Wolfson-Pou and Chow](https://doi.org/10.1137/24M1669669) address asynchronous semi-iteration. The inspected material did not reveal this exact minimax classification. The search has false positives, version duplicates and a 25-hit cutoff. It cannot certify novelty.
 

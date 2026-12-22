@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 433" width="880" height="433" role="img" aria-label="Two graphs that answer an open question. Neither graph can be described by a word, yet its product with a known 22-vertex graph can" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="432" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">Two graphs that answer an open question</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">Neither graph can be described by a word, yet its product with a known 22-vertex graph can</text>
+<line x1="160" y1="117" x2="266.36" y2="206.25" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="160" y1="117" x2="123.06" y2="326.49" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="160" y1="117" x2="90.58" y2="142.27" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="229.42" y1="142.27" x2="266.36" y2="206.25" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="229.42" y1="142.27" x2="253.53" y2="279" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="229.42" y1="142.27" x2="196.94" y2="326.49" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="229.42" y1="142.27" x2="123.06" y2="326.49" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="229.42" y1="142.27" x2="66.47" y2="279" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="266.36" y1="206.25" x2="66.47" y2="279" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="253.53" y1="279" x2="123.06" y2="326.49" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="253.53" y1="279" x2="53.64" y2="206.25" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="253.53" y1="279" x2="90.58" y2="142.27" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="196.94" y1="326.49" x2="123.06" y2="326.49" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="196.94" y1="326.49" x2="66.47" y2="279" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="196.94" y1="326.49" x2="53.64" y2="206.25" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="123.06" y1="326.49" x2="90.58" y2="142.27" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="66.47" y1="279" x2="53.64" y2="206.25" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="53.64" y1="206.25" x2="90.58" y2="142.27" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="160" cy="117" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="229.42" cy="142.27" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="266.36" cy="206.25" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="253.53" cy="279" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="196.94" cy="326.49" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="123.06" cy="326.49" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="66.47" cy="279" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="53.64" cy="206.25" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="90.58" cy="142.27" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<line x1="560" y1="117" x2="665.29" y2="249.03" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="560" y1="117" x2="644.44" y2="292.34" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="560" y1="117" x2="606.86" y2="322.3" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="560" y1="117" x2="475.56" y2="292.34" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="127.7" x2="644.44" y2="157.66" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="127.7" x2="644.44" y2="292.34" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="127.7" x2="560" y2="333" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="127.7" x2="475.56" y2="157.66" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="644.44" y1="157.66" x2="665.29" y2="249.03" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="644.44" y1="157.66" x2="513.14" y2="127.7" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="665.29" y1="200.97" x2="665.29" y2="249.03" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="665.29" y1="200.97" x2="560" y2="333" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="665.29" y1="200.97" x2="475.56" y2="292.34" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="665.29" y1="200.97" x2="513.14" y2="127.7" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="665.29" y1="249.03" x2="513.14" y2="322.3" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="665.29" y1="249.03" x2="454.71" y2="249.03" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="644.44" y1="292.34" x2="454.71" y2="200.97" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="644.44" y1="292.34" x2="513.14" y2="127.7" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="322.3" x2="560" y2="333" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="322.3" x2="454.71" y2="249.03" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="322.3" x2="475.56" y2="157.66" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="606.86" y1="322.3" x2="513.14" y2="127.7" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="560" y1="333" x2="454.71" y2="200.97" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="513.14" y1="322.3" x2="454.71" y2="200.97" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="513.14" y1="322.3" x2="475.56" y2="157.66" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="475.56" y1="292.34" x2="454.71" y2="200.97" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="475.56" y1="292.34" x2="475.56" y2="157.66" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="454.71" y1="249.03" x2="454.71" y2="200.97" stroke="#5e5e5e" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="560" cy="117" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="606.86" cy="127.7" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="644.44" cy="157.66" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="665.29" cy="200.97" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="665.29" cy="249.03" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="644.44" cy="292.34" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="606.86" cy="322.3" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="560" cy="333" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="513.14" cy="322.3" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="475.56" cy="292.34" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="454.71" cy="249.03" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="454.71" cy="200.97" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="475.56" cy="157.66" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="513.14" cy="127.7" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<text x="292" y="205" font-size="15" fill="#efefef" text-anchor="start" font-weight="600">9 vertices, 18 edges</text>
+<text x="292" y="227" font-size="13.5" fill="#9c9c9c" text-anchor="start">has triangles</text>
+<text x="686" y="205" font-size="15" fill="#efefef" text-anchor="start" font-weight="600">14 vertices, 28 edges</text>
+<text x="686" y="227" font-size="13.5" fill="#9c9c9c" text-anchor="start">no triangles</text>
+<text x="32" y="381" font-size="12.5" fill="#9c9c9c">Drawn from the certificate file. The products have 198 and 308 vertices. They are the smallest first factors that a computer search found for this</text>
+<text x="32" y="398" font-size="12.5" fill="#9c9c9c">method. That was not checked independently.</text>
+</svg>

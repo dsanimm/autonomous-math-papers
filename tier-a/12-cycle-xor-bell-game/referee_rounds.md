@@ -4,7 +4,7 @@ Each referee was a separate T3 Codex gpt-6.3-astra High delegate. The packets wi
 
 ## Round 1
 
-[Blind mathematical referee for an anonymous XOR game proof](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3Ab1f3513c-b696-4444-9601-f38af878d457%3Adelegate-task%3A160e7bfd-b1ac-4ae0-b942-69184bf45ea4)
+Blind mathematical referee for an anonymous XOR game proof
 
 Anonymous proof proposal, supplied directly without files.
 
@@ -21,7 +21,7 @@ No substantive obstruction beyond the quantifier error.
 
 ## Round 2
 
-[Blind referee for anonymous quantum information manuscript](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3Ab1f3513c-b696-4444-9601-f38af878d457%3Adelegate-task%3A00da9e11-a9dd-4fb2-86bc-71bf42e4a31c)
+Blind referee for anonymous quantum information manuscript
 
 Anonymous manuscript only, after correcting the mixture quantifier.
 
@@ -38,7 +38,7 @@ The scope is appropriately limited to exact attainment. I found no internally ap
 
 ## Round 3
 
-[Blind assessment of quantum game paper and exact certificate](t3-thread://v2/bb164938-acb8-45e3-9050-dde496e288ca/thread:delegated-task:command%3Amcp%3Ab1f3513c-b696-4444-9601-f38af878d457%3Adelegate-task%3A1899c826-93d6-400c-9f99-e3f9a76d17ff)
+Blind assessment of quantum game paper and exact certificate
 
 Manuscript and computational supplement, including the verifier, certificate, search source and falsification data.
 

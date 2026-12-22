@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 476" width="880" height="476" role="img" aria-label="Same eigenvalues, same singular values, very different growth. Size of the powers of two 4×4 matrices that share all eigenvalues (0.75) and all singular values" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="475" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">Same eigenvalues, same singular values, very different growth</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Size of the powers of two 4×4 matrices that share all eigenvalues (0.75) and all singular values</text>
+<line x1="80" y1="365" x2="680" y2="365" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="369.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="80" y1="309.44" x2="680" y2="309.44" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="313.94" font-size="12.5" fill="#666666" text-anchor="end">20</text>
+<line x1="80" y1="253.89" x2="680" y2="253.89" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="258.39" font-size="12.5" fill="#666666" text-anchor="end">40</text>
+<line x1="80" y1="198.33" x2="680" y2="198.33" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="202.83" font-size="12.5" fill="#666666" text-anchor="end">60</text>
+<line x1="80" y1="142.78" x2="680" y2="142.78" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="147.28" font-size="12.5" fill="#666666" text-anchor="end">80</text>
+<line x1="80" y1="365" x2="80" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="80" y="385" font-size="12.5" fill="#666666" text-anchor="middle">0</text>
+<line x1="213.33" y1="365" x2="213.33" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="213.33" y="385" font-size="12.5" fill="#666666" text-anchor="middle">10</text>
+<line x1="346.67" y1="365" x2="346.67" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="346.67" y="385" font-size="12.5" fill="#666666" text-anchor="middle">20</text>
+<line x1="480" y1="365" x2="480" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="480" y="385" font-size="12.5" fill="#666666" text-anchor="middle">30</text>
+<line x1="613.33" y1="365" x2="613.33" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="613.33" y="385" font-size="12.5" fill="#666666" text-anchor="middle">40</text>
+<line x1="80" y1="365" x2="680" y2="365" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="380" y="407" font-size="13.5" fill="#666666" text-anchor="middle">power k</text>
+<path d="M80 362.22L93.33 356.95L106.67 349.64L120 338.35L133.33 315.88L146.67 284.63L160 249.42L173.33 215.29L186.67 185.96L200 163.52L213.33 148.78L226.67 141.56L240 141.08L253.33 146.22L266.67 155.76L280 168.48L293.33 183.3L306.67 199.28L320 215.64L333.33 231.81L346.67 247.35L360 261.94L373.33 275.42L386.67 287.67L400 298.66L413.33 308.42L426.67 316.99L440 324.47L453.33 330.93L466.67 336.48L480 341.22L493.33 345.25L506.67 348.64L520 351.5L533.33 353.89L546.67 355.88L560 357.54L573.33 358.91L586.67 360.04L600 360.97L613.33 361.73L626.67 362.35L640 362.86L653.33 363.27L666.67 363.61L680 363.88" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80 362.22L93.33 356.95L106.67 345.82L120 332.73L133.33 324.93L146.67 323.78L160 328.02L173.33 335.51L186.67 344.09L200 351.65L213.33 351.04L226.67 346.3L240 341.79L253.33 338.29L266.67 336.03L280 334.98L293.33 334.97L306.67 335.79L320 337.23L333.33 339.09L346.67 341.2L360 343.45L373.33 345.71L386.67 347.91L400 350L413.33 351.94L426.67 353.71L440 355.31L453.33 356.73L466.67 357.98L480 359.08L493.33 360.02L506.67 360.83L520 361.53L533.33 362.11L546.67 362.61L560 363.03L573.33 363.38L586.67 363.67L600 363.91L613.33 364.11L626.67 364.28L640 364.41L653.33 364.52L666.67 364.61L680 364.69" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="240" cy="141.08" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="252" y="137.08" font-size="13.5" fill="#191919" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">peak 80.61</text>
+<circle cx="146.67" cy="323.78" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="150.67" y="309.78" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">peak 14.84</text>
+<text x="32" y="441" font-size="12.5" fill="#666666">Peaks are equal for 2×2 matrices, differ by a factor of at most 267/(1−ρ) for 3×3, and by any factor from 4×4 up.</text>
+</svg>

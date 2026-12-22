@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 473" width="880" height="473" role="img" aria-label="Simply telling the truth sometimes wastes the privacy allowance. How much less error the optimal private channel makes than the simple mixture, as the allowance δ grows" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="472" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">Simply telling the truth sometimes wastes the privacy allowance</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">How much less error the optimal private channel makes than the simple mixture, as the allowance δ grows</text>
+<line x1="80" y1="345" x2="680" y2="345" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="349.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">0%</text>
+<line x1="80" y1="268.33" x2="680" y2="268.33" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="272.83" font-size="12.5" fill="#9c9c9c" text-anchor="end">1%</text>
+<line x1="80" y1="191.67" x2="680" y2="191.67" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="196.17" font-size="12.5" fill="#9c9c9c" text-anchor="end">2%</text>
+<line x1="80" y1="115" x2="680" y2="115" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="119.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">3%</text>
+<line x1="80" y1="345" x2="80" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="80" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">0</text>
+<line x1="200" y1="345" x2="200" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="200" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">0.2</text>
+<line x1="320" y1="345" x2="320" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="320" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">0.4</text>
+<line x1="440" y1="345" x2="440" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="440" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">0.6</text>
+<line x1="560" y1="345" x2="560" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="560" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">0.8</text>
+<line x1="680" y1="345" x2="680" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="680" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">1</text>
+<line x1="80" y1="345" x2="680" y2="345" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="380" y="387" font-size="13.5" fill="#9c9c9c" text-anchor="middle">additive privacy allowance δ</text>
+<path d="M80 345L83 341.33L86 337.62L89 333.88L92 330.1L95 326.28L98 322.42L101 318.52L104 314.58L107 310.59L110 306.57L113 302.5L116 298.39L119 294.24L122 290.04L125 285.8L128 281.51L131 277.17L134 272.79L137 268.35L140 263.87L143 259.34L146 254.76L149 250.12L152 245.43L155 240.69L158 235.9L161 231.04L164 226.14L167 221.17L170 216.15L173 211.07L176 205.92L179 200.72L182 195.45L185 190.12L188 184.72L191 179.26L194 173.73L197 168.13L200 162.46L203 156.72L206 150.91L209 145.02L212 139.06L215 136.38L218 136.38L221 136.38L224 136.38L227 136.38L230 136.38L233 136.38L236 136.38L239 136.38L242 136.38L245 136.38L248 136.38L251 136.38L254 136.38L257 136.38L260 136.38L263 136.38L266 136.38L269 136.38L272 136.38L275 136.38L278 136.38L281 136.38L284 136.38L287 136.38L290 136.38L293 136.38L296 136.38L299 136.38L302 136.38L305 136.38L308 136.38L311 136.38L314 136.38L317 136.38L320 136.38L323 136.38L326 136.38L329 136.38L332 136.38L335 136.38L338 136.38L341 136.38L344 136.38L347 136.38L350 136.38L353 136.38L356 136.38L359 136.38L362 136.38L365 136.38L368 136.38L371 136.38L374 136.38L377 136.38L380 136.38L383 136.38L386 136.38L389 136.38L392 136.38L395 136.38L398 136.38L401 136.38L404 136.38L407 136.38L410 136.38L413 136.38L416 136.38L419 136.38L422 136.38L425 136.38L428 136.38L431 136.38L434 136.38L437 136.38L440 136.38L443 136.38L446 136.38L449 136.38L452 136.38L455 136.38L458 136.38L461 136.38L464 136.38L467 136.38L470 136.38L473 136.38L476 136.38L479 136.38L482 136.38L485 136.38L488 136.38L491 136.38L494 136.38L497 136.38L500 136.38L503 136.38L506 136.38L509 136.38L512 136.38L515 136.38L518 136.38L521 136.38L524 136.38L527 136.38L530 136.38L533 136.38L536 136.38L539 136.38L542 136.38L545 136.38L548 136.38L551 136.38L554 136.38L557 136.38L560 136.38L563 136.38L566 136.38L569 136.38L572 136.38L575 136.38L578 136.38L581 136.38L584 136.38L587 136.38L590 136.38L593 136.38L596 136.38L599 136.38L602 136.38L605 136.38L608 136.38L611 136.38L614 136.38L617 136.38L620 136.38L623 136.38L626 136.38L629 136.38L632 136.38L635 136.38L638 136.38L641 136.38L644 136.38L647 136.38L650 136.38L653 136.38L656 136.38L659 136.38L662 136.38L665 136.38L668 136.38L671 136.38L674 136.38L677 136.38" fill="none" stroke="#338ced" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200" cy="162.46" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="214" y="180.46" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">δ = 0.2: error 0.841 instead of 0.862</text>
+<text x="32" y="421" font-size="12.5" fill="#9c9c9c">Exact values for two groups of four symbols, privacy factor e^ε = 2 and extra cost w = 1. The mixture reveals the input with probability δ and</text>
+<text x="32" y="438" font-size="12.5" fill="#9c9c9c">otherwise uses the best pure method.</text>
+</svg>

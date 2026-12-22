@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 473" width="880" height="473" role="img" aria-label="How close the k-th best outcome can come to the best one. Gap between the squares of the largest and the k-th largest outcome of a fair betting game with a fixed total budget" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="472" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">How close the k-th best outcome can come to the best one</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Gap between the squares of the largest and the k-th largest outcome of a fair betting game with a fixed total budget</text>
+<line x1="80" y1="345" x2="720" y2="345" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="349.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="80" y1="292.73" x2="720" y2="292.73" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="297.23" font-size="12.5" fill="#666666" text-anchor="end">1</text>
+<line x1="80" y1="240.45" x2="720" y2="240.45" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="244.95" font-size="12.5" fill="#666666" text-anchor="end">2</text>
+<line x1="80" y1="188.18" x2="720" y2="188.18" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="192.68" font-size="12.5" fill="#666666" text-anchor="end">3</text>
+<line x1="80" y1="135.91" x2="720" y2="135.91" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="140.41" font-size="12.5" fill="#666666" text-anchor="end">4</text>
+<line x1="95.61" y1="345" x2="95.61" y2="350" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="95.61" y="365" font-size="12.5" fill="#666666" text-anchor="middle">1</text>
+<line x1="236.1" y1="345" x2="236.1" y2="350" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="236.1" y="365" font-size="12.5" fill="#666666" text-anchor="middle">10</text>
+<line x1="392.2" y1="345" x2="392.2" y2="350" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="392.2" y="365" font-size="12.5" fill="#666666" text-anchor="middle">20</text>
+<line x1="548.29" y1="345" x2="548.29" y2="350" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="548.29" y="365" font-size="12.5" fill="#666666" text-anchor="middle">30</text>
+<line x1="704.39" y1="345" x2="704.39" y2="350" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="704.39" y="365" font-size="12.5" fill="#666666" text-anchor="middle">40</text>
+<line x1="80" y1="345" x2="720" y2="345" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="400" y="387" font-size="13.5" fill="#666666" text-anchor="middle">rank k</text>
+<line x1="80" y1="135.91" x2="720" y2="135.91" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="720" y="127.91" font-size="13" fill="#191919" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">never reaches 4</text>
+<circle cx="95.61" cy="345" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="111.22" cy="292.73" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="126.83" cy="263.32" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="142.44" cy="243.91" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="158.05" cy="229.97" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="173.66" cy="219.39" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="189.27" cy="211.06" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="204.88" cy="204.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="220.49" cy="198.71" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="236.1" cy="194" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="251.71" cy="189.96" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="267.32" cy="186.47" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="282.93" cy="183.41" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="298.54" cy="180.71" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="314.15" cy="178.31" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="329.76" cy="176.16" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345.37" cy="174.23" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="360.98" cy="172.47" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="376.59" cy="170.87" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="392.2" cy="169.41" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="407.8" cy="168.07" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="423.41" cy="166.83" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="439.02" cy="165.69" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="454.63" cy="164.63" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.24" cy="163.64" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="485.85" cy="162.72" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="501.46" cy="161.86" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="517.07" cy="161.06" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="532.68" cy="160.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="548.29" cy="159.59" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="563.9" cy="158.92" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="579.51" cy="158.29" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="595.12" cy="157.69" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="610.73" cy="157.12" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="626.34" cy="156.58" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="641.95" cy="156.07" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="657.56" cy="155.59" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="673.17" cy="155.12" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="688.78" cy="154.68" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="704.39" cy="154.26" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="107.61" y="339" font-size="13.5" fill="#191919" text-anchor="start">best outcome: 0</text>
+<text x="123.22" y="297.73" font-size="13.5" fill="#191919" text-anchor="start">second: 1</text>
+<text x="138.83" y="269.32" font-size="13.5" fill="#191919" text-anchor="start">third: 25/16</text>
+<text x="32" y="421" font-size="12.5" fill="#666666">Limit for long games of n − U(k)², where U(k) is the largest possible k-th highest payoff. First values 0, 1 and 25/16. The distance to 4 shrinks</text>
+<text x="32" y="438" font-size="12.5" fill="#666666">like 16/k.</text>
+</svg>

@@ -1,3 +1,5 @@
+[← Back to the front page](../README.md)
+
 # Brief Guide to the Selected Research Papers
 
 This document provides a concise overview of all **12 selected manuscripts** in this repository—**6 Tier-S priority papers** and **6 Tier-A / cross-family verified papers**—explaining each problem, its main theorem, why it matters, and how to reproduce its certificate.
@@ -61,7 +63,7 @@ This document provides a concise overview of all **12 selected manuscripts** in 
 
 ### 8. How Much Load Survives Closing a Kuramoto Path? Sharp Radii for Multiple Windings
 - **Directory:** [`tier-a/08-kuramoto-path-closure/`](../tier-a/08-kuramoto-path-closure/) · [PDF](../tier-a/08-kuramoto-path-closure/paper.pdf) · [TeX](../tier-a/08-kuramoto-path-closure/paper.tex)
-- **Summary:** Proves the exact universal load radius **$r \approx 0.67287$** below which closing any unit-coupling Kuramoto path of $m \ge 6p$ edges guarantees at least $p$ strictly cohesive synchronized equilibria, characterizing all extremizing flow profiles. Independently cross-family verified via direct nodal $\sin$-flow solves ($\le 3.6 \times 10^{-11}$ residual).
+- **Summary:** For paths of $m \ge 6p$ unit-strength edges, finds the exact load radius below which every closure by an edge of strength $b \ge 1$ keeps at least $p$ strictly cohesive synchronized equilibria, and characterizes all extremal flow profiles. For one equilibrium ($p = 1$), the sharp limit over all path lengths and all closing strengths $b \ge 1$ is **$r \approx 0.672873$**. Independently cross-family verified via direct nodal $\sin$-flow solves ($\le 3.6 \times 10^{-11}$ residual).
 - **Verify:** `python dumb_verifier.py` (inside `tier-a/08-kuramoto-path-closure/`)
 
 ### 9. Selection of a Period-Three Orbit by Scalar Heavy-Ball Dynamics
@@ -76,7 +78,7 @@ This document provides a concise overview of all **12 selected manuscripts** in 
 
 ### 11. When Revealing the Input Is Suboptimal Under Approximate Local Privacy
 - **Directory:** [`tier-a/11-approximate-local-dp/`](../tier-a/11-approximate-local-dp/) · [PDF](../tier-a/11-approximate-local-dp/paper.pdf) · [TeX](../tier-a/11-approximate-local-dp/paper.tex)
-- **Summary:** Under $(\varepsilon, \delta)$-local differential privacy with partitioned metric loss (cost $1$ across parts, $1+w$ within equal parts of size $m$), proves that spending $\delta$ on direct input disclosure plus an optimal pure mechanism is strictly suboptimal **if and only if** $1 < e^\varepsilon < w(m-1)$, and derives the exact minimax channel and dual certificate. Independently cross-family verified against unrestricted HiGHS LP ($\le 1.44 \times 10^{-15}$ discrepancy).
+- **Summary:** Under $(\varepsilon, \delta)$-local differential privacy with partitioned metric loss (cost $1$ across parts, $1+w$ within equal parts of size $m$), proves that, for $0 < \delta < 1$, spending $\delta$ on direct input disclosure plus an optimal pure mechanism is strictly suboptimal **if and only if** $1 < e^\varepsilon < w(m-1)$, and derives the exact minimax channel and dual certificate. Independently cross-family verified against unrestricted HiGHS LP ($\le 1.44 \times 10^{-15}$ discrepancy).
 - **Verify:** `python dumb_verifier.py` (inside `tier-a/11-approximate-local-dp/`)
 
 ### 12. Dimension-Four Transition Intervals in a Two-Range Cycle XOR Bell Game

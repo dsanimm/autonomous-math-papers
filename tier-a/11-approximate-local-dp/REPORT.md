@@ -1,12 +1,12 @@
 ﻿# C19-03 · Paper 20
 
-[Six-page PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Verifier](dumb_verifier.py) · [Referees](referee_rounds.md) · [Registry results](prior_art.json)
+[Six-page PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Verifier](dumb_verifier.py) · [Referees](referee_rounds.md) · Registry results
 
 **Result.** The optimal approximate local privacy channel can strictly outperform every independent mixture of a pure channel with an arbitrary disclosure branch of probability $\delta$. The theorem gives an exact criterion, an explicit channel, and a matching two-row LP dual.
 
 ## Problem and exact solution
 
-The alphabet has $r\ge2$ parts of $m\ge2$ symbols each. A channel observes one symbol and reports one symbol. Every ordered pair of inputs and every output event satisfies approximate local privacy. Correct reconstruction costs zero, cross-part errors cost one, and within-part errors cost $1+w$ for $0\le w\le1$. At $w=1$ this is shortest-path loss on a balanced complete multipartite graph. I checked [C17-01](../c17_paper_game_mech/paper.tex) directly. Its inputs are ballot profiles, its output is a binary winner, and its objective is worst metric social-cost distortion. This work uses no voting, profiles, block changes, support counts, or social-cost ratio. The two papers share the privacy definition.
+The alphabet has $r\ge2$ parts of $m\ge2$ symbols each. A channel observes one symbol and reports one symbol. Every ordered pair of inputs and every output event satisfies approximate local privacy. Correct reconstruction costs zero, cross-part errors cost one, and within-part errors cost $1+w$ for $0\le w\le1$. At $w=1$ this is shortest-path loss on a balanced complete multipartite graph. I checked C17-01 directly. Its inputs are ballot profiles, its output is a binary winner, and its objective is worst metric social-cost distortion. This work uses no voting, profiles, block changes, support counts, or social-cost ratio. The two papers share the privacy definition.
 
 Let $A=e^\varepsilon$, $h=m-1$, $k=(r-1)m$, $s=wh$, $F=h+(k+1)A$ and $B=(h-A)F+kA(A-1)$. Define
 
@@ -30,7 +30,7 @@ For $0<\delta<1$ the improvement over the best truthful mixture is strict exactl
 
 ## Priority screen
 
-[Collector](prior_art.py) and [query log](prior_art.json) record 58 distinct searches per registry, 116 successful requests and 97 nonempty result sets, with 1,839 returned records and **1,041 distinct normalized DOIs**. One DataCite timeout succeeded on retry with zero results. The log includes source, query, URL, UTC time and returned metadata. The collector uses Crossref and DataCite only, up to 25 hits each. No OpenAlex or arXiv export API was queried.
+[Collector](prior_art.py) and query log record 58 distinct searches per registry, 116 successful requests and 97 nonempty result sets, with 1,839 returned records and **1,041 distinct normalized DOIs**. One DataCite timeout succeeded on retry with zero results. The log includes source, query, URL, UTC time and returned metadata. The collector uses Crossref and DataCite only, up to 25 hits each. No OpenAlex or arXiv export API was queried.
 
 I screened titles and available abstract excerpts for distortion, optimality, approximate local privacy and multipartite structure, then checked the closest results using primary texts. Only 324 deduplicated entries had nonempty abstract excerpts in the last-record-per-DOI view. No title or excerpt in that view contained “multipartite”. This is a limited search with incomplete abstracts and unrelated hits. **Priority remains provisional.**
 

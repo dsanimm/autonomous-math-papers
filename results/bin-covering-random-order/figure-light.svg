@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 366" width="880" height="366" role="img" aria-label="The simplest bin-covering rule is better than half of optimal. Share of the best possible number of filled bins that Dual Next-Fit is guaranteed to reach" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="365" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">The simplest bin-covering rule is better than half of optimal</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Share of the best possible number of filled bins that Dual Next-Fit is guaranteed to reach</text>
+<text x="262" y="111" font-size="14" fill="#191919" text-anchor="end">Worst arrival order</text>
+<path d="M276 95h326q4 0 4 4v14q0 4 -4 4h-326z" fill="#b9b9b9"/>
+<text x="615" y="111" font-size="14" fill="#191919" text-anchor="start" font-weight="600">0.50</text>
+<text x="262" y="159" font-size="14" fill="#191919" text-anchor="end">Random order, best earlier proof</text>
+<path d="M276 143h326.66q4 0 4 4v14q0 4 -4 4h-326.66z" fill="#b9b9b9"/>
+<text x="615.66" y="159" font-size="14" fill="#191919" text-anchor="start" font-weight="600">0.501</text>
+<text x="262" y="207" font-size="14" fill="#191919" text-anchor="end">Random order, new proof</text>
+<path d="M276 191h372.2q4 0 4 4v14q0 4 -4 4h-372.2z" fill="#257de0"/>
+<text x="661.2" y="207" font-size="14" fill="#191919" text-anchor="start" font-weight="600">0.57</text>
+<text x="262" y="255" font-size="14" fill="#191919" text-anchor="end">Cannot be better than</text>
+<path d="M276 239h436q4 0 4 4v14q0 4 -4 4h-436z" fill="#b9b9b9"/>
+<text x="725" y="255" font-size="14" fill="#191919" text-anchor="start" font-weight="600">0.667</text>
+<line x1="276" y1="89" x2="276" y2="267" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="32" y="331" font-size="12.5" fill="#666666">Random arrival order, large instances, on average. A constant in a 2019 dissertation could not be checked.</text>
+</svg>

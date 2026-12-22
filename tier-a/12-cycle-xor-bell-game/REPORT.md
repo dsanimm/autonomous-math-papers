@@ -1,6 +1,6 @@
 # C19-08 · Dimension transitions in a two-range XOR game on a cycle
 
-[Six-page manuscript](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Verifier](dumb_verifier.py) · [Referee reports](referee_rounds.md) · [Priority records](prior_art.json)
+[Six-page manuscript](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Verifier](dumb_verifier.py) · [Referee reports](referee_rounds.md) · Priority records
 
 **Result.** On every cycle of length $n=4m\ge8$, the optimal quantum bias strictly exceeds the classical bias at every positive weight. There is one classical transition but exactly $m-1$ disjoint open intervals on which exact optimal play requires local complex dimension four. Everywhere else two suffices and is necessary. The dimension bound covers both parties, mixed states and binary POVMs in the finite tensor-product model. It is an exact statement without a noise tolerance. The topic is a two-player Bell game, separate from a census or deletion-channel problem.
 
@@ -28,7 +28,7 @@ Classical sign transitions give both optimal branches. Parseval bounds the two m
 
 ## Priority audit
 
-[Audit code](audit.py) and [metadata archive](prior_art.json) cover **65 Crossref and 65 DataCite searches** on 19 December 2026. All 130 final responses succeeded. Up to 25 hits per query yielded 1,920 DOI occurrences and 1,507 distinct lowercase DOI keys. Twenty-seven DataCite queries returned no hits. The final receipts record 31 HTTP 429 retries and three timeout errors. One earlier DataCite parse failed on an absent description type and was rerun after correcting the parser. There were 522 nonempty abstract snippets. The metadata includes versions and irrelevant hits. Distinct DOIs do not count distinct relevant papers.
+[Audit code](audit.py) and metadata archive cover **65 Crossref and 65 DataCite searches** on 19 December 2026. All 130 final responses succeeded. Up to 25 hits per query yielded 1,920 DOI occurrences and 1,507 distinct lowercase DOI keys. Twenty-seven DataCite queries returned no hits. The final receipts record 31 HTTP 429 retries and three timeout errors. One earlier DataCite parse failed on an absent description type and was rerun after correcting the parser. There were 522 nonempty abstract snippets. The metadata includes versions and irrelevant hits. Distinct DOIs do not count distinct relevant papers.
 
 I screened titles and available abstract text for game and Bell terms paired with cycle, chain, incidence, distance, spectral and dimension terminology, then checked targeted sources. All seven cited DOIs occur in the archive.
 

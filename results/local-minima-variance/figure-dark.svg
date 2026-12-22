@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 473" width="880" height="473" role="img" aria-label="How little the count of local minima can vary. Variance of the count × (Δ+1)² / t for complete graphs with one missing edge, against the proved floor" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="472" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">How little the count of local minima can vary</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">Variance of the count × (Δ+1)² / t for complete graphs with one missing edge, against the proved floor</text>
+<line x1="80" y1="345" x2="640" y2="345" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="349.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">0</text>
+<line x1="80" y1="256.54" x2="640" y2="256.54" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="261.04" font-size="12.5" fill="#9c9c9c" text-anchor="end">1</text>
+<line x1="80" y1="168.08" x2="640" y2="168.08" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="172.58" font-size="12.5" fill="#9c9c9c" text-anchor="end">2</text>
+<line x1="126.67" y1="345" x2="126.67" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="126.67" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">2</text>
+<line x1="220" y1="345" x2="220" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="220" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">3</text>
+<line x1="313.33" y1="345" x2="313.33" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="313.33" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">4</text>
+<line x1="406.67" y1="345" x2="406.67" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="406.67" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">5</text>
+<line x1="500" y1="345" x2="500" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="500" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">6</text>
+<line x1="593.33" y1="345" x2="593.33" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="593.33" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">7</text>
+<line x1="80" y1="345" x2="640" y2="345" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="360" y="387" font-size="13.5" fill="#9c9c9c" text-anchor="middle">largest number of neighbours (Δ)</text>
+<circle cx="126.67" cy="168.08" r="6.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="220" cy="148.42" r="6.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="313.33" cy="145.96" r="6.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="406.67" cy="146.85" r="6.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="500" cy="148.42" r="6.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="593.33" cy="150.02" r="6.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="126.67" cy="238.85" r="6.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<text x="138.67" y="242.85" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">6-cycle: 1.2</text>
+<line x1="80" y1="317.97" x2="640" y2="317.97" stroke="#00a888" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="650" y="322.97" font-size="13.5" fill="#efefef" text-anchor="start">proved for every graph: 11/36</text>
+<text x="650" y="155.38" font-size="13.5" fill="#efefef" text-anchor="start">complete minus one edge</text>
+<line x1="80" y1="168.08" x2="640" y2="168.08" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="650" y="182.08" font-size="13.5" fill="#efefef" text-anchor="start">limit for large Δ: 2</text>
+<text x="32" y="421" font-size="12.5" fill="#9c9c9c">Dots computed by enumerating all orders for complete graphs with 3 to 8 vertices minus one edge. The best constant tends to 2 for large Δ.</text>
+<text x="32" y="438" font-size="12.5" fill="#9c9c9c">The 6-cycle shows it can be lower for small Δ.</text>
+</svg>

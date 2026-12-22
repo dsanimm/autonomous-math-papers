@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 493" width="880" height="493" role="img" aria-label="How much load an oscillator chain can carry when it is closed into a ring. Largest load per link that always leaves at least p steady synchronised states" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="492" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">How much load an oscillator chain can carry when it is closed into a ring</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">Largest load per link that always leaves at least p steady synchronised states</text>
+<line x1="80" y1="365" x2="640" y2="365" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="369.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">0.4</text>
+<line x1="80" y1="281.67" x2="640" y2="281.67" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="286.17" font-size="12.5" fill="#9c9c9c" text-anchor="end">0.6</text>
+<line x1="80" y1="198.33" x2="640" y2="198.33" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="202.83" font-size="12.5" fill="#9c9c9c" text-anchor="end">0.8</text>
+<line x1="80" y1="115" x2="640" y2="115" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="119.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">1.0</text>
+<line x1="80" y1="365" x2="80" y2="370" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="80" y="385" font-size="12.5" fill="#9c9c9c" text-anchor="middle">6</text>
+<line x1="185.95" y1="365" x2="185.95" y2="370" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="185.95" y="385" font-size="12.5" fill="#9c9c9c" text-anchor="middle">20</text>
+<line x1="337.3" y1="365" x2="337.3" y2="370" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="337.3" y="385" font-size="12.5" fill="#9c9c9c" text-anchor="middle">40</text>
+<line x1="488.65" y1="365" x2="488.65" y2="370" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="488.65" y="385" font-size="12.5" fill="#9c9c9c" text-anchor="middle">60</text>
+<line x1="640" y1="365" x2="640" y2="370" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="640" y="385" font-size="12.5" fill="#9c9c9c" text-anchor="middle">80</text>
+<line x1="80" y1="365" x2="640" y2="365" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="360" y="407" font-size="13.5" fill="#9c9c9c" text-anchor="middle">number of links in the chain</text>
+<path d="M80 236.7L87.57 230.63L95.14 222.5L102.7 214.56L110.27 207.34L117.84 200.92L125.41 195.25L132.97 190.23L140.54 185.78L148.11 181.81L155.68 178.25L163.24 175.05L170.81 172.16L178.38 169.53L185.95 167.13L193.51 164.94L201.08 162.92L208.65 161.07L216.22 159.35L223.78 157.76L231.35 156.28L238.92 154.9L246.49 153.61L254.05 152.4L261.62 151.26L269.19 150.2L276.76 149.19L284.32 148.25L291.89 147.35L299.46 146.5L307.03 145.7L314.59 144.94L322.16 144.21L329.73 143.52L337.3 142.86L344.86 142.23L352.43 141.63L360 141.06L367.57 140.51L375.14 139.98L382.7 139.48L390.27 139L397.84 138.53L405.41 138.08L412.97 137.65L420.54 137.24L428.11 136.84L435.68 136.46L443.24 136.08L450.81 135.73L458.38 135.38L465.95 135.04L473.51 134.72L481.08 134.41L488.65 134.1L496.22 133.81L503.78 133.53L511.35 133.25L518.92 132.98L526.49 132.72L534.05 132.47L541.62 132.22L549.19 131.98L556.76 131.75L564.32 131.53L571.89 131.31L579.46 131.09L587.03 130.89L594.59 130.68L602.16 130.49L609.73 130.29L617.3 130.11L624.86 129.92L632.43 129.74L640 129.57" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650" y="133.57" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">1 state</text>
+<path d="M125.41 293.09L132.97 280.99L140.54 270.42L148.11 261.1L155.68 252.84L163.24 245.46L170.81 238.84L178.38 232.85L185.95 227.42L193.51 222.47L201.08 217.95L208.65 213.79L216.22 209.95L223.78 206.41L231.35 203.12L238.92 200.06L246.49 197.21L254.05 194.55L261.62 192.06L269.19 189.71L276.76 187.51L284.32 185.44L291.89 183.48L299.46 181.63L307.03 179.88L314.59 178.22L322.16 176.64L329.73 175.14L337.3 173.71L344.86 172.35L352.43 171.05L360 169.81L367.57 168.62L375.14 167.49L382.7 166.4L390.27 165.36L397.84 164.36L405.41 163.39L412.97 162.47L420.54 161.58L428.11 160.72L435.68 159.9L443.24 159.1L450.81 158.34L458.38 157.59L465.95 156.88L473.51 156.19L481.08 155.52L488.65 154.87L496.22 154.24L503.78 153.64L511.35 153.05L518.92 152.48L526.49 151.92L534.05 151.38L541.62 150.86L549.19 150.36L556.76 149.86L564.32 149.38L571.89 148.92L579.46 148.46L587.03 148.02L594.59 147.59L602.16 147.18L609.73 146.77L617.3 146.37L624.86 145.98L632.43 145.6L640 145.24" fill="none" stroke="#e76624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650" y="149.24" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">2 states</text>
+<path d="M170.81 299.8L178.38 291.42L185.95 283.74L193.51 276.67L201.08 270.14L208.65 264.11L216.22 258.51L223.78 253.31L231.35 248.46L238.92 243.94L246.49 239.71L254.05 235.75L261.62 232.02L269.19 228.52L276.76 225.22L284.32 222.1L291.89 219.16L299.46 216.37L307.03 213.72L314.59 211.21L322.16 208.83L329.73 206.56L337.3 204.4L344.86 202.33L352.43 200.36L360 198.48L367.57 196.68L375.14 194.95L382.7 193.3L390.27 191.71L397.84 190.19L405.41 188.72L412.97 187.31L420.54 185.96L428.11 184.65L435.68 183.39L443.24 182.18L450.81 181.01L458.38 179.88L465.95 178.79L473.51 177.73L481.08 176.71L488.65 175.72L496.22 174.76L503.78 173.84L511.35 172.94L518.92 172.07L526.49 171.22L534.05 170.4L541.62 169.6L549.19 168.83L556.76 168.07L564.32 167.34L571.89 166.63L579.46 165.94L587.03 165.26L594.59 164.61L602.16 163.97L609.73 163.35L617.3 162.74L624.86 162.15L632.43 161.57L640 161" fill="none" stroke="#00a888" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650" y="165" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">3 states</text>
+<line x1="80" y1="251.3" x2="640" y2="251.3" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="650" y="256.3" font-size="13.5" fill="#efefef" text-anchor="start">one state, every chain: 0.6728</text>
+<text x="32" y="441" font-size="12.5" fill="#9c9c9c">Exact radius from the paper for a closing link of the same strength as the others. Over all lengths and closing links at least that strong, one</text>
+<text x="32" y="458" font-size="12.5" fill="#9c9c9c">state is guaranteed up to about 0.6729.</text>
+</svg>
