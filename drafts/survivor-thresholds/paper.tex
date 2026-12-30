@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.18in,vmargin=1.05in]{geometry}
+\linespread{1.10}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{hot}{HTML}{A3381B}
+\definecolor{cold}{HTML}{00665E}
+\definecolor{pale}{HTML}{D3DEE5}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\Th}{\Theta}
+\newcommand{\W}{\mathcal W}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}How many gradient steps must survive?\\[3pt]
+\large Threshold reversals under arbitrary erasures on quadratics}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Choose positive gradient steps before an adversary deletes some of them.
+When can the remaining steps beat the best constant step for every
+spectrum in $[1,K]$? For 30 slots we obtain a reversal. The least
+survivor count is $20,21,20,21$ on four successive small bands of
+condition numbers. On the first band, beating the constant at 20
+requires three distinct step sizes. We give an exact test in the relative
+spacings of the steps and rational certificates excluding all schedules
+in the negative cases. Near $K=1.6$, keeping two thirds of $3r$ steps
+suffices exactly for $r=3,6,9$ and all $r\ge11$. Repeating a successful
+schedule and controlling the leftover slots yields an asymptotic
+result at every fixed rational survival fraction.
+\end{abstract}
+
+\section{A finite design question}
+
+Let $f(u)=\tfrac12 u^\top M u-b^\top u$ with $I\preceq M\preceq KI$,
+$M$ real symmetric and $K>1$. Fix $n$ positive real numbers $s_i$.
+In slot $i$ take the step $u\gets u-s_i\nabla f(u)$ or, if the slot
+is erased, leave $u$ unchanged. The next surviving step uses the current
+iterate. Slots are consumed in either case. There is no feedback.
+Write
+\[
+ h=\frac{2}{K+1},\qquad \rho=\frac{K-1}{K+1},\qquad
+ \W_{n,m}(s;K)=
+ \max_{1\le\lambda\le K}\max_{|S|=m}
+ \prod_{i\in S}\frac{|1-s_i\lambda|}{\rho}.
+\]
+Diagonalization gives the worst final Euclidean error relative to the
+initial error as $\rho^m\W_{n,m}$. Each scalar witness is an allowed
+one-dimensional quadratic. The best constant schedule uses $h$ by
+endpoint balance. It has $\W_{n,m}=1$.
+We call $\W_{n,m}<1$ a \emph{gain} and put
+\[
+       m_*(n,K)=\min\{m:\text{some schedule has a gain}\}.
+\]
+For $n\ge2$ this minimum exists, as shown below. The comparison uses
+the best constant at the same $K$ and the same survivor count.
+
+\newpage
+\begin{theorem}[Reversals]\label{th:rev}
+Put $\eps=1/50000$. On each closed interval $[K_c-\eps,K_c+\eps]$
+the value of $m_*(30,K)$ is as follows.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Center $K_c$ & $31/20$ & $8/5$ & $67/40$ & $7/4$\\\midrule
+First survivor count & 20 & 21 & 20 & 21\\
+Sizes needed at that count & 3 & 2 & 2 & 2\\
+Attainable upper bound on $\W$ & $0.97$ & $0.32$ & $0.96$ & $0.30$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The size count is the minimum number of distinct steps giving a gain.
+Each upper bound is strict. No assertion is made about the intervening
+condition numbers.
+\end{theorem}
+
+\begin{theorem}[Exactly two thirds]\label{th:23}
+For $|K-8/5|\le\eps$, with $3r$ slots and $2r$ survivors, there is
+a gain if and only if
+\[
+                 r\in\{3,6,9\}\quad\text{or}\quad r\ge11.
+\]
+Three step sizes are necessary and sufficient at $r=11$.
+Two suffice in all other positive cases.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=1cm]
+\foreach \i in {1,2,4,5,7,8,10}{
+\fill[pale] (\i-.41,0) rectangle (\i+.41,.56);
+\node[ink] at (\i,.28) {$-$};}
+\foreach \i in {3,6,9,12,13,14,15}{
+\fill[cold] (\i-.41,0) rectangle (\i+.41,.56);
+\node[white] at (\i,.28) {$2$};}
+\fill[hot] (10.59,0) rectangle (11.41,.56);
+\node[white] at (11,.28) {$3$};
+\foreach \i in {1,...,15}{\node[ink,font=\scriptsize] at (\i,-.25) {\i};}
+\node[ink] at (0,-.25) {$r$};
+\node[cold] at (16,.28) {$\cdots$};
+\end{tikzpicture}
+
+{\small At survival fraction $2/3$, a dash means no gain.
+A number gives the minimum number of sizes. The row continues with twos.}
+\end{center}
+
+\paragraph{Relation to other schedules.}
+The starting question in \cite{bare} concerns $n=2k$, $m=k+1$.
+For $k\ge4$ no gain is possible there, and the first successful higher
+count was left open. Our proof extends its clipping argument. More
+survivors leave free interior steps, and collapsing them to the two
+outer values can lose a strict gain. A different comparison in
+\cite[Theorems 8--10]{fractal} controls consecutive pieces of an ordered
+Chebyshev schedule. Our adversary may leave an arbitrary subset.
+Partial random matrix-vector products \cite{partial} also lead to a
+different error model. Our claims concern exact gradients and a finite
+minimax comparison. Priority remains unresolved.
+
+\newpage
+\section{Removing the outer variables}
+
+At fixed $\lambda$ the worst product uses the $m$ largest normalized
+factors. If the product is below one then every further factor is below
+one. Thus a gain at $m$ persists at any larger count. It also suffices
+if the adversary may erase \emph{up to} $n-m$ slots and each count uses
+its own constant-step benchmark. With no erasures use $h\pm\delta$ once
+each and $h$ elsewhere, where $0<\delta<\min(h,\rho/K)$. The first two
+factors before normalization give
+$|(1-h\lambda)^2-\delta^2\lambda^2|<\rho^2$ on the interval. Compactness
+makes each pointwise strict bound uniform.
+
+For the rest of this section put $r=n-m\ge1$ and $t=m-r$.
+\begin{lemma}[Compression]\label{lem:compress}
+A gain requires $t\ge2$. If a gain exists, there is one with $r$
+additional copies of each extreme $\beta,\alpha$ and a core of $t$
+steps
+\begin{equation}\label{eq:core}
+  \beta+\theta_i(\alpha-\beta),\qquad
+  0=\theta_1\le\cdots\le\theta_t=1,\qquad
+  1/K\le\beta<h<\alpha\le1 .
+\end{equation}
+This reduction cannot increase the number of distinct step sizes.
+\end{lemma}
+\begin{proof}
+Clip every step to $[1/K,1]$. Each absolute residual decreases weakly
+as the step moves toward $1/\lambda$. If $m$ steps are weakly on one
+side of $h$, the corresponding endpoint $1$ or $K$ witnesses a product
+at least one. Thus there must be $r+1$ steps strictly on each side.
+
+Sort increasingly. Clamp the bottom $r$ steps to the $(r+1)$st value
+$\beta$ and the top $r$ to the $(n-r)$th value $\alpha$. At $1$ the
+adversary may discard the top $r$ before and after clamping, and the
+other factors can only decrease. At $K$ discard the bottom $r$.
+Between $1/\alpha$ and $1/\beta$ clamping decreases each absolute
+residual weakly. On either remaining interval every new product is
+monotone toward the corresponding endpoint. These observations cover
+the spectrum.
+\end{proof}
+
+For the full list of $n$ shape coordinates $u_i$, append $r$ zeros
+and $r$ ones to the core coordinates in \eqref{eq:core} and sort.
+Use the variables
+\[
+ z=\frac{\rho\beta}{\alpha-\beta},\qquad
+ d=\frac{K\beta-1}{\rho},\qquad
+ w=\frac{K(\alpha-\beta)}{\rho}=\frac{1+\rho d}{z}.
+\]
+The ratio $\alpha/\beta=1+\rho/z$ determines $z$. We next
+eliminate both the ratio and the common scale.
+
+\newpage
+\section{An exact shape test}\label{sec:test}
+
+For fixed $\Th=(\theta_i)$ define
+\begin{align}
+ F(x)&=\max_{|S|=m}\prod_{i\in S}|x-u_i|,\quad 0\le x\le1,\nonumber\\
+ Z&=\max\left\{\frac1{K+1},\
+       \max_{0\le x\le1}\big(F(x)^{1/m}-\rho x\big)\right\}.\label{eq:Z}
+\end{align}
+For $z\ge 1/(K+1)$ the admissible scales in the clipped interval
+satisfy
+\[
+ 0\le d\le\frac{(K+1)z-1}{z+\rho},\qquad
+ B=1+\frac{1-d}{K}.
+\]
+Indeed $d\ge0$ and $d+w\le K+1$ are exactly the two clipping bounds.
+The worst products at $K$ and $1$, respectively, are
+\begin{equation}\label{eq:ends}
+ R=(d+w)^r\prod_{i=1}^t(d+w\theta_i),\qquad
+ L=B^r\prod_{i=1}^t(B-w\theta_i/K).
+\end{equation}
+At fixed $z$ the first increases from zero and the second decreases
+to zero as $d$ runs through its interval. Their unique common value
+is denoted by $E(z)$, with value zero at the singleton interval.
+
+\begin{theorem}[Decision in $t-2$ shape variables]\label{th:test}
+A gain exists for the shape $\Th$ exactly when $E(Z)<1$.
+Consequently one can determine $m_*$ by testing successive $m$ with
+$t\ge2$, allowing all ordered shapes in \eqref{eq:core}, and using
+the no-erasure case if needed.
+\end{theorem}
+\begin{proof}
+Take $\lambda=1/(\beta+x(\alpha-\beta))$. The worst normalized
+product there is $F(x)/(z+\rho x)^m$. Hence every gain requires
+$z\ge Z$, and $z>Z$ suffices on this whole inner interval.
+When $E(Z)<1$, choose $z$ slightly larger than $Z$ and use its
+balancing scale. The balance is continuous by uniqueness and
+compactness, including at the singleton. Both outer intervals are
+controlled by their endpoints.
+
+Suppose instead $E(Z)\ge1$. At that balance, move the entire schedule
+affinely toward the constant schedule $h$. This preserves its shape
+until the final coincidence. The ratio $\alpha/\beta$ decreases
+continuously to one. Each of the two products in \eqref{eq:ends}
+stays at least one by log concavity along the segment, since the
+factors are positive affine functions there and the endpoint products
+at $h$ are one. This covers every $z\ge Z$. At the same ratio any
+other scale in the clipped interval increases one of the two products
+weakly. A gain is impossible.
+\end{proof}
+
+\newpage
+\paragraph{Computing the inner maximum.}
+Only $m-1$ open intervals, some possibly empty, need be tested.
+For $1\le j<m$ use
+\[
+ P_j(x)=\prod_{i=1}^j(x-u_i)
+        \prod_{i=j+r+1}^{n}(u_i-x),
+       \qquad u_j<x<u_{j+r+1}.
+\]
+The adversary retains $j$ leftmost coordinates and $m-j$ rightmost
+coordinates. In fact the $r$ closest coordinates can be taken
+consecutive by sorting. A positive worst product in $0<x<1$ includes
+both extremes since there are at least $r+1$ copies of each.
+This proves that the maximum over these pieces and their endpoints
+gives the one in \eqref{eq:Z}. Their domains may overlap.
+
+On a nonempty interval $P_j^{1/m}$ is strictly concave. Its second
+derivative divided by its value is minus the variance of the $m$
+logarithmic derivatives of the positive affine factors. They have
+both signs. At each end at least one but fewer than $m$ factors vanish,
+so the one-sided derivatives run from $+\infty$ to $-\infty$.
+Subtracting $\rho x$ leaves a unique maximizer. One can obtain it by
+selecting the root with $P_j'>0$ of
+\[
+            (P_j')^m=(m\rho)^m P_j^{m-1}
+\]
+in the stated interval. When $t=2$ there is just one possible shape.
+
+\paragraph{Scope of the decision rule.}
+The outer search ranges over $t-2=2m-n-2$ ordered real variables.
+It can be large. For algebraic $K$, Theorem~\ref{th:test} is an
+exact decision procedure with real quantifier elimination
+\cite{basu}. For example, introduce the maximizers above, their
+nonnegative $m$th roots of $P_j$, the maximum in \eqref{eq:Z}, and
+the balancing scale. Split off empty intervals. All of these and the
+strict comparison $E(Z)<1$ use polynomial equalities and inequalities
+after clearing positive denominators. This also implies that for
+fixed $n,m$ the successful values of $K$ form a finite union of
+intervals with algebraic finite endpoints, relatively open in
+$(1,\infty)$ by strictness and continuity. Decidability already
+follows from the original problem. The reduction avoids enumerating
+survivor subsets and removes both the scale and the spread.
+
+The finite cases below can be checked with rational products alone.
+The verifier proves those cases. It does not implement general
+quantifier elimination or promise to resolve an arbitrary equality
+by subdivision.
+
+\newpage
+\section{A rational obstruction for a whole box}
+
+Suppose $K_0\le K\le K_1$ with $K_0>1$ and $t\le r+2$.
+Enclose the ordered shape in a closed box $\ell_i\le\theta_i\le h_i$,
+fixing the two ends at zero and one. For $0<x<1$ put
+\[
+ G(x)=
+ \begin{cases}
+ (1-x)^r\displaystyle\prod_{i=1}^t\max\{x,\ell_i-x\},&x\le1/2,\\[3pt]
+ x^r\displaystyle\prod_{i=1}^t\max\{1-x,x-h_i\},&x>1/2 .
+ \end{cases}
+\]
+At $x\le1/2$, keep the $r$ extra ones. Whenever a core distance is
+below $x$, substitute one of the $r$ extra zeros. The two ends of
+the core never need replacement, leaving at most $t-2\le r$
+substitutions. Reflection gives the second case. Thus $F(x)\ge G(x)$.
+
+\begin{lemma}[Box certificate]\label{lem:box}
+Write $\rho_1=(K_1-1)/(K_1+1)$. Suppose rationals $x,c,d$ satisfy
+$0<x<1$, $c>0$ and, with $w=(1+\rho_1 d)/c$,
+\begin{align}
+ &0<d<1<d+w<K_0+1,\qquad G(x)>(c+\rho_1 x)^m,\label{eq:probe}\\
+ &(d+w)^r\prod_{i=1}^t(d+w\ell_i)>1,\label{eq:R}\\
+ &B^r\prod_{i=1}^t(B-wh_i/K)>1,\quad
+       B=1+(1-d)/K,\quad K=K_0,K_1.\label{eq:L}
+\end{align}
+Then no shape in the box can give a gain anywhere in the band.
+\end{lemma}
+\begin{proof}
+For each $K$ take the reference pair
+$\beta=(1+\rho d)/K$, $\alpha=(1+\rho(d+w))/K$.
+This is clipped and straddles $h$. Its $z=(1+\rho d)/w$ is at
+most $c$. By \eqref{eq:probe}, this ratio and all larger
+$\alpha/\beta$ fail at the reciprocal probe.
+At the reference pair \eqref{eq:R} and \eqref{eq:L} lower bound the
+two endpoint products using the designated shape corners. All factors
+are positive. The log of the left endpoint product at the upper
+corner is concave in $1/K$, so both endpoint checks in
+\eqref{eq:L} cover the whole band. The contraction argument of
+Theorem~\ref{th:test} now excludes all smaller ratios at every scale.
+\end{proof}
+
+The restriction on $t$ belongs to this formula for $G$. For larger
+$t$ one can lower bound $F$ by choosing any $m$ coordinates and
+multiplying the distances from $x$ to their closed coordinate intervals.
+
+\newpage
+\subsection{Covering the ordered shapes}
+
+The supplied script starts with the entire box $[0,1]^{t-2}$.
+After fixing the two end coordinates, equal coordinate intervals occur
+in consecutive runs. Choose a nondegenerate run, bisect its common
+interval, and for each cut in that run assign the initial segment to
+the lower half and the rest to the upper half. These children cover
+every sorted vector in the parent, including ties at the midpoint.
+For example, a run of three coordinates yields four children.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.66cm]
+\foreach \j in {0,...,3}{
+\begin{scope}[shift={({4.3*\j},0)}]
+\fill[pale!30] (0,0) rectangle (2.9,2);
+\draw[gray!55,dashed] (0,1)--(2.9,1);
+\foreach \i in {1,...,3}{
+\ifnum\i>\j
+\draw[cold,ultra thick,{|-|}] (\i-.55,1)--(\i-.55,2);
+\else
+\draw[hot,ultra thick,{|-|}] (\i-.55,0)--(\i-.55,1);
+\fi}
+\node[ink,font=\small] at (1.45,-.56) {cut $\j$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small Each vertical segment is the allowed range of one coordinate.
+The coordinates stay sorted from left to right.}
+\end{center}
+
+The script tries to certify the parent first. Floating point proposes
+a probe on the grid $j/100$ and a scale. Every accepted box is checked
+again using only integers and fractions in Lemma~\ref{lem:box}.
+A failed proposal leads to subdivision or an explicit error. For
+schedules with at most two sizes it suffices to test the $t-1$ vectors
+of zeros followed by ones with both present. Table~\ref{tab:boxes}
+lists the resulting cover. Counts describe a run, not hypotheses of
+the obstruction.
+
+\begin{center}
+\begin{minipage}{.91\linewidth}
+\centering\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$n$ & $m$ & $K_c$ & Nodes & Certified leaves & Depth & Shapes\\\midrule
+30&20&$31/20$ & 9 & 9 & 0 & two sizes\\
+33&22&$8/5$   &10 &10 & 0 & two sizes\\\midrule
+6 &4 &$8/5$ &1&1&0& all\\
+12&8 &$8/5$ &32&19&5& all\\
+15&10&$8/5$ &91&56&9& all\\
+21&14&$8/5$ &531&340&13& all\\
+24&16&$8/5$ &1092&707&17& all\\
+30&20&$8/5$ &4244&2953&18& all\\
+30&19&$31/20$ &30&25&2& all\\
+30&19&$67/40$ &23&19&2& all\\
+30&20&$7/4$ &1696&1228&13& all\\\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:boxes}
+
+\smallskip
+Table \thetable. Exact exclusions over closed bands of half-width
+$1/50000$. The last nine rows allow any number of distinct steps
+before compression.
+\end{minipage}
+\end{center}
+
+\newpage
+\section{Explicit schedules and finite verification}
+
+Use the following steps, in any order. A superscript in parentheses
+denotes multiplicity and each displayed integer is divided by $10^6$.
+The bounds are simultaneous over the closed bands.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+$n$ & $m$ & $K_c$ & Step numerators & $\W$ below\\\midrule
+30&20&$31/20$ & $978541^{(13)},813461^{(1)},665333^{(16)}$ & $0.97$\\
+30&21&$8/5$   & $952557^{(14)},648618^{(16)}$ & $0.32$\\
+30&20&$67/40$ & $974088^{(13)},624205^{(17)}$ & $0.96$\\
+30&21&$7/4$   & $960317^{(13)},601537^{(17)}$ & $0.30$\\
+33&22&$8/5$   & $980444^{(14)},819831^{(1)},647640^{(18)}$ & $0.98$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an upper bound take the widest spectral interval $[1,K_c+\eps]$
+and the smallest normalization $\rho(K_c-\eps)$. All these steps
+lie in $[1/(K_c-\eps),1]$. With two values $H>L$ and $p$ high
+steps, the number $i$ of surviving high steps ranges from $p-r$
+to $p$ in our examples. At fixed $\lambda$ an extreme count maximizes
+the product by comparison of the two factors. In addition to both
+spectral endpoints, for $j=m-i$ check the interior peak
+\[
+  (H-L)^m\left(\frac{i}{mL}\right)^i
+          \left(\frac{j}{mH}\right)^j .
+\]
+This is the unnormalized product at $\lambda=(i/L+j/H)/m$,
+obtained by differentiation between the two roots.
+
+For the three-size schedules the script checks each possible triple
+of surviving counts. On a gap between consecutive distinct roots
+the log derivative of the absolute product is
+$\sum_s n_s/(\lambda-1/s)$, summing over steps used with positive
+multiplicity $n_s$. It decreases from positive to negative infinity.
+The script brackets its zero by 30 rational bisections and bounds
+each factor on the final interval by its larger endpoint value.
+No evaluation of an approximate maximum is used as an upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{th:rev}]
+The first four schedules attain the claimed strict bounds. The all-shape
+exclusions in Table~\ref{tab:boxes} rule out one fewer survivor at each
+center and throughout its band. Monotonicity in $m$ excludes every smaller
+count. The two-size exclusion for the first band proves the necessity
+of the third size. A single size cannot beat $h$.
+\end{proof}
+
+\newpage
+\section{Every horizon at two thirds}
+
+\begin{proof}[Proof of Theorem~\ref{th:23}]
+For $r=1$ Lemma~\ref{lem:compress} gives an obstruction because
+$t=1$. For $r=2,4,5,7,8,10$ use Table~\ref{tab:boxes}. For
+$r=11$ the last displayed schedule works and the two-size exclusion
+applies.
+
+For the remaining cases set $a=\lfloor(r+1)/3\rfloor$ and $x=a/r$.
+Use $r+a$ high steps $H$ and $2r-a$ low steps $L$. The central pair is
+\[
+     (H_0,L_0)=(972174,649564)/10^6.
+\]
+The script checks this pair at $r=3$, $a=1$. Replicating every
+slot two or three times proves the cases $r=6,9$. Indeed the largest
+$2r$ factors for each $\lambda$ are the corresponding copies of the
+original six largest factors.
+
+For $12\le r<120$ the finite check uses a pair that is piecewise
+affine in $x$. Interpolate linearly between consecutive rows of
+\[
+\begin{array}{c|cc}
+ x & 10^6 H & 10^6 L\\\hline
+ 4/13 & 976316&651690\\
+ 1/3 & 972174&649564\\
+ 5/14&966880&648286
+\end{array}
+\]
+and test both extreme multiplicities at every one of the 108 integer
+values of $r$. Interpolation here just specifies rational schedules.
+
+For $r\ge120$ use the fixed central pair. Since
+$|a-r/3|\le1/3$, we have $119/360\le x\le121/360$. For each
+$\lambda$ let $U,V$ denote the two normalized absolute residuals.
+The largest product to the power $1/r$ is
+\[
+    \max\{ U^x V^{2-x},\ U^{1+x} V^{1-x}\}.
+\]
+Both terms are below one at the two endpoints of this interval by
+the checks at $r=360$, $a=119,121$. For positive $U,V$ their logarithms
+are affine in $x$, proving the bound throughout. If either is zero,
+all exponents are positive and the conclusion is immediate.
+\end{proof}
+
+The horizon statement concerns the yes-or-no comparison at two
+thirds. It does not assert that two thirds is the first successful
+fraction at every positive horizon. In particular, the repeated
+schedules above are witnesses, without a claim of optimal gain.
+
+\newpage
+\section{What repetition implies in general}
+
+The gaps in Theorem~\ref{th:23} disappear at large horizons.
+There is a general reason for this, even for schedules whose
+step counts have no simple divisibility pattern.
+
+\begin{proposition}\label{prop:limit}
+Fix $K>1$ and a rational survival fraction $a/b$ in lowest terms
+with $1\le a\le b$. Let
+\[
+      v_j=\inf_s \W_{bj,aj}(s;K).
+\]
+Then $\lim_{j\to\infty}v_j^{1/j}=\inf_{i\ge1} v_i^{1/i}$.
+In particular either there is no gain at any of these horizons or
+there is an exponential gain at every sufficiently large one.
+\end{proposition}
+\begin{proof}
+Fix a schedule of length $bi$ with normalized worst product $v$ for
+$ai$ survivors. It has $v>0$ since the spectral interval is nontrivial
+and the roots are finite in number. Bound all individual normalized
+factors by $M\ge1$ on the interval. For $j=Li+e$, $0\le e<i$,
+repeat the schedule $L$ times and add $be$ copies of $h$. The added
+normalized factors are at most one.
+
+Fix $\lambda$. At least $Lai-(b-a)e$ original factors must survive.
+For the largest possible product at a given survivor count, use the
+largest original factors. If at least $Lai$ survive, the leading
+$Lai$ are $L$ copies of the top $ai$ and the surplus is at most
+$ae$. If fewer survive, the missing factors can be taken from those
+$L$ copies, leaving at least $L-(b-a)e$ copies intact. Thus for
+large enough $L$ the product is bounded by $C v^L$ for a constant
+independent of $L$ and $\lambda$. For example take
+\[
+ C=\max(1,v^{-bi}) M^{bi(ai+1)} .
+\]
+Taking $j$th roots and then the infimum over the fixed schedules and
+$i$ gives the upper limit bound. The lower limit bound follows from
+the definition of the infimum. Since $v_j\le1$, one strict gain is
+enough for the stated dichotomy.
+\end{proof}
+
+\paragraph{Interpretation.}
+Finite thresholds depend on both the integer allocation of the steps
+and the continuum of possible eigenvalues. At $K=8/5$, a schedule
+of nine slots can gain, ten copies of that schedule can gain, and
+a schedule of thirty slots cannot gain at the same survival fraction.
+The proposition excludes an inference of permanent failure from any
+one of those finite obstructions.
+
+\newpage
+\section{Reproduction and limits}
+
+Run \texttt{python -I -B -S verify.py} using a current Python 3
+interpreter. The file uses standard-library integer and rational
+arithmetic with no input files. The positive schedules and the
+negative cases are all specified in the script.
+
+\begin{itemize}
+\item \texttt{two\_sizes} and \texttt{three\_sizes} check the
+spectral endpoints and all necessary inner maxima. The three-size
+checks cover 21 and 23 distinct survivor profiles. The function
+\texttt{tail} supplies the finite list and the two common-step
+endpoint tests for Theorem~\ref{th:23}.
+\item \texttt{obstruction} subdivides the ordered shape space or
+loops through its two-size cases. The split rule maximizes the
+number of equal intervals times their width, using the first such
+run in a tie. Each closed box is accepted only after
+\texttt{certify} has checked the inequalities in
+Lemma~\ref{lem:box} exactly. All 5,367 leaves in
+Table~\ref{tab:boxes} passed. The floating-point search in
+\texttt{propose} can affect the subdivision or fail to find a
+certificate. It cannot authorize a failing inequality.
+\item A separate calculation on the five displayed examples used
+the original scalar products on dyadic subintervals of $[1,K_c+\eps]$.
+For an interval $[a,b]$, expand
+$\prod_i((1-s_i a)(1-u)+(1-s_i b)u)$ in
+$u^j(1-u)^{m-j}$. Dividing the coefficients by $\binom mj$
+gives a convex-hull bound on the product. The 75 multiplicity profiles
+passed on 171 final intervals. This is an auxiliary arithmetic check.
+The standalone verifier uses the derivative proof instead.
+\end{itemize}
+
+These results leave open a simpler formula for general $m_*(n,K)$,
+the best normalized error at most of the reported thresholds and
+the limiting rate in Proposition~\ref{prop:limit}. The model has
+neither additive gradient error nor adaptive step choices. The relative
+gains in the tables do not measure runtime or finite-precision accuracy.
+
+\begin{thebibliography}{9}\small
+\bibitem{bare}
+\href{https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-a/10-erased-gradient-steps}{\emph{When do variable gradient steps help if only a bare majority survive?}}
+Earlier manuscript and checker, especially the compression lemma and final question.
+\bibitem{fractal}
+N.~Agarwal, S.~Goel and C.~Zhang.
+\href{https://proceedings.mlr.press/v139/agarwal21a.html}{Acceleration via fractal learning rate schedules}.
+ICML, PMLR \textbf{139} (2021).
+\bibitem{partial}
+V.~Kalantzis, Y.~Xi, L.~Horesh and Y.~Saad.
+\href{https://arxiv.org/abs/2407.01098}{Straggler-tolerant stationary methods for linear systems}.
+arXiv:2407.01098 (2024).
+\bibitem{basu}
+S.~Basu.
+\href{https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf}{Algorithms in real algebraic geometry: a survey}, Section~2.
+\end{thebibliography}
+\end{document}

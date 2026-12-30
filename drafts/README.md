@@ -30,6 +30,10 @@ Earlier notes ask [whether cycles exist for every bias](https://github.com/dsani
 
 The [earlier panel study](https://github.com/dsanimm/autonomous-applied-research/tree/1cd0aa2212990f5348d1269cc23641659186a423/reports/robust-panels) prompted a separate combinatorics question. How much can buying several copies together save when each purchase serves one or two items? The draft compares costs per copy for unequal item demands. Three examples with the same fractional cost of $7/2$ and integer cost of $4$ allow groups to recover $7/8$, $11/12$ or all of the bill.
 
+[How many gradient steps must survive?](survivor-thresholds/README.md) · [PDF](survivor-thresholds/paper.pdf)
+
+The [earlier bare-majority paper](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-a/10-erased-gradient-steps) left open how many extra steps must survive for a variable schedule to beat the best constant step. For 30 scheduled steps on positive definite quadratics, the draft gives thresholds of 20, 21, 20 and 21 on four separate bands of radius $1/50000$ around $K=1.55,1.6,1.675,1.75$. On the first band, gaining with 20 survivors requires three distinct step sizes.
+
 ## Thirteen recovered papers
 
 | Question | Focus of the candidate argument | Manuscript |
