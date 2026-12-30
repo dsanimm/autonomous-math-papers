@@ -1,0 +1,245 @@
+{
+  "bits": 144,
+  "controls": {
+    "rejected": [
+      "omit W at every point",
+      "excess tail",
+      "zero first row"
+    ],
+    "relative_difference_lt": "1e-25",
+    "reversion_640_bits": [
+      [
+        "1.99",
+        32
+      ],
+      [
+        "2",
+        13
+      ],
+      [
+        "2",
+        47
+      ],
+      [
+        "2",
+        48
+      ],
+      [
+        "11.5",
+        48
+      ]
+    ]
+  },
+  "dependencies": "independent.md, proof.md A and C and explicit.md, formal identities and majorants, Python and Arb. Provisional.",
+  "flint": "0.9.0",
+  "low": {
+    "controls": {
+      "absolute_difference_upper": "1015520e-61",
+      "comparisons": 33,
+      "factor_two_rejections": 33,
+      "order_two_off_diagonal_reversals": 3
+    },
+    "deep_slack": {
+      "F/X": "9939998e-9",
+      "H": "1919799e-6",
+      "H remainder": "1088826e-6",
+      "H/denominator": "1499994e-6",
+      "I": "7535583e-10",
+      "M": "1999969e-5",
+      "P1": "1999989e-11",
+      "T": "5416523e-9",
+      "U/X": "9979999e-9",
+      "V error exponent": "9999980e-9",
+      "X": "1109066e-11",
+      "Z": "4445159e-10",
+      "absorption": "4999980e-7",
+      "collision": "9000010e-11",
+      "decay": "9800000e-7",
+      "decay ratio": "9999999e-7",
+      "decreasing reflection": "3747700e-6",
+      "delta": "8405583e-9",
+      "depth": "9999794e-12",
+      "e3": "8130061e-13",
+      "geometric": "5000000e-8",
+      "induction": "9999599e-12",
+      "inverse": "1999959e-11",
+      "k<=p^2 at p=2": "1740000e-6",
+      "linear": "9999999e-9",
+      "log 1000": "9663315e-5",
+      "log 2": "1375270e-8",
+      "log monotonic": "9972817e-4",
+      "multiplier": "1601467e-8",
+      "norm D": "9999999e-7",
+      "norm T": "6731991e-7",
+      "norm gamma-1": "4516809e-6",
+      "norm q and P excess": "9999998e-9",
+      "nr^n ratio": "9999999e-7",
+      "omega0 p4": "1239100e-6",
+      "p2 absorption": "2299398e-7",
+      "p2 reflection": "4502754e-9",
+      "p2 sign": "1199935e-7",
+      "p3 V": "9999999e-7",
+      "p3 convolution": "1000000e-10",
+      "p3 leading": "5332500e-9",
+      "p3 omega0": "1989999e-8",
+      "p3 omega3": "9985000e-9",
+      "p3 phi": "9999997e-10",
+      "p3 reflection": "1098977e-8",
+      "p3 rho ratio": "9999858e-10",
+      "p3 sign": "2690000e-7",
+      "p3 v": "9692143e-13",
+      "p4": "2999999e-7",
+      "p4 leading": "6666666e-8",
+      "p5 exponent": "9984000e-7",
+      "p>=5": "2214572e-7",
+      "ratio": "9999999e-7",
+      "rho": "3682981e-24",
+      "summability": "9999999e-7",
+      "tree": "3533885e-10"
+    },
+    "finite": {
+      "boxes": 365,
+      "depths": [
+        "1.99",
+        "11.5"
+      ],
+      "gap_lower": "1000775e-6",
+      "orders": [
+        2,
+        12
+      ],
+      "scaled_sign_lower": [
+        "4383120e-10",
+        "2495262e-16",
+        "3206837e-16",
+        "1539281e-16",
+        "5237834e-17",
+        "1368250e-17",
+        "2886153e-18",
+        "5090218e-19",
+        "7698956e-20",
+        "1018044e-20",
+        "1194789e-21"
+      ],
+      "splits": 0
+    }
+  },
+  "reference": {
+    "closed": true,
+    "error_upper_at_13_48": [
+      "2.664e-5",
+      "1.103e-440"
+    ],
+    "extension": "1.99 to 2, p=13..32, p^2[Uw]_p > 412",
+    "grid_lo_hi_step_N_count": [
+      [
+        199000,
+        200000,
+        45,
+        32,
+        23
+      ],
+      [
+        200000,
+        202000,
+        20,
+        52,
+        100
+      ],
+      [
+        202000,
+        205000,
+        40,
+        52,
+        75
+      ],
+      [
+        205000,
+        210000,
+        70,
+        52,
+        72
+      ],
+      [
+        210000,
+        220000,
+        140,
+        52,
+        72
+      ],
+      [
+        220000,
+        240000,
+        320,
+        52,
+        63
+      ],
+      [
+        240000,
+        260000,
+        650,
+        52,
+        31
+      ],
+      [
+        260000,
+        300000,
+        1400,
+        52,
+        29
+      ],
+      [
+        300000,
+        350000,
+        2400,
+        52,
+        21
+      ],
+      [
+        350000,
+        450000,
+        3500,
+        52,
+        29
+      ],
+      [
+        450000,
+        600000,
+        5000,
+        56,
+        30
+      ],
+      [
+        600000,
+        800000,
+        8000,
+        64,
+        25
+      ],
+      [
+        800000,
+        1150000,
+        14000,
+        64,
+        25
+      ]
+    ],
+    "main": "2 to 11.5, p=13..47 finite, p>=48 multiplier",
+    "mesh_units": "1e-5",
+    "minimum_slack_gt": "4.21e-10",
+    "perturbation_slacks": 29,
+    "strict_lower": {
+      "composition": ".86",
+      "finite": "9",
+      "invariance": ".56",
+      "minimum_M": "3.62e-10",
+      "negative_steps": "-163",
+      "negative_tail": "-.00228",
+      "plateau": ".00060"
+    },
+    "true_scaled_lower_finite_infinite": [
+      "0.1",
+      "1e-11"
+    ]
+  }
+}

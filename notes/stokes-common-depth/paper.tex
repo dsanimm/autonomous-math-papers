@@ -1,0 +1,782 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+
+\title{A common finite depth for the high-frequency instability bands of small Stokes waves}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For gravity waves of wavelength $2\pi$ we prove a uniform depth bound
+for nonvanishing of the leading longitudinal instability coefficients.
+A change of variable converts the signed path sum into a scalar
+obstruction. Two positive multipliers handle the unbounded orders,
+one on a deep half-line and one on compact depth intervals using
+rigorous ball arithmetic. The infimum of sufficient depths lies in
+$(1.985346,1.9854]$. Opening amplitudes may depend on order and depth.
+At large finite depth the fourth local pair closes at an amplitude
+asymptotic to $\sqrt{20}\,e^{-h}$.
+\end{abstract}
+
+\section{Result and scope}
+Write $\beta_p=\beta_1^{(p)}$ in the convention of \cite{BCMV}.
+\begin{theorem}\label{depth}
+For every finite $h\ge1.9854$ and integer $p\ge2$,
+\[
+ \operatorname{sgn}\beta_p(h)=
+ \begin{cases}+1 & p=2,\\(-1)^{p-1}&p\ge3.\end{cases}
+\]
+Let $H_*$ be the infimum of $H$ for which every $\beta_p$ is nonzero
+at every finite $h\ge H$. Then $1.985346<H_*\le1.9854$.
+\end{theorem}
+By \cite[Theorem 1.2]{BCMV}, for each such pair there is an
+$\eps_1(p,h)>0$ for which the $p$th longitudinal band is open whenever
+$0<\eps<\eps_1(p,h)$. A full amplitude interval for all orders at one fixed depth remains open.
+Analyticity on $(0,\infty)$ and the negative shallow-water limit
+\cite[Theorem 6.1]{BCMV} exclude accumulation of zeros near zero
+or inside that interval. Thus each order has finitely many zeros,
+all in $(0,1.9854)$, as asked in \cite[Conjecture 2.2]{BCMV2}.
+The proof does not count zeros across all orders.
+
+He \cite{He} treats fixed-order finiteness and eventual monotonicity.
+Pullagurla \cite{P} studies exceptional orders at fixed depths under
+arithmetic hypotheses, including prescribed finite collections in
+Corollary D. Order two has precedents \cite{Two,Y}, including the
+positive sign above a simple zero in \cite[Theorem D]{Two}.
+Rodrigues, Sun and Yang \cite[Theorem 1.4]{RSY} obtain simultaneous
+high-frequency bubbles outside countable exceptions in wavenumber and
+then amplitude. Their fixed wavenumber allows the depth convention
+here to vary with amplitude. We make no priority claim.
+The issue here is a single depth bound for every order. A fixed-order
+expansion alone cannot give that bound because its leading coefficient
+eventually decays factorially.
+
+\section{From the path sum to a scalar obstruction}
+Let $\rho=e^{-2h}$, $d=c^2=\tanh h$ with $c>0$ and
+$k_j=\phi+j$, $E_j=\tanh(hk_j)$, $\Omega_j=\sqrt{k_jE_j}$,
+$t_j=k_j/\Omega_j$. The collision $\phi>0$ solves
+$\Omega_0+\Omega_p=pc$. Put $\omega_j^\sigma=ck_j-\sigma\Omega_j$,
+$\omega_*=\omega_0^-=\omega_p^+$ and $S_j=cj-\Omega_0$.
+For an increasing path $0=j_0<\cdots<j_{m+1}=p$ with endpoint
+signs $-,+$ and arbitrary intermediate signs, let
+$X_i=a_l-p_l(\sigma_i t_{j_i}+\sigma_{i+1}t_{j_{i+1}})$,
+$l=j_{i+1}-j_i$, using the top cosine coefficients in \cite{BCMV}.
+Equations (5.11)--(5.12) there give
+\[
+ \beta_p=\sqrt{\Omega_0\Omega_p}
+ \sum_{\text{signed paths}}4^{-m-1}
+ \prod_{i=1}^m\frac{\sigma_i\Omega_{j_i}}{\omega_{j_i}^{\sigma_i}-\omega_*}
+ \prod_{i=0}^m X_i .
+\]
+The endpoint phase factors telescope to $i$, cancelling the prefactor
+$1/i$ in that convention.
+
+\paragraph{Top harmonics.}
+Retain the coefficient of $e^{ilx}$ at order $l$ as the coefficient of
+$z^l$. This operation preserves products since a harmonic never exceeds
+its order. It therefore preserves formal compositions and inverses
+where defined. Differentiation becomes $i\theta$, $\theta=z\partial_z$.
+Constant speed and depth corrections of positive order drop out.
+In the conformal strip write the surface as $x(u)+iy(u)$ and
+$J=x_u^2+y_u^2$. The wave-frame potential has constant stream function
+on each boundary and period increment $-2\pi c_\eps$. Thus it is
+$-c_\eps(u+iv)$ up to a constant. The relative surface velocities are
+$(V-c_\eps,B)=-c_\eps(x_u,y_u)/J$. Bernoulli gives
+$c_\eps^2/J=c_\eps^2-2y$. The coefficients in \cite{BCMV} come from
+$(c_\eps-V)/x_u$ and $(1-(c_\eps/J)B_u)/x_u$.
+The strip conjugation gives top part $1+Ky$ of $x_u$, where
+$(Ky)_n=n\coth(hn)y_n$. Using the same letter for the top series yields
+\begin{align}
+ (d-2y)((1+Ky)^2-(\theta y)^2)&=d,\qquad y_1=1/2,\tag{A1}\\
+ q=1-2y/d,\qquad \widehat A&=\frac{1-dq\theta(q\theta y)}{1+Ky},
+ \qquad p_l=2cq_l,\quad a_l=2\widehat A_l\quad(l>0).\tag{A2}
+\end{align}
+The degree $n$ divisor is $2(dn\coth(hn)-1)>0$ for $n\ge2$.
+Thus each coefficient is smooth in $\rho$ near zero.
+
+\paragraph{Projection.}
+On $z^{\phi+j}$ let $D,T$ act by $k_j,k_j E_j$ respectively. Form
+\[
+ N_1=cD(qH)-\omega_* H-Tg,\qquad N_2=cqDg-\omega_*g-\widehat A H.
+\]
+The diagonal block has rows $(S_j,-\Omega_j^2)$ and $(-1,S_j)$.
+Its right and left eigenvectors $e_j^\sigma=(\sigma\Omega_j,1)^t$,
+$\ell_j^\sigma=(1,\sigma\Omega_j)$ have pairing $2\sigma\Omega_j$
+and eigenvalue $\omega_j^\sigma-\omega_*$. The degree-$l$ increment
+$P_l$ maps $(H,g)$ at $j$ to $(p_l k_{j+l}H,p_l k_j g-a_l H)/2$.
+Hence $\ell_{j+l}^{\sigma'}P_l e_j^\sigma=
+-\sigma\sigma'\Omega_j\Omega_{j+l}X_i/2$ on the corresponding edge.
+Start with $e_0^-$, solve both equations through $p-1$ by inverse
+diagonal blocks and project the residual at $p$ onto $\ell_p^+$,
+calling the result $\Theta$. It is independent of the last unknown.
+Expanding each inverse into eigenprojections supplies $m$ negative
+signs and the product of the edge sign pairs is $-1$. Comparison
+term by term gives
+\[
+ \beta_p=\Theta/(2\sqrt{\Omega_0\Omega_p}).\tag{A3}
+\]
+
+\paragraph{Change of variable.}
+Set $A=1+Ky+\theta y$, $a=1+Ky-\theta y=A(\rho z)$ by the
+hyperbolic cotangent identity. Then $qAa=1$. Choose
+$\tau=z+O(z^2)$ with $Q=q\theta=\tau\partial_\tau$.
+Put $\alpha=\widehat A/q$, $b=1/a$ and $\gamma=1/\alpha$.
+We have
+\[
+ dQq=aq-1/a,\qquad Qz=qz,\qquad
+ \alpha=a+d(Qa)/a,\qquad \gamma=b/(1-dQb).\tag{A4}
+\]
+Indeed $d\theta q=a-A$ and
+$\alpha=(2+d^2Q^2q)/(1/a+aq)$. Differentiating the first identity
+gives the stated cancellation. With $R=qH$ and $\rho_g=(D-T)g$,
+the equations below the obstruction become
+\[
+ (cQ-\omega_*)R-Qg+q\rho_g=0,\qquad
+ (cQ-\omega_*)g=\alpha R.\tag{A5}
+\]
+In $\tau^{\phi+j}$ coefficients choose $g_0=1,g_p=0$ and impose the
+second equation also at $p$. Substitution of $R=\gamma(cQ-\omega_*)g$
+gives the recurrence (6) below after rescaling to $s=-\tau/d$.
+Multiplication of the first residual by $q$ preserves its first
+nonzero coefficient. The divisor $d_j=k_j-S_j^2$ equals
+$dj(p-j)+(1-j/p)\delta_0+(j/p)\delta_p$ with
+$\delta_j=k_j(1-E_j)$, by affine interpolation after adding $dj^2$.
+
+\subsection{Fixed order}
+For fixed $p$ put $f=(p-1)^2/4$, $\xi=e^{-2h\phi}$.
+By \cite[Lemma 2.7]{BCMV}, $\phi=f+O(\rho+\xi)$.
+At $\rho=0$ equation (A4) gives $q=1-\tau$, $z=\tau e^{-\tau}$.
+Since $a=1+\rho z+O(\rho^2)$ coefficientwise,
+$\alpha=1+\rho\tau(2-\tau)e^{-\tau}+O(\rho^2)$.
+In (A5) the interior coefficients of $g$ are $O(\rho+\xi)$ by
+induction since $d_j\to j(p-j)$ and $1-E_j=O(\xi\rho^j)$.
+Only the zeroth reflected mode contributes at first order. Thus
+\[
+ \Theta=-\Omega_0\Omega_p[\tau^p]\gamma+
+ 2\xi f[\tau^p](1-\tau)e^{-f\tau}+O((\rho+\xi)^2).
+\]
+Taking coefficients and using (A3) gives
+\[
+ \beta_p=\frac{(-1)^{p-1}(p+1)\sqrt{p^2-1}}{4(p-1)!}\rho
+ +\frac{2(-1)^p f^p(f+p)}{p!\sqrt{p^2-1}}\xi+O((\rho+\xi)^2).
+\]
+Here $\xi=e^{-2hf}(1+O(h(\rho+\xi)))$. The leading terms for
+$p=2,3$ are $3\sqrt3 e^{-h/2}/64$ and $2\sqrt2 e^{-2h}/3$.
+For each fixed $p\ge4$ the first term alone has error $O(e^{-4h})$.
+The first three cases agree with \cite[Theorem 2.1]{BCMV2}.
+
+\section{The half-line from depth 11.5}
+Here $h\ge23/2$. We prove a coefficientwise lower bound in the
+rescaled variable and control reflected modes separately. The finite
+scalar inequalities are enclosed by 160-bit Arb arithmetic in
+\texttt{check\_explicit.py}. Brackets with a numeric subscript denote
+coefficient extraction.
+\subsection{The wave series}
+
+Write \(d=c^2,\ d_*=0.99999,\ r=e^{-23},\ \kappa=\rho/(1+\rho)\).
+Thus \(0<\rho\le r,\ d\ge d_*\). Use \(\preceq\) for coefficientwise order
+and \(|f|\) for the series of absolute coefficients. Let \(B=1/A\),
+\(P_0(z)=A(z)A(\rho z)\) (subscript here names a series), \(C=1.00003\).
+Set \(w=x e^w,\ w(0)=0,\ \sum_{n\ge1} a_n^* x^n=w/(1-w)=x w'\).
+By formal inversion \(a_n^*=n^n/n!\). These coefficients are increasing.
+We claim, for \(n\ge1\),
+\[
+ 0\le A_n\le [z^n]P_0\le C^{2n-1}a_n^*,\qquad
+ n|B_n|\le C^{2n}a_n^* .                                      \tag{1}
+\]
+
+Indeed \(q_n=-\lambda_n A_n,\ \lambda_n=(1-\rho^n)/(nd)\) by (A1)--(A2),
+and \(qP_0=1\). Write \(P_n=[z^n]P_0\). Then
+\[
+ (1+\rho^n-\lambda_n)A_n
+ =\sum_{i=1}^{n-1} A_i(\lambda_i P_{n-i}-\rho^{n-i}A_{n-i}).
+\]
+For positivity, pair the subtracted products by reversing their indices,
+so the subtraction in the parentheses becomes \(\rho^i A_{n-i}\).
+Now \(\lambda_i\ge1/i\ge\rho^i\), and the left factor is positive for
+\(n\ge2\). Start with \(A_1=1/(1-\rho), P_1=1/d\).
+Also \((1-1/(nd_*))P_n\le d_*^{-1}\sum_{i<n}P_i P_{n-i}/i\)
+with sums starting at 1. At \(d_*=1\) equality holds for \(a_n^*\)
+by \((1-w)(1+xw')=1\). The extra factor
+\((n-1)/(nd_*-1)\le1/(2d_*-1)<C\) proves the bound by induction.
+Finally \(B=q A(\rho z)\). In the convolution use
+\(a_i^*a_j^*\le a_{i+j}^*\) (the corresponding binomial probability is
+at most one) and \(n/(n-j)\le j+1\) for \(j<n\). Relative to
+\(C^{2n-1}a_n^*\), the bound for \(n|B_n|\) is at most
+\(d_*^{-1}\sum_{j\ge0}(j+1)r^j+r<C\), using \(nr^n\le r\).
+
+\subsection{A finite coefficient comparison}
+
+Use \(s=-\tau/d,\ Q=s\,d/ds,\ X=\kappa s e^s,\ E=QX=(1+s)X\).
+Here \(E\) without a subscript denotes a series, distinct from the dispersion
+factors \(E_j\). Define
+\[
+ a_0=0.56,\quad L=(1-a_0E)^{-1},\quad W=EL .
+\]
+Say a series has bound \(m\) if \(|f| W\preceq mW\). Bounds add and
+multiply, and the same rules hold through any fixed degree. A nonnegative
+power series in bounded inputs can thus be estimated by scalar substitution
+when the scalar sum converges.
+
+Define \(U_n=X_n/(\max(n,2)d_*-1),\ F_n=(n+1)U_n\) for \(n\ge1\),
+both with zero constant term. Use \(J=Q^{-1}\) on series vanishing at zero.
+For \(f,g\) taken from \(X,E,F,U,JF,JU\) the following number
+\(M(f,g)\) satisfies \(fgL\preceq M(f,g)W\). In particular
+\(M(f,E)\) is a bound for \(f\). In the formula only, remove the common
+factor \(\kappa\) from each input and from \(E\), using bars for the results.
+With \(N=30\), put
+\[
+ u=\frac{[\bar f\bar g]_N}{[\bar E^2]_N},\quad
+ v=r\max\left(0,\max_{2\le n<N}
+ \frac{[\bar f\bar g]_n-u[\bar E^2]_n}{\bar E_n}\right),
+ \qquad M(f,g)=u/a_0+v .                                      \tag{2}
+\]
+Here brackets denote coefficients. To see why the cutoff is rigorous,
+\(f_i/E_i^{\rm series}\) and \(g_j/E_j^{\rm series}\) decrease weakly
+with index, where \(E_i^{\rm series}=i\kappa/(i-1)!\).
+Their product averaged over \(i+j=n\) with weights proportional to
+\(E_i^{\rm series} E_j^{\rm series}\) is the convolution ratio.
+When the sum increases by one, both indices can be coupled to increase weakly.
+Indeed the successive ratios \((i+1)/i^2\) of the weights of one index
+decrease. Thus the new marginal mass of \(i\) divided by its old mass
+increases with \(i\), with an extra point at the right. The masses cross
+at most once, giving stochastic increase. By symmetry \(j\) also increases
+stochastically, so the new \(i\) is stochastically at most the old \(i+1\).
+Using the same uniform quantile for the two \(i\)'s realizes the claimed
+coupling. Hence the ratio is nonincreasing. This proves
+\(fg\preceq u E^2+v E\) at all degrees. Multiply by \(L\) and use
+\(a_0 E^2 L=W-E\). The checker uses upper interval enclosures for the
+maximum in (2).
+
+\subsection{The positive multiplier}
+
+In the variable \(s\), write \(q=1+s+T,\ I=JT,\ Y=X e^I\).
+Equation (A4) gives \(z=-d s\exp(s+I)\) and \(T=O(s^2)\).
+Put \(b=B(-(1-\rho)Y),\ \eta=1-A(-(1-\rho)Y)\).
+Both \(b-1\) and \(\eta\) have leading term \(Y\) as functions of \(Y\).
+By (A4),
+\[
+ (dQ-1)T=-(b-1)-(1+s+T)\eta+2\kappa s .
+\]
+The series
+\[
+ Z_0=e^{|I|}\left(1+\sum_{n\ge2} C^{2n}a_n^*
+                  (X e^{|I|})^{n-1}\right)
+\]
+majorizes the absolute series of \((b-1)/X,\eta/X\) and
+\(R=e^I\,dB(-(1-\rho)Y)/dY\) by (1). Each has constant term one,
+so the same holds after subtracting one from each series and the majorant.
+For degrees at least two, dividing by \(nd-1\) costs at most
+\(1/(\max(i,2)d_*-1)\) for any contributing factor of degree \(1\le i\le n\).
+Applying this to \(E+X\) and \(X\) respectively gives
+\[
+ |T|\preceq (F+U|T|)Z_0,\qquad
+ |I|\preceq (JF+(JU)|T|)Z_0 .                                \tag{3}
+\]
+The additional \(1/n\) in the second inequality is at most \(1/i\).
+
+Take \(t=0.22,\ \ell=0.017,\ Z=1.403,\ x=M(X,E)\).
+If \(T,I\) have bounds \(t,\ell\), then \(Z_0\) has bound \(Z\).
+Indeed \(x<0.1295,\ z_*=C^2 x e^\ell,\ z_*e^{0.154}<0.154\),
+so iteration from zero bounds the tree series \(w(z_*)\) by \(0.154\).
+The resulting bound for \(Z_0\) is at most \(C^2 e^{\ell+0.154}/(1-0.154)<Z\).
+Arb checks
+\[
+ Z(M(F,E)+tM(U,E))<t,\qquad Z(M(JF,E)+tM(JU,E))<\ell .
+\]
+These close (3) by induction on the degree in the products with \(W\).
+For clarity, to bound degree \(n\) of \(|T|W, |I|W\), the right sides
+contain a factor \(F,U,JF\) or \(JU\) of positive order, so the scalar
+substitutions for \(|T|,|I|\) against \(W\) need only degrees through
+\(n-1\). The induction starts with zero. This argument uses formal series
+and needs no assumption of convergence in \(s\).
+
+Let \(D=dQb=d(E+TX)R\). Using (3) once more gives
+\[
+ |D-dE|L\preceq d\,\epsilon W,\qquad
+ \epsilon=Z-1+Z^2(M(F,X)+tM(U,X))<1-a_0/d_* .
+\]
+In particular \(K=(D-a_0 E)L\succeq0\). Also \(DL\succeq0\).
+For \(0\le y\le1\), \(L(s)/L(ys)=1+a_0(E(s)-E(ys))L(s)\succeq0\).
+Thus \(D(ys)L(s)\succeq0\), and integration in \(dy/y\) gives
+\((b-1)L\succeq0\). By (A4) the coupling series satisfies
+\[
+ \gamma=\frac{bL}{1-K}\succeq L,\qquad
+ G_n=[s^n]\gamma\ \ge\
+ \max\{0.55\rho\, n/(n-1)!,\ (0.5\rho)^{\lceil n/2\rceil}\}\quad(n\ge1).
+                                                                    \tag{4}
+\]
+Use the linear term of the geometric series and then a composition into parts of size two
+and at most one part of size one, since \(a_0\kappa>0.55\rho\).
+
+Write \(\|f\|=\sum |f_n|\). Since \(a_0 E(1)<1\), summing inequalities
+against \(W\) and cancelling \(W(1)>0\) is legitimate by nonnegativity.
+By (3), \(F\preceq3.01X,\ U\preceq1.01X\) give
+\(\|I\|\le\|T\|\le(3.01+1.01t)e Z\rho<13\rho\).
+Similarly \(\|D\|\le (1+\epsilon)2e\rho,\ \|b-1\|\le\|D\|/d_*\).
+Consequently
+\[
+ \|q\|\le2.01,\quad \|P\|\le1.01\ (P=s+I),\quad \|\gamma-1\|<20\rho .
+                                                                    \tag{5}
+\]
+
+\subsection{Bounding the reflected terms}
+
+Keep the common factor \(\tau^\phi\) outside the series, so changing
+variables multiplies the coefficients at level \(j\) by \((-d)^j\).
+Let \(v_j\) be the new coefficients of \(g\) in (A5),
+with \(v_0=1,v_p=0\), and \(H_j\) those of \(q\rho_g\).
+Set \(\delta_i=k_i(1-E_i)=2k_i\rho^{k_i}/(1+\rho^{k_i})\).
+The two equations in (A5), solved together, give for \(0<j<p\)
+\[
+ v_j=\frac{S_j\sum_{i<j}G_{j-i}S_i v_i+H_j}{d_j},\qquad
+ \Theta_s=(-d)^p\Theta
+   =\Omega_p\sum_{i<p}G_{p-i} S_i v_i+H_p .                         \tag{6}
+\]
+Here \(d_j\ge d j(p-j)\) and \(|S_j|\le p\). No division by \(S_j\)
+is needed. In the variable \(z/(-d)=s e^P\), write the corresponding
+coefficients as \(v_i^z\), again removing the leading power in that
+variable with the same normalization. Precisely,
+\(v(s)=\sum_i v_i^z s^i e^{k_iP}\). Formal residue substitution
+\(d\log(s e^P)=q\,d\log s\) gives
+\[
+ v_i^z=[s^i]v(s)q e^{-k_iP},\qquad
+ H_j=\sum_{i\le j}\delta_i v_i^z [s^{j-i}]q e^{k_iP}.               \tag{7}
+\]
+
+Put \(b_*=0.2499,\ m=b_*(p-1)^2\). Since
+\(pc=\Omega_0+\Omega_p\le\sqrt{\phi}+\sqrt{\phi+p}\),
+\(\phi\ge(pc-1/c)^2/4\ge m\) (use \(pd-1\ge(p-1)(2d_*-1)\)).
+On this range \(k\rho^k\) and \(k\rho^k/(1+\rho^k)\) decrease
+since \(23b_*>2\). Thus \(\delta_p\le\delta_0<0.01\). Subtraction of
+squares gives
+\[
+ \Omega_0=\tfrac12(pc-1/c-(\delta_0-\delta_p)/(pc)),\qquad
+ \phi=\Omega_0^2+\delta_0\le(p-1)^2/4+0.01 .
+\]
+In particular \(k_i\le p^2\) through level \(p\).
+For \(V_j=\max_{i\le j}|v_i|\), (5) and (7) give
+\[
+ |H_j|\le e_p V_j,\qquad e_p=10p^2 e^{2.02\phi}\rho^\phi .
+\]
+Indeed each summand costs at most
+\(2(2.01)^2p^2 V_j e^{2.02\phi}\rho^\phi(\rho e^{2.02})^i\).
+Keeping the zeroth term separate also gives
+\[
+ |H_p-\delta_0[s^p]q e^{\phi P}|
+ \le62p^2 V_p e^{2.02\phi}\rho^\phi\rho .                           \tag{8}
+\]
+
+\subsection{Orders at least four}
+
+For all \(p\ge3\), \(e_p\le10p^2 e^{-20m}<10^{-6}\), decreasing
+in this upper bound from \(p=3\). With \(M=50p\rho\), (6) gives
+\(|v_j|\le M V_{j-1}+2 e_p V_j\). Put \(V=V_p\). Since \(2e_p<1/2\), we have \(V_j\le(1+2M)V_{j-1}\) by absorbing at the current
+maximum. Hence \(V\le e^{100p^2\rho}\).
+Let \(v^0,\Theta_s^0\) solve (6) without the \(H\)'s.
+The maximum difference of the \(v\)'s through level \(j\) is at most
+\(2e_p V(1+M)^j\), by induction from zero. Consequently
+\[
+ |\Theta_s-\Theta_s^0|
+ \le e_p V(1+40p^2\rho(1+M)^p)
+ \le 40p^2 e^{0.01p^2+2.02\phi}\rho^\phi .                         \tag{9}
+\]
+Here use \(1+u\le e^u\) and \(190r<0.01\).
+
+By (4) and (6), \(S_i v_i^0\le0\) by induction from \(-\Omega_0\).
+Thus \(\Theta_s^0\le-\Omega_0\Omega_p G_p\). For \(p\ge4\),
+\(\Omega_p\ge\Omega_0>1\) since \(m-0.01>1\).
+At \(p=4\), (9) is less than \(0.3\rho\), below (4).
+For \(p\ge5\), \(\lceil p/2\rceil\le 3p/5<m\). Divide the logarithm
+of the right side of (9) relative to \((\rho/2)^{\lceil p/2\rceil}\)
+by \(p^2\). It is at most
+\[
+ \log(40p^2)/p^2+0.01-(23-2.02)b_*(1-1/p)^2+(23+\log2)3/(5p).
+\]
+Each term is nonincreasing and the value at five is negative.
+Thus \(\Theta_s<0\) throughout this range.
+
+\subsection{Orders two and three}
+
+For \(0<\phi\le y\), (5) gives
+\[
+ \|q e^{\phi P}-(1+s)e^{\phi s}\|
+ \le 13r(1+2y)e^{1.01y}=:J_y
+\]
+by integrating the exponential along the segment between \(s\) and \(P\).
+For \(V\le2\), the error in (8) is bounded by
+\(\rho^\phi R_{p,y}\) with \(R_{p,y}=124p^2 e^{2.02y} r\).
+
+At \(p=3\), \(1-6\rho\le(3d-1)^2/4\le\phi\le1+2m r^m< f=1.001\).
+It follows that \(\rho^\phi/\rho\le e^{6\cdot23r}< f\) by monotonicity
+of \(x e^{-x}\) for \(x\ge23\). In particular \(\delta_0\le2 f^2\rho\),
+\(\Omega_0>0.99\) and \(\Omega_p>1.99\) (use \(\Omega_p\ge(pc+1/c)/2\)).
+The current-maximum bound in Section 3.5 gives \(V\le2\) and
+\(|v_1|,|v_2|<5\cdot10^{-6}\) by (6). Hence
+\[
+ |H_3|/\rho\le2 f^2(f^3/6+f^2/2+J_f)+f R_{3,f}<1.35 .
+\]
+The terms with \(i=1,2\) in the final convolution cost less than
+\(0.001\rho\) by (5). The negative term at \(i=0\) has magnitude at least
+\(0.99\cdot1.99\cdot0.55\cdot(3/2)\rho>1.62\rho\) by (4).
+
+At \(p=2\), \(b_*\le\phi\le y=0.26\). Equation (6) gives
+\(|v_1|\le(80r+e_2)V/d_*<V/2\), hence \(V=1\).
+Here the reflection has the opposite effect. Its leading coefficient
+in (8) uses \([s^2](1+s)e^{\phi s}=\phi+\phi^2/2\), so
+\[
+ H_2/\rho^\phi\ge 2b_*(b_*-J_y)/(1+r^{b_*})-R_{2,y}>0.12 .
+\]
+All convolution terms together cost at most \(160\rho<0.12\rho^\phi\).
+Thus \(\Theta_s>0\) for order two and \(\Theta_s<0\) for order three.
+Undoing \((-d)^p\) and using the positive divisor in (A3)
+proves the stated signs.
+
+\section{An interval certificate on the remaining compact range}
+On $2\le h\le11.5$ we retain the exact wave identities and replace
+the small-$\rho$ estimates. The original certificate also covers orders through 32
+down to 1.99. Section 5 supplies the remaining strip. The routines named below are in \texttt{certify.py}.
+They use 96-bit Arb balls on closed intervals. The initial partitions
+and adaptive bisections use exact dyadic endpoints in thousandths
+before division by 1000. Midpoints select scales only.
+\subsection{Direct certificate for orders 2 through 12}
+
+Take \(1.99\le h\le 11.5\). Write \(d=c^2,\ \kappa=\rho/(1+\rho)\),
+\(s=-\tau/d,\ Q_s=s\partial_s,\ b=1/A(\rho z)\).
+Then \(Q_s z=qz,\ dQ_s q=q/b-b,\ z=-ds+O(s^2),\ q=1+s+O(s^2)\).
+The function \texttt{initial} computes \(A\) by the triangular identity in
+Section 3.1. Its formula for \(P_n\) follows from
+\(qP_0=1\) in that section's notation. \texttt{low} computes the displayed
+series and \(\gamma=b/(1-dQ_s b)\) to degree 12.
+
+Use (6)--(7) with \(P=Q_s^{-1}(q-1)\) of constant term zero.
+For the collision root, \texttt{collision} brackets the increasing function
+\(\sqrt{x\tanh(hx)}+\sqrt{(x+p)\tanh(h(x+p))}-pc\) on \([0,p^2]\).
+Larger \(h\) and smaller independent \(c\) give a lower root, and vice versa.
+Bisection only discards an interval on a strict sign. Write
+\(a_j=\sum_{i<j}v_i^z[s^{j-i}]e^{k_iP}\). Then \(v_j^z=v_j-a_j\).
+In \(H_j\) the last summand is \(\delta_j(v_j-a_j)\), so the denominator
+for \(v_j\) is \(d_j-\delta_j\), checked positive for \(0<j<p\).
+Here \(d_j=dj(p-j)+(1-j/p)\delta_0+(j/p)\delta_p\) by affine interpolation.
+Set \(v_p=0\). The final right side is \(\Theta_s=(-d)^p\Theta\).
+Arb certifies it positive at order two and negative at orders 3--12.
+
+\subsection{Scalar equation for the reference problem}
+
+For \(p\ge13\) first set all dispersion defects \(\delta_i\) to zero,
+including in the collision. Keep the actual wave series and speed.
+Bars denote the reference quantities.
+\[
+ \bar\Omega_0=(pc-1/c)/2,\quad \bar\Omega_p=(pc+1/c)/2,\quad
+ \bar\phi=\bar\Omega_0^2,\quad
+ \lambda=\bar\omega_*/c^3=(p^2-d^{-2})/4 .
+\]
+We will bound the entire change back to the exact problem in Section 4.5.
+
+Choose a scale \(3\le R_0\le19\), called R in the code. With
+\(Q=x\partial_x,\ l=1-\kappa R_0 x/10\), define \(s=R_0 x+O(x^2)\)
+by \(Q\log s=b l\). Thus \(Q=b l Q_s\). Put \(Z=\rho^2 z,\ Y=A(Z)\),
+\(T=(\theta A)(Z)\), where \(\theta\) acts before composition. Then
+\[
+ QZ=b l q Z,\qquad dQq=l(q-b^2),\qquad
+ dQb=l q\{bY^2-Y+d b^2 T/Y\}.                                  \tag{10}
+\]
+Indeed \(1/A(w)=q(w)A(\rho w)\) and \(d\theta q(w)=A(\rho w)-A(w)\).
+Differentiate at \(w=\rho z\) and use \(Q\log z=b l q\).
+The linear coefficients of \(Z,b,q\) are \(-\rho^2 d R_0,\kappa R_0,R_0\).
+\texttt{wave} computes coefficients successively in this order. At degree
+\(n\ge2\) the divisors are \(n-1,nd-1,nd-1\), respectively.
+
+Take the two equations in (A5), with residual \(F=qN_1\)
+in the first equation and zero in the second through level \(p\).
+Use leading power \(s^{\bar\phi}\) with \(g_0=1\). Divide \(R,g,F\)
+by \(s^{\bar\omega_*/c}\), retaining their names. The new exponent is
+\(\nu=-\bar\Omega_0/c=-p/2+1/(2d)\), and
+\(F=s^\nu(\bar\Theta_s s^p+O(s^{p+1}))\). Set \(r=bR\). The equations become
+\[
+ dQr=l r+b^2l\bar\omega_* g+c b^2 l F,\qquad
+ cQg=l\alpha r,\quad \alpha=(1-dQ_s b)/b.
+\]
+Let
+\[
+ L=Q\log(b\sqrt l),\quad V=1-bl^2+d l Qb,\qquad
+ W=QL-L^2+lL/d-(Ql)/(2d)+(1-l^2)/(4d^2).
+\]
+Apply \(Q-2L\) to the first equation after moving \(lr\) to the left.
+The right side becomes \(b^2l^2\alpha\bar\omega_*r/c+c b^2l QF\),
+where \(b^2l^2\alpha=1-V\). Substitute
+\[
+ r=-\bar\Omega_0 R_0^\nu b\sqrt l\,x^{1/(2d)}
+       \exp\{Q^{-1}(l-1)/(2d)\}\,x^{-p/2}w,\qquad w_0=1 .
+\]
+This removes the first derivative before the factor \(x^{-p/2}\).
+After division by the prefactor and \(d\), the left side on \(w\) is
+\(Q(Q-p)w+(\lambda V+W)w\). In particular, writing
+\(U=V+(4W-V/d^2)/p^2\), we have
+\[
+ j(p-j)w_j=(p^2/4)[Uw]_j\quad(0<j<p),\qquad
+ -R_0^p\bar\Theta_s=\frac{c\bar\Omega_0}{\nu+p}\frac{p^2}4[Uw]_p.   \tag{11}
+\]
+The last identity uses the first nonzero possible level of \(QF\).
+The factor \(c\bar\Omega_0/(\nu+p)\) exceeds 0.75 for \(d\ge0.96,p\ge13\).
+\texttt{finite} checks \(p^2[Uw]_p>1\) for 13--47 over \([2,11.5]\),
+and 13--32 over \([1.99,2]\). This proves \(-R_0^p\bar\Theta_s>0.1\)
+in those finite ranges.
+
+\subsection{One multiplier for all orders from 48 on each box}
+
+On \([2,11.5]\), \texttt{positive} constructs \(M_0=1,\ 10^{-12}<M_j\le3/8\)
+for \(j>0\) with \((1-U)M\preceq1\) coefficientwise for \emph{all} \(p\ge48\).
+For each \(j\), it computes a lower bound on \([UM]_j\) using the known
+coefficients through \(N\) and subtracting the absolute tail bound from Section 4.4
+when \(j>N\). It minimizes the convolution over the two endpoints of
+\(0\le1/p^2\le1/48^2\), valid by affinity. It uses that lower bound capped
+at \(3/8\) for \(M_j\). Once \(N\) consecutive values equal the cap, the
+test \((3/8)(\sum_{i=1}^N U_i-1)>\mathrm{err}\) at both endpoints
+allows the same cap forever.
+
+To see why this suffices, write \(D_j=j(p-j)\), \(B=p^2/4\).
+Multiply \(B Uw-Dw\) by \(M\), where \(D\) acts diagonally.
+Below level \(p\) the result is zero. At each \(1\le j\le p\),
+assuming \(w_i\ge0\) for \(i<j\), its coefficient is at least
+\[
+ -D_j w_j+\sum_{i<j} M_{j-i}(B-D_i)w_i\ \ge\ -D_j w_j+B M_j .
+\]
+This proves positivity inductively through \(p-1\). At \(p\) the
+coefficient is \(B[Uw]_p\), hence \(-R_0^p\bar\Theta_s>10^{-11}\).
+No assertion of positivity of the original coupling at these depths is needed.
+
+\subsection{Why the series tail bound is rigorous}
+
+On the all-order boxes take \(N=64\) for midpoint below 2.35 or above 6, and 52 otherwise, as in \texttt{check\_large}. Use the norm
+\(\|f\|=\sum_{i\ge0}(1+i/N)|f_i|\). Its weights are submultiplicative.
+In \texttt{tail}, each \texttt{Jet} holds the prefix through \(N\), a polynomial of
+upper bounds for the weighted absolute prefix and a scalar bound on
+the weighted tail. Products charge degrees above \(N\) of the product of
+the two bounding polynomials, plus every pair involving at least one tail.
+For reciprocals take the degree-\(N\) inverse polynomial \(g\).
+The product tail bounds \(\|1-fg\|\) by some \(e<1\), so the inverse
+tail is bounded by \(\|g\|e/(1-e)\) by geometric summation.
+
+Throughout \(h\ge1.99\), \(\rho<0.019,\ d>0.96\). Section 3.1 through its estimate for \(P_n\) applies with
+\(d_*=0.96,\ C=1.09\) since \(1/(2d_*-1)<C\) and \(n\rho^n<1\).
+Thus \(A_n\le4^n\) by \(n^n/n!\le e^n,\ C^2e<4\).
+For \(Y,T\) use the exact prefixes by composition. For their tails use
+Horner products through power 13 and add \(\sum_{i\ge14}i(4\|Z\|)^i\),
+checking \(4\|Z\|<1\).
+
+Assume tail bounds \(2\cdot10^{-6},2\cdot10^{-6},2\cdot10^{-7}\)
+for \(b,q,Z\) respectively. Hold their exact prefixes fixed, and replace
+all higher coefficients simultaneously by the integrated right sides of
+(10), dividing degree \(n\) by \(dn,dn,n\), respectively. \texttt{tail} checks
+that all three bounds map strictly inside themselves, using \(n\ge N+1\).
+For the first equation in the code use \(bY^2-Y=(b-1)Y^2+(Y-1)Y\).
+Starting with zero tails, these iterations converge coefficient by coefficient.
+Indeed at each new degree in the order \(Z,b,q\), the diagonal factors are
+\(1/n,1/(dn),1/(dn)\), all below one in modulus. The other inputs at that
+degree or earlier converge by induction, so the scalar affine iterations
+converge to the unique formal solution. The bounds survive on every finite
+partial sum, hence on the whole tail.
+
+Now use (10) to bound the weighted tail of \(Qb\), then form \(L\).
+The unweighted tail of \(QL\) costs at most \(N\) times the weighted
+tail of \(L\). Products as above give unweighted tail bounds \(V_e,W_e\)
+for \(V,W\), since the remaining pure polynomials in \(l\) have degree
+at most two. Thus \(\mathrm{err}=V_e+4W_e/48^2\) bounds
+\(\sum_{i>N}|U_i|\), using \(0<1-1/(dp)^2<1\).
+
+\subsection{Returning to the exact collision and reflection}
+
+Here \(p\ge13,\ h\ge1.99\). Return to \(s\), with norm
+\(\sum |f_i|2^{-i}\) instead. We first show
+\[
+ \|q\|\le1.8,\quad \|P\|\le0.65,\quad \|\gamma-1\|\le0.4 .
+\]
+Write \(q=1+s+T_0,\ P=s+Q_s^{-1}T_0\). If \(\|T_0\|\le0.3\),
+then \(\|P\|\le0.65\) and \(\|\rho z\|\le0.019 e^{0.65}/2<0.019\).
+With \(a=A(\rho z)\), the preceding \(4^n\) bound gives
+\(\|a-1\|\le0.076/0.924<0.083,\ \|b-1\|<0.091\).
+At degrees at least two \((dQ_s-1)T_0=q(a-1)-(b-1)\), so
+\(\|T_0\|\le(1.8\cdot0.083+0.091)/0.92<0.3\).
+This closes by induction on the partial sums since \(a-1,b-1\) start
+in degree one, and \(z=-ds e^P\). Also
+\(\|dQ_s b\|\le1.8(1.091)^2\,0.076/(0.924)^2<0.2\).
+Now use \(\gamma=b/(1-dQ_s b)\).
+
+Put \(m=0.23(p-1)^2\). As in Section 3.4,
+\(\phi\ge(pd-1)^2/(4d)\ge m\) (minimize at \(d=0.96,p=13\)
+after division by \((p-1)^2\)). Since \(k\rho^k/(1+\rho^k)\)
+decreases for \(k\ge m\), subtraction of squares gives
+\(\Omega_0=\bar\Omega_0-(\delta_0-\delta_p)/(2pc)\).
+Hence \(\phi\le(p-1)^2/4+\delta_0,\ k_i\le p^2\) through \(p\)
+and \(|S_j|,|\bar S_j|\le0.6p\). Define
+\[
+ e_p=10p^2 e^{-0.60(p-1)^2},\qquad A_*=p/4,\qquad
+ V_j^*=\max_{i\le j}2^{-i}|v_i|.
+\]
+Then \(\delta_0, |S_j-\bar S_j|,|d_j-\bar d_j|\le e_p\)
+by the formulas above and affine interpolation. Equation (7) of the
+deep-water proof gives
+\[
+ 2^{-j}|H_j|\le
+ 2(1.8)^2p^2 V_j^*\sum_{i\ge0}e^{-(3.98-1.30)(\phi+i)}
+ \le e_p V_j^* .
+\]
+Indeed the two coefficient extractions each cost at most
+\(1.8 e^{0.65 k_i}\) in weighted units, and \(2.68\cdot0.23>0.60\).
+
+In (6) the weighted row sum below level \(p\) excluding
+reflection is bounded by
+\(M=0.4(0.6p)^2/[0.96(p-1)]\le0.17p\).
+Since \(e_p<10^{-6}\), absorption at the current maximum yields
+\(V_j^*\le A_*^j\), also for the reference solution. The two rows
+differ in weighted sum by at most
+\[
+ e_p\,\frac{0.4(1.2p)+M}{0.96(p-1)}<e_p .
+\]
+This uses the product difference for \(S_jS_i\) and the reciprocal
+difference for the denominator. Thus the maximum weighted solution
+difference through \(j<p\) is at most \(3e_p A_*^j\). Indeed it starts
+at zero, and at level \(j\) the bound is
+\(e_p A_*^{j-1}(3M+1+A_*/[0.96(p-1)])\le3e_p A_*^j\).
+Finally the last row has no divisor, so
+\[
+ 2^{-p}|\Theta_s-\bar\Theta_s|
+ \le e_p A_*^{p-1}\{0.4(0.6p)^2\,3+0.4(1.2p)+A_*\}
+ \le 2p^2 e_p A_*^p .
+\]
+Multiplying by \((2R_0)^p\) costs at most \(38^p\).
+The resulting upper bound \(20p^4(9.5p)^p e^{-0.60(p-1)^2}\)
+is below \(0.1\) at 13 and \(10^{-11}\) at 48. Its logarithmic
+derivative \(4/p+\log(9.5p)+1-1.2(p-1)\) is negative and decreasing
+from 13. This preserves the strict negative reference sign throughout Sections 4.2--4.3. Undoing \((-d)^p\) and using (A3) proves the
+stated signs. The separate proof at \(h\ge11.5\) completes the half-line.
+
+\paragraph{Reproduction.}
+The calculation modules are under \texttt{checks/}. The accompanying \texttt{verify.py} runs the scalar inequalities
+and reconstructs the original interval partition in temporary storage.
+The recorded run used python-flint 0.9.0. The accepted interval counts
+are shown below. Counts summarize the computation. The proof uses
+the interval inequalities on every box.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Depth & Orders & Initial & Accepted\\
+\midrule
+$[1.99,11.5]$ & $2$--$12$ & 320 & 396\\
+$[1.99,2]$ & $13$--$32$ & 16 & 16\\
+$[2,11.5]$ & $13$--$47$ and all $p\ge48$ & 672 & 704\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The lower strip and a sign obstruction}
+The supplements \texttt{independent.md} and \texttt{depth.md} give
+the arithmetic details. A second implementation reproduces the original
+ranges, sharing Arb and the analytic identities. We use that implementation
+for the following extension. With $h\ge1.982$, replace $3.98$ and $2.68$
+in the transfer estimate by $3.964$ and $2.664$. We still have
+$\rho<0.019$, $d>0.96$, $2.664(0.23)>0.60$ and
+$2(1.8)^2/(1-e^{-2.664})<10$. Thus the two scaled errors remain below
+$0.1$ and $10^{-11}$, respectively.
+
+Ten closed boxes extend orders 2--12 down to 1.9854.
+For $13\le p$ take $R_0=3.116$ on 533 boxes covering $[1.9854,2]$.
+Write $e$ for the absolute coefficient tail of $U$ beyond the retained
+degree $N$ (80, 96 or 112). At 144 bits the integrated image ratios
+are below $0.185$ and $e<0.000165$. For $13\le p\le47$ the direct
+bound is $p^2[Uw]_p>579$. For $48\le p\le240$ and $p\ge240$ separately,
+minimize the row convolution over the two endpoints in $1/p^2$.
+Charge $e\max_{i<j}M_i$ beyond $N$. Starting with $M_0=1$, take these
+lower bounds as successive $M_j$ through 240 and 50 respectively.
+In the infinite range $M_{50}$ dominates all preceding values and
+$a=M_{50}-M_{49}>0$. Continue by $M_j=M_{50}+(j-50)a$.
+The row inequalities hold through $50+N$. Thereafter
+\[
+ \sum_{i=1}^N U_i M_{j-i}-M_j-eM_{j-1}
+\]
+is affine with slope $a(\sum_{i=1}^N U_i-1-e)>a\,2.20\cdot10^{-6}$.
+Both multipliers exceed $0.001$ on the required rows. Section 4.3
+and (11) now give the signs after transfer.
+
+For the opposite sign at $h=1.985346$, take $p=98304$ and $N=192$.
+Put $c_i=4i(p-i)/p^2$. Multiply the residual of (11) by a separate
+series $M$, $M_0=1$, constant from index 96. No positivity is needed.
+Earlier residuals vanish, so with $U^{[N]}$ the prefix, enclose
+$c_j w_j$ for $0<j<p$ and $[Uw]_p$ at $j=p$ by
+\[
+ \sum_{i<j}\big((U^{[N]}M)_{j-i}-c_iM_{j-i}\big)w_i
+ \ \pm\ e\,\max_i|M_i|\sum_{i<j}|w_i|.
+\]
+Combining the coefficients before interval multiplication controls
+cancellation. The final enclosure lies in $[-4.4,-3.8]10^{12076}$.
+By (11) and transfer the actual sign reverses. Continuity gives a zero
+strictly inside the stated bracket. The union of zero sets has supremum
+$H_*$, since the sign on a zero-free ray is fixed by its deep limit.
+Attainment is unknown. A local stationary zero of the reference turning
+function in $(1.98537945,1.98537955)$ does not identify this supremum.
+
+\section{Which amplitude interval?}
+We summarize the argument in the accompanying proof
+\texttt{amplitude.md}. Use conformal first cosine amplitude
+$t=\eps+O(\eps^3)$. Eliminate all but the two resonant potential
+coefficients in the symmetric system of \cite[(2.12)]{BCMV}.
+Set both diagonal entries to zero by varying frequency and Floquet
+exponent. The centered off-diagonal entry $b_p$ has parity $p$ and
+leading term $t^p\Theta_p$ by maximal Fourier shift.
+On $2\le h\le11.5$ the weighted inverse estimate gives a disk
+$R_p=r p^{-5/2}$ and a bound $M$ on $b_p$. Cauchy's estimate gives
+\[
+ |b_p/t^p-\Theta_p|\le M R_p^{-p}
+ \frac{(|t|/R_p)^2}{1-(|t|/R_p)^2}.
+\]
+Together with $|\Theta_p|>10^{-13}p^2 19^{-p}$ for $p\ge48$
+from (11) and Section 4, the opposite frequency slopes and two-root
+count in the supplement give a sufficient radius
+$\exp[-(5/4)N\log N-O(N)]$ through order $N$ on this compact range.
+The constants are non-effective. Shrinkage of this bound alone settles
+nothing about a common interval at fixed depth.
+
+For $p=4$ the limiting lattice $9/4+\mathbb Z$ avoids zero.
+The centered reduction has a common analytic disk at large depths.
+With $x=t^2$, the detunings at order two tend to $-15/4,-49/8$
+in Floquet exponent and frequency. The exact centered calculation gives
+\[
+ b_4/t^4=-(25/8)\rho+O(\rho^2)+(5/32+o(1))x+O(x^2).
+\]
+The derivative in $x$ tends to $5/32$, giving a simple zero between
+$19\rho$ and $21\rho$ with $x/\rho\to20$. At this point the whole
+matrix vanishes. Along the frequency line of slope one through the
+center the diagonal slopes tend to $-1$ and the off-diagonal slope
+to zero. The determinant is positive off center there and negative
+on two nearby outer frequency boundaries by opposite frequency slopes.
+Thus two real frequencies exhaust the local roots for nearby Floquet
+exponents, with a double root at the center. This closes the local pair
+at $\eps=(\sqrt{20}+o(1))e^{-h}$ for every sufficiently large finite
+depth. Other instabilities can coexist.
+
+\begin{thebibliography}{9}
+\bibitem{BCMV} M. Berti, L. Corsi, A. Maspero and P. Ventura,
+\href{https://arxiv.org/abs/2405.05854v3}{arXiv:2405.05854v3},
+especially Theorems 1.2 and 6.1 and (5.11)--(5.12).
+\bibitem{BCMV2} M. Berti, L. Corsi, A. Maspero and P. Ventura,
+\href{https://arxiv.org/abs/2501.01390}{arXiv:2501.01390},
+Theorem 2.1 and Conjecture 2.2.
+\bibitem{He} Z. He, Finite exceptional depths for every fixed Stokes
+isola order, public v1.0, Theorems 1--2 (archival link in the supplement
+\texttt{prior.md}, identity with the removed deposit unverified).
+\bibitem{RSY} Rodrigues, Sun and Yang,
+\href{https://arxiv.org/abs/2612.24996v1}{arXiv:2612.24996v1}.
+\bibitem{P} A. R. Pullagurla, \href{https://zenodo.org/records/25589909}{fixed-depth results}, December 2026.
+\bibitem{Two} \href{https://zenodo.org/records/25593144}{Order-two preprint}, December 2026.
+\bibitem{Y} Yang, \href{https://zenodo.org/records/25716913}{order-two analysis}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

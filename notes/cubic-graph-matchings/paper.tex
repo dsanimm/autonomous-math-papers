@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+\title{Listing All Nice Vertices in General and Planar Cubic Graphs:\\
+Warm-Start Blossom Repair, Selected Gram Inversion, and Shared Kasteleyn Counting}
+
+\author{}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A vertex $v$ of a simple cubic graph $G = (V, E)$ on $n$ vertices is \emph{nice} if $G - N_G[v]$ admits a perfect matching (including the empty matching when $G = K_4$). Problem~1 of Chen, Lu, and Zhang (\emph{Discrete Mathematics}~348, 2025, 114553; \texttt{arXiv:2508.21471}) asks for a faster algorithm to list all nice vertices of a connected cubic graph than running an independent maximum matching test per vertex, which takes $O(n^{5/2})$ time via $O(m\sqrt{n})$ cardinality matching. We present three algorithmic results and an independent verification suite:
+\begin{enumerate}
+  \item \textbf{General cubic graphs (deterministic $O(n^2)$).} After computing a single maximum matching $M$ with deficiency $d = n - 2|M|$, any graph with $d \ge 4$ has no nice vertices, while for $d \in \{0, 2\}$ restricting $M$ to $G - N_G[v]$ leaves at most $d + 2 \le 4$ free vertices. Combining this exact closed-neighborhood accounting with Gabow and Tarjan's linear-time \texttt{find\_ap\_set} blossom primitive yields a deterministic $O(n^2)$ RAM algorithm using at most $1$ augmenting-path search per vertex when $d=0$ and at most $2$ when $d=2$. Both bounds are sharp for one-path-at-a-time repair, and non-cubic examples show the degree-$3$ hypothesis is essential.
+  \item \textbf{Bridgeless planar cubic graphs (randomized $O(n^{3/2})$ field operations, $O(n\log n)$ space).} Using the symmetric Gram matrix $A = T^\top T = -T^2$ of a random skew-symmetric Tutte matrix $T$ over an odd field $\mathbb{F}_q$, we recover all $n$ query blocks $T^{-1}[N_G[v], N_G[v]]$ from a single nested-dissection $LDL^\top$ factorization and Takahashi selected inversion on the symbolic graph $G^3$ (where $G^2$ alone can fail for this extraction, as seen on the dodecahedron). Specializing to $x = \mathbf{1}_M$ proves every leading principal minor of $-T^2$ is a nonzero polynomial over every odd field, yielding zero false positives and an explicit unconditioned failure bound $\min\{1, [n(n+1) + h(n-4)/2]/q\}$ for $h$ nice vertices. The analysis extends to hereditary $O(m^\alpha)$-separable cubic graphs with a perfect matching.
+  \item \textbf{Simultaneous exact counting on connected bridgeless planar cubic graphs (deterministic $O(n^{3/2})$ rational operations).} Because each $N_G[v]$ is connected and of even size $4$, a single clockwise-odd Kasteleyn orientation $K$ preserves sign coherence on every alternating cycle of every residual $G - N_G[v]$, recovering all $n$ exact perfect-matching counts $M(G - N_G[v])$ from one exact sparse factorization of $K^\top K \succ 0$.
+\end{enumerate}
+We explicitly record all scope and empirical caveats: warm-start matching repair is a folklore paradigm; the planar solver is a targeted synthesis of classical nested-dissection, Gram-matrix, selected-inversion, and Kasteleyn primitives; deterministic subquadratic \emph{bit} complexity for exact counting remains open; and at $n = 1{,}000$ our C++ sparse Gram prototype is $6.59\times$ faster than dense inversion but $10.22\times$ slower than warm-start blossom search, so the planar bound is an asymptotic theoretical result rather than a practical speedup at moderate $n$.
+\end{abstract}
+
+%==============================================================================
+\section{Introduction and Problem Statement}
+\label{sec:intro}
+%==============================================================================
+
+Let $G = (V, E)$ be a finite simple cubic (3-regular) graph of order $n = |V|$. By the handshaking lemma $3n = 2|E|$, $n$ is even and $n \ge 4$, with $|E| = \frac{3}{2}n$. For each vertex $v \in V$, let $N_G(v)$ be its open neighborhood and $S_v = N_G[v] = \{v\} \cup N_G(v)$ its closed neighborhood. Because $G$ is simple and cubic, $|S_v| = 4$ and the residual graph $H_v = G - S_v$ has $n - 4$ vertices (also even).
+
+\begin{definition}[Nice vertex]
+A vertex $v \in V(G)$ is \emph{nice} if $H_v = G - N_G[v]$ admits a perfect matching, where the empty matching is accepted when $H_v$ is empty (i.e., when $G = K_4$).
+\end{definition}
+
+Chen, Lu, and Zhang~\cite{ChenLuZhang2025} studied nice vertices (and the related bipartite nice-pair predicate) in cubic graphs and posed the following algorithmic question in Section~5, Problem~1: given a connected cubic graph $G$, how fast can one list all nice vertices of $G$? Running a general $O(m\sqrt{n})$ maximum-cardinality matching algorithm~\cite{Gabow1976,Gabow2017} independently on each of the $n$ residual graphs $H_v$ takes $O(n \cdot n\sqrt{n}) = O(n^{5/2})$ time. Note that neither connectedness nor a matching-covered hypothesis is needed for our reductions below, and our focus is strictly the single-vertex predicate of Problem~1 (distinct from the bipartite pair question).
+
+\paragraph{Overview of results and caveats.}
+Section~\ref{sec:general} gives a deterministic $O(n^2)$ RAM algorithm for arbitrary cubic graphs via single-matching warm-start, tight closed-neighborhood exposure accounting, and Gabow--Tarjan's linear-time \texttt{find\_ap\_set}~\cite{GabowTarjan1991}. Section~\ref{sec:planar} establishes a randomized $O(n^{3/2})$ field-operation, $O(n\log n)$ space algorithm for bridgeless planar cubic graphs (or any connected planar cubic graph promised to contain a perfect matching) via symbolic $G^3$ nested dissection on the Gram matrix $A = -T^2$ and Takahashi selected inversion~\cite{Takahashi1973}. Section~\ref{sec:kasteleyn} proves that a single clockwise-odd Kasteleyn orientation~\cite{Kasteleyn1967} deterministically yields all $n$ residual matching counts $M(G - S_v)$ in $O(n^{3/2})$ rational arithmetic operations. Section~\ref{sec:experiments} summarizes cross-family exact oracle verification across over $8{,}500$ vertex decisions and $154$ exact Kasteleyn counts, together with an honest runtime comparison at $n \le 1{,}000$.
+
+We emphasize four methodological boundaries upfront:
+\begin{itemize}
+  \item \textbf{Priority and folklore status.} Repairing a maximum matching after $O(1)$ vertex deletions in $O(n+m)$ time is a standard folklore technique; our contribution in Section~\ref{sec:general} is the exact cubic closed-neighborhood accounting ($d \ge 4$ exclusion, sharp $d=0/2$ search caps, and non-cubic boundary examples) applied to Problem~1 of~\cite{ChenLuZhang2025}. Likewise, Section~\ref{sec:planar} synthesizes established primitives (Lipton--Tarjan separators~\cite{LiptonTarjan1979}, Gilbert--Tarjan dissection~\cite{GilbertTarjan1987}, Mucha--Sankowski Gram matrices~\cite{MuchaSankowski2006}, Takahashi selected inversion~\cite{Takahashi1973}, and Kasteleyn parity~\cite{Kasteleyn1967}). Priority over potential unindexed notes in the matching-sensitivity or dimer-correlation literature remains provisional.
+  \item \textbf{No lower bounds.} Neither $O(n^2)$ nor $O(n^{3/2})$ is accompanied by a matching computational lower bound.
+  \item \textbf{Bit complexity of exact counting.} Section~\ref{sec:kasteleyn} bounds \emph{rational arithmetic operations}; because $M(G)$ can grow exponentially in $n$, deterministic subquadratic \emph{bit} complexity remains open.
+  \item \textbf{Asymptotic vs.\ practical runtime.} As documented in Section~\ref{sec:experiments}, warm-start blossom search outperforms the sparse Gram solver by $10.22\times$ at $n=1{,}000$.
+\end{itemize}
+
+%==============================================================================
+\section{Deterministic $O(n^2)$ Algorithm for General Cubic Graphs}
+\label{sec:general}
+%==============================================================================
+
+Let $\nu(G)$ denote the maximum matching cardinality of $G$, and let $d = n - 2\nu(G)$ denote its deficiency. Since $n$ is even, $d$ is a nonnegative even integer.
+
+\begin{lemma}[Deficiency exclusion]
+\label{lem:exclusion}
+If $d \ge 4$, then $G$ has no nice vertices.
+\end{lemma}
+\begin{proof}
+Suppose $v \in V$ is nice, so $H_v = G - S_v$ admits a perfect matching $M_H$ of size $(n-4)/2 = n/2 - 2$. Since $G$ is cubic, $v$ has at least one neighbor $u \in N_G(v) \subset S_v$. Then $M_H \cup \{\{v,u\}\}$ is a matching of $G$ of cardinality $n/2 - 1$, whence $\nu(G) \ge n/2 - 1$ and $d = n - 2\nu(G) \le 2$.
+\end{proof}
+
+Note that Lemma~\ref{lem:exclusion} requires $M$ to have \emph{maximum} cardinality, not merely inclusion-maximality.
+
+\begin{lemma}[Exact closed-neighborhood exposure]
+\label{lem:exposure}
+Fix a maximum matching $M$ of $G$ with deficiency $d = n - 2|M|$. For any $v \in V$, let $i$ be the number of $M$-edges with both endpoints in $S_v$, let $c$ be the number of $M$-edges with exactly one endpoint in $S_v$, and let $t$ be the number of $M$-free vertices in $S_v$. Then:
+\begin{enumerate}
+  \item $2i + c + t = 4$ and $i + t \ge 1$.
+  \item The restricted matching $M_0 = M \cap E(H_v)$ leaves exactly
+  \[
+    f = d - t + c = d + 4 - 2(i + t)
+  \]
+  free vertices in $H_v$, so $f \le d + 2$.
+  \item In particular, if $d = 0$ then $f \in \{0, 2\}$; if $d = 2$ then $f \in \{0, 2, 4\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The $4$ vertices of $S_v$ are partitioned into $2i$ endpoints of internal $M$-edges, $c$ endpoints of boundary-crossing $M$-edges, and $t$ vertices free in $M$, giving $2i + c + t = 4$. If $v$ is matched in $M$, its mate lies in $N_G(v) \subset S_v$, so that edge is internal and $i \ge 1$. If $v$ is free in $M$, then $t \ge 1$. Hence $i + t \ge 1$ in all cases.
+
+Deleting $S_v$ removes $t$ vertices that were free in $M$ and exposes the $c$ vertices outside $S_v$ whose $M$-mates lay in $S_v$. Therefore the number of $M_0$-free vertices in $H_v$ is
+\[
+  f = d - t + c = d - t + (4 - 2i - t) = d + 4 - 2(i + t) \le d + 2.
+\]
+(In particular, when $d=2$ and $v$ is free with $i=0, c=3, t=1$, three neighbors lose mates outside $S_v$ while one previously free vertex survives outside $S_v$, giving $f = 3 + 1 = 4$, which matches the formula.) When $d = 0$, necessarily $t = 0$ and $i \in \{1, 2\}$, so $f = 4 - 2i \in \{0, 2\}$. When $d = 2$, $i + t \in \{1, 2, 3\}$ gives $f \in \{0, 2, 4\}$.
+\end{proof}
+
+\begin{lemma}[Single-root early rejection]
+\label{lem:early_reject}
+Let $M_0$ be any matching of $H_v$, and let $r \in V(H_v)$ be any $M_0$-free vertex. If $H_v$ admits a perfect matching $M^*$, then $H_v$ contains an $M_0$-augmenting path starting at $r$ (and ending at another $M_0$-free vertex). Conversely, if no $M_0$-augmenting path exists (or none starts at $r$), then $H_v$ has no perfect matching.
+\end{lemma}
+\begin{proof}
+In the symmetric difference $M_0 \triangle M^*$, every vertex matched by both $M_0$ and $M^*$ has degree $0$ or $2$, whereas every $M_0$-free vertex has degree $1$ (incident to its unique $M^*$-edge). Thus the connected component of $r$ in $M_0 \triangle M^*$ is an alternating path whose other endpoint must also have degree $1$, hence must be another $M_0$-free vertex.
+\end{proof}
+
+\begin{theorem}[Deterministic $O(n^2)$ general cubic algorithm]
+\label{thm:general}
+There is a deterministic RAM algorithm that lists all nice vertices of any simple cubic graph $G$ on $n$ vertices in $O(n^2)$ time. After computing one maximum matching $M$ with deficiency $d$, the algorithm performs $0$ augmenting-path searches per vertex if $d \ge 4$, at most $1$ search per vertex if $d = 0$, and at most $2$ searches per vertex if $d = 2$ (counting any terminal unsuccessful search).
+\end{theorem}
+\begin{proof}
+Use the deterministic blossom procedure \texttt{find\_ap\_set} of Gabow and Tarjan~\cite[\S8, Lemma~8.1]{GabowTarjan1991}, which is backed by incremental tree set merging~\cite{GabowTarjan1985} and runs in $O(|V'| + |E'|)$ deterministic RAM time on any unweighted graph $(V', E')$ and matching. Given a graph and matching, \texttt{find\_ap\_set} returns a maximal collection $\mathcal{P}$ of vertex-disjoint augmenting paths. By maximality, $\mathcal{P} = \emptyset$ if and only if no augmenting path exists; otherwise, flipping a single path in $\mathcal{P}$ (or all paths in $\mathcal{P}$) increases the matching size by at least $1$.
+
+\emph{Preprocessing.} Starting from the empty matching on $G$ ($|E| = \frac{3}{2}n$), at most $n/2$ successful calls and one final unsuccessful call to \texttt{find\_ap\_set} produce a maximum matching $M$ in $O(n^2)$ deterministic time. If $d = n - 2|M| \ge 4$, output $\emptyset$ by Lemma~\ref{lem:exclusion}.
+
+\emph{Per-vertex queries.} For each $v \in V$, form $H_v = G - S_v$ and the restricted matching $M_0 = M \cap E(H_v)$ in $O(n)$ time. While $H_v$ has at least one free vertex, invoke \texttt{find\_ap\_set} on $(H_v, M_0)$: if $\mathcal{P} = \emptyset$, reject $v$ immediately (valid by Lemma~\ref{lem:early_reject} / Berge's theorem); otherwise augment along one path in $\mathcal{P}$, decreasing the free-vertex count $f$ by $2$. By Lemma~\ref{lem:exposure}, $f \le 2$ when $d=0$ and $f \le 4$ when $d=2$, so the loop executes at most $f/2 \le 1$ call for $d=0$ and at most $f/2 \le 2$ calls for $d=2$, including a possible final unsuccessful call. Each call takes $O(|V(H_v)| + |E(H_v)|) = O(n)$ time, so all $n$ vertices are decided in $O(n^2)$ total deterministic RAM time.
+\end{proof}
+
+\paragraph{Sharpness and necessity of the cubic hypothesis.}
+Both search caps in Theorem~\ref{thm:general} are sharp for one-path-at-a-time repair of a fixed restricted matching $M_0$:
+\begin{itemize}
+  \item \emph{$d = 0$ sharpness (Petersen graph, $n = 10$).} Because the Petersen graph is triangle-free, every $S_v$ contains no edges among $N_G(v)$, forcing $i = 1$ and $f = 2$ for every vertex and every perfect matching $M$. Every residual $H_v \cong C_6$ is perfect-matchable, so every vertex requires exactly $1$ successful augmentation.
+  \item \emph{$d = 2$ sharpness (16-vertex 3-lobe star).} Take three copies of $K_4$, subdivide one edge in each copy to create a degree-$2$ port, and join the three ports to a central vertex $v$ ($n = 16$). Deleting $v$ leaves three $5$-vertex odd components, so Tutte's theorem forces $d \ge 2$. Matching $v$ to one port, covering that lobe minus its port with $2$ edges, and matching each remaining port internally plus one more edge per lobe yields a matching $M$ with $d = 2$ (hence maximum). Deleting $S_v$ leaves three disjoint copies of $K_4 - e$, each perfect-matchable; two of these lobes each contain $2$ free vertices ($f = 4$), forcing $2$ unit-path augmentations. (Applying all disjoint paths returned by \texttt{find\_ap\_set} simultaneously can repair both lobes in a single pass; the lower bound of $2$ applies specifically to one-path-at-a-time repair.) Moreover, replacing the three $K_4$ lobes by subdivided Petersen lobes ($n = 34$) produces unmatched vertices realizing the worst-case unmatched-center regime $i = 0, c = 3, t = 1, f = 4$.
+  \item \emph{Non-cubic counterexamples.} Both the $f \le 2$ ($d=0$) cap and Lemma~\ref{lem:exclusion} fail without the degree-$3$ assumption: (a) a degree-$5$ center joined to a leaf and four neighbors, each matched to an external mate paired among themselves by two disjoint edges, has $d = 0$ yet leaves $f = 4$ free vertices in a perfect-matchable residual; (b) the star $K_{1,5}$ has $d = 4$, yet deleting the center's closed neighborhood leaves the empty (perfect-matchable) graph.
+\end{itemize}
+
+\begin{remark}[Implementation caveat]
+Elementary Python or C++ Edmonds BFS implementations that rescan full vertex arrays on blossom contraction can take $O(n^2)$ worst-case time per augmenting search. Empirical timings of such prototypes validate the combinatorial reduction and search counts, not the linear-time data structure of~\cite{GabowTarjan1991}.
+\end{remark}
+
+%==============================================================================
+\section{Randomized $O(n^{3/2})$ Field-Operation Algorithm for Planar Cubic Graphs}
+\label{sec:planar}
+%==============================================================================
+
+Now suppose $G = (V, E)$ is a simple connected bridgeless planar cubic graph of order $n$. By Petersen's theorem, $G$ admits a perfect matching: deleting any vertex set $U$ leaves odd components whose cuts have odd cardinality by degree-sum parity, hence size at least $3$ by bridgelessness, so at most $|U|$ odd components exist and Tutte's theorem~\cite{Tutte1947} applies. All results in this section hold equally for any planar cubic graph with a perfect-matching existence promise in place of bridgelessness.
+
+\subsection{Gram-Matrix Formulation and Coverage by $G^3$}
+
+Let $\mathbb{F}_q$ be a finite field of odd order $q$. Orient each edge $e = \{u, w\} \in E$ arbitrarily, assign an indeterminate $x_e$, and form the $n \times n$ skew-symmetric Tutte matrix $T(x)$ with $T_{uw} = x_e$, $T_{wu} = -x_e$, and $T_{uw} = 0$ for $\{u,w\} \notin E$. Define the symmetric Gram matrix
+\[
+  A(x) = T(x)^\top T(x) = -T(x)^2, \qquad Z(x) = A(x)^{-1}.
+\]
+Because $T$ commutes with $-T^2$, whenever $T$ is invertible we have
+\begin{equation}
+\label{eq:tinv}
+  T^{-1} = Z T^\top = -T Z = -Z T = T(T^2)^{-1},
+\end{equation}
+with a \emph{positive} sign on $T(T^2)^{-1}$. For any pair $a, b \in S_v$, equation~\eqref{eq:tinv} gives
+\begin{equation}
+\label{eq:reconstruct}
+  (T^{-1})_{ab} = -\sum_{k \in N_G(a)} T_{ak} Z_{kb}.
+\end{equation}
+
+\begin{proposition}[Distance-three queries]
+\label{prop:g3}
+Every entry $Z_{kb}$ required by~\eqref{eq:reconstruct} for $a, b \in S_v$ satisfies $\dist_G(k, b) \le 3$, and distance $3$ is attained on the dodecahedron.
+\end{proposition}
+\begin{proof}
+Since $a, b \in N_G[v]$, we have $\dist_G(a, b) \le 2$; since $k \in N_G(a)$, the triangle inequality gives $\dist_G(k, b) \le 3$. In the numbering of \texttt{build\_dodecahedron} in \texttt{verify.py}, take $v=0$, $a=1$, $b=4$ and $k=7$. The path $7,1,0,4$ has length three. Vertices $7$ and $4$ are nonadjacent with disjoint neighbor sets $\{1,6,8\}$ and $\{0,3,13\}$. In the included elimination order, using only $G^2$ as the symbolic graph leaves some requested entries unavailable even after fill. The number depends on the ordering.
+\end{proof}
+
+Accordingly, we take the symbolic graph to be the full graph cube $H = G^3$ (including all edges of $G^2$ even when numeric cancellations occur in $A$). Since $G$ is cubic, $\Delta(H) \le 3 + 6 + 12 = 21$. Note also that $\supp(A) \subseteq E(G^2) \cup \{(u,u) : u \in V\} \subseteq E(H) \cup \{(u,u)\}$.
+
+\subsection{Separator Lift and Hereditary Induced-Subgraph Dissection}
+
+\begin{lemma}[$4|S|$ separator lift on $G^3$ and hereditary active sets]
+\label{lem:sep_lift}
+Let $G$ be a cubic graph and $H = G^3$.
+\begin{enumerate}
+  \item If $S \subseteq V$ separates $V \setminus S$ into $A$ and $B$ in $G$, then $S' = N_G[S]$ has size $|S'| \le 4|S|$ and separates $A \setminus S'$ from $B \setminus S'$ in $H = G^3$, preserving $(1/3, 2/3)$ balance.
+  \item More generally, if $G$ belongs to a family with hereditary weighted balanced separators of size at most $c m^\alpha$ ($0 < \alpha < 1$), then for any active vertex subset $U \subseteq V$ of size $m = |U|$ and any vertex weights on $U$, there is a separator $S_U \subseteq U$ of $H[U]$ of size at most $4^{1+\alpha} c m^\alpha$ (in particular $8c\sqrt{m}$ for planar graphs) that balances the weights on $U$ even across length-$\le 3$ paths traversing $V \setminus U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Every path $P$ in $G$ of length at most $3$ between $u \in A \setminus S'$ and $w \in B \setminus S'$ must contain a vertex $x \in S$. Because $\mathrm{len}(P) \le 3$, at least one endpoint $u$ or $w$ lies at distance $1$ from $x$, forcing $u \in N_G[S] = S'$ or $w \in N_G[S] = S'$, a contradiction. Since $G$ is cubic, $|N_G[S]| \le 4|S|$ (attained for a singleton).
+
+(2) Every path of length at most $3$ in $G$ between two vertices $u, w \in U$ has all its internal vertices adjacent to $u$ or $w$, hence lies entirely inside $W = N_G[U]$, which has size $|W| \le 4m$. Assign the given weights to $U$ and weight $0$ to $W \setminus U$, compute a balanced weighted separator $S_W$ of $G[W]$ of size at most $c|W|^\alpha \le 4^\alpha c m^\alpha$, and set $S_U = U \cap N_G[S_W]$. Then $|S_U| \le 4|S_W| \le 4^{1+\alpha} c m^\alpha$, and by part~(1) no path of length $\le 3$ in $G[W]$ (hence in $G$) connects distinct components of $U \setminus S_U$. For planar graphs, Lipton and Tarjan's weighted separator theorem~\cite{LiptonTarjan1979} computes $S_W$ in $O(|W|) = O(m)$ time (and even an unweighted hereditary separator oracle yields weighted balance in $O(m^\alpha)$ separator vertices by repeatedly splitting the unique component with weight $> 2/3$, whose size decays geometrically).
+\end{proof}
+
+\subsection{Nonzero Leading Principal Minors and Exact Union Bound}
+
+Scalar skew elimination on $T$ fails immediately because every diagonal entry of $T$ is zero (every odd principal submatrix of a skew matrix is singular). Working on $A = -T^2$ avoids this obstacle, provided leading principal minors do not vanish identically.
+
+\begin{lemma}[Nonzero leading minors over every odd field]
+\label{lem:leading_minors}
+Suppose $G$ has a perfect matching $M$. Then for \emph{every} fixed vertex ordering $v_1, \dots, v_n$ and every $r \in \{1, \dots, n\}$, the leading principal minor $\Delta_r(x) = \det(A(x)[I_r, I_r])$ (where $I_r = \{v_1, \dots, v_r\}$) is a nonzero polynomial of total degree at most $2r$ over every odd field $\mathbb{F}_q$.
+\end{lemma}
+\begin{proof}
+Specialize the edge indeterminates to $x^{(M)} = \mathbf{1}_M$ ($x_e = 1$ for $e \in M$, $x_e = 0$ for $e \notin M$). Then $T(x^{(M)})$ is a signed permutation matrix (each row and column has a single $\pm 1$ entry, with $T_{wu} = -T_{uw}$), so $A(x^{(M)}) = T(x^{(M)})^\top T(x^{(M)}) = I_n$. Hence $\Delta_r(x^{(M)}) = \det(I_r) = 1 \ne 0$ in $\mathbb{F}_q$. Because each entry of $A(x)$ is quadratic in $x$, $\deg(\Delta_r) \le 2r$.
+\end{proof}
+
+Notice that Lemma~\ref{lem:leading_minors} requires no knowledge of $M$ at runtime and uses no finite-field positivity assumption. By contrast, mere invertibility of $T$ does not prevent a zero first Gram pivot: on $K_4$ over $\mathbb{F}_p$ ($p = 2^{31}-1$), setting row~$1$ off-diagonal entries to $(1, 2, 2041534867)$ gives $\Pf(T) = 1$ yet $1^2 + 2^2 + 2041534867^2 \equiv 0 \pmod{p}$, causing immediate scalar $LDL^\top$ breakdown.
+
+\begin{lemma}[Jacobi complementary minor test and error bound]
+\label{lem:union_bound}
+Draw $x \in \mathbb{F}_q^{|E|}$ uniformly at random. If scalar $LDL^\top$ elimination of $A(x)$ encounters no zero pivot, then $T(x)$ is nonsingular and for every $v \in V$,
+\begin{equation}
+\label{eq:jacobi}
+  \det\!\big(T(x)^{-1}[S_v, S_v]\big) = \frac{\det\!\big(T(x)[V \setminus S_v, V \setminus S_v]\big)}{\det T(x)} = \left(\frac{\Pf(T(x)[V \setminus S_v, V \setminus S_v])}{\Pf(T(x))}\right)^2.
+\end{equation}
+Declaring $v$ nice iff $\Pf(T(x)^{-1}[S_v, S_v]) \ne 0$ (and returning $\emptyset$ on any pivot breakdown) produces \textbf{zero false positives}, and if $G$ has $h$ nice vertices, the probability of missing any nice vertex or encountering a pivot breakdown is at most
+\begin{equation}
+\label{eq:err_bound}
+  \min\!\left\{1,\; \frac{n(n+1) + h(n-4)/2}{q}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identity~\eqref{eq:jacobi} is Jacobi's complementary minor identity (proved via Schur complements in generic variables and specialized to $x$, covering singular complements; the sign is $+1$ since row and column sets coincide). For the $4 \times 4$ skew submatrix $B = T^{-1}[S_v, S_v]$, $\Pf(B) = b_{12}b_{34} - b_{13}b_{24} + b_{14}b_{23}$. If $H_v$ has no perfect matching, $\Pf(T[V \setminus S_v, V \setminus S_v]) \equiv 0$, so $\Pf(B) = 0$ whenever $T(x)$ is nonsingular; thus no false positives occur.
+
+For the error bound, the $r$-th scalar pivot of $LDL^\top$ is $\Delta_r(x)/\Delta_{r-1}(x)$ until the first zero occurs. By Lemma~\ref{lem:leading_minors} and the Schwartz--Zippel lemma~\cite{Schwartz1980,Zippel1979}, $\Pr[\Delta_r(x) = 0] \le 2r/q$. Summing over $r = 1, \dots, n$ bounds the pivot-breakdown probability by $\sum_{r=1}^n 2r/q = n(n+1)/q$. For each of the $h$ nice vertices $v$, $\Pf(T[V \setminus S_v, V \setminus S_v])$ is a nonzero polynomial of degree $(n-4)/2$ (each perfect matching contributes a distinct square-free monomial with coefficient $\pm 1$), so it vanishes with probability at most $(n-4)/(2q)$. Taking an unconditioned union bound over all $n$ leading minors and all $h$ residual Pfaffians yields~\eqref{eq:err_bound}.
+\end{proof}
+
+To achieve vanishing error as $n \to \infty$, one chooses $q = \omega(n^2)$ (a single fixed prime does not suffice asymptotically; e.g., at $p = 2^{31}-1$ and $n = 1{,}000$, $h \le 1{,}000$, the bound~\eqref{eq:err_bound} is $1{,}499{,}000 / p < 6.99 \times 10^{-4}$). Repeating $r$ independent trials and taking the union of accepted vertices reduces the error to the $r$-th power of~\eqref{eq:err_bound}.
+
+\subsection{Takahashi Selected Inversion and Nested-Dissection Complexity}
+
+Given an elimination ordering $1, \dots, n$ of $H = G^3$, compute the symbolic clique closure: when eliminating vertex $i$, let $C_i \subseteq \{i+1, \dots, n\}$ be its current symbolic neighbors (including fill edges and numeric zeros) and form a clique on $C_i$. After factoring $A = LDL^\top$ (unit lower triangular $L$, diagonal $D$), rewrite $ZL = L^{-\top}D^{-1}$. Reading entry $(j, i)$ for $j \in C_i$ and then $(i, i)$ in decreasing order $i = n, n-1, \dots, 1$ yields the Takahashi selected-inversion recurrences~\cite{Takahashi1973}:
+\begin{equation}
+\label{eq:takahashi}
+  Z_{ji} = -\sum_{k \in C_i} Z_{jk} L_{ki} \quad (j \in C_i), \qquad
+  Z_{ii} = D_{ii}^{-1} - \sum_{k \in C_i} Z_{ik} L_{ki}.
+\end{equation}
+Because $C_i$ is a clique in the filled graph, every $Z_{jk}$ ($j, k \in C_i$) is symmetric and already computed before step $i$. Both the $LDL^\top$ factorization and~\eqref{eq:takahashi} take $O(\sum_{i=1}^n (1+|C_i|)^2)$ field operations and $O(\sum_{i=1}^n (1+|C_i|))$ field words of storage. Since the filled graph contains all edges of $H = G^3$, all entries $Z_{kb}$ required by~\eqref{eq:reconstruct} are recovered, and evaluating the six upper-triangular entries of $T^{-1}[S_v, S_v]$ and its $4\times 4$ Pfaffian costs $O(1)$ field operations per vertex ($O(n)$ total).
+
+\begin{theorem}[Planar and separable complexity bounds]
+\label{thm:planar}
+Let $G$ be a simple connected bridgeless planar cubic graph of order $n$, and let $\mathbb{F}_q$ be an odd field. One random evaluation computes all nice vertices of $G$ with zero false positives and failure probability bounded by~\eqref{eq:err_bound} in $O(n^{3/2})$ field operations, $O(n\log n)$ field words of storage, and $O(n\log n)$ ordering time.
+
+More generally, for cubic graphs with a perfect matching and hereditary $O(m^\alpha)$ balanced separators ($0 < \alpha < 1$, charging separator construction separately), the algorithm uses:
+\begin{itemize}
+  \item $O(n^{3\alpha})$ field operations for $\alpha > 1/3$, $O(n\log n)$ for $\alpha = 1/3$, and $O(n)$ for $\alpha < 1/3$;
+  \item $O(n^{2\alpha})$ field words for $\alpha > 1/2$, $O(n\log n)$ for $\alpha = 1/2$, and $O(n)$ for $\alpha < 1/2$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Construct the dissection tree top-down on $H = G^3$ as follows. At a node with active vertex set $U$ ($m = |U|$) and $b$ original $H$-edges crossing from $U$ to $V \setminus U$: if $m$ is bounded by a constant, eliminate $U$ locally; otherwise apply Lemma~\ref{lem:sep_lift}(2) twice---once with unit weights on $U$ (balancing size) and once (if $b > 0$) with weights equal to each vertex's incident external $H$-edge count (balancing inherited boundary)---and take the union $S_U$ of the two separators, of size $s = |S_U| = O(m^\alpha)$. Recurse on the resulting components, each of which has size at most $\frac{2}{3}m$ and inherits at most $\frac{2}{3}b$ old external $H$-edges. For planar graphs, each level costs $O(m)$ time, totaling $O(n\log n)$ ordering time.
+
+By the elimination-tree path characterization of fill, any exterior neighbor of a subtree vertex must lie in an ancestor separator incident to an original $H$-edge leaving the subtree. Thus the frontal matrix at a node has at most $f \le s + b$ indices, which bounds $1 + |C_i|$ for every $i \in S_U$. For each child $j$, write its external edge count as $b_j = u_j + v_j$ (inherited plus new edges to $S_U$). Then $\sum_j u_j \le b$, $\max_j u_j \le \frac{2}{3}b$, and $\sum_j v_j \le 21s$ (since $\Delta(H) \le 21$). For any real $t \ge 2$ and sufficiently small $\epsilon > 0$, weighted convexity gives $(x+y)^t \le (1+\epsilon)x^t + C_{\epsilon,t} y^t$, whence
+\[
+  \sum_j b_j^t \le (1+\epsilon)\sum_j u_j^t + C_{\epsilon,t} \sum_j v_j^t \le (1+\epsilon)\left(\frac{2}{3}\right)^{t-1} b^t + C_{\epsilon,t}(21s)^t.
+\]
+Choosing $\epsilon > 0$ so that $(1+\epsilon)(2/3)^{t-1} < 1$ and summing over the dissection tree (with $b = 0$ at the root) yields $\sum_{\text{nodes}} f^t = O(\sum_{\text{nodes}} s^t)$. Grouping nodes into dyadic size classes $m \in [M/2, M]$---where each vertex appears in $O(1)$ nodes per class because sizes decay geometrically---a class of scale $M$ contributes $O((n/M) M^{t\alpha}) = O(n M^{t\alpha - 1})$. Summing over $M = 1, 2, 4, \dots, n$ yields $O(n^{t\alpha})$ if $t\alpha > 1$, $O(n\log n)$ if $t\alpha = 1$, and $O(n)$ if $t\alpha < 1$. Setting $t = 3$ (arithmetic) and $t = 2$ (storage) establishes all claimed bounds (for planar graphs, $\alpha = 1/2$ gives $O(n^{3/2})$ field operations and $O(n\log n)$ words; see also Gilbert--Tarjan~\cite{GilbertTarjan1987}).
+\end{proof}
+
+
+
+%==============================================================================
+\section{Deterministic Kasteleyn Exact-Counting Extension}
+\label{sec:kasteleyn}
+%==============================================================================
+
+For connected bridgeless planar cubic graphs, randomization can be eliminated entirely while simultaneously computing the exact number $M(H_v)$ of perfect matchings of every residual graph $H_v = G - S_v$.
+
+\begin{lemma}[Simultaneous orientation parity for connected even deletions]
+\label{lem:kasteleyn_parity}
+Let $G$ be a connected planar graph embedded in the plane, and let $K$ be a clockwise-odd Kasteleyn orientation of $G$ (every bounded face has an odd number of clockwise-oriented edges). Let $S \subseteq V(G)$ be any subset whose induced subgraph $G[S]$ is connected and of even cardinality. Then the restricted orientation $K[V \setminus S, V \setminus S]$ is a valid Pfaffian orientation of $G - S$: every alternating cycle $C$ formed by the symmetric difference of two perfect matchings of $G - S$ is clockwise-odd in $K$.
+\end{lemma}
+\begin{proof}
+By Kasteleyn's parity lemma~\cite{Kasteleyn1967} (summing bounded face orientations inside $C$ and applying Euler's formula to the disk bounded by $C$), any simple even cycle $C$ in the embedded graph $G$ satisfies
+\[
+  \#\{\text{clockwise edges of } C \text{ in } K\} \equiv 1 + \#\{\text{vertices of } G \text{ strictly inside } C\} \pmod{2}.
+\]
+Let $C$ be an alternating cycle of $M_1 \triangle M_2$ for two perfect matchings $M_1, M_2$ of $G - S$. Because $C$ is disjoint from $S$ and $G[S]$ is connected, the Jordan curve theorem implies that $G[S]$ lies entirely in the interior of $C$ or entirely in the exterior of $C$; thus $S$ contributes either $|S|$ or $0$ (in both cases, an even number) to the vertices of $G$ strictly inside $C$. Moreover, every vertex of $G - S$ strictly inside $C$ must be matched by $M_1$ to another vertex strictly inside $C$ (no edge can cross $C$, and $C$ is saturated by $M_1$), so these vertices also come in pairs. Hence the total number of vertices of $G$ strictly inside $C$ is even, and $C$ is clockwise-odd under $K$. Flipping an oddly oriented alternating cycle preserves the sign of the corresponding Pfaffian term, so all perfect matchings of $G - S$ contribute to $\Pf(K[V \setminus S, V \setminus S])$ with identical sign.
+\end{proof}
+
+\begin{theorem}[Deterministic simultaneous exact counting]
+\label{thm:kasteleyn}
+Let $G$ be a simple connected bridgeless planar cubic graph of order $n$. Given a planar embedding of $G$, a single clockwise-odd Kasteleyn orientation $K$ (computable in $O(n)$ time via a dual spanning tree rooted at the outer face) and a single nested-dissection $LDL^\top$ factorization and Takahashi selected inversion of $K^\top K$ over $\mathbb{Q}$ recover all $n$ exact perfect-matching counts $M(G - S_v)$---and hence decide niceness for all $v \in V$ deterministically---in $O(n^{3/2})$ rational arithmetic operations and $O(n\log n)$ rational words.
+\end{theorem}
+\begin{proof}
+Since $G$ is bridgeless cubic, $M(G) \ge 1$ by Petersen's theorem. By Kasteleyn's theorem~\cite{Kasteleyn1967}, $|\Pf(K)| = M(G) > 0$, so $K$ is nonsingular over $\mathbb{Q}$ and $K^\top K$ is symmetric positive definite over $\mathbb{R}$. Hence every leading principal minor of $K^\top K$ is strictly positive, and $LDL^\top$ elimination over $\mathbb{Q}$ never breaks down. Since each $S_v = N_G[v]$ induces a connected $4$-vertex subgraph of $G$, Lemma~\ref{lem:kasteleyn_parity} applies to every $v \in V$, giving $|\Pf(K[V \setminus S_v, V \setminus S_v])| = M(G - S_v)$. By Jacobi's identity~\eqref{eq:jacobi},
+\[
+  M(G - S_v) = M(G)\,|\Pf(K^{-1}[S_v, S_v])|, \qquad M(G)^4 = \det(K^\top K) = \prod_{i=1}^n D_{ii}.
+\]
+Recovering $M(G)$ from $\prod_i D_{ii}$ requires two exact integer square roots (or $O(n)$ binary-search steps since $M(G) \le 3^{n/2}$), while the zero pattern of $\Pf(K^{-1}[S_v, S_v])$ already decides niceness using rational field operations alone. The arithmetic and storage bounds follow immediately from Theorem~\ref{thm:planar}.
+\end{proof}
+
+\begin{remark}[Bit-complexity boundary]
+Theorem~\ref{thm:kasteleyn} bounds the number of \emph{exact rational operations}, not bit operations. Because $M(G)$ can grow as $2^{\Theta(n)}$, exact rational entries in $L, D, Z$ can require $\Theta(n)$ bits; reducing modulo a single fixed prime can mask a nonzero count divisible by that prime. Achieving deterministic subquadratic \emph{bit} complexity for all-vertices niceness on planar cubic graphs remains open.
+\end{remark}
+
+%==============================================================================
+\section{Empirical and Exact Oracle Verification Summary}
+\label{sec:experiments}
+%==============================================================================
+
+The included \texttt{verify.py} tests small instances against direct matching or counting oracles. The separate, earlier checks in Table~\ref{tab:oracle} used fresh matching tests or exhaustive counting. The cross-family rows describe an independent AI implementation. The historical checks and timing study are reported for context and are not reproduced by this script. Finite tests cannot establish the asymptotic bounds.
+
+\begin{table}[t]
+\centering
+\caption{Summary of exact oracle verification across both independent lineages. Every tested decision and Kasteleyn count matched ground truth with zero discrepancies.}
+\label{tab:oracle}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Verification suite & Graphs & Decisions & Discrepancies & Key regimes covered \\
+\midrule
+General warm-start (primary) & 24 & 1,586 & 0 & $d \in \{0,2,4\}$; $n \le 200$; forced $d=2$ \\
+General warm-start (cross-family) & 33 & 700 & 0 & $d \in \{0,2,4,6\}$; $i=0,c=3,t=1,f=4$ \\
+Planar $G^3$ Gram C++ (primary) & 15 & 5,850 & 0 & Random planar $n \in [50, 1000]$ (35,100 entries) \\
+Planar $G^3$ controls (primary) & 8 & 96 & 0 & All-negative \& 7/10 mixed controls \\
+Planar $G^3$ Gram (cross-family) & 11 & 378 & 0 & Named + random $n \le 100$; $G^2$ fails (22 misses) \\
+Kasteleyn exact $\mathbb{Q}$ (primary) & 8 & 96 & 0 & Dense $\mathbb{Q}$ inverse vs.\ exact enumeration \\
+Kasteleyn exact $\mathbb{Q}$ (cross-family) & 6 & 58 & 0 & Dual-tree orientation vs.\ bitmask DP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest runtime comparison at $n \le 1{,}000$.}
+In the frozen C++ benchmark (\texttt{MSVC 19.42 x64 /O2}, i7-11800H, single-threaded, 3 random bridgeless planar cubic graphs per size generated as duals of random spherical convex-hull triangulations, modulo $p = 2^{31}-1$), all three algorithms were compiled in one binary: (i) warm-start Edmonds blossom (Theorem~\ref{thm:general}, with simple array-based blossom relabeling), (ii) dense Gauss--Jordan inversion of $T$, and (iii) sparse $G^3$ Gram $LDL^\top$ plus Takahashi selected inversion (Theorem~\ref{thm:planar}, using a median-BFS separator heuristic and hash-table columns). Table~\ref{tab:runtime} reports the medians of per-graph medians.
+
+\begin{table}[t]
+\centering
+\caption{Median wall-clock runtimes (ms) on random bridgeless planar cubic graphs (3 seeds per size, 3 repetitions per seed). Structural $\mathrm{nnz}(L)$ includes unit diagonal and reserved zeros.}
+\label{tab:runtime}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $\mathrm{nnz}(L)$ & $\mathrm{nnz}/(n\log_2 n)$ & $LDL^\top$ + Sel.\ (ms) & Sparse total (ms) & Warm blossom (ms) & Dense $T^{-1}$ (ms) \\
+\midrule
+50    & 968    & 3.43 & 0.495   & 0.809   & 0.078  & 0.325     \\
+100   & 3,107  & 4.68 & 2.700   & 3.431   & 0.324  & 2.039     \\
+300   & 15,076 & 6.11 & 22.432  & 25.256  & 2.482  & 44.198    \\
+500   & 30,321 & 6.76 & 45.760  & 49.969  & 5.488  & 163.793   \\
+1,000 & 80,902 & 8.12 & 186.669 & 197.461 & 19.329 & 1,302.141 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $n = 1{,}000$, the sparse Gram + Takahashi solver is $6.59\times$ faster than dense $T^{-1}$ ($197.461\text{ ms}$ vs.\ $1{,}302.141\text{ ms}$), confirming strong scaling over dense algebraic inversion, but it is \textbf{$10.22\times$ slower} than warm-start Edmonds blossom ($19.329\text{ ms}$). Log--log OLS slopes across $n \in [50, 1000]$ are $1.803$ (sparse total), $1.827$ (warm blossom), and $2.760$ (dense), with $\mathrm{nnz}(L)/(n\log_2 n)$ still rising from $3.43$ to $8.12$. Thus these moderate sizes do not yet reach the asymptotic crossover between $O(n^{3/2})$ and $O(n^2)$, and the large constant factors of $G^3$ fill ($\Delta(G^3) \le 21$) make warm-start blossom the clear practical winner at $n \le 1{,}000$. A standalone verification script \texttt{verify.py} accompanies this manuscript to reproduce all key structural, algebraic, sharpness, and exact Kasteleyn checks in under $5$ seconds.
+
+%==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AlonYuster2013}
+N.~Alon and R.~Yuster,
+Matrix sparsification and nested dissection over arbitrary fields,
+\emph{Journal of the ACM} \textbf{60}(4) (2013), Article~25.
+
+\bibitem{ChenLuZhang2025}
+Y.~Chen, F.~Lu, and H.~Zhang,
+Nice vertices and nice pairs in cubic graphs,
+\emph{Discrete Mathematics} \textbf{348} (2025), 114553,
+\texttt{arXiv:2508.21471}.
+
+\bibitem{Gabow1976}
+H.~N.~Gabow,
+An efficient implementation of Edmonds' algorithm for maximum matching on graphs,
+\emph{Journal of the ACM} \textbf{23}(2) (1976), 221--234.
+
+\bibitem{Gabow2017}
+H.~N.~Gabow,
+The weighted matching approach to maximum cardinality matching,
+\emph{Fundamenta Informaticae} \textbf{154}(1--4) (2017), 109--130.
+
+\bibitem{GabowTarjan1985}
+H.~N.~Gabow and R.~E.~Tarjan,
+A linear-time algorithm for a special case of disjoint set union,
+\emph{Journal of Computer and System Sciences} \textbf{30}(2) (1985), 209--221.
+
+\bibitem{GabowTarjan1991}
+H.~N.~Gabow and R.~E.~Tarjan,
+Faster scaling algorithms for general graph-matching problems,
+\emph{Journal of the ACM} \textbf{38}(4) (1991), 815--853.
+
+\bibitem{GilbertTarjan1987}
+J.~R.~Gilbert and R.~E.~Tarjan,
+The analysis of a nested dissection algorithm,
+\emph{Numerische Mathematik} \textbf{50} (1987), 377--404.
+
+\bibitem{Kasteleyn1967}
+P.~W.~Kasteleyn,
+Graph theory and crystal physics,
+in \emph{Graph Theory and Theoretical Physics} (F.~Harary, ed.), Academic Press, London, 1967, pp.~43--110.
+
+\bibitem{LiptonTarjan1979}
+R.~J.~Lipton and R.~E.~Tarjan,
+A separator theorem for planar graphs,
+\emph{SIAM Journal on Applied Mathematics} \textbf{36}(2) (1979), 177--189.
+
+\bibitem{MuchaSankowski2006}
+M.~Mucha and P.~Sankowski,
+Maximum matchings in planar graphs via Gaussian elimination,
+\emph{Algorithmica} \textbf{45}(1) (2006), 3--20.
+
+\bibitem{Schwartz1980}
+J.~T.~Schwartz,
+Fast probabilistic algorithms for verification of polynomial identities,
+\emph{Journal of the ACM} \textbf{27}(4) (1980), 701--717.
+
+\bibitem{Takahashi1973}
+K.~Takahashi, J.~Fagan, and M.-S.~Chin,
+Formation of a sparse bus impedance matrix and its application to short circuit study,
+in \emph{Proc.\ 8th PICA Conference} (1973), pp.~63--69.
+
+\bibitem{Tutte1947}
+W.~T.~Tutte,
+The factorization of linear graphs,
+\emph{Journal of the London Mathematical Society} \textbf{s1-22}(2) (1947), 107--111.
+
+\bibitem{Zippel1979}
+R.~Zippel,
+Probabilistic algorithms for sparse polynomials,
+in \emph{Symbolic and Algebraic Computation (EUROSAM '79)}, LNCS~72, Springer, 1979, pp.~216--226.
+
+\end{thebibliography}
+
+\end{document}

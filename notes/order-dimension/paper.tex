@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\DM}{\operatorname{DM}}
+\newcommand{\dimP}{\dim}
+\newcommand{\inc}{\parallel}
+
+\title{Order-Dimension Amplification and Rigidity in Antichain Amalgamations of Locally Distributive Posets}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate how the Dushnik--Miller order dimension behaves under free amalgamation of two finite posets $P_1, P_2$ along a shared antichain $A = P_1 \cap P_2$, together with its interaction with the Dedekind--MacNeille completion $\DM(P)$ and local distributivity of intervals.
+First, we recall and give a self-contained proof of Baker's theorem, $\dim(\DM(P)) = \dim(P)$ for every finite nonempty poset $P$, showing that no strict dimension jump can occur upon normal completion regardless of interval structure or amalgamation.
+Second, relative to a piece dimension cap $\dim(P_1), \dim(P_2) \le d$ ($d \ge 2$), we record the sharp minimum order $2k$ for achieving $\dim(\DM(P)) = \dim(P) \ge k$ when $d < k \le 2d$ (in particular $2d+2$ for the first jump above $d$), and the sharp upper bound $\dim(P) \le 2d$ when $A$ consists of maximal elements in both pieces.
+Third, we analyze the intermediate-antichain regime in which $A$ routes comparisons between private lower elements $a_1,\dots,a_k \in P_1 \setminus A$ and private upper elements $b_1,\dots,b_k \in P_2 \setminus A$ inducing the standard example $S_k$ ($k > d \ge 2$). Under the \emph{single-target routing hypothesis}---each $z \in A$ lies below at most one designated $b_i$---we prove the exact interface lower bounds $|A| \ge 2k - d$ and $|P| \ge 4k - d$. Equality is attained simultaneously by an explicit three-level amalgam of piece dimensions $d$ and $2$ in which every closed interval is a chain of size at most $3$, $\dim(\DM(P)) = \dim(P) = k$, and $|\DM(P)| = 2^k + 2k - d$. Setting $d = 2$ yields unbounded dimension amplification from two dimension-$2$ pieces on $4k - 2$ elements with only chain intervals. Moreover, for $d = 2$, equality $|A| = 2k - 2$ is rigid up to relabeling, admitting exactly $k!/2$ labeled solutions.
+Finite SAT and enumeration checks supplement the proofs. Literature priority for the single-target interface and rigidity theorems is held provisional pending a complete bibliographic sweep.
+\end{abstract}
+
+\section{Introduction and Baker's Theorem}
+
+All posets in this paper are finite and nonempty. For a poset $P = (X, \le)$, its \emph{order dimension} $\dim(P)$ (in the sense of Dushnik and Miller~\cite{DushnikMiller1941}) is the least positive integer $t$ such that $\le$ is the intersection of $t$ linear extensions of $P$; such a family $\mathcal{R} = \{L_1, \dots, L_t\}$ is called a \emph{realizer} of $P$. We write $x \inc y$ when $x$ and $y$ are incomparable in $P$. For $S \subseteq P$, let
+\[
+  U(S) = \{y \in P : s \le y \text{ for all } s \in S\}, \qquad
+  L(S) = \{y \in P : y \le s \text{ for all } s \in S\},
+\]
+with vacuous quantification on the empty set ($U(\emptyset) = L(\emptyset) = P$). The \emph{Dedekind--MacNeille completion} (or normal completion) of $P$ is the lattice
+\[
+  \DM(P) = \{S \subseteq P : S = L(U(S))\},
+\]
+ordered by set inclusion. Every principal ideal $\downarrow x = \{y \in P : y \le x\} = L(U(\{x\}))$ belongs to $\DM(P)$, and $x \mapsto \downarrow x$ is an order embedding of $P$ into $\DM(P)$. A poset $P$ is \emph{locally distributive} if every closed interval $[x, y] = \{z \in P : x \le z \le y\}$ is a distributive lattice; in particular, if every closed interval is a chain, then $P$ is locally distributive.
+
+\begin{definition}[Free antichain amalgam]
+Let $(P_1, \le_1)$ and $(P_2, \le_2)$ be finite posets whose intersection $A = P_1 \cap P_2$ is an antichain in both $P_1$ and $P_2$. The \emph{free amalgam} $P = P_1 \cup_A P_2$ is the relation on $P_1 \cup P_2$ obtained as the transitive closure of $\le_1 \cup \le_2$. Elements of $A$ are called \emph{shared} points, and elements of $P_1 \setminus A$ or $P_2 \setminus A$ are called \emph{private} points.
+\end{definition}
+
+Because $A$ is an antichain in both $P_1$ and $P_2$, no strict alternating chain in $\le_1 \cup \le_2$ can traverse two distinct elements of $A$: if $a_1 <_{i} a_2$ for $a_1, a_2 \in A$, then $a_1, a_2$ would be comparable in $P_i$, a contradiction. Consequently, $P$ is a valid poset (antisymmetric), both $P_1$ and $P_2$ appear as induced subposets of $P$, and every comparability between private points of opposite pieces factors through at least one element of $A$.
+
+A natural motivating question is whether gluing two low-dimensional locally distributive posets along a shared antichain can produce a poset $P$ whose Dedekind--MacNeille completion exhibits a strict dimension jump $\dim(\DM(P)) > \dim(P)$. The answer is unconditionally negative by a classical theorem of K.~A.~Baker (1961, unpublished; see Habib, Morvan, Pouzet, and Rampon~\cite{HabibEtAl1993}).
+
+\begin{theorem}[Baker's theorem~\cite{HabibEtAl1993}]\label{thm:baker}
+For every finite nonempty poset $P$, $\dim(\DM(P)) = \dim(P)$. More strongly, every realizer of $P$ extends to a realizer of $\DM(P)$ whose restriction to principal ideals recovers the original linear orders identically.
+\end{theorem}
+
+\begin{proof}
+Since $x \mapsto \downarrow x$ embeds $P$ into $\DM(P)$, restriction gives $\dim(\DM(P)) \ge \dim(P)$. Conversely, let $\{L_1, \dots, L_t\}$ be a realizer of $P$, and let $r_j : P \to \{1, \dots, |P|\}$ be the rank function of $L_j$ (so $r_j(x) < r_j(y)$ iff $x <_{L_j} y$). For each cut $X \in \DM(P)$ and $1 \le j \le t$, define
+\[
+  v_j(X) = \max\bigl(\{0\} \cup \{r_j(x) : x \in X\}\bigr).
+\]
+Clearly $X \subseteq Y$ implies $v_j(X) \le v_j(Y)$. Suppose $X, Y \in \DM(P)$ satisfy $X \not\subseteq Y$. Pick $x \in X \setminus Y$. Since $Y = L(U(Y))$, there exists $y \in U(Y)$ such that $x \not\le y$. Note that this also covers the boundary cases: if $U(Y) = \emptyset$, then $Y = L(\emptyset) = P$, contradicting $X \not\subseteq Y$; if $Y = \emptyset \in \DM(P)$, then $U(\emptyset) = P$ and $v_j(\emptyset) = 0 < 1 \le r_j(x) \le v_j(X)$ for every $j$. For nonempty $Y$, since $x \not\le y$ and $\{L_1, \dots, L_t\}$ realizes $P$, there is some $j \in \{1, \dots, t\}$ with $r_j(x) > r_j(y)$. Every $w \in Y$ satisfies $w \le y$, hence $r_j(w) \le r_j(y) < r_j(x)$, which yields $v_j(Y) \le r_j(y) < r_j(x) \le v_j(X)$.
+
+Now define a linear order $\widetilde{L}_j$ on $\DM(P)$ by sorting cuts in nondecreasing order of $v_j(X)$, breaking ties first by increasing cardinality $|X|$ and then by a fixed linear enumeration of $\DM(P)$. If $X \subsetneq Y$, then $v_j(X) \le v_j(Y)$ and $|X| < |Y|$, so $X <_{\widetilde{L}_j} Y$; thus each $\widetilde{L}_j$ is a linear extension of $(\DM(P), \subseteq)$. If $X \not\subseteq Y$, the strict inequality $v_j(Y) < v_j(X)$ gives $Y <_{\widetilde{L}_j} X$. Hence $\{\widetilde{L}_1, \dots, \widetilde{L}_t\}$ is a realizer of $\DM(P)$. Finally, for every principal ideal $\downarrow x$, $v_j(\downarrow x) = r_j(x)$ is injective on $P$, so $\widetilde{L}_j$ restricts to $L_j$ on $\{\downarrow x : x \in P\}$.
+\end{proof}
+
+\begin{corollary}\label{cor:zero-gap}
+The exact supremum of $\dim(\DM(P)) - \dim(P)$ over all finite nonempty posets (and in particular over all free antichain amalgamations of locally distributive posets) is $0$.
+\end{corollary}
+
+In light of Corollary~\ref{cor:zero-gap}, any dimension increase in an antichain amalgamation must occur relative to the \emph{piece dimension cap} $d = \max(\dim(P_1), \dim(P_2))$. The remainder of the paper characterizes this amplification in two regimes: Section~\ref{sec:common-max} treats the minimum order and the common-maximal regime (assembling classical bounds for completeness), and Section~\ref{sec:routed} establishes our main results on single-target routed amalgamations, unbounded dimension-$2$ amplification with chain intervals, and $d = 2$ rigidity. Section~\ref{sec:verification} summarizes our independent SAT and exhaustive verifications and states the open multi-target problem.
+
+\section{Sharp Minimum Order $2k$ and the Common-Maximal Cap $2d$}\label{sec:common-max}
+
+Recall that for $k \ge 2$, the \emph{standard example} $S_k$ is the $2k$-element height-$2$ poset on minimal elements $a_1, \dots, a_k$ and maximal elements $b_1, \dots, b_k$ with $a_i < b_j$ if and only if $i \ne j$. It is a standard fact that $\dim(S_k) = k$ for $k \ge 3$ (and $\dim(S_2) = 2$), since no linear extension can place $b_i$ before $a_i$ for two distinct indices $i \ne j$ without creating the cycle $a_i < b_j < a_j < b_i < a_i$.
+
+\begin{theorem}\label{thm:common-max}
+Let $d \ge 2$ be an integer.
+\begin{enumerate}
+  \item For every integer $k$ with $d < k \le 2d$, the minimum cardinality of a free antichain amalgam $P = P_1 \cup_A P_2$ with $\dim(P_1), \dim(P_2) \le d$ and $\dim(\DM(P)) = \dim(P) \ge k$ is exactly $2k$. In particular, the first jump above $d$ requires exactly $2d + 2$ elements.
+  \item Equality $|P| = 2k$ is attained even when every closed interval of $P$ is a chain and $A$ consists of maximal elements in both $P_1$ and $P_2$, with $|\DM(P)| = 2^k$.
+  \item Conversely, for any two finite posets $P_1, P_2$ whose shared antichain $A = P_1 \cap P_2$ consists of maximal elements in both $P_1$ and $P_2$,
+  \[
+    \dim(P_1 \cup_A P_2) \le \dim(P_1) + \dim(P_2) \le 2d,
+  \]
+  and the upper bound $2d$ is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound in (1).} By Theorem~\ref{thm:baker}, $\dim(\DM(P)) = \dim(P)$. By Hiraguchi's inequality~\cite{Hiraguchi1955} (see also~\cite{Trotter1992}), every poset on $|P| \ge 4$ elements satisfies $\dim(P) \le \lfloor |P|/2 \rfloor$, while every poset on $|P| \le 3$ elements has $\dim(P) \le 2 < k$. Thus $\dim(P) \ge k$ forces $|P| \ge 2k$.
+
+\emph{Upper bound in (3).} Assume $A$ is maximal in both $P_1$ and $P_2$. Then no element of $A$ has a successor in $P_1$ or $P_2$, so $P_1 \cup_A P_2$ introduces no comparabilities between $X_1 = P_1 \setminus A$ and $X_2 = P_2 \setminus A$. Fix a linear extension $E_1$ of $X_1$ and a linear extension $E_2$ of $X_2$. Let $\mathcal{R}_1$ be a realizer of $P_1$ of size $\dim(P_1)$ and $\mathcal{R}_2$ a realizer of $P_2$ of size $\dim(P_2)$. For each $L \in \mathcal{R}_1$, prepend $E_2$ to $L$ to obtain $E_2 \mathbin{\Vert} L$; for each $M \in \mathcal{R}_2$, prepend $E_1$ to $M$ to obtain $E_1 \mathbin{\Vert} M$. Each resulting order is a linear extension of $P$ because no element of $X_2$ lies above any element of $P_1$ and no element of $X_1$ lies above any element of $P_2$. Moreover, the family realizes both induced subposets $P_1$ and $P_2$ and puts every cross-piece pair $(x_1, x_2) \in X_1 \times X_2$ in both orientations. Hence $\dim(P) \le \dim(P_1) + \dim(P_2)$.
+
+\emph{Sharpness in (1)--(3).} Take $P = S_k$ ($d < k \le 2d$), set $A = \{b_1, \dots, b_k\}$, and partition $\{a_1, \dots, a_k\}$ into $I_1$ of size $d$ and $I_2$ of size $k - d \in \{1, \dots, d\}$. Let $P_\ell$ be the subposet induced on $\{a_i : i \in I_\ell\} \cup A$ for $\ell \in \{1, 2\}$. Then $A$ is a maximal antichain in both pieces, $P_1 \cup_A P_2 = S_k$, $|P| = 2k$, and every closed interval of $S_k$ is a chain of size at most $2$.
+
+For a subset $I \subseteq \{1, \dots, k\}$ of size $r \ge 2$, let $Q_I$ be the subposet of $S_k$ on $\{a_i : i \in I\} \cup \{b_1, \dots, b_k\}$. For each $i \in I$, form a linear extension $L^{(i)}$ of $Q_I$ with block sequence
+\[
+  \{a_h : h \in I \setminus \{i\}\}, \quad b_i, \quad a_i, \quad \{b_h : h \notin I\}, \quad \{b_h : h \in I \setminus \{i\}\},
+\]
+where the block $\{b_h : h \notin I\}$ is listed in opposite orders in two chosen orders of $\{L^{(i)} : i \in I\}$, and the other blocks are ordered arbitrarily. Every $L^{(i)}$ is a linear extension of $Q_I$. Among $\{a_h : h \in I\}$, each $a_i$ appears last once; among $\{b_h : h \in I\}$, each $b_i$ appears first once; each incomparable pair $(a_i, b_i)$ is reversed in $L^{(i)}$ and placed $a_i < b_i$ in $L^{(j)}$ ($j \ne i$); and each outside element $b_h$ ($h \notin I$) lies above all $a_i$ ($i \in I$) while appearing both before and after every $b_j$ ($j \in I$) and every other $b_{h'}$ ($h' \notin I$) across the family. Thus $\dim(Q_I) \le r$; since $Q_I$ contains $S_r$, $\dim(Q_I) = r$. If $r = 1$ (say $I = \{i\}$), then $Q_I$ is a disjoint union of an isolated vertex $b_i$ and a star rooted at $a_i$, which has dimension $2 \le d$ by placing $b_i$ first in one order and last in the second while reversing the leaves. Hence $\dim(P_1) = d$ and $\dim(P_2) \le \max(2, k - d) \le d$. Taking $k = 2d$ attains the upper bound $2d$.
+
+Finally, in $S_k$ ($k \ge 3$), the intersections of at least two distinct principal ideals $\downarrow b_i$ yield every subset of $\{a_1, \dots, a_k\}$ of cardinality at most $k - 2$ (including $\emptyset$ and all singletons $\{a_i\} = \downarrow a_i$). Adjoining the $k$ principal ideals $\downarrow b_i$ and the full set $S_k$ gives a collection of $(2^k - k - 1) + k + 1 = 2^k$ subsets closed under intersection and containing every principal ideal; indeed $\DM(S_k) \cong B_k$, the Boolean lattice on $k$ atoms, via $\downarrow b_i \mapsto [k] \setminus \{i\}$.
+\end{proof}
+
+\begin{example}[Smallest jump at $d = 2$]\label{ex:smallest-d2}
+For $d = 2, k = 3$, label $a_1, a_2, a_3$ by $0, 1, 2$ and $b_1, b_2, b_3$ by $3, 4, 5$. The piece $P_1$ on $\{0, 1, 3, 4, 5\}$ is realized by $(0, 4, 1, 5, 3)$ and $(1, 3, 0, 5, 4)$; the piece $P_2$ on $\{2, 3, 4, 5\}$ is realized by $(2, 3, 4, 5)$ and $(5, 2, 4, 3)$. Their free amalgam $S_3$ has $\dim(S_3) = \dim(\DM(S_3)) = 3$, realized by
+\[
+  (1, 2, 3, 0, 4, 5), \qquad (0, 2, 4, 1, 3, 5), \qquad (0, 1, 5, 2, 3, 4).
+\]
+Its $8$ normal cuts have bitmasks $0, 1, 2, 4, 14, 21, 35, 63$ (where bit $i$ indicates presence of element $i$).
+\end{example}
+
+\section{Single-Target Routed $S_k$, Unbounded Dim-$2$ Amplification, and Rigidity}\label{sec:routed}
+
+Theorem~\ref{thm:common-max} shows that when $A$ is maximal in both pieces, the amalgam dimension is capped at $2d$. What happens if $A$ instead lies \emph{between} $P_1 \setminus A$ and $P_2 \setminus A$, routing comparisons from private lower elements in $P_1$ to private upper elements in $P_2$? We now show that in this orientation even $d = 2$ yields unbounded dimension amplification with only chain intervals, and we determine the exact minimum interface size under single-target routing.
+
+Throughout this section, fix integers $k > d \ge 2$ and write $[k] = \{1, \dots, k\}$. We consider a free antichain amalgam $P = P_1 \cup_A P_2$ with $\dim(P_1) \le d$ and $\dim(P_2) \le d$ containing designated private elements
+\[
+  a_1, \dots, a_k \in P_1 \setminus A, \qquad b_1, \dots, b_k \in P_2 \setminus A
+\]
+whose induced subposet in $P$ is $S_k$ (that is, $a_j < b_i$ iff $j \ne i$, and both $\{a_1,\dots,a_k\}$ and $\{b_1,\dots,b_k\}$ are antichains). Additional private elements in $P_1, P_2$ and unused elements in $A$ are allowed. We impose the \emph{single-target routing hypothesis}:
+\begin{equation}\label{eq:single-target}
+  \text{every } z \in A \text{ satisfies } z < b_i \text{ for at most one } i \in [k].
+\end{equation}
+
+\begin{theorem}[Sharp single-target interface bound]\label{thm:lower-bound}
+Let $k > d \ge 2$, and let $P = P_1 \cup_A P_2$ be a free antichain amalgam with $\dim(P_1), \dim(P_2) \le d$ inducing $S_k$ on private elements $a_1,\dots,a_k \in P_1 \setminus A$ and $b_1,\dots,b_k \in P_2 \setminus A$ under the single-target routing hypothesis~\eqref{eq:single-target}. Then
+\[
+  |A| \ge 2k - d \qquad \text{and} \qquad |P| \ge 4k - d.
+\]
+\end{theorem}
+
+\begin{proof}
+For each $i \in [k]$, let $G_i = \{z \in A : z < b_i\}$. Since $k \ge 3$, for each $i$ there exists $j \ne i$ with $a_j < b_i$; by factorization through $A$, every such comparison is witnessed by some $z \in A$ with $a_j < z < b_i$, so $G_i \ne \emptyset$. By~\eqref{eq:single-target}, the sets $G_1, \dots, G_k$ are pairwise disjoint.
+
+Let $T = \{i \in [k] : |G_i| = 1\}$, and for each $i \in T$ write $G_i = \{z_i\}$. For any $i \in T$ and any $j \in [k] \setminus \{i\}$, the relation $a_j < b_i$ must factor through the unique element $z_i \in G_i$, so $a_j < z_i$ in $P_1$. On the other hand, $a_i \inc z_i$: if $a_i < z_i$, then $a_i < z_i < b_i$, contradicting $a_i \inc b_i$; if $z_i < a_i$, then picking any $j \ne i$ gives $a_j < z_i < a_i$, contradicting that $\{a_1,\dots,a_k\}$ is an antichain. Thus the pairs $\{(a_i, z_i) : i \in T\}$ induce $S_{|T|}$ inside $P_1$. Because no linear extension of $P_1$ can place $z_i$ before $a_i$ for two distinct indices in $T$, we obtain $|T| \le \dim(P_1) \le d$.
+
+Counting the disjoint sets $G_1, \dots, G_k$ yields
+\[
+  |A| \ge \sum_{i=1}^k |G_i| \ge |T| + 2(k - |T|) = 2k - |T| \ge 2k - d.
+\]
+Since $\{a_1,\dots,a_k\}$, $\{b_1,\dots,b_k\}$, and $A$ are pairwise disjoint, $|P| \ge 2k + |A| \ge 4k - d$.
+\end{proof}
+
+We use the following standard fact to bound dimension via coordinate embeddings.
+
+\begin{lemma}\label{lem:coord-embed}
+If a finite poset $Q$ admits an order embedding $\varphi : Q \to \mathbb{Z}^t$ (with the product order: $x \le y \iff \varphi(x)_r \le \varphi(y)_r$ for all $1 \le r \le t$), then $\dim(Q) \le t$.
+\end{lemma}
+
+\begin{proof}
+Fix a linear extension $E$ of $Q$. For each $1 \le r \le t$, define a linear order $L_r$ on $Q$ by sorting elements in nondecreasing order of $\varphi(x)_r$, breaking ties using $E$. If $x < y$ in $Q$, then $\varphi(x)_r \le \varphi(y)_r$ and $x <_E y$, so $x <_{L_r} y$. If $x \not\le y$ in $Q$, then $\varphi(x)_r > \varphi(y)_r$ for some $r$, forcing $y <_{L_r} x$. Thus $\{L_1, \dots, L_t\}$ is a realizer of $Q$.
+\end{proof}
+
+\begin{theorem}[Matching construction]\label{thm:construction}
+For all integers $k > d \ge 2$, there exists a three-level free antichain amalgam $P = P_1 \cup_A P_2$ satisfying the hypotheses of Theorem~\ref{thm:lower-bound} such that:
+\begin{enumerate}
+  \item $|A| = 2k - d$ and $|P| = 4k - d$;
+  \item $\dim(P_1) = d$ and $\dim(P_2) = 2$;
+  \item every closed interval $[x, y]$ in $P$ is a chain of cardinality at most $3$ (in particular, $P$ is locally distributive);
+  \item $\dim(\DM(P)) = \dim(P) = k$;
+  \item $|\DM(P)| = 2^k + 2k - d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $m = k - d + 2 \ge 3$, $B = \{1, \dots, m\}$, and $E = \{m+1, \dots, k\}$ (so $|E| = d - 2$, with $E = \emptyset$ when $d = 2$). For each target index $i \in [k]$, partition $[k] \setminus \{i\}$ into nonempty subsets $S$ as follows:
+\begin{itemize}
+  \item for $i \in \{1, m\} \cup E$, use the single part $S = [k] \setminus \{i\}$;
+  \item for $1 < i < m$, use the two parts $S_i^- = \{1, \dots, i-1\} \cup E$ and $S_i^+ = \{i+1, \dots, m\}$.
+\end{itemize}
+For each pair $(i, S)$ so formed, introduce a shared element $z(i, S) \in A$. Define $P_1$ on $\{a_1,\dots,a_k\} \cup A$ by the cover relations $a_h < z(i, S)$ iff $h \in S$, and define $P_2$ on $A \cup \{b_1,\dots,b_k\}$ by the cover relations $z(i, S) < b_i$. Let $P = P_1 \cup_A P_2$.
+
+\emph{Size, single-target routing, and chain intervals.}
+There are $2 + |E| = d$ singleton indices (contributing $1$ shared element each) and $m - 2 = k - d$ interior indices in $B$ (contributing $2$ shared elements each), so $|A| = d + 2(k - d) = 2k - d$ and $|P| = 2k + |A| = 4k - d$. By construction, each $z(i, S)$ lies below only $b_i$, so~\eqref{eq:single-target} holds. For every $h \ne i$, the index $h$ belongs to a \emph{unique} part $S$ of the partition of $[k] \setminus \{i\}$, so $a_h < b_i$ is witnessed by a unique intermediate element $z(i, S)$, while $a_i \not< b_i$. Hence $\{a_1,\dots,a_k, b_1,\dots,b_k\}$ induces $S_k$, and every closed interval $[x, y]$ in $P$ is a chain of size $1$, $2$, or $3$.
+
+\emph{Dimension of $P_2$.}
+The poset $P_2$ is the disjoint union of $k \ge 3$ stars centered at $b_1, \dots, b_k$ with leaves $G_i$. Listing the components in opposite orders in two linear extensions, and within each component listing the leaves in opposite orders before their center $b_i$, realizes $P_2$. Since $P_2$ has incomparable elements (and $k \ge 3$), $\dim(P_2) = 2$.
+
+\emph{Dimension of $P_1$.}
+We define an order embedding $\varphi : P_1 \to \mathbb{Z}^d$, using two base coordinates $(c_1, c_2)$ and one extra coordinate $c_h$ for each $h \in E$:
+\begin{itemize}
+  \item For $j \in B$, set $\varphi(a_j) = (j,\, m + 1 - j;\, 0, \dots, 0)$.
+  \item For $j \in E$, set $\varphi(a_j) = (0,\, 0;\, 2 e_j)$, where $e_j$ is the $j$-th standard basis vector on $E$.
+  \item Each shared element $z(i, S)$ with $i \in B$ selects either a prefix $[1, t]$ of $B$ (namely $t = m - 1$ for $i = m$, or $t = i - 1$ for $1 < i < m$, together with all of $E$) or a suffix $[s, m]$ of $B$ (namely $s = 2$ for $i = 1$, together with all of $E$; or $s = i + 1$ for $1 < i < m$, with no elements of $E$). Assign base coordinates $(t,\, 3m - t)$ for a prefix $[1, t]$ and $(2m + s,\, m + 1 - s)$ for a suffix $[s, m]$, and assign extra coordinate $c_h = 2$ if $h \in S$ and $c_h = 1$ if $h \notin S$ (for $h \in E$).
+  \item For $i \in E$, set $\varphi(z(i, [k]\setminus\{i\})) = (4m,\, 4m;\, 2, \dots, 2, 0, 2, \dots, 2)$ with the unique $0$ in coordinate $i$.
+\end{itemize}
+We verify that $\varphi$ is an order embedding:
+\begin{itemize}
+  \item \emph{$a$--$a$ pairs:} For $j, j' \in B$ with $j < j'$, $c_1(a_j) < c_1(a_{j'})$ and $c_2(a_j) > c_2(a_{j'})$. For $j \in B, j' \in E$, $c_1(a_j) \ge 1 > 0 = c_1(a_{j'})$ while $c_{j'}(a_j) = 0 < 2 = c_{j'}(a_{j'})$. Distinct $j, j' \in E$ differ in coordinates $j, j'$. Thus $\{a_1,\dots,a_k\}$ maps to an antichain.
+  \item \emph{$z$--$z$ pairs:} Distinct prefix points $(t, 3m-t)$ have strictly opposite order in $c_1$ and $c_2$; likewise for distinct suffix points $(2m+s, m+1-s)$. Any prefix point has $c_1 \le m-1 < 2m+2 \le c_1$ and $c_2 \ge 2m+1 > m-1 \ge c_2$ relative to any suffix point, so prefix and suffix points are pairwise incomparable. Any $z(i, S)$ with $i \in E$ has $c_1 = c_2 = 4m$ (exceeding all $B$-target points in $c_1, c_2$) but has $c_i = 0 < 1 \le c_i(z')$ for every $z'$ targeting $B$ (crucially using the value $1$ rather than $0$ for $h \notin S$ on $B$-target points), and distinct $i, i' \in E$ lose to each other at coordinates $i$ and $i'$. Thus $A$ maps to an antichain.
+  \item \emph{$z \not\le a$:} Every $z \in A$ has $\max(c_1(z), c_2(z)) > m$, whereas every $a_j$ has $c_1(a_j), c_2(a_j) \le m$, so $\varphi(z) \not\le \varphi(a_j)$.
+  \item \emph{$a_j \le z(i, S)$:} If $j \in E$, then $\varphi(a_j) \le \varphi(z(i, S))$ iff $c_j(z(i, S)) \ge 2$, which holds iff $j \in S$. If $j \in B$ and $i \in E$, then $j \le 4m$ and $m+1-j \le 4m$ and $0 \le c_h$, so $\varphi(a_j) \le \varphi(z(i, S))$, matching $j \in [k]\setminus\{i\}$. If $j \in B$ and $z(i, S)$ is a prefix $[1, t]$, then $c_2(a_j) = m+1-j \le m < 2m+1 \le 3m-t = c_2(z)$ always holds, so $\varphi(a_j) \le \varphi(z)$ iff $j = c_1(a_j) \le t$, i.e., $j \in [1, t]$. If $z(i, S)$ is a suffix $[s, m]$, then $c_1(a_j) = j \le m < 2m+s = c_1(z)$ always holds, so $\varphi(a_j) \le \varphi(z)$ iff $m+1-j \le m+1-s$, i.e., $j \ge s$, i.e., $j \in [s, m]$.
+\end{itemize}
+By Lemma~\ref{lem:coord-embed}, $\dim(P_1) \le d$. The $d$ singleton indices induce $S_d$ inside $P_1$, so $\dim(P_1) = d$.
+
+\emph{Dimension of $P$.}
+Define $\psi : P \to \mathbb{Z}^k$ by
+\[
+  \psi(a_h) = 2 e_h, \qquad
+  \psi(b_i) = 3\mathbf{1} - 3 e_i, \qquad
+  \psi(z(i, S)) = 2\mathbf{1}_S + \mathbf{1}_{[k] \setminus (\{i\} \cup S)},
+\]
+where $\mathbf{1}$ is the all-ones vector and $\mathbf{1}_X$ is the indicator vector of $X \subseteq [k]$.
+Then:
+\begin{itemize}
+  \item $\{a_h\}$ and $\{b_i\}$ each map to antichains, and $\psi(a_h) \le \psi(b_i) \iff h \ne i$.
+  \item Every $\psi(z(i, S))$ has unique zero coordinate $i$, entries $2$ on $S$, and entries $1$ on $[k] \setminus (\{i\} \cup S)$. Since $k \ge 3$, every $z$ has $k - 1 \ge 2$ positive entries, so $\psi(z) \not\le \psi(a_h)$ (which has a single positive entry). Every $\psi(b_i)$ has entries $3$, so $\psi(b_i) \not\le \psi(z)$.
+  \item Distinct $z(i, S), z(i', S')$ with $i \ne i'$ have distinct unique zero coordinates $i \ne i'$ and are therefore incomparable; if $i = i'$, then $S$ and $S'$ are disjoint nonempty subsets of $[k] \setminus \{i\}$, so each has a $2$ where the other has a $1$. Thus $A$ maps to an antichain.
+  \item $\psi(a_h) \le \psi(z(i, S)) \iff \psi(z(i, S))_h \ge 2 \iff h \in S$.
+  \item $\psi(z(i, S)) \le \psi(b_{i'}) \iff \psi(z(i, S))_{i'} = 0 \iff i' = i$.
+\end{itemize}
+Hence $\psi$ is an order embedding of $P$ into $\mathbb{Z}^k$, so $\dim(P) \le k$ by Lemma~\ref{lem:coord-embed}. Since $P$ contains $S_k$, $\dim(P) = k$, and Theorem~\ref{thm:baker} gives $\dim(\DM(P)) = k$.
+
+\emph{Cardinality of $\DM(P)$.}
+Consider the family $\mathcal{C}$ of subsets of $P$ consisting of:
+\begin{enumerate}
+  \item the whole poset $P$ ($1$ set);
+  \item the $k$ principal ideals $\downarrow b_i = \{b_i\} \cup G_i \cup \{a_h : h \ne i\}$ ($k$ sets);
+  \item the $2k - d$ principal ideals $\downarrow z(i, S) = \{z(i, S)\} \cup \{a_h : h \in S\}$ ($2k - d$ sets);
+  \item every subset of $\{a_1, \dots, a_k\}$ of cardinality at most $k - 2$ ($2^k - k - 1$ sets, which includes $\emptyset$ and all singletons $\{a_h\} = \downarrow a_h$ since $k \ge 3$).
+\end{enumerate}
+These four classes are pairwise disjoint and total $1 + k + (2k - d) + (2^k - k - 1) = 2^k + 2k - d$. Every principal ideal of $P$ lies in $\mathcal{C}$, and every set of type~(4) is an intersection of at least two distinct ideals $\downarrow b_i$, so $\mathcal{C} \subseteq \DM(P)$. To verify $\mathcal{C} = \DM(P)$, it suffices to show $\mathcal{C}$ is closed under pairwise intersection:
+\begin{itemize}
+  \item $\downarrow b_i \cap \downarrow b_{i'} = \{a_h : h \notin \{i, i'\}\}$ for $i \ne i'$, which has size $k - 2$ (type~4).
+  \item $\downarrow z(i, S) \cap \downarrow z(i', S')$: if $i = i'$ and $S \ne S'$, then $S \cap S' = \emptyset$, giving $\emptyset$ (type~4); if $i \ne i'$, then $S \cap S' \subseteq [k] \setminus \{i, i'\}$, giving a subset of $\{a_h\}$ of size at most $k - 2$ (type~4).
+  \item $\downarrow z(i, S) \cap \downarrow b_{i'}$: equals $\downarrow z(i, S)$ if $i' = i$, and equals $\{a_h : h \in S \setminus \{i'\}\}$ (which misses both $i$ and $i'$, hence has size $\le k - 2$, type~4) if $i' \ne i$.
+  \item Intersecting any type~(4) set with any set in $\mathcal{C}$ yields a subset of $\{a_h\}$ of size at most $k - 2$ (type~4).
+\end{itemize}
+Thus $\DM(P) = \mathcal{C}$ and $|\DM(P)| = 2^k + 2k - d$.
+\end{proof}
+
+\begin{corollary}[Unbounded amplification from dimension-$2$ pieces]\label{cor:dim2-unbounded}
+For every integer $k \ge 3$, there exist two dimension-$2$ posets $P_1, P_2$ whose free antichain amalgam $P = P_1 \cup_A P_2$ has $|P| = 4k - 2$, $|A| = 2k - 2$, every closed interval a chain of size at most $3$, $\dim(\DM(P)) = \dim(P) = k$, and $|\DM(P)| = 2^k + 2k - 2$.
+\end{corollary}
+
+\begin{proof}
+Take $d = 2$ in Theorem~\ref{thm:construction}.
+\end{proof}
+
+\begin{theorem}[Rigidity at $d = 2$]\label{thm:rigidity}
+Let $k \ge 3$ and $d = 2$. Suppose $P = P_1 \cup_A P_2$ satisfies the hypotheses of Theorem~\ref{thm:lower-bound} with equality $|A| = 2k - 2$. Then up to permuting the labels $\{1, \dots, k\}$ of the pairs $(a_i, b_i)$, the induced subposet of $P$ on $\{a_1,\dots,a_k\} \cup A \cup \{b_1,\dots,b_k\}$ is uniquely forced to be the $d = 2$ construction of Theorem~\ref{thm:construction}. In particular, for fixed labeled sets $\{a_1,\dots,a_k\}$ and $\{b_1,\dots,b_k\}$, there are exactly $k!/2$ distinct labeled induced structures on $\{a_1,\dots,a_k\} \cup A \cup \{b_1,\dots,b_k\}$.
+\end{theorem}
+
+\begin{proof}
+Let $(L_1, L_2)$ be a $2$-realizer of $P_1$. Because $\{a_1, \dots, a_k\}$ is an antichain in $P_1$, its elements appear in opposite orders in $L_1$ and $L_2$. Relabel the pairs $(a_i, b_i)$ so that $L_1$ orders them as $a_1 <_{L_1} a_2 <_{L_1} \dots <_{L_1} a_k$; then $L_2$ orders them as $a_k <_{L_2} \dots <_{L_2} a_2 <_{L_2} a_1$.
+
+For any $z \in A$, let $D(z) = \{h \in [k] : a_h < z\}$. Since $a_h < z$ in $P_1$ holds if and only if $a_h <_{L_1} z$ and $a_h <_{L_2} z$, the set $D(z)$ is the intersection of a prefix of $(1, \dots, k)$ (from $L_1$) with a suffix of $(1, \dots, k)$ (from $L_2$). Hence $D(z)$ is a contiguous interval in $[k]$ (possibly empty).
+
+For each $i \in [k]$, let $G_i = \{z \in A : z < b_i\}$. By factorization through $A$, we have $\bigcup_{z \in G_i} D(z) = [k] \setminus \{i\}$ (no $z \in G_i$ can have $i \in D(z)$ because $a_i \not< b_i$).
+\begin{itemize}
+  \item For each interior index $1 < i < k$, the set $[k] \setminus \{i\}$ is the disjoint union of two nonempty components $\{1, \dots, i-1\}$ and $\{i+1, \dots, k\}$. Because every $D(z)$ is a contiguous interval avoiding $i$, each $D(z)$ ($z \in G_i$) is contained in either $\{1, \dots, i-1\}$ or $\{i+1, \dots, k\}$. Thus $|G_i| \ge 2$.
+  \item For the endpoint indices $i \in \{1, k\}$, $|G_i| \ge 1$.
+\end{itemize}
+Since the sets $G_1, \dots, G_k$ are pairwise disjoint subsets of $A$, we obtain
+\[
+  2k - 2 = |A| \ge \sum_{i=1}^k |G_i| \ge 2(k - 2) + 2 = 2k - 2.
+\]
+Equality forces:
+\begin{enumerate}
+  \item $A = \bigsqcup_{i=1}^k G_i$ (no unused shared points);
+  \item $|G_1| = |G_k| = 1$, with the unique element $z \in G_i$ satisfying $D(z) = [k] \setminus \{i\}$;
+  \item $|G_i| = 2$ for every $1 < i < k$, with one element $z \in G_i$ having $D(z) = \{1, \dots, i-1\}$ and the other having $D(z) = \{i+1, \dots, k\}$.
+\end{enumerate}
+Finally, no additional comparabilities can exist on $\{a_1,\dots,a_k\} \cup A \cup \{b_1,\dots,b_k\}$: every $z \in A$ has $D(z) \ne \emptyset$ and lies below a unique $b_i$, so $z < a_j$ would yield $a_h < z < a_j$ (contradicting the $a$-antichain), $b_j < z$ would yield $b_j < z < b_i$ (contradicting the $b$-antichain), and $z < b_j$ for $j \ne i$ violates~\eqref{eq:single-target}. This uniquely forces the $d = 2$ construction of Theorem~\ref{thm:construction}.
+
+Here the elements of $A$ have no independent labels. For the labeled count, each permutation $\pi$ of $[k]$ determines a labeled configuration via the interval order $a_{\pi(1)}, \dots, a_{\pi(k)}$. Reversing $\pi$ preserves the two endpoint indices $\{\pi(1), \pi(k)\}$ and swaps the left and right interval parts of every interior index, producing the exact same labeled poset. Conversely, from the labeled poset we recover the unordered pair of endpoints (the two indices $i$ with $|G_i| = 1$) and, for each interior $i$, the partition of $[k] \setminus \{i\}$ into the two sets $D(z)$ ($z \in G_i$); ordering the prefix sizes $|D(z)| \in \{1, \dots, k-2\}$ containing a chosen endpoint uniquely recovers $\pi$ up to reversal. Hence there are exactly $k!/2$ distinct labeled realizations.
+\end{proof}
+
+\begin{remark}[Scope and priority caveats]\label{rem:caveats}
+Two caveats should be kept explicit:
+\begin{enumerate}
+  \item \emph{Single-target scope:} Theorems~\ref{thm:lower-bound} and~\ref{thm:rigidity} rely on the single-target routing hypothesis~\eqref{eq:single-target}. No unrestricted lower bound $|P| \ge 4k - d$ is asserted when shared elements may lie below multiple designated upper elements $b_i$.
+  \item \emph{Provisional priority:} Sections~\ref{sec:common-max} and~\ref{sec:routed} separate classical ingredients (Baker~\cite{HabibEtAl1993}, Hiraguchi~\cite{Hiraguchi1955}) from the single-target interface and rigidity results of Section~\ref{sec:routed}. While targeted searches across order-dimension literature (including~\cite{Trotter1992,GarciaSilva2014}) found no prior statement of Theorems~\ref{thm:lower-bound}--\ref{thm:rigidity}, an automated bibliographic query was partially rate-limited; accordingly, literature priority for Section~\ref{sec:routed} is recorded as provisional pending a full manual check of~\cite{Trotter1992} and the \emph{Order} archive.
+\end{enumerate}
+\end{remark}
+
+\section{Computational Verification and Open Questions}\label{sec:verification}
+
+The accompanying \texttt{verify.py} checks examples of completion, common-maximal splitting, routed constructions and rigidity. Its finite SAT tests supplement the proofs. The independent review and the scope of the included checks are described in \texttt{review.md}.
+
+\begin{question}[Unrestricted multi-target amalgamation]\label{q:multi-target}
+Fix integers $k > d \ge 2$. What is the minimum shared antichain size $|A|$ (and minimum total order $|P|$) of a free antichain amalgam $P = P_1 \cup_A P_2$ with $\dim(P_1), \dim(P_2) \le d$ that induces $S_k$ between private $a_1,\dots,a_k \in P_1 \setminus A$ and private $b_1,\dots,b_k \in P_2 \setminus A$ when shared points are permitted to lie below multiple $b_i$'s? In particular, does there exist $(k, d)$ with $k \ge 4$ for which multi-target routing achieves $|A| < 2k - d$?
+\end{question}
+
+\begin{thebibliography}{9}
+
+\bibitem{DushnikMiller1941}
+B.~Dushnik and E.~W.~Miller,
+\emph{Partially ordered sets},
+American Journal of Mathematics \textbf{63} (1941), 600--610.
+
+\bibitem{GarciaSilva2014}
+F.~A.~Garcia and M.~S.~Silva,
+\emph{Order dimension of layered generalized crowns},
+Ars Combinatoria \textbf{113A} (2014), 225--238.
+
+\bibitem{HabibEtAl1993}
+M.~Habib, M.~Morvan, M.~Pouzet, and J.-X.~Rampon,
+\emph{Extensions intervallaires minimales},
+Order \textbf{10} (1993), 147--148 (discussing K.~A.~Baker, 1961, unpublished).
+
+\bibitem{Hiraguchi1955}
+T.~Hiraguchi,
+\emph{On the dimension of orders},
+Science Reports of the Kanazawa University \textbf{4} (1955), 1--20.
+
+\bibitem{Trotter1992}
+W.~T.~Trotter,
+\emph{Combinatorics and Partially Ordered Sets: Dimension Theory},
+Johns Hopkins University Press, Baltimore, MD, 1992.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" role="img"><title>Six shared points suffice for four targets</title><rect width="960" height="336" rx="18" fill="#f5f7fa"/><g font-family="Arial, sans-serif">
+<text x="36" y="46" fill="#15233a" font-size="26" text-anchor="start" font-weight="700">Six shared points suffice for four targets</text>
+<text x="36" y="80" fill="#455a73" font-size="19" text-anchor="start" font-weight="400">Each bar is one shared point. It passes the marked sources to a single target.</text>
+<text x="292" y="123" fill="#455a73" font-size="18" text-anchor="middle" font-weight="400">Source 1</text>
+<path d="M292 137 L292 294" fill="none" stroke="#c9d2df" stroke-linecap="round" stroke-width="2"/>
+<text x="422" y="123" fill="#455a73" font-size="18" text-anchor="middle" font-weight="400">Source 2</text>
+<path d="M422 137 L422 294" fill="none" stroke="#c9d2df" stroke-linecap="round" stroke-width="2"/>
+<text x="552" y="123" fill="#455a73" font-size="18" text-anchor="middle" font-weight="400">Source 3</text>
+<path d="M552 137 L552 294" fill="none" stroke="#c9d2df" stroke-linecap="round" stroke-width="2"/>
+<text x="682" y="123" fill="#455a73" font-size="18" text-anchor="middle" font-weight="400">Source 4</text>
+<path d="M682 137 L682 294" fill="none" stroke="#c9d2df" stroke-linecap="round" stroke-width="2"/>
+<text x="40" y="164" fill="#15233a" font-size="20" text-anchor="start" font-weight="700">Target 1</text>
+<path d="M404 157 L700 157" fill="none" stroke="#ac3c21" stroke-linecap="round" stroke-width="14"/>
+<circle cx="422" cy="157" r="4" fill="#f5f7fa"/>
+<circle cx="552" cy="157" r="4" fill="#f5f7fa"/>
+<circle cx="682" cy="157" r="4" fill="#f5f7fa"/>
+<text x="824" y="163" fill="#455a73" font-size="19" text-anchor="middle" font-weight="400">1 point</text>
+<text x="40" y="208" fill="#15233a" font-size="20" text-anchor="start" font-weight="700">Target 2</text>
+<path d="M274 201 L310 201" fill="none" stroke="#006b63" stroke-linecap="round" stroke-width="14"/>
+<circle cx="292" cy="201" r="4" fill="#f5f7fa"/>
+<path d="M534 201 L700 201" fill="none" stroke="#ac3c21" stroke-linecap="round" stroke-width="14"/>
+<circle cx="552" cy="201" r="4" fill="#f5f7fa"/>
+<circle cx="682" cy="201" r="4" fill="#f5f7fa"/>
+<text x="824" y="207" fill="#455a73" font-size="19" text-anchor="middle" font-weight="400">2 points</text>
+<text x="40" y="252" fill="#15233a" font-size="20" text-anchor="start" font-weight="700">Target 3</text>
+<path d="M274 245 L440 245" fill="none" stroke="#006b63" stroke-linecap="round" stroke-width="14"/>
+<circle cx="292" cy="245" r="4" fill="#f5f7fa"/>
+<circle cx="422" cy="245" r="4" fill="#f5f7fa"/>
+<path d="M664 245 L700 245" fill="none" stroke="#ac3c21" stroke-linecap="round" stroke-width="14"/>
+<circle cx="682" cy="245" r="4" fill="#f5f7fa"/>
+<text x="824" y="251" fill="#455a73" font-size="19" text-anchor="middle" font-weight="400">2 points</text>
+<text x="40" y="296" fill="#15233a" font-size="20" text-anchor="start" font-weight="700">Target 4</text>
+<path d="M274 289 L570 289" fill="none" stroke="#006b63" stroke-linecap="round" stroke-width="14"/>
+<circle cx="292" cy="289" r="4" fill="#f5f7fa"/>
+<circle cx="422" cy="289" r="4" fill="#f5f7fa"/>
+<circle cx="552" cy="289" r="4" fill="#f5f7fa"/>
+<text x="824" y="295" fill="#455a73" font-size="19" text-anchor="middle" font-weight="400">1 point</text>
+</g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 332" role="img"><title>Alternating and grouped time steps</title><rect width="960" height="332" rx="18" fill="#f5f7fa"/><g font-family="Arial, sans-serif" fill="#15233a"><text x="36" y="48" font-size="26" font-weight="bold">Two schedules for the same decaying system</text><text x="36" y="86" font-size="20" fill="#455a73">Each bar spans 0.12 time units. Segment width shows step length.</text>
+<text x="36" y="156" font-size="21">Alternating</text>
+<rect x="196" y="121" width="45" height="54" fill="#006b63" stroke="#f5f7fa" stroke-width="3"/><text x="218.5" y="156" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">X</text>
+<rect x="241" y="121" width="225" height="54" fill="#006b63" stroke="#f5f7fa" stroke-width="3"/><text x="353.5" y="156" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">Y</text>
+<rect x="466" y="121" width="45" height="54" fill="#006b63" stroke="#f5f7fa" stroke-width="3"/><text x="488.5" y="156" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">X</text>
+<rect x="511" y="121" width="225" height="54" fill="#006b63" stroke="#f5f7fa" stroke-width="3"/><text x="623.5" y="156" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">Y</text>
+<text x="762" y="156" font-size="21" fill="#006b63" font-weight="bold">Decay</text>
+<text x="36" y="242" font-size="21">Grouped</text>
+<rect x="196" y="207" width="45" height="54" fill="#ac3c21" stroke="#f5f7fa" stroke-width="3"/><text x="218.5" y="242" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">X</text>
+<rect x="241" y="207" width="45" height="54" fill="#ac3c21" stroke="#f5f7fa" stroke-width="3"/><text x="263.5" y="242" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">X</text>
+<rect x="286" y="207" width="225" height="54" fill="#ac3c21" stroke="#f5f7fa" stroke-width="3"/><text x="398.5" y="242" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">Y</text>
+<rect x="511" y="207" width="225" height="54" fill="#ac3c21" stroke="#f5f7fa" stroke-width="3"/><text x="623.5" y="242" font-size="21" fill="#f5f7fa" font-weight="bold" text-anchor="middle">Y</text>
+<text x="762" y="242" font-size="21" fill="#ac3c21" font-weight="bold">Growth possible</text>
+<text x="36" y="302" font-size="19" fill="#455a73">X = 0.01   ·   Y = 0.05   ·   θ = 1   ·   Repeat each schedule periodically.</text></g></svg>

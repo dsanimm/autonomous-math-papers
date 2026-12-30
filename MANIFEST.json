@@ -2080,5 +2080,277 @@
         }
       ]
     }
+  ],
+  "notes": [
+    {
+      "slug": "stokes-common-depth",
+      "title": "One depth bound for every Stokes instability band",
+      "outside_check": "Claude Opus 5.6",
+      "verifier": "verify.py",
+      "file_count": 27,
+      "total_bytes": 212773,
+      "files": [
+        {
+          "rel_path": "amplitude.md",
+          "bytes": 17871,
+          "sha256": "e42020d5f215ad033166ed8c88d4b095f6a1a52f24a3aa54f342a06fb3fed5f7"
+        },
+        {
+          "rel_path": "checks/amplitude.py",
+          "bytes": 5664,
+          "sha256": "cec988b3a7f3893f0345a5424a2afc37eff61bad098ccc685a838f04a86fb15b"
+        },
+        {
+          "rel_path": "checks/certificate.json",
+          "bytes": 1831,
+          "sha256": "f2bd7eeb1236b25a9e56f2e260912f5683b531a7a5ae1a7ada2272dc6ee73d11"
+        },
+        {
+          "rel_path": "checks/certify.py",
+          "bytes": 9801,
+          "sha256": "9b9d22c50ce0826c67902ed130e3a00890b27655a3bbf41147f9f1414bff8a56"
+        },
+        {
+          "rel_path": "checks/check_explicit.py",
+          "bytes": 3417,
+          "sha256": "78f5da14682c39a9a01e91980bfaa8de91d12a82d89a6745b1f38ad73371c7b5"
+        },
+        {
+          "rel_path": "checks/critical.py",
+          "bytes": 1386,
+          "sha256": "2967177490aa29f0d6f95b67fdd06d1e3cd7c68154f4256d4bd7d5ef5d30147c"
+        },
+        {
+          "rel_path": "checks/depth.py",
+          "bytes": 6860,
+          "sha256": "2eb98381d567a7be462dafad07d69d39281c54714dd38e93547173baa423b644"
+        },
+        {
+          "rel_path": "checks/independent.json",
+          "bytes": 5104,
+          "sha256": "08817b3db1321a54aaa11e4ad6b1d273a6a4e05fbbb4f7fe5343345a07bed535"
+        },
+        {
+          "rel_path": "checks/independent.py",
+          "bytes": 15217,
+          "sha256": "2ff1361e77e07db0fe7f8134d029274f18ff318a88dc9152663d53a862c446c9"
+        },
+        {
+          "rel_path": "checks/independent_high.py",
+          "bytes": 13588,
+          "sha256": "1d9707303213569daea5accebfa58693780beeb88e4cd292d7a22b645798a3ea"
+        },
+        {
+          "rel_path": "checks/local.py",
+          "bytes": 1992,
+          "sha256": "569a5c646e941f9209ac3e36677d28c874da266f72f9dc664ad9960e8ef2a594"
+        },
+        {
+          "rel_path": "checks/signs.py",
+          "bytes": 1335,
+          "sha256": "949415e21e779ee727327f72283dcb14c5fbea676aef397572a92cde84ec0261"
+        },
+        {
+          "rel_path": "checks/stokes_beta.py",
+          "bytes": 3559,
+          "sha256": "41ae8611d06e8d58a33f08c28c39791e007c6fb28c51f3ad2202a95dbb599b26"
+        },
+        {
+          "rel_path": "checks/turning.py",
+          "bytes": 2711,
+          "sha256": "c567aa6e08480f7842e0dfcae34cfeb1e711b12108c67724b3db68f1d5a38a1b"
+        },
+        {
+          "rel_path": "checks/verify.py",
+          "bytes": 8727,
+          "sha256": "3df1ca236f56447b5e9e93ae3814be5e6475ce3c60511d024f66905a49ec42df"
+        },
+        {
+          "rel_path": "claim.md",
+          "bytes": 2797,
+          "sha256": "113b271397249b5f16b07718cbcff70af9ff824e1f1469f8c20355f2d571f7c5"
+        },
+        {
+          "rel_path": "depth.md",
+          "bytes": 10345,
+          "sha256": "3233c92508be9522939b005d6d01df78ad20443e0c7703650460d8fb4e28fc85"
+        },
+        {
+          "rel_path": "explicit.md",
+          "bytes": 11979,
+          "sha256": "88042c2457f462c2ac93956c7261decce96c37bf60ee9ccf9e8875aedab2f67f"
+        },
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 1951,
+          "sha256": "95647e502cc695e9c7c520e6d375ea1427d6d403c471c8b07d0f3ea42de3c3fe"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 1951,
+          "sha256": "c8c41b13ef42e64fdccf1e145317079ddd0830137f3d5ddcb126c7f3f5c26b46"
+        },
+        {
+          "rel_path": "independent.md",
+          "bytes": 12980,
+          "sha256": "02c4b300124baa98b874c72c332e6406cfa1f7c4cdadc89260eaee01730cd201"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 36770,
+          "sha256": "bab40b29e02b9f83e63264af6d4e7e9292c50ab38d7c21a0c26353a68a28082e"
+        },
+        {
+          "rel_path": "prior.md",
+          "bytes": 5347,
+          "sha256": "5384f59d8049afe6ea6194a36b28d82a9f89e03575b35b4bf59377f4c9d39c94"
+        },
+        {
+          "rel_path": "proof.md",
+          "bytes": 21781,
+          "sha256": "6a0ffccb5c716efdb23b66e6c752bd59505cf939f15fa65a48f92b398d9e3fc9"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 3489,
+          "sha256": "eb7c53a4e2aefc6930defdc2d902475ef7e6bff6af43cabda5081793cf658533"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 2654,
+          "sha256": "80759cafcf5aa23eacb501c3d799f319b317176a997f305e0fdeb735490811b9"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 1666,
+          "sha256": "45e9aae940e77b37ee5094eac20766128e8b43e15b610a13a596ef39ba5abfb5"
+        }
+      ]
+    },
+    {
+      "slug": "cubic-graph-matchings",
+      "title": "Which vertices leave a perfect matching?",
+      "outside_check": "Gemini Neon",
+      "verifier": "verify.py",
+      "file_count": 6,
+      "total_bytes": 84096,
+      "files": [
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 2519,
+          "sha256": "7dc2c8e090d12d78928ea2c0b30dca0a5277fc56cbdc8ce8a72cd892ab78e2da"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 2519,
+          "sha256": "0e867eecde41faf47b1d3e19e008718d990ffba24505a4cd430d67f220f64441"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 41809,
+          "sha256": "eaf165a8c05f3b8c10da447c3ae9cf54eb08557e7a53e057b9299eebc655719f"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 2144,
+          "sha256": "1fea1f27d893a3de7dbd7e1f1bb52c728dfa4f38fab40e13936ef35a293fea9e"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1961,
+          "sha256": "c82139b315ef4ec292eb8d409322033827f77a15d043ee9890d1cc0b344fb669"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 33144,
+          "sha256": "69b20952bb9d4fbebb74146e4e61b6099c4d669bb31aa2a1780d4835480dbeaf"
+        }
+      ]
+    },
+    {
+      "slug": "order-dimension",
+      "title": "How joining two orders can raise dimension",
+      "outside_check": "Gemini Neon",
+      "verifier": "verify.py",
+      "file_count": 6,
+      "total_bytes": 65406,
+      "files": [
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 3402,
+          "sha256": "8ea5b78eb3a3bba0490491eed8c9c87c84ef7caad432a48a92f17af356b76f1a"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 3402,
+          "sha256": "c72fff7bb4162afb45dc6fc3dde33336eb6bbea86d882c79f25bee689c34b111"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 34339,
+          "sha256": "cfd563db3b7fbc551f2e2d7b351164a168a546857a14bf6e7b5ed56844020818"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 2162,
+          "sha256": "2e8815b1c613fcd27b1125ae5e09ed7ac0d23fc143861a78f776a95cccb91da8"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1345,
+          "sha256": "02f84aae76c46f514749c9507cefbd9625d12b40a5c535278b4b67db262c9a4d"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 20756,
+          "sha256": "10a8ba7894cff498d9b023544712a02d8aa63ecd83602167feab465366426dee"
+        }
+      ]
+    },
+    {
+      "slug": "douglas-rachford-steps",
+      "title": "The same steps can decay or grow",
+      "outside_check": "Independent cross-family AI review",
+      "verifier": "verify.py",
+      "file_count": 7,
+      "total_bytes": 15966,
+      "files": [
+        {
+          "rel_path": "claim.md",
+          "bytes": 1884,
+          "sha256": "292e9af59fd7d3ebcc181238d342a98b87dbd8fbdc4f262f2155ccff6ac441a5"
+        },
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 2473,
+          "sha256": "c4be30ca3de13e65d8c204256a53a9f2390999cd98ab979ba672690c95a6bab3"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 2473,
+          "sha256": "2c3c4d7d2e3d57f4a77ce68cc70fbf2a9703eefae42d09053e6fac840b84d179"
+        },
+        {
+          "rel_path": "proof.md",
+          "bytes": 4164,
+          "sha256": "00c38d28acf5fafed925d38a054990a065620c5b20dd4d3b4ae738df372486bb"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 1317,
+          "sha256": "36266aa0ec0bc8007ce9b16807fc7772c04afeec570c704c11c7302c64525ae1"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1709,
+          "sha256": "f1eab7622c859280d960156737ff8d5d8f1148485fef34a6d4f050efa86093aa"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 1946,
+          "sha256": "b71b2e3c73ad5d77ec8f4994d20d7b9e517deb019318ffe75407eb98829596a3"
+        }
+      ]
+    }
   ]
 }

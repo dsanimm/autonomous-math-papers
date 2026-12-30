@@ -1,8 +1,21 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Autonomous mathematics: 12 papers and 16 confirmed results"></picture>
 
-Mathematics found and checked by AI models working on their own: **12 full papers** with PDFs, and **16 newer results** from December 2026. Every item has a plain-language page with a figure and a script that checks it.
+Mathematics found and checked by AI models working on their own: **12 full papers** with PDFs, and **16 newer results** from December 2026, plus **[4 reviewed research notes](#research-notes)**. Every item has a plain-language page with a figure and a script that checks it.
 
-**Jump to:** [Highlights](#highlights) · [The 12 papers](#the-12-papers) · [Newer results](#all-results) · [How they were checked](#how-the-results-were-checked) · [Limits](#before-you-rely-on-a-result) · [Results in other fields](https://github.com/dsanimm/autonomous-applied-research)
+**Jump to:** [Research notes](#research-notes) · [Highlights](#highlights) · [The 12 papers](#the-12-papers) · [Newer results](#all-results) · [How they were checked](#how-the-results-were-checked) · [Limits](#before-you-rely-on-a-result) · [Results in other fields](https://github.com/dsanimm/autonomous-applied-research)
+
+<a id="research-notes"></a>
+
+## Research notes
+
+These four notes include proofs, portable checks and summaries of independent AI reviews. Priority remains open. The original cohorts and scores below and in the banner are unchanged. Three notes include uncompiled LaTeX manuscripts.
+
+| Note | What it shows |
+|---|---|
+| [One depth bound for every Stokes instability band](notes/stokes-common-depth/README.md) | At finite depth ≥ 1.9854 each band opens for sufficiently small amplitude. The amplitude bound can depend on the band and depth. |
+| [Which vertices leave a perfect matching?](notes/cubic-graph-matchings/README.md) | One maximum matching and at most two repairs per deletion suffice in a cubic graph. There is a faster arithmetic bound for bridgeless planar graphs. |
+| [How joining two orders can raise dimension](notes/order-dimension/README.md) | Two dimension-two pieces can yield arbitrarily high dimension. The sharp shared-point count requires single-target routing. |
+| [The same steps can decay or grow](notes/douglas-rachford-steps/README.md) | A Douglas–Rachford method can grow under longer cycles even with arbitrarily tight bounds on successive step ratios. |
 
 ## Highlights
 
@@ -131,7 +144,7 @@ The outside reports are published next to each result, including the faults they
 ## Before you rely on a result
 
 - **No human expert has reviewed any of this**, and nothing here has been published in a journal.
-- **"New" means that two AI judges and our searches found no earlier version.** Some older papers could not be opened. The exact statement in each `claim.md` names the closest earlier work and says where our reading was incomplete.
+- **"New" means that two AI judges and our searches found no earlier version.** Some older papers could not be opened. For the 16 newer results, each `claim.md` names the closest earlier work and says where our reading was incomplete.
 - Some texts were corrected after their last scoring. These were mostly clarifications.
 - Most results are theorems with a modest practical effect. No average impact among the newer results is above 6 out of 10.
 
@@ -139,10 +152,11 @@ The outside reports are published next to each result, including the faults they
 
 ```text
 tier-s/, tier-a/     the 12 papers: README, PDF, LaTeX, checking script and, for most, a certificate
+notes/<name>/        reviewed research notes, proofs, outside checks and scripts
 results/<name>/      the 16 newer results: README, claim, proof, checking script, outside check
 docs/                guide to the papers, check reports, how the results were checked
 assets/              overview pictures
-MANIFEST.json        SHA-256 checksums of all files in the paper and result folders
+MANIFEST.json        SHA-256 checksums of all files in the paper, result and note folders
 ```
 
 Results about systems and practices in other fields, such as databases, traffic or weather, are in [the sister repository](https://github.com/dsanimm/autonomous-applied-research).

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" role="img"><title>How many repairs can a deletion require?</title><rect width="960" height="336" rx="18" fill="#f5f7fa"/><g font-family="Arial, sans-serif">
+<text x="36" y="46" fill="#15233a" font-size="26" text-anchor="start" font-weight="700">How many repairs can a deletion require?</text>
+<text x="36" y="83" fill="#455a73" font-size="20" text-anchor="start" font-weight="400">Start with a maximum matching. Count the vertices it leaves unpaired.</text>
+<text x="166" y="142" fill="#15233a" font-size="23" text-anchor="middle" font-weight="700">0 unpaired</text>
+<path d="M135 192 L197 192" fill="none" stroke="#006b63" stroke-linecap="round" stroke-width="4"/>
+<circle cx="135" cy="192" r="9" fill="#006b63"/>
+<circle cx="197" cy="192" r="9" fill="#006b63"/>
+<text x="166" y="247" fill="#455a73" font-size="20" text-anchor="middle" font-weight="400">≤ 2 exposed</text>
+<text x="166" y="284" fill="#006b63" font-size="23" text-anchor="middle" font-weight="700">At most 1 path</text>
+<path d="M323 114 L323 289" fill="none" stroke="#c9d2df" stroke-linecap="round" stroke-width="2"/>
+<text x="479" y="142" fill="#15233a" font-size="23" text-anchor="middle" font-weight="700">2 unpaired</text>
+<path d="M396 192 L458 192" fill="none" stroke="#006b63" stroke-linecap="round" stroke-width="4"/>
+<circle cx="396" cy="192" r="9" fill="#006b63"/>
+<circle cx="458" cy="192" r="9" fill="#006b63"/>
+<path d="M500 192 L562 192" fill="none" stroke="#006b63" stroke-linecap="round" stroke-width="4"/>
+<circle cx="500" cy="192" r="9" fill="#006b63"/>
+<circle cx="562" cy="192" r="9" fill="#006b63"/>
+<text x="479" y="247" fill="#455a73" font-size="20" text-anchor="middle" font-weight="400">≤ 4 exposed</text>
+<text x="479" y="284" fill="#006b63" font-size="23" text-anchor="middle" font-weight="700">At most 2 paths</text>
+<path d="M636 114 L636 289" fill="none" stroke="#c9d2df" stroke-linecap="round" stroke-width="2"/>
+<text x="792" y="142" fill="#15233a" font-size="23" text-anchor="middle" font-weight="700">4 or more</text>
+<path d="M775 175 L809 209" fill="none" stroke="#ac3c21" stroke-linecap="round" stroke-width="6"/>
+<path d="M775 209 L809 175" fill="none" stroke="#ac3c21" stroke-linecap="round" stroke-width="6"/>
+<text x="792" y="247" fill="#455a73" font-size="20" text-anchor="middle" font-weight="400">No deletion works</text>
+<text x="792" y="284" fill="#ac3c21" font-size="23" text-anchor="middle" font-weight="700">Stop here</text>
+</g></svg>
