@@ -14,6 +14,10 @@ The [earlier chromatic-twins question](chromatic-twins/README.md) led to this co
 
 The [earlier delay-equation problem](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-s/02-delay-equation-stability) allowed the gain to vary with the schedule pair. This draft fixes it in advance. At $1/\sqrt{2}$ it proposes opposite stability for every period $N\ge82$ with identical block counts through $\lfloor N/2\rfloor-33$. A separate construction gives a range of growth rates per step. In its 2,000-step example, rounding the gain to six decimal places makes both schedules unstable.
 
+[Sharp pair distances for product masks](product-masks/README.md) · [PDF](product-masks/paper.pdf)
+
+With exactly two active columns, two 31-position designs with identical autocorrelation rank oppositely under Boolean OR and integer sums. The draft proposes sharp worst-case distances for products with a second mask. All four normalized distances survive peak overlap ratios through $22/75$. A sum tie is possible at $11/30$ and an OR tie at $2/5$.
+
 ## Thirteen recovered papers
 
 | Question | Focus of the candidate argument | Manuscript |

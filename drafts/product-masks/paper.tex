@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{cold}{HTML}{006B67}
+\definecolor{hot}{HTML}{AF3D20}
+\definecolor{pale}{HTML}{D9E2E8}
+\newtheorem{theorem}{Theorem}
+\newcommand{\OR}{D_{\lor}}
+\newcommand{\SUM}{D_{+}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}Sharp pair distances for product masks\\[3pt]
+\large Boolean and additive readouts under a column overlap constraint}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Two selected columns give either the union of their supports or the
+integer count in each row. We determine the sharp worst-case minimum
+Hamming distance for both readouts when a constant-weight family is
+multiplied by a second family with a specified maximum pair overlap.
+One cyclic second mask attains both bounds, for every first family
+at once. For two designs on 31 positions we distinguish the threshold
+preserving all four distances from those preserving the two rankings.
+\end{abstract}
+
+\section{A design question}
+Suppose each column of a binary array marks the tests that report its
+presence. Pick \emph{exactly two distinct column indices}. The readout
+in each row is either their Boolean OR or their integer sum. The
+distance between two readouts is the number of unequal output symbols.
+Changing a sum from zero to two costs one. Two different pairs can
+share an index. Write $\OR$ and $\SUM$ for the minimum distances over
+different unordered pairs of indices. Distance zero means a collision.
+
+Let $A$ have at least three columns of weight $w>0$, with minimum
+single-column Hamming distance $d$. Form the product $A\otimes B$
+with one column $A_i\times B_j$ for every pair of indices, identifying
+each column with its support. Each column of $B$ has weight $L>0$.
+Suppose $B$ has at least two columns, with maximum intersection
+$r=tL$ between distinct indices.
+
+\begin{theorem}\label{main}
+For $0\le t\le1/2$,
+\begin{align*}
+ \frac{\OR(A\otimes B)}{L}
+ &\ge\min\{\OR(A),\ d(1-t/2),\ 2w(1-2t)\},\\
+ \frac{\SUM(A\otimes B)}{L}
+ &\ge\min\{\SUM(A),\ 2w(1-t),\ w\max(4-10t,2-4t)\}.
+\end{align*}
+For each rational $t$ there is a single cyclic translation family $B$
+attaining both bounds for every $A$, allowing $L$ to scale. For
+$1/2\le t\le1$ the sharp universal lower bounds are both zero.
+\end{theorem}
+
+The two readouts are classical \cite{sqgt,mac}. The quantitative
+question here concerns \emph{all} product columns, including pairs
+with a repeated first or second coordinate. Sharpness is over choices
+of $B$ with that overlap ratio. A particular $B$ can perform better.
+
+\newpage
+\section{What the overlap alone guarantees}
+Both $\OR(A)$ and $\SUM(A)$ are at most $d$. Compare two columns at
+distance $d$, pairing each with a common third index. We prove the
+lower bounds for $0\le t\le1/2$. Call the second index of a product
+column its label. A label activates $L$ slices, one per row of its
+support in $B$. On any slice we compare just the active first columns.
+In this section costs are divided by $L$ unless given per slice.
+
+\paragraph{Equal sets of labels.}
+If there is just one label, we have a comparison in $A$ repeated on
+each active slice. Otherwise both sides use the same two labels.
+If both first indices change, the slices with only one active label
+cost at least $2d(1-t)\ge d$. If only one index changes, the other
+column cancels in the additive comparison. For OR, outside the overlap
+the changed column costs at least $d$ per active slice. Inside, the
+cost is at least $\OR(A)$ if all three first indices are distinct.
+If the unchanged index equals one of the changed indices, the cost is
+at least $d/2$ by equal weight. The result is at least
+$\min\{\OR(A),d(1-t/2)\}$.
+
+\paragraph{Disjoint sets of labels.}
+Each slice occupied on just one side costs at least $w$ for either
+readout. For label-set sizes $(1,1),(1,2),(2,2)$, the corresponding
+numbers of such slices divided by $L$ are at least
+\[
+ 2-2t,\qquad 3-5t,\qquad 4-10t .
+\]
+Indeed a two-label union has size at least $2L-r$. In the symmetric
+difference of the two unions we subtract at most $2r$ per cross pair.
+For $(2,2)$ there is a second bound $2-4t$. On a slice with $i,j$
+active labels on the two sides,
+$i+j\le 2\mathbf1_{\{ij=0,\ i+j>0\}}+2ij$.
+Summing gives the bound since the cross intersections total at most
+$4r$. These bounds suffice. In particular $3-5t\ge2-2t$ up to $1/3$
+and $3-5t\ge2-4t$ thereafter.
+
+\paragraph{One label against two, with a shared label.}
+Each label is isolated on at least $L-r$ slices. The unmatched one
+costs $w$ per isolated slice. The shared one compares a double with
+a single column. The union has at least $w+d/2$ positions, giving cost
+at least $d/2$ per slice for either readout. Thus OR costs at least
+$(w+d/2)(1-t)$. If $d\le2w(1-t)$ this reaches $d(1-t/2)$, and for
+larger $d$ it reaches $2w(1-2t)$.
+
+For the additive comparison, a repeated first index cancels, leaving
+cost $w$ on that shared label. Otherwise put $\lambda=w-d/2$.
+The symmetric difference between the union and the single support
+has size at least $3w-5\lambda$, by bounding the three pairwise
+intersections by $\lambda$.
+
+\newpage
+Averaging this bound with $d/2$ gives $3d/2-w$. Including the unmatched
+label we obtain at least $\min(2w,3d/2)(1-t)$. For $t\le1/3$ this
+reaches $\min(2w(1-t),d)$. For $t\ge1/3$ the unmatched label by itself
+gives $w(1-t)\ge w(2-4t)$.
+
+\paragraph{Two labels against two, with a shared label.}
+Each of the three labels has at least $L-2r$ isolated slices. The
+unmatched labels alone give $2w(1-2t)$, enough for OR and, when
+$t\ge1/3$, for sums. For sums at smaller $t$, if the common first
+index is unchanged it cancels and the remaining columns cost at least
+$2w(1-t)$. Otherwise the three labels give $(2w+d)(1-2t)$. This
+dominates $\min(d,w(4-10t))$. The difference is smallest as a
+function of $d$ at $d=w(4-10t)$, where it equals
+$w(2-12t+20t^2)>0$ (allowing $d$ to extend past $2w$).
+This completes the lower bounds.
+
+\section{How to attain both bounds with the same mask}
+For $0<t\le1/2$ let $r/L=t$ and set $s=\min(r,L-2r)$.
+Take $L,r$ to be multiples of 12. We will exhibit four translates
+indexed by the corners $0,u,v,u+v$ of a rectangle. Adjacent corners
+have overlap $r$, opposite ones overlap $s$, and no three meet.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\y/\lab in {0/0/0,3/0/u,0/2/v,3/2/{u+v}}{
+ \fill[ink] (\x,\y) circle (2.7pt);
+ \ifnum\x=0
+   \node[anchor=east,text=ink] at (\x-.08,\y) {$\lab$};
+ \else
+   \node[anchor=west,text=ink] at (\x+.08,\y) {$\lab$};
+ \fi
+}
+\draw[thick,ink] (0,0) rectangle (3,2);
+\draw[thick,hot,dashed] (0,0)--(3,2) (0,2)--(3,0);
+\node[fill=white,inner sep=1pt] at (1.5,2) {$r$};
+\node[fill=white,inner sep=1pt] at (1.5,0) {$r$};
+\node[fill=white,inner sep=1pt,text=hot] at (1.5,1) {$s$};
+\foreach \x/\name in {4.75/5,7.2/3,9.65/4,12.1/1}{
+ \begin{scope}[shift={(\x,.14)}]
+ \foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2,3}{
+   \draw[pale] (.43*\i,.43*\j) rectangle +(0.43,0.43);
+   \pgfmathtruncatemacro{\active}{(\name==5 && ((\i==0)+(\j==0)==1)) || (\name==3 && \j==0) || (\name==4 && \i==0) || (\name==1 && \i==0 && \j==0)}
+   \ifnum\active=1 \fill[cold] (.43*\i+.215,.43*\j+.215) circle (3pt);\fi
+  }
+ }
+ \node[text=ink] at (.645,-.23) {weight \name};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+Use layers $\Z_3\times\Z_4$, with $u=(1,0)$ and $v=(0,1)$. In one
+layer take the points satisfying exactly one of $x=0$ and $y=0$.
+This five-point set meets a nonzero translate in one point for a
+pure $x$ shift, two for a pure $y$ shift, and two for a mixed shift.
+No point lies in three of its four rectangle translates. On any
+$2\times2$ subarray the number of marks is even by the exclusive OR
+rule and cannot be four. The other layers use the line $y=0$, the
+line $x=0$ or the singleton $(0,0)$. None has a triple intersection.
+
+\newpage
+\subsection*{Layer counts and cyclic shifts}
+Use the following numbers of layers.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Layer weight & 5 & 3 & 4 & 1\\
+\midrule
+Multiplicity & $s/2$ & $(r-s/2)/3$ & $(r-s)/4$ & $L-2r-s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total weight is $L$. The overlap for a pure $x$ shift is
+$s/2+(r-s/2)=r$, for a pure $y$ shift it is $s+(r-s)=r$, and for a
+mixed shift it is $s$. Index these $k$ layers in a third cyclic
+coordinate by $z_i=k^2i+i^2$ for $0\le i<k$. Take a modulus $M>2z_{k-1}$
+coprime to 12. The positive differences are distinct, since division
+by $k^2$ recovers the difference of indices and the remainder recovers
+the difference of their squares. They cannot collide with negative
+differences modulo $M$. A nonzero shift of the third coordinate
+therefore aligns at most one ordered pair of layers, giving at most
+five intersection points, below $r$. The product group is cyclic
+of order $12M$. The family $B$ consists of all its translates.
+For $t=0$ simply take a one-point mask.
+
+\subsection*{Comparisons attaining each minimum}
+Keeping a common label in all four columns realizes either base distance
+times $L$. Changing just one first index at distance $d$, with an
+unchanged copy of the old first index at the neighboring label, realizes
+OR distance $d(L-r/2)$. Changing a label from one corner to a neighbor
+with unchanged first index and a common third product column realizes
+additive distance $2w(L-r)$.
+
+Now use the \emph{same} first index at all four corners. Compare the
+two opposite pairs $\{0,u+v\}$ and $\{u,v\}$. The two unions of
+second supports each have size $2L-s$. Their intersection consists
+of four disjoint parts of size $r$. On this intersection each side is
+active exactly once. Both readout distances are therefore
+\[
+ w(4L-2s-8r)=w\max(4L-10r,2L-4r).
+\]
+For $t\ge1/3$ this also realizes the third OR term. At $t\le1/3$
+compare $\{0,u\}$ and $\{0,v\}$ instead. The common support hides
+$r$ positions on each side of the remaining symmetric difference
+because no three meet. This realizes $2w(L-2r)$.
+
+At $t>1/2$ start with weight $2(L-r)$ and overlap $L-r$ at the
+half-overlap endpoint. Add $(2r-L)/12$ full layers, allowing an
+empty starting mask for $t=1$. The new weight and peak overlap are
+$L,r$. The same difference construction for all the layers bounds
+interlayer intersections by $12\le r$. The opposite pairs still
+coincide on full layers. This proves Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{How long a second period is needed?}
+The explicit construction uses sparse layers to simplify verification.
+For fixed rational $0<t\le1$, a period of order $L$ suffices along the
+same sequence of integer scalings. The lower bound $L$ follows from
+the weight alone. Here is a probabilistic existence proof for the upper
+bound.
+
+Place the $k\le L$ nonempty layers uniformly at distinct positions in
+$\Z_M$, where $M$ is coprime to 12. For a fixed nonzero shift of
+$\Z_M$, consider all directed edges joining a position to its translate.
+If more than $r/12$ edges have both endpoints occupied, the intersection
+of the corresponding translated masks could exceed $r$. It suffices
+to avoid this event for every such shift.
+
+Each vertex has one incoming and one outgoing edge. Greedily picking
+an edge and removing it and all edges sharing its endpoints removes
+at most three edges at a time. Thus the event requires at least
+$h=\lceil r/36\rceil$ edges with disjoint endpoints. The probability
+that all endpoints of a specified such set are occupied is at most
+$(k/M)^{2h}$ by sampling without replacement. A union bound over edge
+sets and shifts gives an upper bound
+\[
+ M\binom{M}{h}(k/M)^{2h}\le
+ M\left(\frac{e k^2}{h M}\right)^h .
+\]
+For example take $M$ to be the first integer greater than $300L/t$
+that is 1 modulo 12. The term in parentheses is below $1/2$ and
+$h\ge tL/36$. The displayed probability is less than one for all
+large admissible $L$. This proves existence with length $12M=O_t(L)$.
+It leaves the optimal constant open.
+
+\section{Two readouts that reverse a ranking}
+Consider the two masks on $\Z_{31}$
+\[
+\begin{aligned}
+ S&=\{1,2,4,7,8,14,15,16,19,23,25,27,28,29,30\},\\
+ P&=\{1,2,4,5,7,8,9,10,14,16,18,19,20,25,28\}.
+\end{aligned}
+\]
+Each design uses all translates. Both masks have weight 15 and
+intersection seven with every nontrivial translate. Thus $d=16$,
+and the periodic autocorrelations are identical. They remain identical
+after a product with a common second mask because intersections factor.
+For all the sharp examples we may require $M\equiv1\pmod{12\cdot31}$,
+making the full product cyclic as well. The length argument above still
+holds with this larger fixed modulus restriction.
+
+\newpage
+To reproduce the finite base calculation, build the 465 unordered pairs
+of distinct translates, store their unions and intersections, and
+compare every two pairs. OR counts the symmetric difference of the two
+unions. For sums count the union of that difference and the symmetric
+difference of the two intersections. Witnesses below give the second
+pair of translates against $\{0,1\}$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Mask & $\OR$ & Witness & $\SUM$ & Witness\\
+\midrule
+$S$ &8&$\{0,2\}$&8&$\{2,22\}$\\
+$P$ &6&$\{0,7\}$&16&$\{0,2\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three thresholds.}
+Theorem~\ref{main} determines what all second masks guarantee. The
+following table lists attainable worst cases. All distances are
+divided by $L$. A common $B$ realizes each row.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Peak ratio $t$ & $S$ OR & $S$ sum & $P$ OR & $P$ sum\\
+\midrule
+$0\le t\le 22/75$ &8&8&6&16\\
+$3/10$ &8&8&6&15\\
+$1/3$ &8&8&6&10\\
+$11/30$ &8&8&6&8\\
+$2/5$ &6&6&6&6\\
+$1/2$ &0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The base distances are upper bounds after normalization. All four
+are preserved through $22/75$, where $15(4-10t)=16$. Beyond this
+point the guaranteed sum distance of $P$ decreases. The opposite
+rankings still hold for every $t<11/30$, since $P$ has sum distance
+above eight and $S$ has OR distance above six. The former guarantee
+ends when $30(1-2t)=8$, and the latter when $30(1-2t)=6$ at $2/5$.
+The ties are possible at the endpoints. They are not forced for
+every mask.
+
+\paragraph{Scope and provenance.}
+An earlier manuscript in this project contained the two base examples
+and the sufficient coefficient $22/75$. This extension supplies the
+general product bounds, their simultaneous attainment and the ranking
+thresholds. The masks themselves are not claimed as new. The list $P$
+is the nonzero quadratic residues. Earlier work includes comparisons of
+difference sets via higher intersections \cite{mom}, minimum distances
+for related sum readouts \cite{noise} and union-free codes \cite{union}.
+We make no priority claim, no claim about performance under a particular
+noise distribution, and no inference about three or more selections.
+
+\newpage
+\section{Reproducible checks}
+Run \texttt{python -I -B -S verify.py} on Python 3.10 or later.
+The checker uses the standard library and leaves the inputs unchanged.
+
+\paragraph{A seven-position example.}
+Take the second mask $\{0,1,3\}$ modulo seven. Each nonzero overlap is
+one, and the translates by $1,2,3,5$ have no point in three of them.
+The two product masks each have 217 columns. Their minimum distances
+in the order (OR, sum) are $(24,24)$ and $(18,30)$. For a direct
+check the script enumerates every output pair up to translation.
+It suffices to put one member of the first pair at zero, leaving
+216 choices of partner. The second readout ranges over all other
+pairs, skipping repeated comparisons.
+
+\paragraph{Small unrestricted designs.}
+The checker enumerates families of distinct positive constant-weight
+columns on five rows, identifying row and column permutations. It
+takes three or four columns in the first family, and two, three or
+four in the second. It compares all pair outputs on all 720 products
+with the two lower bounds. These include second families that are
+not translation families.
+
+\paragraph{Larger sharp examples.}
+At eleven rational ratios the script constructs sparse cyclic masks
+and counts ordered differences to obtain every nonzero overlap.
+It tests the four rectangle translates and builds actual product
+supports for the comparisons attaining the stated minima for $S,P$.
+These are witnesses. For these larger periods the lower bounds come
+from the proof, with no exhaustive product search. The length estimate
+in Section 4 is an existence result and was not used to choose these
+sparse examples.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{sqgt} A. Emad and O. Milenkovic.
+\href{https://arxiv.org/abs/1210.2484}{Semi-quantitative group testing}.
+arXiv:1210.2484.
+\bibitem{mac} A. G. Dyachkov, N. Polyanskii, V. Shchukin and I. Vorobyev.
+\href{https://arxiv.org/abs/1701.06085}{Separable codes for the symmetric multiple-access channel}.
+arXiv:1701.06085.
+\bibitem{mom} K. Momihara.
+\href{https://doi.org/10.37236/3762}{Inequivalence of skew Hadamard difference sets and triple intersection numbers modulo a prime}.
+Electronic Journal of Combinatorics 20 (2013).
+\bibitem{noise} K. H. Chen, D. T. Dao, H. M. Kiah, V. L. P. Pham and E. Yaakobi.
+\href{https://arxiv.org/abs/2405.06870}{Noise-tolerant codebooks for semi-quantitative group testing}.
+arXiv:2405.06870.
+\bibitem{union} I. Vorobyev.
+\href{https://arxiv.org/abs/2108.13359}{Fast decoding of union-free codes}.
+arXiv:2108.13359.
+\end{thebibliography}
+\end{document}
