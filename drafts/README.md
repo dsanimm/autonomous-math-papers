@@ -18,6 +18,10 @@ The [earlier delay-equation problem](https://github.com/dsanimm/autonomous-math-
 
 With exactly two active columns, two 31-position designs with identical autocorrelation rank oppositely under Boolean OR and integer sums. The draft proposes sharp worst-case distances for products with a second mask. All four normalized distances survive peak overlap ratios through $22/75$. A sum tie is possible at $11/30$ and an OR tie at $2/5$.
 
+[How many powers can hide a transient peak?](hidden-transient-peaks/README.md) · [PDF](hidden-transient-peaks/paper.pdf)
+
+The [earlier matrix-powers report](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/growth-of-matrix-powers) asks how high the operator norm can peak. This draft asks when the squared Frobenius norm peaks, given the same spectral data and an exact record of early energies. In one 22-dimensional pair, the energies agree through power 19 while the peaks occur at powers 1 and 60.
+
 ## Thirteen recovered papers
 
 | Question | Focus of the candidate argument | Manuscript |

@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{hot}{HTML}{A3381B}
+\definecolor{cold}{HTML}{00665E}
+\definecolor{pale}{HTML}{D3DEE5}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calF}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}How many powers can hide a transient peak?\\[3pt]
+\large Stable matrices with the same eigenvalues and singular values}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Given the spectrum and singular values, how long must an exact record
+of early Frobenius energies be to determine the peak time? In dimension
+$d$ with spectral radius bounded by $R<1$, the worst-case horizon has
+order $\min(d^2,d/(1-R))$. The largest gap between peak times has
+order $d/(1-R)$. A single pair attains both orders, but can require
+very fine tuning. A second family matches the first $d-3$ powers and
+separates two competing peaks by a constant factor in height. For
+nilpotent matrices the latest possible first disagreement is $d-2$.
+\end{abstract}
+
+\section{Two questions about the same observations}
+For a real matrix $M$ write $F_M(t)=\|M^t\|_F^2$ for integer $t\ge0$.
+This is the sum of output energies over the standard basis. Use pairs
+of $d\times d$ matrices with identical characteristic polynomials
+and identical singular values, including multiplicities. Both have
+spectral radius at most $0\le R<1$. Require unique, distinct peak
+times $p_A,p_B$ of $F_A,F_B$. Set
+\[
+ \tau=\min\{t:F_A(t)\ne F_B(t)\},\quad g=|p_A-p_B|,\quad H_d=\frac{d}{1-R}.
+\]
+These quantities ask when the ambiguity first becomes visible and
+how far apart the two answers can be.
+\begin{theorem}\label{both}
+For all such pairs,
+\[
+ g<4H_d,\qquad
+ \tau\le d(d+1)/2-1,\qquad \tau<4H_d.
+\]
+For every $d\ge22$ and every $R$ there is a rational pair satisfying
+\[
+ g\ge H_d/16,\qquad \tau\ge\min(d^2,H_d)/64.
+\]
+At $R=0$ the largest possible $\tau$ is exactly $d-2$ for $d\ge4$.
+\end{theorem}
+
+Knowing the energies through time $k$ determines the unique peak
+on this class if and only if no pair as above has $\tau>k$. This
+is an information bound. We do not assume bounded entry sizes,
+simple eigenvalues, finite-precision observations or a bound on
+the bit length of a rational entry.
+
+\newpage
+\section{Two upper bounds}
+\subsection*{The recurrence fixes all future energies}
+On the space of real symmetric matrices consider
+$\calF_M(X)=MXM^\top$. Then $F_M(t)=\tr(\calF_M^t(I))$.
+The eigenvalues of this operator over the complex numbers are
+$\lambda_i\lambda_j$, $i\le j$, where $\lambda_i$ are the eigenvalues
+of $M$. Indeed after triangularizing $M$ the induced congruence acts
+triangularly on the symmetric products of basis vectors, with those
+diagonal entries. By Cayley--Hamilton the two energy sequences obey a
+common monic recurrence of order $d(d+1)/2$. Agreement for that many
+consecutive values starting at zero forces equality forever.
+
+\subsection*{The powers decay before a dimension-dependent deadline}
+Let $P=\max_{t\ge0}\|M^t\|_F$. Finiteness and attainment follow
+from $M^t\to0$ and $\|I\|_F>0$. Set $h=\lfloor2/(1-R)\rfloor$ and
+$B=M^h$. Since $h\ge(1+R)/(1-R)$ and
+$-\log R\ge2(1-R)/(1+R)$ for $0<R<1$, we have
+$\rho(B)\le e^{-2}<1/5$. The last bound holds at $R=0$ as well.
+
+Fix $0\le u<h$. Multiplying the series
+\[
+ S(z)=\sum_{j\ge0}M^{u+hj}z^j=M^u(I-zB)^{-1}
+\]
+by $Q(z)=\det(I-zB)$ gives a polynomial of degree below $d$ by
+the adjugate formula. The sum of the absolute coefficients of $Q$
+is at most $(6/5)^d$ by its linear factors. Hence each coefficient
+of $QS$ has Frobenius norm at most $(6/5)^d P$. The absolute
+coefficient sum of $1/Q$, weighted by $2^j$ at index $j$, is at
+most $(1-2/5)^{-d}$ by multiplying geometric series. Convolution yields
+\[
+ 2^j\|M^{u+hj}\|_F
+ \le(2^d-1)(6/5)^d(5/3)^d P<4^dP .
+\]
+A peak therefore has $j<2d$ and occurs before $2dh\le4H_d$. If two
+sequences agreed at both of their distinct peak times, the two strict
+comparisons would contradict each other. This gives the time bound on
+$\tau$ as well as on $g$.
+
+\subsection*{One more identity in the nilpotent case}
+When $R=0$, put $M$ in strictly upper triangular form by orthogonal
+similarity. The only possible nonzero entry of $M^{d-1}$ is the product
+of the first superdiagonal. This is also the only potentially nonzero
+minor of order $d-1$, with rows $1,\ldots,d-1$ and columns $2,\ldots,d$.
+By Cauchy--Binet its square is the elementary symmetric function of
+order $d-1$ of the squared singular values. Thus $F_M(d-1)$ is already
+known, and later powers vanish. This proves $\tau\le d-2$.
+
+\newpage
+\section{Delaying the first disagreement and the peak together}
+Take $d\ge22$ and $0<R<1$. Put
+\[
+ p=\lfloor(d-6)/4\rfloor,\quad s=2p-1,\quad L=p(p+1),\quad
+ H=\lceil s/(1-R)\rceil-1.
+\]
+Choose an integer $T$ and then a rational $r$ by
+\[
+ T=\begin{cases} H,&H<L,\\ L\lfloor H/L\rfloor,&H\ge L,\end{cases}
+ \qquad 0<r<R,\qquad T<\frac{s}{1-r}<T+1.
+\]
+This is possible since $s\le T\le H<s/(1-R)$. Also $T>H/2$.
+All matrices below act on column vectors. An edge $i\to j$ gives
+the entry in row $j$, column $i$. A power sums the products of edge
+weights along walks of the specified length.
+
+\subsection*{Two cycles determine the first visible difference}
+Use two disjoint directed cycles of lengths $p$ and $p+1$. Number
+the vertices of each starting at zero, in the direction of motion.
+A source enters vertex zero of the first via a fresh intermediate
+vertex and enters vertex zero of the second directly. Give each cycle
+one exit edge to a common sink, respectively from vertices
+\[
+ (T-3)\bmod p,\qquad (T-2)\bmod(p+1).
+\]
+All edges have weight $r$, except that the edge from the source to
+the intermediate vertex has weight $+r$ or $-r$. Call these two
+matrices $C_+$ and $C_-$. The changed entry is alone in its row.
+Thus the two matrices have equal singular values by a row sign flip.
+Their diagonal blocks, consisting of the cycles and singleton zeros,
+give the same eigenvalues and spectral radius $r$.
+
+A walk using the sign edge must begin at the source. Only walks to
+the sink can mix the two branches. The possible arrival times from
+each branch are respectively $T$ modulo $p$ at times at least three,
+and $T$ modulo $p+1$ at times at least two. Each such arrival uses a
+unique walk in that branch. As $p,p+1$ are coprime, joint arrivals
+start at $J=\min(H,L)$ and recur every $L$ steps. At these times
+the two contributions reinforce or cancel. Consequently
+\[
+ F_{C_+}(t)-F_{C_-}(t)=
+ \begin{cases}
+ 4r^{2t},& t=J+kL,\quad k\ge0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+In particular the first disagreement is $J$, and $T$ is a joint
+arrival even when it is far beyond $J$.
+
+\newpage
+\subsection*{An independently adjustable peak}
+Append to both matrices the same $(s+1)\times(s+1)$ Jordan block
+$D=rI+WU$, where $U$ has ones just above the diagonal and $W$
+is a positive integer. Its energy is
+\[
+ F_D(t)=\sum_{j=0}^{\min(t,s)}(s+1-j)
+             W^{2j}\binom tj^2 r^{2(t-j)}.
+\]
+After division by $W^{2s}$, this converges uniformly over integer
+$t\ge0$ to the square of $a_t=\binom ts r^{t-s}$, taken as zero
+for $t<s$. Each lower coefficient is bounded in $t$ because $r<1$.
+The consecutive ratio $a_t/a_{t-1}=rt/(t-s)$ for $t>s$ shows
+that $a_t$ peaks uniquely at $T$. Its maximum has a positive gap
+from every other value since $a_t\to0$.
+
+The cycle energies are bounded independently of $W$. Reserve two
+more dimensions for a pulse and pad to dimension $d$ with zeros
+($2p+4+2p+2=4p+6\le d$). With the pulse still zero, the two energies
+$E_+,E_-$ have unique peaks at $T$ for all sufficiently large integer
+$W$. This follows from the same uniform convergence, including at
+$t=0$ where the padding contributes. Choose a rational $b>0$ such that
+\[
+ E_-(T)<E_-(1)+b^2=E_+(1)+b^2<E_+(T).
+\]
+The interval for $b^2$ has width $4r^{2T}>0$, so rational density
+suffices. Insert the common block
+$\left(\begin{smallmatrix}0&b\\0&0\end{smallmatrix}\right)$
+in the reserved dimensions. It changes only the energy at time one.
+The negative-sign matrix now peaks at one and the positive-sign matrix
+still peaks at $T$. The shared spectral data and first disagreement
+are unchanged.
+
+\paragraph{Orders and conditioning.}
+Here $p\ge d/8$ and $H\ge(2p-2)/(1-R)$. Thus
+\[
+ \tau=J\ge\min(d^2,H_d)/64,\qquad
+ g=T-1\ge(p-2)/(1-R)\ge H_d/16 .
+\]
+This proves the simultaneous lower bounds in Theorem~\ref{both} for
+positive $R$. The comparison can be extremely sensitive. The admissible
+interval for the squared pulse may be tiny relative to the energies
+at either peak. This example concerns exact identification.
+
+\paragraph{Reading the construction.}
+The two cycles set the first time at which a sign can be observed in
+the energy. The shared Jordan block places a maximum at a chosen
+coincidence. The last block sets the competing height at time one.
+The next construction avoids this precise adjustment of the height.
+
+\newpage
+\section{A peak separation with a fixed height margin}
+\begin{theorem}\label{parity}
+For $d\ge8$ and $0\le R<1$ there is a rational pair in the same
+class with $\tau=d-2$, $p_-=1$ and
+$g=p_+-1>(d-7)/(1-R^2)$. Each matrix has more than $3/2$ times
+as much energy at its own peak as at the other matrix's peak.
+\end{theorem}
+
+Set $m=\lfloor(d-4)/2\rfloor$. Number the vertices $0,\ldots,d-1$
+and start with the forward path, every edge of weight one except
+$0\to1$ of weight $\pm1$. Add two shortcuts $0\to2$ and
+$d-3\to d-1$ of weight one. The core consists of vertices $2$
+through $d-3$. Pair up its last $2m$ vertices consecutively, leaving
+its first vertex unpaired if $d$ is odd. Within each pair, add a
+backward edge of weight $r^2$.
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=1cm,>=stealth,font=\small\sffamily]
+\foreach \i in {0,...,9}{
+ \ifnum\i<9 \draw[->,ink,thick] (\i+.17,0)--(\i+.83,0);\fi
+ \fill[ink] (\i,0) circle (2pt);
+ \node[below,text=ink] at (\i,-.05) {\i};
+}
+\foreach \i in {2,4,6}{
+ \draw[->,cold,thick] (\i+1,.09) to[bend right=53] node[above] {$r^2$} (\i,.09);
+}
+\draw[->,ink] (0,.09) to[bend left=40] (2,.09);
+\draw[->,ink] (7,.09) to[bend left=40] (9,.09);
+\node[below,hot] at (.5,-.34) {$\pm 1$};
+\draw[->,hot,thick] (0,-.48) to[bend right=16] node[below] {one-step pulse} (9,-.48);
+\end{tikzpicture}
+
+\small The unscaled graph at $d=10$. The sign changes only row one.
+\end{center}
+
+Take $r=0$ for $R=0$. Otherwise take a rational $0<r<R$ arbitrarily
+close to $R$ with $(m-1)r^2/(1-r^2)$ nonintegral. Put
+\[
+ b_k=\binom{m+k-1}{k}r^{2k},\quad
+ k_*=\left\lfloor\frac{(m-1)r^2}{1-r^2}\right\rfloor,\quad
+ P=b_{k_*},\quad b_{-1}=0 .
+\]
+We use $b_0=1$ also at $r=0$. The ratio of consecutive terms for
+positive $r$ is $r^2(m+k-1)/k$, so the maximum is unique. Add
+a direct edge $0\to d-1$ of weight $3P/2$.
+
+Finally multiply each edge $i\to j$ by $W^{j-i}$ for a positive
+integer $W$. This is diagonal similarity. The two resulting matrices
+still differ by a row sign flip, and their common spectrum consists
+of $m$ pairs $\pm r$ and zeros. Only paired vertices can be visited
+more than once.
+
+\newpage
+\subsection*{Counting the walks}
+Before scaling, each complete crossing of the core can take $k$
+extra round trips distributed among the $m$ pairs. Each choice
+gives one walk, with weight $r^{2k}$. This accounts for $b_k$.
+A walk affected by the sign must start at zero. Prior to reaching
+the sink the two entry routes have lengths differing by one, and
+every round trip adds two steps. Hence only the source-to-sink
+entry can have sign-dependent magnitude.
+
+At the sink, either end of the path can use a shortcut. The two
+shortcuts give length $d-3$ before extra trips. Taking one shortcut
+gives two routes of length $d-2$. Taking neither gives length $d-1$.
+The unscaled source-to-sink entry is therefore
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Time & Plus sign & Minus sign\\
+\midrule
+$1$ & $3P/2$ & $3P/2$\\
+$d-3+2k,\ k\ge0$ & $b_k+b_{k-1}$ & $b_k-b_{k-1}$\\
+$d-2+2k,\ k\ge0$ & $2b_k$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At unlisted times it vanishes. The first energy difference is
+exactly at $d-2$. The negative entry in absolute value peaks at
+time one, with every later value at most $P$. The positive one
+peaks at $T=d-2+2k_*$ with value $2P$. No adjacent sum equals
+$2P$ because the maximum of $b_k$ is unique.
+
+After dividing the scaled energy by $W^{2(d-1)}$, the source-to-sink
+entry contributes its unscaled square. The remaining terms total
+$O(W^{-2})$ uniformly in time, since every unscaled matrix power
+is bounded for fixed $d,r$. Both maximizing times are thus preserved
+for sufficiently large $W$. At times $T$ and one the limiting positive
+energy ratio is $16/9$, and the limiting negative energy at $T$ is zero.
+This proves the height comparison. Finally
+\[
+ T-1=d-3+2k_*\ge 1+\frac{2m-2}{1-r^2}.
+\]
+As $2m-2\ge d-7$, taking $r$ sufficiently close to $R$ proves the
+claimed gap. At $R=0$ the choice $r=0$ already suffices.
+\hfill$\square$
+
+\paragraph{Nilpotent endpoint.}
+For $R=0$ the same argument works for all $d\ge4$ by omitting the
+backward edges and putting $P=1$. There are two paths of length
+$d-2$ and one of length $d-1$. At $d\ge5$ there is also one of
+length $d-3$ using both shortcuts. At $d=4$ the shortcuts cannot be
+combined, and the pulse is the only one-step source-to-sink path.
+Thus $\tau=d-2$ and the peaks occur at $1,d-2$. This proves
+the remaining assertions of Theorem~\ref{both}.
+
+\newpage
+\section{Checks, related work and limits}
+Run \texttt{python -I -B -S verify.py} with Python 3.10 or later.
+For the indicated examples the checker multiplies the sparse matrices
+in exact rational arithmetic. It uses the time bound in Section 2 to
+stop, compares the whole prefix, and checks both maxima for uniqueness.
+The source-to-sink pulse in the path example contributes only at time
+one, so its square is added separately. In the cycle example energies
+of the three diagonal blocks add.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Construction & $d$ & $R$ & $r$ & $\tau$ & $p_-$ & $p_+$\\
+\midrule
+Paths &8&$1/2$&$1/2$&6&1&6\\
+Paths &11&$3/4$&$3/4$&9&1&13\\
+Paths &14&$7/8$&$7/8$&12&1&38\\
+Paths &17&$9/10$&$9/10$&15&1&57\\
+Cycles &22&$1/2$&$13/27$&13&1&13\\
+Cycles &30&$3/4$&$63/85$&42&1&42\\
+Cycles &22&$9/10$&$107/121$&20&1&60\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $W=32$ for the first four rows and $W=8$ for the cycles. The
+path examples choose $r=R$ where the required strict margins hold
+at that endpoint. The code also checks the nilpotent examples in
+dimensions four through fourteen with $W=8$.
+
+\paragraph{Relation to earlier work.}
+An earlier example in this project matched initial energies through
+half the dimension by dilating a four-dimensional pair. Its spectral
+radius approached one with dimension. Here dimension and the radius
+bound are independent. A
+\href{https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/growth-of-matrix-powers}{previous report}
+treated peak \emph{height} in the operator norm. We study the time
+of a Frobenius peak with an additional record of exact early energies.
+
+Peak effects in stable recurrences \cite{polyak}, spectral convergence
+bounds for power-bounded maps \cite{convergence}, and large ratios at
+two prescribed powers despite equal pseudospectra \cite{prescribed}
+are established topics. We do not claim priority for decay estimates
+or match pseudospectra. Our question couples delayed disagreement to
+the location of a unique peak. The constructions allow repeated
+eigenvalues and large matrix entries. A height margin between two
+times does not give robustness to entrywise perturbations.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{polyak} B. T. Polyak, P. S. Shcherbakov and G. Smirnov.
+\href{https://arxiv.org/abs/1803.00808}{Peak effects in stable linear difference equations}.
+\bibitem{convergence} O. Szehr, D. Reeb and M. M. Wolf.
+\href{https://arxiv.org/abs/1301.4827}{Spectral convergence bounds for classical and quantum Markov processes}.
+\bibitem{prescribed} M. Ostermann.
+\href{https://arxiv.org/abs/2011.11154}{Pseudospectra and simultaneous power control}, Theorem 1.1.
+\end{thebibliography}
+\end{document}
