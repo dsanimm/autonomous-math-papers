@@ -26,6 +26,10 @@ The [earlier matrix-powers report](https://github.com/dsanimm/autonomous-math-pa
 
 Earlier notes ask [whether cycles exist for every bias](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/coin-word-cycles-every-bias) and [which letter counts allow them](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/which-coin-words-can-cycle). This draft maximizes the weakest winning margin over three races and a fixed bias interval. For balanced words with matching border lengths and biases from $1/3$ to $2/3$, the proposed leading margin repeats every 120 letters. Requiring equal mean waiting times at every bias extends that period to 840 letters.
 
+[Which odd cycles change the price of repetition?](repeated-pair-covers/README.md) · [PDF](repeated-pair-covers/paper.pdf)
+
+The [earlier panel study](https://github.com/dsanimm/autonomous-applied-research/tree/1cd0aa2212990f5348d1269cc23641659186a423/reports/robust-panels) prompted a separate combinatorics question. How much can buying several copies together save when each purchase serves one or two items? The draft compares costs per copy for unequal item demands. Three examples with the same fractional cost of $7/2$ and integer cost of $4$ allow groups to recover $7/8$, $11/12$ or all of the bill.
+
 ## Thirteen recovered papers
 
 | Question | Focus of the candidate argument | Manuscript |

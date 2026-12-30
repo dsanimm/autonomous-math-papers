@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{hot}{HTML}{A3381B}
+\definecolor{cold}{HTML}{00665E}
+\definecolor{pale}{HTML}{D3DEE5}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cat}{\mathcal P}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}Which odd cycles change the price of repetition?\\[3pt]
+\large Weighted edge covers with repeated and unequal demands}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+A purchase serves one item or a pair. How much cheaper per copy
+can it become to cover the same demand several times?
+We give a sharp comparison for any two repetition counts, on each
+fixed catalogue. For unit demands the deciding length is that of a
+shortest odd cycle whose removal leaves the remaining items coverable.
+A triangle alone does not guarantee any saving. For unequal demands
+we give a separate cost allocation formula. Three examples with
+fractional cost $7/2$ and integer cost four recover different
+fractions of that cost, ranging from $7/8$ to one.
+\end{abstract}
+
+\section{The missing vertex}
+A graph edge covers both its endpoints. Let $C_1$ be the minimum
+cost of covering all vertices, at fixed nonnegative edge prices,
+and let $P$ be the cost if fractions of edges can be purchased.
+Consider the supremum of $C_1/P$ over positive prices on the
+\emph{same} graph. Three graphs containing triangles give the
+following comparison.
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,every node/.style={font=\small}]
+\foreach \i/\n/\lab in {0/3/{4/3},1/4/{1},2/5/{4/3}}{
+ \begin{scope}[shift={(\i*4.8,0)}]
+ \foreach \j in {1,...,\n}{
+   \coordinate (v\j) at ({90+360*(\j-1)/\n}:1.22);
+ }
+ \foreach \j in {2,...,\n}{
+   \pgfmathtruncatemacro{\m}{\j-1}
+   \foreach \k in {1,...,\m}{\draw[ink!65] (v\j)--(v\k);}
+ }
+ \draw[cold,very thick] (v1)--(v2)--(v3)--cycle;
+ \foreach \j in {1,2,3}{\fill[cold] (v\j) circle (3pt);}
+ \ifnum\n=4 \fill[hot] (v4) circle (3.5pt);\fi
+ \ifnum\n=5 \draw[hot,very thick] (v4)--(v5);
+   \fill[hot] (v4) circle (3pt);\fill[hot] (v5) circle (3pt);\fi
+ \node at (0,-1.68) {$K_{\n}\quad \sup C_1/P=\lab$};
+ \end{scope}
+}
+\end{tikzpicture}
+
+\small After the highlighted triangle is removed, $K_4$ leaves
+one vertex alone. In $K_5$ the two remaining vertices have an edge.
+\end{center}
+
+On $K_4$, adding the four fractional degree inequalities gives total
+edge mass at least two. Every edge meets each three-vertex set.
+Consequently all odd-set inequalities for integral edge covers already
+hold (Lemma~\ref{hull}). Thus $C_1=P$ for \emph{every} price vector.
+For a single cover, capping quantities at one preserves feasibility
+and cannot raise the cost. On $K_3$ unit prices give $2/(3/2)$.
+On $K_5$ give price one to
+all edges meeting the triangle and let the price of the remaining
+edge tend to zero. The limiting costs are again $2$ and $3/2$.
+
+\newpage
+\section{Sharp ratios on a fixed catalogue}
+Let $V$ be a finite nonempty set of items. A catalogue $\cat$ of
+one- or two-element subsets covers $V$. Each use of panel $e$ costs
+$w_e$ and supplies one unit to each of its items. Any panel can be
+used repeatedly. Surplus units are allowed. Let $b_v$ be a positive
+integer for each item and $b(S)=\sum_{v\in S}b_v$.
+With incidence matrix $A$, define
+\[
+ C_r=\min\{w^\top x:Ax\ge rb,\ x\in\mathbb Z_{\ge0}^{\cat}\},
+ \qquad
+ P=\min\{w^\top x:Ax\ge b,\ x\in\mathbb R_{\ge0}^{\cat}\}.
+\]
+The superscript $\cat$ indexes coordinates by panels. All prices are
+positive in ratios, with zero prices used for limiting examples.
+A single purchase cannot supply two units of the same item.
+
+Define $\beta$ to be the least \emph{odd} $b(S)$ satisfying both
+conditions below, and $\infty$ if none exists.
+\begin{enumerate}
+\item Nonnegative fractional purchases of pairs inside $S$, without
+an upper limit per pair, supply exactly $b_v$ units at each $v\in S$.
+\item Every item of $V\setminus S$ belongs to a panel wholly outside
+$S$. The empty complement qualifies.
+\end{enumerate}
+Write $\eps_r=0$ for even $r$ and $\eps_r=1$ for odd $r$.
+
+\begin{theorem}\label{main}
+For positive integers $r,s$, fixing $b$ and the catalogue, the
+sharp ratios over prices are
+\begin{align}
+ \sup_{w>0}\frac{C_r}{rP}&=1+\frac{\eps_r}{r\beta},\label{gap}\\
+ \sup_{w>0}\frac{C_r/r}{C_s/s}
+ &=\max\left\{1,\frac{\beta+\eps_r/r}{\beta+\eps_s/s}\right\}.
+ \label{comparison}
+\end{align}
+Both answers are one at $\beta=\infty$.
+\end{theorem}
+In particular $C_{2j}=2jP$ for every price vector. For a fixed demand
+profile, the largest fractional saving over repeating a cheapest
+one-copy plan is
+\[
+ \sup_{w>0}\left(1-\frac{C_r}{rC_1}\right)
+ =\frac{1-\eps_r/r}{\beta+1}.
+\]
+Here and below a supremum can require prices approaching zero.
+
+\paragraph{Example.}
+On a triangle with all prices one and demands $(2,2,1)$ the pair
+quantities $3/2,1/2,1/2$, with the largest on the first two items,
+give the required fractional supply. Thus $\beta=5$. The costs at
+$r=1,\ldots,5$ are $3,5,8,10,13$. With demands $(4,1,1)$ the same
+graph has $\beta=\infty$ and every price vector gives $C_r=rC_1$.
+
+\newpage
+\section{Two standard facts about covers}
+Write $\dd(S)=\{e\in\cat:e\cap S\ne\varnothing\}$ and
+$x(H)=\sum_{e\in H}x_e$. An incident pair contributes once to this
+sum even if it meets $S$ twice.
+
+\begin{lemma}\label{hull}
+The convex hull of integer covers of any nonnegative integral demand
+$a$ is given by
+\begin{equation}\label{ineq}
+ x\ge0,\qquad x(\dd(S))\ge\ceil{a(S)/2}\quad(S\subseteq V),
+ \qquad x(\dd(\{v\}))\ge a_v\quad(v\in V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Necessity follows by counting. For sufficiency, join each singleton
+to a common extra vertex of demand zero. Given $x$ satisfying
+\eqref{ineq}, choose an integer $U$ larger than $a(V)$ and all
+coordinates of $x$. For the augmented graph put $y_e=U-x_e$ and
+$k_v=U\deg(v)-a_v$. Then $0\le y_e\le U$ and $y(\delta(v))\le k_v$.
+
+Use the capacitated matching polytope theorem, in the form of
+Letchford, Reinelt and Theis [1, eq.~(4)]. Along with these bounds the
+following inequalities suffice for $y$ to be a convex combination
+of integer matchings with vertex capacities $k$ and edge capacities $U$.
+For each vertex set $T$ and $F\subseteq\delta(T)$ they are
+\[
+ y(E[T])+y(F)\le \left\lfloor\frac{k(T)+U|F|}{2}\right\rfloor.
+\]
+Here $E[T]$ denotes internal edges and $\delta(T)$ the cut.
+Including even right-hand numerators just adds redundant constraints.
+Substituting gives
+\[
+ x(E[T])+x(F)\ge
+ \ceil{\big(a(T)-U|\delta(T)\setminus F|\big)/2}.
+\]
+If any cut edge is omitted, the right side is nonpositive. For the
+full cut use \eqref{ineq} on $T\cap V$. Including the extra vertex
+can only add terms to the left. Complementing each integer matching
+back gives the required convex combination of covers.
+\end{proof}
+
+\begin{lemma}\label{half}
+The vertices of $\{x\ge0:Ax\ge b\}$ are half-integral.
+\end{lemma}
+\begin{proof}
+Restrict the positive columns to an equal number of independent
+tight rows. The resulting square matrix is nonsingular. Each column
+has one or two ones. Regard the latter as edges on the chosen rows.
+Each connected component must be square, hence is a tree with one
+single-entry column or a unicyclic graph with none. In the tree,
+eliminate leaves towards the single entry, obtaining integers.
+In the other case eliminate branches towards the cycle. An even
+cycle gives a dependence. On an odd cycle the remaining equations
+give twice each variable as an alternating sum of integer right
+sides.
+\end{proof}
+
+\newpage
+\section{The half unit that determines the price}
+For every fractional cover of $b$,
+\begin{equation}\label{touch}
+ x(\dd(S))\ge b(S)/2.
+\end{equation}
+Equality holds for some such cover precisely when the two conditions
+defining $\beta$ hold for $S$, irrespective of parity. Indeed each
+item in $S$ must be tight and each positive panel meeting $S$ must
+meet it twice. Conversely the required internal purchases and an
+outside cover can be combined. If equality is impossible, minimizing
+the left side at a vertex and using Lemma~\ref{half} gives
+\[
+ x(\dd(S))\ge (b(S)+1)/2.
+\]
+A minimizing vertex exists since the feasible region is a nonempty
+pointed polyhedron and the objective is bounded below.
+
+\paragraph{Upper bounds.}
+For an integer cover of $sb$ divide all quantities by $s$, obtaining
+a fractional cover $x$ of $b$. For odd $b(S)=u$ the stronger
+inequality
+\[
+ x(\dd(S))\ge(u+\eps_s/s)/2
+\]
+follows from integrality before division. To pay for $rb$ using
+$r\lambda x$, we need at most $(u+\eps_r/r)/2$ from $\lambda x$ on
+this set. For sets where equality in \eqref{touch} is impossible,
+$\lambda=1$ already suffices. The remaining odd sets have $u\ge\beta$.
+The maximum of one and
+$(u+\eps_r/r)/(u+\eps_s/s)$ is nonincreasing in $u$.
+So $\lambda$ equal to the right side of \eqref{comparison} suffices
+for all sets. The degree and even-demand inequalities also hold.
+Lemma~\ref{hull} proves the cost bound. Starting with an arbitrary
+fractional cover instead and dropping $\eps_s/s$ gives \eqref{gap}.
+
+\paragraph{Attainment.}
+For finite $\beta$ choose a minimizing $S$. Price all panels meeting
+$S$ at one and all others at zero. This choice follows the unit-demand
+construction of Ding, Feng and Zang [2, Lemma~2.2]. We have $P=\beta/2$.
+Counting gives $C_r\ge\ceil{r\beta/2}$, and the upper bound just
+proved forces equality, simultaneously for all $r$. Perturbing zero
+prices to positive values tends to the same costs, by using any fixed
+optimal solutions as upper witnesses. This gives every ratio above one.
+
+For a ratio of one, retain an inclusion-minimal subcatalogue covering
+the items. Each retained panel has a private item, so the components
+are singletons and stars. Give retained panels price one. At a star
+the minimum number of purchases for $b$ is the larger of the center
+demand and the sum of leaf demands, with or without fractional use.
+This scales linearly. For integer levels $r,s$ make every omitted
+panel more expensive than both entire retained plans. The two
+integer costs then have identical normalized values. For \eqref{gap}
+with upper bound one, the fractional relaxation itself gives the
+reverse bound. This proves Theorem~\ref{main}.
+
+\newpage
+\section{Unit demands and two applications}
+For $b_v=1$ the parameter $\beta$ is the length of a shortest odd
+cycle whose deletion leaves each remaining vertex in an available
+panel of the remaining catalogue. To prove this, such a cycle
+can be bought at half weight on each edge. Conversely, choose an
+extreme point of the fractional perfect matching system on a qualifying
+odd set $S$. Its positive columns are independent, so a connected
+component has at most as many edges as vertices. A leaf forces its
+incident edge to one, exhausting both endpoints. Every other component
+is an odd cycle with half weights, since an even cycle permits an
+alternating perturbation. At least one component is an odd cycle.
+Delete it. All other components can be covered separately and the
+original outside cover remains available.
+
+\paragraph{Edge-cover games.}
+Suppose a coalition $T$ must cover just its members, each $r$ times.
+It may use any panel including one meeting an outsider. Let $c(T)$ be
+its minimum cost. Allocate nonnegative charges $z_v$ with
+$\sum_{v\in T}z_v\le c(T)$ for all $T$. For a single panel $e$,
+$c(e)\le r w_e$, so $z/r$ is feasible for the fractional cover dual.
+Conversely any nonnegative dual vector $y$ gives charges $r y$.
+Sum the dual inequalities over any purchases covering the coalition
+to see feasibility. By strong duality the maximum recoverable total
+is $rP$, and the sharp guaranteed fraction of $C_r$ across prices is
+\[
+ \inf_{w>0} \frac{rP}{C_r}=\frac{r\beta}{r\beta+\eps_r},
+\]
+with value one at infinity. Allowing negative charges cannot raise
+the optimum, since replacing them by zero preserves feasibility
+by monotonicity of $c$.
+
+\paragraph{Two readings per experiment.}
+Suppose items are required edges of another graph. Each purchase at
+a vertex can read any one or two distinct incident required edges,
+at a price fixed by that vertex. This is a special choice of panel
+prices, possibly with duplicate panels for which we retain the cheaper
+offer. For $b_v=1$ in the \emph{item} catalogue, $\beta\ge3$, so
+\[
+ C_r\ge\frac{3r+\eps_r}{4}C_1
+       =\frac{r+\ceil{r/2}}{2}C_1.
+\]
+This covers all graphs in the abstract width-two model. It is sharp
+on three edges meeting one center at unit prices. With three readings
+per item, joint design saves at most one sixth. The earlier
+\href{https://github.com/dsanimm/autonomous-applied-research/tree/1cd0aa2212990f5348d1269cc23641659186a423/reports/robust-panels}{forest report}
+handles wider panels on forests. Its interpretation of interventions
+on a known causal tree still requires that tree model.
+
+\newpage
+\section{When the cost shares have unequal demands}
+Keep the same coalition rule but demand $r b_v$ units at each member.
+Write $Z_r(w)$ for the maximum total of feasible nonnegative charges.
+The dual-price argument still gives $Z_r(w)\ge rP$.
+Equality can fail because covering just the members of a panel can
+now require several different purchases.
+
+For a set $S$ let $w^S$ be one on $\dd(S)$ and zero elsewhere.
+Let $\mathcal A$ consist of \emph{all} odd-demand sets satisfying both
+conditions defining $\beta$. Each test below is a game with zero-one
+prices determined by the original catalogue. Write $C_r(w)$ to
+make the dependence on prices explicit.
+\begin{theorem}\label{shares}
+For even $r$ the full cost is always recoverable. For odd $r$,
+\[
+ \inf_{w>0}\frac{Z_r(w)}{C_r(w)}
+ =\min\left(\{1\}\cup
+   \left\{\frac{Z_r(w^S)}{\ceil{r b(S)/2}}:S\in\mathcal A\right\}\right).
+\]
+\end{theorem}
+\begin{proof}
+The even case follows from $C_r=rP$. In the odd case denote the
+right side by $\alpha$. This is positive since a member of $S$
+requires positive spending at $w^S$.
+The dual of the charge program buys nonnegative weights $\lambda_T$
+on coalitions to minimize $\sum_T\lambda_T c(T)$ with
+$\sum_{T\ni v}\lambda_T\ge1$ at every item. Take an optimal dual
+solution and, for each $T$, integer purchases $x^T$ attaining $c(T)$
+at $w$. The vector
+\[
+ x=\sum_T\lambda_T x^T
+\]
+covers $rb$ fractionally and $w^\top x=Z_r(w)$. At any other prices
+$w'$ the same purchases for $T$ cost at least that coalition's new
+minimum, hence $(w')^\top x\ge Z_r(w')$.
+
+In particular $x(\dd(S))\ge Z_r(w^S)$ for all $S\in\mathcal A$.
+Dividing $x$ by $\alpha$ satisfies the integer cover inequalities
+on those sets. Elsewhere $x$ already satisfies them by the half-unit
+argument applied to $x/r$ and by the degree inequalities.
+Thus $C_r\le Z_r(w)/\alpha$. Conversely, the grand coalition gives an
+upper bound of one. At prices $w^S$ counting forces the cost to be
+at least $\ceil{rb(S)/2}$, giving every other upper bound in the
+display. Perturbing zero prices is valid since coalition minima are
+continuous (cap multiplicities by the largest demand). The charge
+optimum is also continuous by the finite dual program, in which each
+$\lambda_T$ can be capped at one.
+\end{proof}
+
+This comparison uses indivisible participants in the coalition
+constraints. Replacing each unit of demand by a new participant
+would change which subgroups can ask for separate service.
+
+\newpage
+\section{Three different recovery fractions}
+Use unit prices, pairs only and $r=1$. All three examples have
+$\beta=7$, fractional cost $7/2$ and integer cost four. The last
+column gives the sharp worst-price guarantee as well as the value
+at unit prices.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Catalogue & Demands & Maximum charges & Fraction\\
+\midrule
+Seven-cycle & $(1,1,1,1,1,1,1)$ & $7/2$ & $7/8$\\
+$K_4$ without pair $12$ & $(1,1,2,3)$ & $11/3$ & $11/12$\\
+Triangle & $(3,2,2)$ & $4$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each example $\mathcal A=\{V\}$. For the cycle, an internal
+fractional perfect matching on an odd subset needs an odd cycle.
+For the other graphs a qualifying set needs at least three vertices,
+and a single outside vertex cannot cover itself. To see feasibility,
+buy half a copy of every cycle edge in the first example. In the
+second, use quantities $1/4,1/4,3/4,3/4,3/2$ on $13,23,14,24,34$.
+In the triangle use $3/2,3/2,1/2$ on $12,13,23$. The degree lower
+bound and Theorem~\ref{main} give the two costs. Since $w^V$ is
+the unit price vector, Theorem~\ref{shares} shows why these prices
+attain the worst guarantee in every row.
+
+\paragraph{The middle row.}
+With participants numbered $1,2,3,4$, the costs of the triples
+omitting each participant in turn are $3,3,3,2$. In the first two
+cases serve participant 4 three times, pairing with each other member
+as often as needed. For the triple omitting 3, three purchases serving
+4 also suffice. For the triple omitting 4, buy $13$ and $23$.
+In each case the largest member demand certifies minimality.
+Adding the four restrictions counts each charge three times,
+so $Z_1\le11/3$. The charges
+\[
+  (2/3,2/3,2/3,5/3)
+\]
+attain this. For each pair they sum to at most the larger member
+demand, except for the missing pair $12$, which needs two separate
+purchases. The singleton and grand-coalition bounds also hold.
+
+\paragraph{The other rows.}
+The seven-cycle follows from the uniform argument. On the triangle
+take charges $(2,1,1)$. Their sum is four and each singleton and
+pair is within its cost. Thus a fractional gap, even at the same
+total demand and the same odd-set parameter, need not mean a
+shortfall in recoverable cost.
+
+\newpage
+\section{An arbitrary change in demand}
+There is also a sharp comparison when the two demand vectors need
+not be proportional. Write $C(a;w)$ for the integer cost of any
+positive integer demand $a$. For a nonempty $S$ put
+\[
+ R(S)=S\cup\{v\notin S:\text{every panel containing }v\text{ meets }S\}.
+\]
+Let $\nu_b(R)$ be the largest size of a multiset of pairs inside $R$
+with at most $b_v$ incidences at each $v$. Pair repetitions are allowed.
+\begin{theorem}\label{different}
+For two positive integer vectors $a,b$ on the same catalogue,
+\[
+ \sup_{w>0}\frac{C(a;w)}{C(b;w)}
+ =\max_{\varnothing\ne S\subseteq V}
+ \frac{\max\big(\{\ceil{a(S)/2}\}\cup\{a_v:v\in S\}\big)}
+      {b(R(S))-\nu_b(R(S))}.
+\]
+\end{theorem}
+\begin{proof}
+Price all panels in $\dd(S)$ at one and the others at zero.
+Each item of $R=R(S)$ needs its full demand from paid panels.
+Choose exactly the required incidences at these items, ignoring
+any surplus. The purchases supplying two chosen incidences form
+a multiset counted by $\nu_b(R)$, giving the denominator as a lower
+bound. Conversely all pairs inside $R$ meet $S$, since items of
+$R\setminus S$ cannot form a disjoint pair. Buy a maximizing
+multiset. Finish any residual demand of $R$ one unit at a time
+with incident panels, and cover all other items for free. This proves
+the denominator is exact and positive.
+
+For $a$ the numerator is a lower bound under these same prices by
+counting, so the displayed supremum is at least every listed ratio,
+using positive perturbations if needed. Conversely, every cover of
+$b$ buys at least the denominator many panels in $\dd(S)$.
+Scaling an optimal one by the maximum listed ratio therefore
+satisfies all the inequalities of Lemma~\ref{hull} for $a$, including
+the degree bounds from singleton sets. This proves the other direction.
+\end{proof}
+
+For example, on a triangle changing $(1,1,1)$ to $(2,2,1)$ has
+worst ratio two. The first item alone forces that ratio when the
+two incident pairs have unit price and the other price tends to
+zero. Doubling any one-copy plan suffices.
+
+These formulas range over subsets. They do not claim efficient
+recognition or require solving a new optimization problem to compute
+the cost of a given multicover instance. In particular the qualitative
+unit-demand integrality question already has a known complexity
+barrier [2].
+
+\newpage
+\section{Relation to earlier work and finite checks}
+The unit-demand case without singletons has a useful historical
+distinction. Ding, Feng and Zang [2, Theorem~2.4] characterize exactly
+when the fractional cover polyhedron is integral. Their term
+\emph{quasi-bipartite} means that deleting any odd cycle leaves an
+isolated vertex. This is precisely $\beta=\infty$ here. Their
+Lemma~2.2 already gives the price witness on a cycle with coverable
+complement. The present price formulas use the shortest such cycle,
+and then replace its size with odd demand for unequal requirements.
+
+Lu, Xiao and Fang [3, Theorem~1] give an expression $1+1/\ell$ with
+$\ell$ the ordinary shortest odd-cycle length. Under the fixed-graph
+definition in their equation (9), the $K_4$ calculation on page one
+conflicts with equality. The lower-bound step (10) prices the edges
+of a shortest cycle at one and all others at zero. In $K_4$ the
+remaining edges form a spanning star, giving zero cost on both sides.
+More generally, even pricing all edges meeting the cycle cannot give
+the claimed gap if deleting the cycle strands a vertex and no other
+cycle of that length qualifies. Our observation concerns the linked
+preprint version. The upper bound using ordinary odd girth remains
+valid since $\beta\ge\ell$ for unit demands. The universal $4/3$
+bound and $3/4$ cost recovery guarantee remain sharp on a triangle.
+No priority or review of later versions is implied.
+
+\paragraph{Reproduction.}
+Run \texttt{python -I -B -S verify.py} with Python 3.10 or newer.
+The checker uses no external packages.
+\begin{itemize}
+\item For all $3^6=729$ prices in $\{0,1,2\}$ on $K_4$, an integral
+cover and half-integral dual charges have equal value.
+\item Direct integer optimization chooses a panel meeting the first
+unmet item and recurses on residual demands. For $r,s\le4$ the
+checker tests the ratios at one positive price vector per case and
+tests the zero-one witnesses when finite. It uses all 809 covering
+catalogues on four items, allowing singletons, with four demand
+profiles each, plus all 768 covering pair graphs on five labelled
+items at unit demand. These are 4,004 cases.
+\item For the internal fractional test, duplicate the items into
+left and right copies and connect both directions of each pair.
+Demand $b$ on each side can be saturated exactly when every left
+subset has at least its total demand in right neighbors, by the
+capacitated Hall condition. Averaging the two directed flows gives
+the required pair quantities. Conversely any such pair quantities
+supply a flow in each direction.
+\item For Theorem~\ref{different}, demands $(3,1,2)$ and $(1,2,2)$,
+all 45 covering three-item catalogues and prices in $\{0,1,2\}$
+give 2,816 cases with positive denominator. The greatest ratio in
+each catalogue agrees with the formula.
+\end{itemize}
+The three cost-sharing examples are also checked by direct coalition
+costs and matching primal and dual bounds. These finite calculations
+do not certify the general statements.
+
+\newpage
+\section*{References and scope}
+\begin{enumerate}
+\item A.~N. Letchford, G. Reinelt and D.~O. Theis.
+\href{https://www.lancaster.ac.uk/staff/letchfoa/articles/2008-bmatching.pdf}{Odd minimum cut sets and $b$-matchings revisited}.
+\emph{SIAM Journal on Discrete Mathematics}, 2008.
+Equation (4) gives the capacitated matching inequalities used here.
+\item G. Ding, L. Feng and W. Zang.
+\href{https://doi.org/10.1007/s10107-007-0103-y}{The complexity of recognizing linear systems with certain integrality properties}.
+\emph{Mathematical Programming}, 2008.
+The references to theorem numbers follow the
+\href{https://www.math.hku.hk/imrwww/IMRPreprintSeries/2007/IMR2007-6.pdf}{2007 preprint}.
+\item T. Lu, H. Xiao and Q. Fang.
+\href{https://arxiv.org/pdf/2308.11222v1#page=7}{Approximate core allocations for edge cover games}.
+arXiv:2308.11222v1 (2023). The fixed-graph comparison is with
+Section 3.2, specifically equations (9) and (10).
+\end{enumerate}
+
+\paragraph{Limits.}
+Every listed price is paid on every use. Hard purchase caps, panels
+with three or more items, and an adaptive choice of what to observe
+after earlier responses are outside the argument. The optimization
+over prices is meaningful for a fixed catalogue but gives no
+information on the prevalence of its extremal prices. Prices forced
+to be equal across panels can reduce the attainable range.
+
+\paragraph{A question for review.}
+The equality criterion for the basic fractional relaxation is known.
+Do quantitative results for general covers already imply the
+sharp two-level ratio for unequal base demands? References to exact
+specializations, as well as counterexamples to the formulation,
+would be useful.
+\end{document}
