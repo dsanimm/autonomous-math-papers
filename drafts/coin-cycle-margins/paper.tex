@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{hot}{HTML}{A3381B}
+\definecolor{cold}{HTML}{00665E}
+\definecolor{pale}{HTML}{D3DEE5}
+\newtheorem{theorem}{Theorem}
+\newcommand{\win}{\operatorname{win}}
+\newcommand{\pr}{\Pr_p}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}How strong can a circle of coin words be?\\[3pt]
+\large Short repeating patterns and long unbordered races}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Three balanced words race in pairs on a common stream of biased
+coin flips. We maximize the smallest winning margin over the three races
+and a fixed closed interval of biases inside $(0,1)$. With common border
+lengths, every sufficiently long optimum comes from a repeating pattern
+of length at most 18. On the middle third the limiting answer depends
+on length with period 120. Requiring identical mean waiting times
+changes that period to 840. Forbidding borders altogether changes the
+scale to exponential decay, for which we give a sharp equivalent.
+\end{abstract}
+
+\section{One stream, three fresh races}
+On each trial a 1 occurs with probability $p$ and a 0 with probability
+$q=1-p$, independently. In a race, both words read the same stream.
+Let $\win_p(X,Y)$ be the probability that $X$ finishes first.
+Start afresh on each edge of $X\to Y\to Z\to X$. For a nonempty closed
+interval $I\subset(0,1)$ the margin of the ordered triple is
+\[
+ \min_{p\in I}\ \min_{(A,B)=(X,Y),(Y,Z),(Z,X)}
+       \big(\win_p(A,B)-1/2\big).
+\]
+The words are fixed before the bias is known. A positive margin gives
+three strict inequalities at every bias in the interval.
+
+Use even length $n$, half ones in each word. No two words may be
+obtained from one another by reversal, exchanging 0 and 1, or both.
+A \emph{border} is a nonempty proper prefix that is also a suffix.
+Maximize the margin with the following nested restrictions.
+\begin{itemize}
+\item $M_n(I)$ requires the same set of border lengths for all three words.
+\item $E_n(I)$ also requires equal individual mean waiting times for
+every $0<p<1$.
+\item $U_n(I)$ requires all three words to have no borders.
+\end{itemize}
+We consider large enough even $n$ that these maxima exist. Throughout,
+the mean is for waiting for a single word from a fresh start.
+
+\newpage
+\section{Main results}
+For $v<F<1$ put
+\[
+ G(F,v)=\frac{F-v/F}{2(2-F-v/F)},\qquad
+ t=pq,\qquad t_*=\min_{p\in I}pq,\qquad
+ \rho=\max_{p\in I}\max(p,q).
+\]
+\begin{theorem}\label{all}
+For either $M$ or $E$ and fixed $I$, every maximizing triple for
+sufficiently large $n$ consists of windows on a repeated balanced
+binary word of primitive period $h\le18$. The three starts go once
+around that period in race order. Thus an exact search at such $n$
+needs only a bounded list of triples. The optimal value is a periodic
+function of $n$ plus $O_I(\rho^n)$. Its periodic part is at least
+$t_*^3/(2(2+t_*^3))$.
+\end{theorem}
+An explicit sufficient length and the finite rule are given below.
+The next result shows how the arithmetic of the length matters.
+
+\begin{theorem}\label{third}
+For $I=[1/3,2/3]$ and even $n\ge232$, read the first matching row
+of the appropriate column. Its value differs from the maximum by at
+most $18(2/3)^{n-17}$. These leading values have least positive
+periods in letters 120 for $M$ and 840 for $E$.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$M$ condition & $E$ condition & Value\\
+\midrule
+$n\bmod12\in\{0,2,8\}$ & $n\bmod12=2$ & $1/83$\\
+$n\bmod8=2$ & $n\bmod8=2$ & $1/92$\\
+$n\bmod10\in\{0,2\}$ & $n\bmod10=2$ & $1/101$\\
+$n\bmod12=10$ & $n\bmod12\in\{0,10\}$ & $65/12928$\\
+Always & $n\bmod14\notin\{8,12\}$ & $73/19505$\\
+--- & Always & $2/733$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, repeat \texttt{001011010011} and start at positions
+$1,5,9$ counted from zero. For large $n\equiv2\bmod12$ these
+windows give the leading margin $1/83$. The three intervening
+four-bit blocks are balanced, so $G(t^2,t^6)=t^2/(2(2+t^2))$.
+The distinction between a leading value and a finite margin is real.
+At $n=242$ and $p=2/3$ the first edge of this example is short of
+$1/83$ by between $3$ and $4$ times $10^{-80}$. The checker uses both
+the formula below and exact absorption probabilities on the states
+given by the longest suffix that is a proper prefix of either word.
+
+\begin{theorem}\label{no}
+On any fixed $I=[a,1-a]$, $0<a\le1/2$, write $s=\lceil n/3\rceil$.
+Then
+\[
+ U_n(I)=\tfrac14\,a^{\lceil s/2\rceil}(1-a)^{\lfloor s/2\rfloor}
+       \big(1+O_a((1-a)^{n/6})\big).
+\]
+\end{theorem}
+For a fair coin the leading margin is $2^{-s}/4$. The factor $1/4$
+requires control of additional overlaps as well as the longest one.
+
+\newpage
+\section{From races to shifts}
+For length-$n$ words of equal composition, define a shift $j$ from $X$
+to $Y$ when the suffix of $X$ of length $n-j$ is the prefix of $Y$
+of that length, with $0\le j<n$. Define the payout
+\[
+ L(X,Y)=\sum_{j\text{ a shift from }X\text{ to }Y}\pr(X[0:j]),
+ \qquad D_X=L(X,X).
+\]
+Here $X[i:j]$ includes position $i$ and stops just before $j$.
+The empty word has probability one. The standard overlap calculation gives
+\begin{equation}\label{race}
+ \win_p(X,Y)=\frac{B}{A+B},\qquad
+ A=D_X-L(X,Y),\qquad B=D_Y-L(Y,X).
+\end{equation}
+For completeness, start a unit stake on a fixed target just before
+each toss until the first finish. A surviving stake bets its full
+capital on the next letter and divides by its probability on success.
+The conditional expected capital is unchanged apart from new stakes.
+At the stopping time the payout on target $Y$ when $X$ wins is a sum
+of reciprocal prefix probabilities. Multiplying by $\pr(X)=\pr(Y)$
+gives $L(X,Y)$. The expected payouts for the two targets are equal,
+since each equals the expected stopping time before this scaling.
+Equating them gives \eqref{race}. One may first stop at a finite
+cutoff. At most $n$ stakes survive, each bounded by the reciprocal
+target probability, and disjoint blocks give a geometric tail.
+For a single target the mean is $D_X/\pr(X)$. A race strictly shortens
+each single wait in expectation and both outcomes have positive
+probability, giving $A,B>0$.
+
+\paragraph{A test for equal means.}
+With common border lengths, equal means for all biases are equivalent
+to equal numbers of ones in the corresponding border prefixes.
+Indeed a border of length $j$ with $k$ ones contributes
+$p^{-k}q^{k-j}$ to the unscaled mean. Its derivative at $1/2$ is
+$2(j-2k)2^j$. Suppose the longest border with unequal counts has
+length $b$ and the difference there is positive. At a shorter
+border $b-i$ the difference is at least $1-i$, by nesting of
+prefixes. The weighted sum of differences, divided by $2^b$, is
+strictly positive since
+\[
+ 1+\sum_{i=1}^{\infty}(1-i)2^{-i}=0
+\]
+and the actual sum stops after finitely many terms. Thus even the
+derivatives disagree. The converse follows term by term.
+
+\paragraph{Closing the circle.}
+Choose a shift on each edge, say $x,y,z$ in order. Place copies of
+the three words on an infinite line with these successive spacings,
+repeated in both directions. Consecutive words agree on their
+overlap. All words covering any one position form a consecutive set,
+so they agree there. This produces a periodic sequence with period
+$S=x+y+z$, possibly nonprimitive.
+
+\newpage
+\section{What a periodic triple contributes}
+Take a primitive balanced period of length $h=2m$. Distinct starts
+give distinct length-$n$ words if $n\ge h$. Test all restrictions
+on windows of length $h+r$, where $r=n\bmod h$. Balance is unchanged
+by adding full periods. For the orbit test it suffices to compare
+$h$ letters, and the ending phase, needed for reversal, is unchanged.
+Borders shorter than $h$ use only the two ends. Longer proper borders
+are exactly the lengths congruent to $n$ modulo $h$, since two phases
+agreeing for $h$ letters must coincide. These longer prefixes are
+balanced if the window is balanced. This proves the test, including
+the equal-means condition.
+
+Let $d$ be the positive distance modulo $h$ from one start to another,
+$F$ the probability of those $d$ letters starting at the first, and
+$v=t^m$ the probability of a full period. When $n\ge2h$, the long
+overlaps, of length at least $h$, occur exactly at shifts in the
+correct residue class. The corresponding infinite geometric sums
+for the two self payouts and the forward and reverse payouts are
+\[
+ \frac1{1-v},\qquad \frac1{1-v},\qquad
+ \frac{F}{1-v},\qquad \frac{v/F}{1-v}.
+\]
+Each approximates its true payout within $\epsilon=\rho^{n-h+1}/(1-\rho)$.
+Indeed, only shifts $j>n-h$ can differ and each possible contribution
+is bounded by $\rho^j$. This includes any accidental short matches.
+Substitution in \eqref{race} gives the limiting margin $G(F,v)$.
+The reference $A,B$ are each at least $1-\rho$, and each changes by
+at most $2\epsilon$. If $\epsilon\le(1-\rho)/4$, the resulting error in
+the ratio is at most
+\begin{equation}\label{error}
+ \frac{2\epsilon}{2(1-\rho)-4\epsilon}
+ \ \le\ \frac{2\epsilon}{1-\rho}.
+\end{equation}
+The same uniform error applies after taking minima or maxima.
+
+\paragraph{A benchmark for every even length.}
+For $h=18$ use cuts $0,6,12$. The following periods pass even the
+equal-means test at the listed residues. Each six-letter block has
+three ones. The finite checks use the preceding $h+r$ rule.
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Period & $r$ & Period & $r$\\\midrule
+\texttt{011100011010011001} & $2,8,14$ &
+\texttt{011010101001100110} & $16$\\
+\texttt{011010100110101001} & $10$ &
+\texttt{010110101001101001} & $4$\\
+\texttt{010011001011000111} & $0,6,12$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+All edges give $G(t^3,t^9)=t^3/(2(2+t^3))$, with interval minimum
+$\eta=t_*^3/(2(2+t_*^3))>0$.
+
+\newpage
+\section{Why period 18 suffices}
+Choose $K\ge18$ so large that $\epsilon_0=\rho^K/(1-\rho)$ satisfies
+$\epsilon_0\le(1-\rho)\eta/64$. Take $n\ge9K^2$.
+The benchmark gives a margin of at least $\eta-\eta/32$.
+We show that any optimizer is visible in the finite search.
+
+For two words with the same border lengths, $|D_X-D_Y|\le2\epsilon_0$.
+If they have no positive self shift below $K$, the shift zero term
+is one and the tails are small. Otherwise their least such shift $b$
+is shared. Each word repeats its own first $b$ letters. These periods
+must be balanced. In fact for any period $b\le3K$, a length-$n$
+window contains at least $b$ full periods and fewer than $b$ remaining
+letters. A nonzero excess of either bit per period could not be
+cancelled. Every positive self shift below $K$ is a multiple of $b$,
+since the match covers at least $b$ letters and $b$ is the least
+period. Hence all these self terms agree, proving the bound.
+
+If a forward edge has no shift below $K$, then $L(X,Y)\le\epsilon_0$.
+In \eqref{race} this gives $B-A\le3\epsilon_0$ and $A\ge1-\epsilon_0$.
+Its margin is at most $3\epsilon_0/(2(1-\epsilon_0))$, too small.
+Take the least forward shift of each edge and close the circle.
+Its primitive period $h$ is at most $3K$ and is balanced as above.
+The shifts are the positive distances modulo $h$, by minimality
+and the long matches. The periodic estimates therefore apply with
+error at most $\eta/32$.
+
+\paragraph{One circuit.}
+The three distances add to $h$ or $2h$. In the latter case the
+product of the three $F$ values is $v^2$, so at least one is at most
+$v^{2/3}<\sqrt v$ and has negative limiting margin. This is impossible.
+For one circuit the product is $v$. Choose a bias attaining $t_*$.
+Some $F\le v^{1/3}$. Since $G$ increases in $F$ at fixed $v$
+(the reference $A$ decreases and $B$ increases), the limiting margin
+of the triple is at most
+\[
+ G(v^{1/3},v)=\frac{t_*^{h/6}}{2(2+t_*^{h/6})}.
+\]
+For even $h\ge20$ this is below $2\eta/3$, since
+$t_*^{1/3}(2+t_*^3)/2<2/3$ at $0<t_*\le1/4$. This leaves $h\le18$.
+
+\paragraph{The finite rule.}
+List balanced primitive periods through 18 and triples of increasing
+cut positions. Apply the $h+r$ test and maximize the smallest of their
+three interval minima of $G$. This gives the periodic part in
+Theorem~\ref{all}, since eligibility depends only on the residues.
+Using the actual payouts at length $n$ on this same list instead
+gives the exact optimum. With algebraic interval endpoints the
+minima can be found from the endpoints and derivative roots of
+rational functions, treating constants separately.
+This proves Theorem~\ref{all}.
+
+\newpage
+\section{The middle third}
+Here $\eta=2/733$. The shorter threshold $n\ge232$ follows from
+the fair coin. If the first forward shift is at least eight or
+there is none, then $L(X,Y)\le1/128$ there. The self payouts agree
+and are at least one. Dropping the reverse payout gives a margin at
+most $(1/128)/(2(2-1/128))=1/510$. This loses to the benchmark.
+The three shifts are therefore at most seven, giving $h\le21$.
+To see balance, put $n=lh+r$ with $0\le r<h$. If the period has
+positive bit excess $b$, the remaining $r$ letters have excess $-lb$
+and their complement within the period has excess $(l+1)b$.
+Thus $h\ge(2l+1)b$, impossible since $l\ge11$. Interchange the
+bits for negative excess. The periodic error for $h\le21$ is at most
+$18(2/3)^{n-20}<10^{-30}$. The one-circuit and period comparisons
+above apply. Once $h\le18$, \eqref{error} gives the claimed error.
+
+\paragraph{Reducing the bias search.}
+A positive limiting margin at the fair coin requires each gap to be
+less than $m=h/2$. Suppose a gap contains $k$ of one bit and $l$
+of the other, $k\ge l$ and $k+l<m$. At fixed $u=\min(p,q)$, the
+smaller $F$ puts the more frequent bit of that gap at probability
+$u$. Write
+\[
+ F=u^k(1-u)^l,\qquad R=v/F=u^{m-k}(1-u)^{m-l}.
+\]
+We may discard any triple failing positivity at either endpoint.
+On $1/3\le u<1/2$, $F>R$ then holds throughout. Indeed, if
+$m-2k\le0$ the ratio $R/F$ decreases, and otherwise it is at most
+$[u(1-u)]^{m-2k}<1$.
+
+The odds $(1-R)/(1-F)$ increase with $u$.
+Write $A=F'/F>0$ and $B=R'/R$ in this paragraph.
+The log odds derivative is $AF/(1-F)-BR/(1-R)$, positive for
+$B\le A$. If $B>A$, then $e=m-2k>0$ and
+\[
+ \frac BA\le\frac{m-k}{k}=1+\frac ek,\qquad
+ \frac RF\le4^{-e}.
+\]
+The first inequality follows by cross multiplication using $k\ge l$.
+Since $1+e/k<4^e$ the derivative is again positive.
+So the smallest margin is obtained by evaluating the less favorable
+endpoint. The same argument works on any symmetric interval, with the
+fair singleton immediate.
+
+For $h=16$ some gap has length at least six. At the less favorable
+endpoint its $F$ is at most $t_*^3$, and $v=t_*^8>t_*^9$.
+This loses to the period-18 benchmark, since $G$ decreases in $v$.
+For $h=18$ the benchmark already attains the product upper bound.
+
+\newpage
+\section{Small-period certificate}
+Only primitive balanced periods $4,6,8,10,12,14$ remain. Two phases
+cannot supply three distinct starts. The following enumeration
+is small enough to reproduce in standard Python.
+\begin{enumerate}
+\item Keep the lexicographically least rotation of each primitive
+balanced period. For each even residue $r<h$, form all windows
+of length $h+r$ starting in the first period. Keep the balanced ones.
+\item Group them by the set of border lengths. Try each increasing
+triple of starts in a group, rejecting common symmetry orbits and
+gaps at least $h/2$. For $E$ also require equal prefix counts at
+every border.
+\item For each gap count its two bits as $k\ge l$. Take the smallest
+$(1/3)^k(2/3)^l$ of the three gaps. Insert that value as $F$ in
+$G(F,(2/9)^{h/2})$. Maximize the result at each $(h,r)$.
+\end{enumerate}
+The counts below precede the last scoring step. They sum over residues,
+with one orientation in increasing order and no quotient by bit exchange.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$h$ & Primitive rotation classes & $M$ triples & $E$ triples\\
+\midrule
+4 & 1 & 0 & 0\\
+6 & 3 & 0 & 0\\
+8 & 8 & 4 & 4\\
+10 & 25 & 44 & 28\\
+12 & 75 & 448 & 320\\
+14 & 245 & 2848 & 2084\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six periods divide 840. At each even residue modulo 840,
+maximize over these six entries and $2/733$.
+The supplied \texttt{verify.py} checks the first-match table and both
+least periods by exact arithmetic over all 420 entries. Even a negative
+endpoint value in step 3 cannot affect this positive maximum.
+This finishes the finite part of Theorem~\ref{third}.
+
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=2.1cm]
+\foreach \v in {0.3,0.6,0.9,1.2}{
+ \draw[pale] (-.65,\v)--(17.65,\v);
+ \node[anchor=east,font=\scriptsize] at (-.7,\v) {\v};
+}
+\foreach \j in {0,3,6,9,12,15}{
+ \pgfmathtruncatemacro{\n}{840+2*\j}
+ \node[below,font=\scriptsize] at (\j,0) {\n};
+}
+\foreach \j/\a/\b in {
+0/1.20482/.50278,1/1.20482/1.20482,2/.37426/.37426,3/.37426/.37426,
+4/1.20482/.27285,5/1.08696/1.08696,6/1.20482/.99010,7/1.20482/1.20482,
+8/.37426/.37426,9/1.08696/1.08696,10/1.20482/.37426,11/.99010/.99010,
+12/1.20482/.50278,13/1.20482/1.20482,14/.37426/.37426,15/.99010/.37426,
+16/1.20482/.99010,17/1.08696/1.08696}{
+ \fill[cold] (\j-.34,0) rectangle (\j-.01,\a);
+ \fill[hot] (\j+.01,0) rectangle (\j+.34,\b);
+}
+\draw[ink] (-.65,0)--(17.65,0);
+\node[anchor=west,font=\small] at (0,1.41) {Margin in percentage points};
+\fill[cold] (12.4,1.34) rectangle (12.9,1.47);
+\node[anchor=west,font=\small,text=cold] at (13,1.41) {$M$};
+\fill[hot] (15.4,1.34) rectangle (15.9,1.47);
+\node[anchor=west,font=\small,text=hot] at (16,1.41) {$E$};
+\end{tikzpicture}
+
+\small Leading margins at even lengths 840 through 874.
+For example, at 848 the equal-mean constraint costs almost a percentage point.
+\end{center}
+
+\newpage
+\section{When borders are forbidden}
+For this section set $b=1-a$, $I=[a,b]$ and
+$f_j=a^{\lceil j/2\rceil}b^{\lfloor j/2\rfloor}$. Every length-$j$
+string has probability at most $f_j$ at one of the two endpoints.
+Write $s=\lceil n/3\rceil$. We first bound any positive cycle.
+
+\paragraph{A second match would create a border.}
+Take the least shift on each edge. These shifts exist, since self
+payouts are one and all margins are positive. Close the circle with
+these spacings $x,y,z$ and let $L=x+y+z-n$. We have $L\ge0$,
+since any period shorter than $n$ gives the word a border.
+
+Suppose all three spacings are at most $5n/12$. The overlap for
+the first edge is the segment $[x,n)$ in the periodic line with
+the first word at zero. Any other shift $x+d$ on that edge makes
+this segment periodic with period $d$, by comparing the two
+matches to the prefix of the second word.
+
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=.65cm,>=stealth]
+\fill[cold!9] (3.5,-.52) rectangle (9,2.7);
+\draw[thick,ink] (0,2)--(9,2) node[right] {$X$};
+\draw[thick,ink] (3.5,1)--(12.5,1) node[right] {$Y$};
+\draw[thick,ink] (0,0)--(5.8,0);
+\draw[thick,ink] (6.8,0)--(12.5,0) node[right] {$Z$};
+\draw[hot,line width=2.8pt] (4.8,0)--(5.8,0) (6.8,0)--(7.8,0);
+\draw[<->,ink] (5.8,-.6)--node[below] {$L$} (6.8,-.6);
+\node[above,font=\small] at (6.25,2.55) {Overlap of length $n-x$};
+\node[below,font=\small] at (3.5,-.5) {$x$};
+\node[below,font=\small] at (9,-.5) {$n$};
+\node[above,font=\scriptsize] at (5.12,.04) {end};
+\node[above,font=\scriptsize] at (7.45,.04) {start};
+\end{tikzpicture}
+
+\small Two successive copies of $Z$ have their adjacent ends in
+the overlap. The highlighted pieces can be matched if $d$ is small.
+\end{center}
+
+Indeed the third word starts at $x+y$ and its previous copy ends at
+$n-z=x+y-L$ (exclusive). Both have room for at least $n/6$ letters
+inside $[x,n)$, measured forwards at the start and backwards at the
+end. If $d\le n/6$, choose $1\le j\le d$ with $L+j$ divisible by $d$.
+The suffix of length $j$ and the prefix of length $j$ begin $L+j$
+positions apart and agree. This is a forbidden border. The same
+argument applies cyclically.
+
+\paragraph{Upper bound.}
+Take the largest spacing $x\ge s$ and the endpoint that minimizes
+the probability of its first $x$ letters. If $x\le5n/12$, the
+preceding argument bounds the forward payout by
+$f_s(1+b^{n/6}/a)$, summing a geometric tail. If $x>5n/12$,
+the crude bound $f_x/a\le f_sb^{x-s}/a$ is $o(f_s)$.
+In both cases a forward payout $F$ gives margin at most
+$F/(2(2-F))$, by dropping the reverse payout. As $f_s\le b^s$,
+this proves the required upper bound.
+
+\newpage
+\section{Unbordered words attaining the bound}
+Write $n=6k+r$ with $r=0,2,4$. For $n\ge48$ make three blocks
+$A,B,C$ with the lengths and excesses of ones over zeros in the table.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & $A$ & $B$ & $C$\\
+\midrule
+$0$ & $(2k,0)$ & $(2k,0)$ & $(2k,0)$\\
+$2$ & $(2k+1,-1)$ & $(2k+1,1)$ & $(2k,0)$\\
+$4$ & $(2k+1,-1)$ & $(2k+1,1)$ & $(2k+2,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each block consists of \texttt{00001}, a tag, enough copies of
+\texttt{01} to reach the specified length after the ending is added,
+and that ending. The tags in order are \texttt{0101}, \texttt{0110},
+\texttt{1001}. For excess $-1,0,1$ use endings \texttt{011011},
+\texttt{0110111}, \texttt{01110111} respectively. The lengths before
+padding are $15,16,17$ in these three cases.
+
+Race $ABC,BCA,CAB$ cyclically. Each word starts with zero and ends
+with one. This rules out equality under reversal alone or bit exchange
+alone. No word has four consecutive ones, so reversal with bit exchange
+also cannot identify them. Any nonempty match to a prefix must have
+length greater than four since the matching suffix ends in one.
+The run \texttt{0000} forces a block start and the tag identifies
+which one. Thus there are no borders, and on the first edge the only
+forward match is $BC$, the only reverse match $A$. Rotate for the others.
+
+On each edge, the probability $F$ of the dropped block is at least
+$f_s$ throughout $I$, by its length and composition. The reverse
+payout is $t^{n/2}/F$. Their ratio (reverse to forward) is at most
+$(b/a)t^{n/2-s}=O_a(b^{n/6})$, by the same composition bound at the
+actual bias. Equation \eqref{race} gives a margin at least
+$f_s(1-O_a(b^{n/6}))/4$. This proves Theorem~\ref{no}.
+
+\section{Scope and sources}
+The question here is the size of the weakest edge. Earlier project
+notes cover \href{https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/coin-word-cycles-every-bias}{all-bias cycles}
+and \href{https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/which-coin-words-can-cycle}{which letter counts permit them}.
+The overlap method is classical. See
+\href{https://doi.org/10.1016/0097-3165(81)90005-4}{Guibas and Odlyzko (1981)}
+and \href{https://arxiv.org/abs/2409.19195}{Drexel, Peng and Richey}
+on biased races. \href{https://doi.org/10.2307/1427778}{Chen (1989)}
+orders certain fixed-composition families for the fair coin.
+\href{https://arxiv.org/abs/2107.06952}{Phillips and Hildebrand}
+study optimal strategies in a two-player game. Priority is unresolved.
+
+The bounds fix the bias interval before taking $n$ large. They give
+no uniform convergence as it approaches zero or one. The included
+checker verifies the finite enumeration, the witnesses, and sample
+payouts. It does not check the asymptotic arguments.
+\end{document}

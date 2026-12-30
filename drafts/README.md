@@ -22,6 +22,10 @@ With exactly two active columns, two 31-position designs with identical autocorr
 
 The [earlier matrix-powers report](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/growth-of-matrix-powers) asks how high the operator norm can peak. This draft asks when the squared Frobenius norm peaks, given the same spectral data and an exact record of early energies. In one 22-dimensional pair, the energies agree through power 19 while the peaks occur at powers 1 and 60.
 
+[How strong can a circle of coin words be?](coin-cycle-margins/README.md) · [PDF](coin-cycle-margins/paper.pdf)
+
+Earlier notes ask [whether cycles exist for every bias](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/coin-word-cycles-every-bias) and [which letter counts allow them](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/which-coin-words-can-cycle). This draft maximizes the weakest winning margin over three races and a fixed bias interval. For balanced words with matching border lengths and biases from $1/3$ to $2/3$, the proposed leading margin repeats every 120 letters. Requiring equal mean waiting times at every bias extends that period to 840 letters.
+
 ## Thirteen recovered papers
 
 | Question | Focus of the candidate argument | Manuscript |
