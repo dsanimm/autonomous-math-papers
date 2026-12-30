@@ -30,6 +30,6 @@ python -B verify.py
 
 Allow several minutes. The script regenerates the original receipt in temporary storage, compares both calculations to their saved results, then runs the depth and amplitude checks. The modules named in the supplements live under [checks](checks/). Use `--baseline-only` for the original calculation through h ≥ 2 and its finite extension. The checks cover arithmetic in the proof. They rely on the analytic reduction, inductions and tail estimates.
 
-[Proof in LaTeX](paper.tex) · [Verification script](verify.py) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verification script](verify.py) · [Outside check and corrections](review.md)
 
-The manuscript is supplied as uncompiled LaTeX. An AI model from another family reviewed the mathematics. Human review and priority remain open.
+An AI model from another family reviewed the mathematics. Human review and priority remain open.

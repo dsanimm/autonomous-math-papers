@@ -14,6 +14,6 @@ Why can the difference appear? The adversary can use the imbalance of earlier la
 
 Run `python -B verify.py` here with Python 3.12 and assertions enabled. Only the standard library is needed. The certificate checks 4,225 adaptive game states. The script also enumerates the committed schedules for delay three through ten rounds and checks the difference using exact fractions.
 
-[Proof in LaTeX](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
 
-This archival note has an independent AI review. The revised LaTeX source is uncompiled. Human review and priority remain open.
+This archival note has an independent AI review. Human review and priority remain open.

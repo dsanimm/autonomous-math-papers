@@ -25,6 +25,6 @@ python -B verify.py
 
 The script checks embeddings and intervals through k = 6, uses a SAT solver for small dimension tests and enumerates the equality cases for k = 3 and 4 at d = 2.
 
-[Proof in LaTeX](paper.tex) · [Verification script](verify.py) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verification script](verify.py) · [Outside check and corrections](review.md)
 
-The manuscript is supplied as uncompiled LaTeX. An AI model from another family reviewed the mathematics. Human review and priority remain open.
+An AI model from another family reviewed the mathematics. Human review and priority remain open.

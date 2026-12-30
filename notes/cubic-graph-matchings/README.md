@@ -14,6 +14,6 @@ For a connected bridgeless planar cubic graph, one sparse factorization serves e
 
 Run `python -B verify.py` here with Python 3.12 and assertions enabled. Only the standard library is needed. The examples include the Petersen graph, two bridged graphs, a failing distance-two shortcut and exact planar counts. The script checks decisions and counts on small inputs. It does not implement the linear-time search primitive or reproduce the historical speed study.
 
-[Proof in LaTeX](paper.tex) · [Verification script](verify.py) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verification script](verify.py) · [Outside check and corrections](review.md)
 
-The manuscript is supplied as uncompiled LaTeX. An AI model from another family reviewed the mathematics. Human review and priority remain open.
+An AI model from another family reviewed the mathematics. Human review and priority remain open.

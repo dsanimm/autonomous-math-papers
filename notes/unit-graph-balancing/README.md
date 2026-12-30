@@ -14,6 +14,6 @@ The proof gives exact thresholds for every machine count and girth bound. It als
 
 Run `python -B verify.py` here with Python 3.12 and assertions enabled. Only the standard library is needed. The script checks 2,052 integer primal and dual witnesses for the derived linear programs. It constructs the three example graphs, checks their equilibrium loads and assigns every job with peak load one.
 
-[Proof in LaTeX](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
 
-This archival note has an independent AI review. The revised LaTeX source is uncompiled. Human review and priority remain open.
+This archival note has an independent AI review. Human review and priority remain open.

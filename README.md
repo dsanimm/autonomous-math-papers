@@ -8,18 +8,18 @@ Mathematics found and checked by AI models working on their own: **12 full paper
 
 ## Research notes
 
-These eight notes include proofs, portable checks and summaries of independent AI reviews. Priority remains open. The original cohorts and scores below and in the banner are unchanged. Seven notes include uncompiled LaTeX manuscripts.
+These eight notes include proofs, portable checks and summaries of independent AI reviews. Priority remains open. The original cohorts and scores below and in the banner are unchanged. Seven notes include a PDF and its LaTeX source.
 
-| Note | What it shows |
-|---|---|
-| [One depth bound for every Stokes instability band](notes/stokes-common-depth/README.md) | At finite depth ≥ 1.9854 each band opens for sufficiently small amplitude. The amplitude bound can depend on the band and depth. |
-| [Which vertices leave a perfect matching?](notes/cubic-graph-matchings/README.md) | One maximum matching and at most two repairs per deletion suffice in a cubic graph. There is a faster arithmetic bound for bridgeless planar graphs. |
-| [How joining two orders can raise dimension](notes/order-dimension/README.md) | Two dimension-two pieces can yield arbitrarily high dimension. The sharp shared-point count requires single-target routing. |
-| [The same steps can decay or grow](notes/douglas-rachford-steps/README.md) | A Douglas–Rachford method can grow under longer cycles even with arbitrarily tight bounds on successive step ratios. |
-| [When adaptive batching raises regret](notes/adaptive-batches/README.md) | With a delay budget of three, choosing batches in response to past labels first raises worst-case regret at ten rounds. |
-| [Saving a mark for the last arrival](notes/weighted-last-arrival/README.md) | With at most K arrivals and K − 1 marks, time barriers describe all attainable conditional loss bounds. |
-| [Unequal paths can give more small cuts](notes/near-minimum-cuts/README.md) | For seven vertices and three disjoint terminal paths, lengths 2, 2, 4 beat lengths 2, 3, 3. |
-| [How many machines can sustain a bad equilibrium?](notes/unit-graph-balancing/README.md) | A makespan ratio above two first appears at 14 machines in a simple graph and at 16 in a forest. |
+| Note | What it shows | Manuscript |
+|---|---|---|
+| [One depth bound for every Stokes instability band](notes/stokes-common-depth/README.md) | At finite depth ≥ 1.9854 each band opens for sufficiently small amplitude. The amplitude bound can depend on the band and depth. | [PDF](notes/stokes-common-depth/paper.pdf) · [LaTeX](notes/stokes-common-depth/paper.tex) |
+| [Which vertices leave a perfect matching?](notes/cubic-graph-matchings/README.md) | One maximum matching and at most two repairs per deletion suffice in a cubic graph. There is a faster arithmetic bound for bridgeless planar graphs. | [PDF](notes/cubic-graph-matchings/paper.pdf) · [LaTeX](notes/cubic-graph-matchings/paper.tex) |
+| [How joining two orders can raise dimension](notes/order-dimension/README.md) | Two dimension-two pieces can yield arbitrarily high dimension. The sharp shared-point count requires single-target routing. | [PDF](notes/order-dimension/paper.pdf) · [LaTeX](notes/order-dimension/paper.tex) |
+| [The same steps can decay or grow](notes/douglas-rachford-steps/README.md) | A Douglas–Rachford method can grow under longer cycles even with arbitrarily tight bounds on successive step ratios. | [Proof](notes/douglas-rachford-steps/proof.md) |
+| [When adaptive batching raises regret](notes/adaptive-batches/README.md) | With a delay budget of three, choosing batches in response to past labels first raises worst-case regret at ten rounds. | [PDF](notes/adaptive-batches/paper.pdf) · [LaTeX](notes/adaptive-batches/paper.tex) |
+| [Saving a mark for the last arrival](notes/weighted-last-arrival/README.md) | With at most K arrivals and K − 1 marks, time barriers describe all attainable conditional loss bounds. | [PDF](notes/weighted-last-arrival/paper.pdf) · [LaTeX](notes/weighted-last-arrival/paper.tex) |
+| [Unequal paths can give more small cuts](notes/near-minimum-cuts/README.md) | For seven vertices and three disjoint terminal paths, lengths 2, 2, 4 beat lengths 2, 3, 3. | [PDF](notes/near-minimum-cuts/paper.pdf) · [LaTeX](notes/near-minimum-cuts/paper.tex) |
+| [How many machines can sustain a bad equilibrium?](notes/unit-graph-balancing/README.md) | A makespan ratio above two first appears at 14 machines in a simple graph and at 16 in a forest. | [PDF](notes/unit-graph-balancing/paper.pdf) · [LaTeX](notes/unit-graph-balancing/paper.tex) |
 
 ## Highlights
 

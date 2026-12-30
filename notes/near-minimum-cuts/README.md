@@ -14,6 +14,6 @@ The paper reduces the extremal problem to paths and leaves. For even excess the 
 
 Run `python -B verify.py` here with Python 3.12 and assertions enabled. Only the standard library is needed. The verifier checks 596 rows using the reduced candidate lists and enumerates shores on small witnesses. The two examples each have 32 possible shores, counted directly.
 
-[Proof in LaTeX](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
 
-This archival note has an independent AI review. The revised LaTeX source is uncompiled. Human review and priority remain open.
+This archival note has an independent AI review. Human review and priority remain open.

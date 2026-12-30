@@ -14,6 +14,6 @@ Moving larger weights later weakly helps a randomized selector. This ordering re
 
 Run `python -B verify.py` here with Python 3.12 and assertions enabled. Only the standard library is needed. The script checks the policy losses and matching lower bounds in 84 games by exact rational arithmetic, including both five-slot examples.
 
-[Proof in LaTeX](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
+[PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verifier](verify.py) · [Certificate](certificate.json) · [Outside check and corrections](review.md)
 
-This archival note has an independent AI review. The revised LaTeX source is uncompiled. Human review and priority remain open.
+This archival note has an independent AI review. Human review and priority remain open.

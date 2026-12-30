@@ -3,7 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \hypersetup{
   colorlinks=true,
@@ -31,6 +31,7 @@ Warm-Start Blossom Repair, Selected Gram Inversion, and Shared Kasteleyn Countin
 \author{}
 \date{2026}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 
@@ -303,7 +304,8 @@ The included \texttt{verify.py} tests small instances against direct matching or
 \centering
 \caption{Summary of exact oracle verification across both independent lineages. Every tested decision and Kasteleyn count matched ground truth with zero discrepancies.}
 \label{tab:oracle}
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.25pt}
 \begin{tabular}{@{}lrrrl@{}}
 \toprule
 Verification suite & Graphs & Decisions & Discrepancies & Key regimes covered \\
@@ -327,6 +329,7 @@ In the frozen C++ benchmark (\texttt{MSVC 19.42 x64 /O2}, i7-11800H, single-thre
 \caption{Median wall-clock runtimes (ms) on random bridgeless planar cubic graphs (3 seeds per size, 3 repetitions per seed). Structural $\mathrm{nnz}(L)$ includes unit diagonal and reserved zeros.}
 \label{tab:runtime}
 \small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
 $n$ & $\mathrm{nnz}(L)$ & $\mathrm{nnz}/(n\log_2 n)$ & $LDL^\top$ + Sel.\ (ms) & Sparse total (ms) & Warm blossom (ms) & Dense $T^{-1}$ (ms) \\

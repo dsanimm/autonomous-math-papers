@@ -2087,8 +2087,8 @@
       "title": "One depth bound for every Stokes instability band",
       "outside_check": "Claude Opus 5.6",
       "verifier": "verify.py",
-      "file_count": 27,
-      "total_bytes": 212773,
+      "file_count": 28,
+      "total_bytes": 350317,
       "files": [
         {
           "rel_path": "amplitude.md",
@@ -2196,6 +2196,11 @@
           "sha256": "02c4b300124baa98b874c72c332e6406cfa1f7c4cdadc89260eaee01730cd201"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 137574,
+          "sha256": "60f684df13052a94da877a3150af7327c79903030685c997dbddd31c30075119"
+        },
+        {
           "rel_path": "paper.tex",
           "bytes": 36770,
           "sha256": "bab40b29e02b9f83e63264af6d4e7e9292c50ab38d7c21a0c26353a68a28082e"
@@ -2212,8 +2217,8 @@
         },
         {
           "rel_path": "README.md",
-          "bytes": 3489,
-          "sha256": "eb7c53a4e2aefc6930defdc2d902475ef7e6bff6af43cabda5081793cf658533"
+          "bytes": 3459,
+          "sha256": "78edd15df9941daaea28e89e66349d79389c3b5305bf1bdd9927a3f3c78b19af"
         },
         {
           "rel_path": "review.md",
@@ -2232,8 +2237,8 @@
       "title": "Which vertices leave a perfect matching?",
       "outside_check": "Gemini Neon",
       "verifier": "verify.py",
-      "file_count": 6,
-      "total_bytes": 84096,
+      "file_count": 7,
+      "total_bytes": 244101,
       "files": [
         {
           "rel_path": "figure-dark.svg",
@@ -2246,14 +2251,19 @@
           "sha256": "0e867eecde41faf47b1d3e19e008718d990ffba24505a4cd430d67f220f64441"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 159923,
+          "sha256": "03197d52335bf5410d08f49a2a63c536289fce1ee8d303041bf11641c59e3672"
+        },
+        {
           "rel_path": "paper.tex",
-          "bytes": 41809,
-          "sha256": "eaf165a8c05f3b8c10da447c3ae9cf54eb08557e7a53e057b9299eebc655719f"
+          "bytes": 41921,
+          "sha256": "838056e3da467caf035461e40c5d43326fada57974cb8b8a2fe5acc5be1970b3"
         },
         {
           "rel_path": "README.md",
-          "bytes": 2144,
-          "sha256": "1fea1f27d893a3de7dbd7e1f1bb52c728dfa4f38fab40e13936ef35a293fea9e"
+          "bytes": 2114,
+          "sha256": "2651b3a98d8392e1ed4bb59f3a09442ddba4d7f66fe318881b025375233f0ce5"
         },
         {
           "rel_path": "review.md",
@@ -2272,8 +2282,8 @@
       "title": "How joining two orders can raise dimension",
       "outside_check": "Gemini Neon",
       "verifier": "verify.py",
-      "file_count": 6,
-      "total_bytes": 65406,
+      "file_count": 7,
+      "total_bytes": 187071,
       "files": [
         {
           "rel_path": "figure-dark.svg",
@@ -2286,14 +2296,19 @@
           "sha256": "c72fff7bb4162afb45dc6fc3dde33336eb6bbea86d882c79f25bee689c34b111"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 121684,
+          "sha256": "34994f7e4c90f5b0acacdfb450028aada60688f4a5d671f01e865154b6228842"
+        },
+        {
           "rel_path": "paper.tex",
-          "bytes": 34339,
-          "sha256": "cfd563db3b7fbc551f2e2d7b351164a168a546857a14bf6e7b5ed56844020818"
+          "bytes": 34350,
+          "sha256": "7f253d9bd3ae8af68894ed94f72e57d7f49f063819b1f18fa083b7f5695efeac"
         },
         {
           "rel_path": "README.md",
-          "bytes": 2162,
-          "sha256": "2e8815b1c613fcd27b1125ae5e09ed7ac0d23fc143861a78f776a95cccb91da8"
+          "bytes": 2132,
+          "sha256": "886bee861ea47566c357fc48988dc6bf6599c198d3a3717b0a34fa690f92e0bd"
         },
         {
           "rel_path": "review.md",
@@ -2357,8 +2372,8 @@
       "title": "When adaptive batching raises regret",
       "outside_check": "Claude Opus 5.5",
       "verifier": "verify.py",
-      "file_count": 7,
-      "total_bytes": 160081,
+      "file_count": 8,
+      "total_bytes": 237298,
       "files": [
         {
           "rel_path": "certificate.json",
@@ -2376,14 +2391,19 @@
           "sha256": "14c3fe6d7e8d5fa75a34122e83d01c46ef540333c700288056c0d6a488e5a279"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 77239,
+          "sha256": "0078bb0ed831b230940c74532830a18f5fdd645e59606f5f247893fb7b303949"
+        },
+        {
           "rel_path": "paper.tex",
           "bytes": 14491,
           "sha256": "4e65e80d859c79f64ef969f0ca953532e04e54d6c5de7cacdf0bae801c1463b2"
         },
         {
           "rel_path": "README.md",
-          "bytes": 1619,
-          "sha256": "8e4c799acc1834c308b1604019f87299b51774500c71a1899282d4fa8edfa46b"
+          "bytes": 1597,
+          "sha256": "266edefcba3f8ce7b8682206f228c64c582571b7ee6b54e91843087e6c718ea6"
         },
         {
           "rel_path": "review.md",
@@ -2402,8 +2422,8 @@
       "title": "Saving a mark for the last arrival",
       "outside_check": "Claude Opus 5.5",
       "verifier": "verify.py",
-      "file_count": 7,
-      "total_bytes": 82987,
+      "file_count": 8,
+      "total_bytes": 165632,
       "files": [
         {
           "rel_path": "certificate.json",
@@ -2421,14 +2441,19 @@
           "sha256": "57fb0ec6ecfb84b26e67361c3a7f689c262667e68a870e8053b150515b5c8254"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 82667,
+          "sha256": "2932d4439f93c22326520eebcefe37104868c061b36bb461cf194f16ba234a4a"
+        },
+        {
           "rel_path": "paper.tex",
           "bytes": 16988,
           "sha256": "0cf701518436dad61a31c747d934ab8a8ac275646d29274b1e42b552f8831ca6"
         },
         {
           "rel_path": "README.md",
-          "bytes": 1622,
-          "sha256": "64966e187c5bda6f432ea96237bfc21b0aeda7e7b0f044478b6844eb3a372f2c"
+          "bytes": 1600,
+          "sha256": "f3b216103a7584e94038302c223ff73aba87c79a70e5302bcaada97f64ede410"
         },
         {
           "rel_path": "review.md",
@@ -2447,8 +2472,8 @@
       "title": "Unequal paths can give more small cuts",
       "outside_check": "Claude Opus 5.5",
       "verifier": "verify.py",
-      "file_count": 7,
-      "total_bytes": 43941,
+      "file_count": 8,
+      "total_bytes": 121858,
       "files": [
         {
           "rel_path": "certificate.json",
@@ -2466,14 +2491,19 @@
           "sha256": "a3f6eb576168b0352f6afd2f204b95cd7a991190a297a66b27c41feb6f871e95"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 77939,
+          "sha256": "976aead78ec7c3381d07faeb497a1096ea169870e4fd24430a7a3c122f083288"
+        },
+        {
           "rel_path": "paper.tex",
           "bytes": 14878,
           "sha256": "92b3a8afef7903f15f91ab8c9db24e5436b0faf92997e0b79bb875eff2289af4"
         },
         {
           "rel_path": "README.md",
-          "bytes": 1668,
-          "sha256": "2f5047b54c555e3df1c8be6ecc8aadc5b53b503467264d3efb438f51ea6807a5"
+          "bytes": 1646,
+          "sha256": "ef3f25214c97ae52ca55c9d0b8625b50285e1e7c3a0b7600f1d322a3332541cb"
         },
         {
           "rel_path": "review.md",
@@ -2492,8 +2522,8 @@
       "title": "How many machines can sustain a bad equilibrium?",
       "outside_check": "Claude Opus 5.5",
       "verifier": "verify.py",
-      "file_count": 7,
-      "total_bytes": 1511641,
+      "file_count": 8,
+      "total_bytes": 1589877,
       "files": [
         {
           "rel_path": "certificate.json",
@@ -2511,14 +2541,19 @@
           "sha256": "686360fb85c08206929cc10c5797e7541e552141fde95faa253788653ef88f2e"
         },
         {
+          "rel_path": "paper.pdf",
+          "bytes": 78258,
+          "sha256": "7d0b89618df27dd22f131b1d847d2ddd902cb63776eb83fb1fbbeb25fb9d2d0f"
+        },
+        {
           "rel_path": "paper.tex",
           "bytes": 16687,
           "sha256": "69464f846abbe29ea11f93ee2a6007fd301ffd0648c7b23e555125591fe3e363"
         },
         {
           "rel_path": "README.md",
-          "bytes": 1696,
-          "sha256": "11cd15a079257e6fd8c71e45c17bc17d9e7823e3bccb7d7f25f94024902fcba0"
+          "bytes": 1674,
+          "sha256": "819b350f9f0db5e5024402c6b304c11da913fe9076c1f143e428841dda0e5088"
         },
         {
           "rel_path": "review.md",
