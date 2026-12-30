@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{How many machines sustain a bad equilibrium?\\
+\large Exact price of anarchy for unit graph balancing with a girth bound}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each edge of a simple graph is a unit job that chooses one of its endpoints and pays the load there. We determine the worst pure Nash makespan ratio for every number of machines and every lower bound on girth. For example, a ratio above two first occurs on 14 machines, or 16 if the graph is a forest. An extremal instance always has optimum one. One cycle can save an entire subtree, and the earliest possible saving depends only on the half-girth rounded up. For every path length limit, we also determine the worst makespan ratio at local minima of the sum of squared loads under path reversals within that limit. All these worst ratios are integers. The finite certificates check the derived linear programs. The reduction and attainment require the proof.
+\end{abstract}
+
+\section{Model and answer}
+A finite simple undirected graph $G$ has $n\ge2$ machines, at least one edge and girth at least $g$, where $g\ge3$ is an integer or $g=\infty$ requires a forest. Isolates are permitted. Orient each job from its chosen endpoint to its alternative. Write $\ell(v)$ for the outdegree, $M=\max_v\ell(v)$ and $k=\opt(G)$ for the minimum possible makespan over orientations.
+
+Fix an integer $r\ge1$. Call a schedule \emph{$r$-stable} if every directed path of length between one and $r$ from $u$ to $v$ satisfies $\ell(u)\le\ell(v)+1$. For $r=1$ this is exactly pure Nash equilibrium, since switching costs $\ell(v)+1$. Reversing a violating path changes the sum of squared loads by $2(1+\ell(v)-\ell(u))<0$. Thus repeated improvements terminate. For $r>1$ we evaluate makespan at local minima of this quadratic potential. A move may leave makespan unchanged and need not benefit each participant.
+
+Let $P_r(n,g)$ be the maximum of $M/k$ over all such graphs and $r$-stable orientations. For a target integer $h\ge2$, put
+\[
+ D=(h-1)r+1,\quad L_i=h-\ceil{i/r}\ (0\le i\le D),\quad t=\ceil{g/2}.
+\]
+Use $t=\infty$ for forests. Starting with $a_0=1$, compute
+\begin{equation}\label{eq:T}
+ a_j=L_{j-1}a_{j-1}-\ind{j=t}\quad(1\le j\le D),
+ \qquad T(h,r,g)=\sum_{j=0}^D a_j .
+\end{equation}
+The single subtraction accounts for both odd and even cycles.
+
+\newpage
+\begin{thm}[Exact thresholds]\label{thm:main}
+There exists an $n$-vertex instance with $k=1$ and an $r$-stable schedule of makespan at least $h$ if and only if $n\ge T(h,r,g)$. Over all admissible graphs,
+\[
+ P_r(n,g)>h-1\quad\Longleftrightarrow\quad n\ge T(h,r,g).
+\]
+In particular, set $H=\max(\{1\}\cup\{h\ge2:T(h,r,g)\le n\})$, with integer $h$. Then $P_r(n,g)=H$ for all $n,r,g$.
+\end{thm}
+
+The maximum defining $H$ exists since $a_1=h$ and all later terms are positive. Indeed the first possible subtraction is at depth two, and all factors through $L_{D-1}$ are at least one. The last assertion follows from the two threshold statements. If $H\ge2$ the construction gives $P_r\ge H$, and otherwise $P_r\ge1$ is automatic. Apply the strict threshold at $H+1$ to rule out any larger ratio. This step excludes intermediate fractional prices.
+
+\begin{center}
+\begin{tabular}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{Single moves ($r=1$)}&\multicolumn{3}{c}{Paths of length at most two}\\
+$h$ & $g=3,4$ & $g=5,6$ & forest & $g=3,4$ & $g=5,6$ & forest\\ \hline
+2&4&5&5&5&6&7\\
+3&14&15&16&39&43&46\\
+4&60&63&65&511&542&557\\
+5&310&321&326&10589&11007&11146
+\end{tabular}
+\end{center}
+\noindent Each entry is the first order with price above $h-1$. For example, forbidding triangles alone changes no threshold. A four-cycle achieves exactly the same saving. In a forest with $r=1$ the layer sizes are $h!/(h-i)!$, so $T(h,1,\infty)=h!\sum_{j=0}^h 1/j!$.
+
+\subsection*{Where the finite question enters}
+Local improvements are also studied for semi-matchings, where assignments to machines correspond to choosing one endpoint for each job in an incidence graph. See Harvey, Ladner, Lovasz and Tamir~\cite{semi} on cost-reducing paths, and the discussion of earlier distributed local semi-matching algorithms in~\cite{token}.
+Graph balancing is a two-choice scheduling model \cite{graph}. Restricted parallel links and selfish scheduling admit more general eligibility sets \cite{links,coord}. The order $\Theta(\log n/\log\log n)$ for pure makespan equilibria under restricted assignment is classical \cite[Table 1]{coord}. Awerbuch et al.\ \cite{trade} already use factorially scaled groups and unit jobs in their lower bound.
+The closest construction is Gairing et al.\ \cite[Theorem 3.1]{poa}. Their peak-$h$ layer has one link, the next has $h-1$, and each user can choose from two consecutive groups. In their optimum one of the $h$ top users stays at the root. Our simple graph forces $h$ distinct alternatives, so even the first expansion differs. The question is how much of this extra cost a later cycle can recover.
+
+Stable orientations have also been studied as a distributed computation problem \cite{token}. With all arcs reversed, our path test is the length-limited version of the indegree improvement in egalitarian orientations \cite{egal}. Our question concerns the worst terminal makespan at a prescribed radius. The proof must also exclude dense instances with larger optimum that could cross a price threshold sooner.
+
+\newpage
+\section{Expansion at optimum one}
+Throughout the expansion arguments, including all lemmas and the rigidity corollary, the given orientation is assumed to be $r$-stable. Choose a vertex of maximum load and form breadth-first layers by \emph{directed} distance from it. Write $b_i$ for the number at distance $i$, including zeros for missing layers, and $B_j=\sum_{i=0}^j b_i$. Thus $b_0=1$. Splitting a shortest path into segments of length at most $r$ shows that
+\begin{equation}\label{eq:load}
+ \ell(v)\ge M-\ceil{i/r}\qquad\text{at distance }i .
+\end{equation}
+The argument uses stability at every starting vertex, including intermediate vertices of the path.
+
+\begin{lem}\label{lem:balls}
+If $k=1$ and $M\ge h$, then $B_j\ge\sum_{i=0}^j a_i$ for every $0\le j\le D$.
+\end{lem}
+\begin{proof}
+For $1\le j\le D$, keep the vertices through distance $j$ and exactly those edges with tails at distances less than $j$. Both ends belong to this ball. A directed breadth-first tree is present. Any additional edge creates a fundamental cycle of length at most $(j-1)+j+1=2j$, by following the two tree paths back to their last common vertex. At most one extra edge can occur, since a schedule with makespan one assigns all retained edges to distinct vertices of the ball. There is none when $j<t$. By \eqref{eq:load},
+\begin{equation}\label{eq:ball}
+ B_j\ \ge\ 1+\sum_{i=0}^{j-1}L_i b_i-\ind{j\ge t}.
+\end{equation}
+Subtracting the successive equalities corresponding to \eqref{eq:ball} gives exactly \eqref{eq:T}, with $a$ in place of $b$. To compare the inequalities, use
+\begin{equation}\label{eq:abel}
+ \sum_{i=0}^{j-1}L_i b_i
+ =L_{j-1}B_{j-1}+\sum_{i=0}^{j-2}(L_i-L_{i+1})B_i .
+\end{equation}
+All coefficients are nonnegative and the first is positive. Induction starting at $B_0=1$ now proves the claim.
+\end{proof}
+
+\noindent In particular $n\ge B_D\ge T$. The cumulative comparison is essential. Counting distinct children separately at each level could debit the same permitted cycle several times.
+
+\begin{cor}[Rigidity of the saving]\label{cor:rigid}
+If $k=1$, $M\ge h$ and $n=T$, then $b_i=a_i$ through depth $D$ and every vertex at depth $i<D$ has load $L_i$. If $t\le D$, the graph has exactly one cycle, of length $2t-1$ or $2t$ subject to the girth bound.
+\end{cor}
+\begin{proof}
+Any strict excess in a cumulative count propagates to $B_D$ by the positive leading coefficient in \eqref{eq:abel}. Thus all inequalities in \eqref{eq:ball} are equalities, forcing the stated loads. At $j=t\le D$ the ball has its one extra edge and a cycle of length between $g$ and $2t$. All vertices are reached since $B_D=n$, and the connected graph has at most $n$ edges.
+\end{proof}
+
+\newpage
+\section{Realization and the price of a cycle}
+Start with a rooted tree of depth $D$ in which each vertex at depth $i<D$ has $L_i$ children. Direct each edge away from the root. Leave the tree unchanged if $t>D$. Otherwise $2\le t\le D$, and there are at least two root branches. The following modifications take place across different branches so that the relevant paths meet only at the root.
+
+\paragraph{Even girth $g=2t$.}
+Choose two vertices at depth $t$ in different branches. Identify them, keeping both incoming edges but only one copy of their identical descendant trees. Equivalently, remove one of the two subtrees and redirect its incoming edge to the other vertex. The two paths to the common vertex form a cycle of length $2t$. Its two parents are distinct, so no parallel edge is created.
+
+\paragraph{Odd girth $g=2t-1$.}
+Choose vertices $u,v$ at depth $t-1$ in different branches. Delete exactly one child subtree of $u$, including its incoming edge. Insert the arc $u\to v$. All original children of $v$ remain. The new cycle has length $2(t-1)+1$, and $u,v$ were previously nonadjacent.
+
+\medskip
+When $t\le D$, either modification gives a connected graph with exactly one cycle. Each designated depth has the size in \eqref{eq:T}, since precisely one depth-$t$ subtree was lost. For $t>D$ the original tree already has the required counts. In all cases loads at depth $i$ are still $L_i$, including $L_D=0$. Every arc increases depth by at most one. A directed path of at most $r$ edges beginning at depth $i$ therefore ends at depth at most $i+r$, so its load drop is at most one. This checks stability even for paths through the new edge.
+
+The optimum is one. For the tree, orient toward its root. For a unicyclic graph, orient the cycle consistently and all remaining edges toward the cycle. Adding isolated machines realizes every larger order. Combined with Lemma~\ref{lem:balls}, this proves the first assertion of Theorem~\ref{thm:main} and supplies all required bad schedules.
+
+\subsection*{A marginal formula}
+Let $U_D=1$ and $U_i=1+L_iU_{i+1}$ for $0\le i<D$. These are subtree sizes before the modification. Consequently
+\[
+ T(h,r,g)=
+ \begin{cases}
+ U_0-U_t,&t\le D,\\
+ U_0,&t>D .
+ \end{cases}
+\]
+For example, $h=4$, $r=2$ gives $U_0=557$, $U_2=46$, $U_3=15$. Raising the required girth from four to five costs 31 machines at this threshold. Increasing it from five to six costs none. The same parity effect holds at every load and radius, including the final saving of just one leaf at $t=D$.
+
+\newpage
+\section{Excluding larger optima}
+The remaining issue is that a schedule of peak $k(h-1)+1$ could cross the price threshold with $k>1$. Such a graph may have many cycles. We compare its balls with those of the \emph{unmodified} tree.
+
+\begin{lem}\label{lem:dense}
+Suppose $k\ge2$ and $M/k>h-1$. Then $n\ge T(h,r,g)$, and for $h\ge3$ even $n\ge T(h,r,\infty)$.
+\end{lem}
+\begin{proof}
+Let $F_d$ denote the number of vertices through depth $d$ in the unmodified tree. Simplicity gives
+\[
+ B_1\ge k(h-1)+2,
+\]
+because the root has that many vertices including itself and its distinct out-neighbors. For $0\le d<D$, all jobs with tails in the first $d+1$ layers must fit on the $B_{d+1}$ machines even in an optimal schedule. By integrality and \eqref{eq:load},
+\begin{equation}\label{eq:dense}
+ k B_{d+1}\ \ge\ \sum_{i=0}^d
+ (k(h-1)+1-\ceil{i/r})b_i .
+\end{equation}
+First take $h=2$. Then $D=r+1$ and \eqref{eq:dense} gives $kB_{d+1}\ge kB_d+1$, so each new layer has at least one vertex by integrality. Set $s=\min(D,t-1)$, taking $s=D$ for forests. Through depth $s$ the retained graph is a tree by the fundamental-cycle argument, regardless of $k$. Every arc from a preceding layer therefore goes to a distinct child. The root has at least $k+1$ children, and each subsequent internal vertex at least $k$. In particular $b_j\ge2$ for $1\le j\le s$. Thus
+\[
+ n\ge B_D\ge1+2s+(D-s)=T(2,r,g),
+\]
+since \eqref{eq:T} gives two vertices per layer before $t$ and one thereafter.
+
+Now let $h\ge3$. Initially $B_1\ge F_1+2$. For $1\le d\le r$,
+\[
+ B_{d+1}\ge(h-1)B_d+1/k,\qquad
+ F_{d+1}=(h-1)F_d+2 .
+\]
+The latter identity follows by counting the root separately in the tree. Since $h-1\ge2$, the lead of at least two persists through $r+1$.
+
+For $r<d<D$, suppose $B_i\ge F_i$ through $d$. Put $q=\ceil{d/r}$, so $2\le q\le h-1$, and $S=\sum_{j=0}^{q-1}F_{jr}$. The coefficient sequence in \eqref{eq:dense} drops by one after each of the indices $0,r,\ldots,(q-1)r$. The leading coefficient $h-1+(1-q)/k$ is positive. Thus \eqref{eq:abel} and the tree equality give
+\begin{align*}
+ B_{d+1}&\ge \big(h-1+(1-q)/k\big)F_d+S/k,\\
+ F_{d+1}&=1+(h-q)F_d+S .
+\end{align*}
+The first bound exceeds or equals the second quantity if
+\[
+ (1-1/k)\big((q-1)F_d-S\big)\ge1 .
+\]
+Indeed $S\le1+(q-1)F_{d-1}$, and $F_d-F_{d-1}\ge h\ge3$ since each root branch continues through depth $D$. Thus the inner difference is at least two. This proves $n\ge B_D\ge F_D$.
+\end{proof}
+Since $F_D\ge T(h,r,g)$, the two lemmas and the construction prove Theorem~\ref{thm:main}. The separate first-layer estimate uses the prohibition of repeated eligible pairs.
+
+\newpage
+\section{A normalized certificate}
+For an $r$-stable schedule with $k=1$ and $M\ge h$, divide each $b_i$ by $B_D$ to obtain $x_i$. Consider the following LP, with row indices $1\le j\le D$:
+\[
+ \max x_0,\qquad x\ge0,\quad \sum_{i=0}^D x_i=1,\quad
+ (Ax)_j=\sum_{i<j}L_i x_i-\sum_{i=1}^j x_i-\ind{j\ge t}x_0\le0 .
+\]
+Inequality \eqref{eq:ball} justifies these constraints. The dual minimizes $z$ over $y\ge0$ and free $z$ subject to $z\mathbf1+A^\top y\ge e_0$. With $T=T(h,r,g)$, the primal point $x_i=a_i/T$ makes every row tight. Put $z=1/T$, $y_D=z$ and compute backwards
+\[
+ y_i=z+(L_i-1)\sum_{j=i+1}^D y_j\qquad(1\le i<D).
+\]
+These prices are positive and give equality in every column $i>0$. Taking the inner product with $x$ gives $z$ since $Ax=0$. As $x_0=z>0$, column zero must also equal its target one. Thus the optimum is $1/T$, expressing the same size bound in dual form. For $(h,r,g)=(3,1,3)$ the primal and dual numerators are $(1,3,5,5)$ and $(3,1,1)$ with denominator 14.
+
+\paragraph{Finite checks.}
+The accompanying certificate stores $(h,r,g,T,Tx,Ty)$ for $2\le h\le10$, $1\le r\le6$, $3\le g\le2D+2$ and a forest code 999. The verifier checks all 2,052 LP pairs by integer arithmetic. The reduction from graphs and the all-parameter conclusion rely on the proof. For the price-three examples the script additionally checks concrete orientations, their stable loads and a feasible reassignment of maximum load one.
+
+\begin{thebibliography}{6}\small
+\bibitem{semi} N. Harvey, R. Ladner, L. Lovasz and T. Tamir.
+Semi-matchings for bipartite graphs and load balancing.
+\url{https://www.sciencedirect.com/science/article/pii/S0196677405000209}.
+\bibitem{trade} B. Awerbuch, Y. Azar, Y. Richter and D. Tsur.
+Tradeoffs in worst-case equilibria. \emph{Theor. Comput. Sci.} 361 (2006), 200--209. \doi{10.1016/j.tcs.2006.05.010}
+\bibitem{egal} G. Borradaile, J. Iglesias, T. Migler, A. Ochoa, G. Wilfong and L. Zhang.
+Egalitarian graph orientations. \emph{JGAA} 21 (2017). \doi{10.7155/jgaa.00435}
+\bibitem{token} S. Brandt, B. Keller, J. Rybicki, J. Suomela and J. Uitto.
+Efficient load-balancing through distributed token dropping. \emph{SPAA} (2021). \doi{10.1145/3409964.3461785}
+\bibitem{graph} T. Ebenlendr, M. Kr\v{c}\'al and J. Sgall.
+Graph balancing: a special case of scheduling unrelated parallel machines.
+\emph{Algorithmica} 68 (2014). \doi{10.1007/s00453-012-9668-9}
+\bibitem{links} M. Gairing, T. L\"ucking, M. Mavronicolas and B. Monien.
+Computing Nash equilibria for scheduling on restricted parallel links.
+\emph{STOC} (2004). \doi{10.1145/1007352.1007446}
+\bibitem{poa} M. Gairing, T. L\"ucking, M. Mavronicolas and B. Monien.
+The price of anarchy for restricted parallel links. \emph{Parallel Process. Lett.} 16 (2006). \doi{10.1142/S0129626406002514}
+\bibitem{coord} N. Immorlica, L. Li, V. S. Mirrokni and A. S. Schulz.
+Coordination mechanisms for selfish scheduling. \emph{Theor. Comput. Sci.} 410 (2009), 1589--1598. \doi{10.1016/j.tcs.2008.12.032}
+\end{thebibliography}
+\end{document}

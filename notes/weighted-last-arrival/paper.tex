@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\doi}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{Sharp loss bounds for a weighted\\last-arrival game}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An adversary chooses how many of $n$ slots to occupy, from one to $K$.
+Given this count, a set has probability proportional to the product of its
+slot weights. A selector may mark $K-1$ arrivals online and wants to mark
+the last. We describe the entire region of attainable upper bounds on the
+conditional losses. It has exactly $\binom{n-1}{K-1}$ noncoordinate facets.
+Each is indexed by a sequence of time barriers and gives a prior on the
+unknown count. A forward allocation rule constructs an optimal policy and
+finds a least favorable prior in polynomially many arithmetic operations.
+For any mark budget, moving larger weights later weakly helps the selector
+by a causal simulation. This comparison can fail without randomization.
+\end{abstract}
+
+\section{A stopping game with a hidden count}
+
+Suppose between one and three calls will arrive in four equally likely slots.
+Two calls may be marked, irrevocably, at arrival. If we mark the first
+two calls, an adversary who sends three defeats us every time. We need to
+let some calls go by. How often should we risk passing the last one?
+Here the sharp loss is $1/6$, and at optimum the risk is the same for
+each of the three possible counts. We will obtain this number from just
+three inequalities.
+
+In general let $2\le K\le n$, with strictly positive known weights
+$w_1,\ldots,w_n$. Write $w(S)=\prod_{i\in S}w_i$ and
+$E_j=\sum_{|S|=j}w(S)$. An adversary chooses $k\in\{1,\ldots,K\}$
+before play, without seeing the selector's private randomness. Then
+\[
+   \Pr(S\mid k)=w(S)/E_k\qquad (|S|=k).
+\]
+The selector sees the occupancy indicators in slot order, without advance
+notice of the last occupied slot. At most $K-1$ occupied slots may be
+marked. The loss $L_k$ is the probability, given $k$, of failing to mark
+$\max S$. A vector $\ell\in\mathbb R_+^K$ is \emph{feasible} if one
+randomized policy has $L_k\le\ell_k$ for all $k$. We allow slack bounds
+above one, so the feasible region is upward closed.
+
+This sampling law is classical \cite{CDL}. Equivalently, condition independent
+Bernoulli trials of odds $w_i$ on their sum. The conditioning matters:
+the selector knows neither that sum nor a distribution on it.
+W\"astlund's finite card game \cite[Section 2.1]{W} gives the uniform
+one-mark model, including full support of the equilibrium count law,
+equalization and threshold structure. His continuous game also uses a
+recursive target probability \cite[Section 2.4]{W}. Our games coincide
+for unit weights and $K=2$. For larger $K$ the extra marks change which
+decision is irreversible for purposes of the proof.
+
+Ano, Kakinuma and Miyoshi \cite{AKM} derive multiple-selection rules for
+independent trials with known probabilities. Matsui and Ano \cite{MA}
+give lower bounds in that model. Their objective averages over the count
+law induced by the independent trials. Here a separate guarantee at each
+count leads to an explicit family of supporting hyperplanes. Our ordering
+question also differs from monotonicity of the one-stop value as a sequence
+of independent trials grows \cite{B}. We permute a fixed list and preserve
+all the conditional performances of a given policy simultaneously.
+
+\section{The loss inequalities}
+
+A \emph{cut} is a choice $1\le c_1<\cdots<c_{K-1}\le n-1$.
+For $0\le j<K$ let $d_j(c)$ be the total product weight of increasing
+tuples $i_{j+1},\ldots,i_K$ in $[n]$ satisfying
+\[
+       i_{r+1}>c_r\qquad (\max(1,j)\le r<K).
+\]
+Set $d_K=1$ for the empty tuple and $A=d_0$. In particular, $A$ counts
+full paths with weights, and no barrier is imposed on $i_1$. The first
+barrier tests the \emph{second} arrival. For $j>0$ the definition of
+$d_j$ uses no prefix positions. All these numbers are positive, since
+the latest possible suffix meets every barrier.
+
+\begin{theorem}\label{region}
+A nonnegative vector $\ell$ is feasible exactly when
+\begin{equation}\label{cut}
+       A(c)\le \sum_{j=1}^K d_j(c) E_j\ell_j
+       \qquad\text{for every cut }c .
+\end{equation}
+Every displayed inequality defines a distinct facet of the feasible
+region. A feasible policy can be chosen to omit at most one arrival,
+using at most one slot of randomization at each arrival rank.
+\end{theorem}
+
+\begin{proof}
+Keep the first omission of any policy and mark all subsequent arrivals.
+If there has been no omission by rank $K-1$, omit rank $K$ if it occurs.
+This uses at most $K-1$ marks and can only improve performance. Such a
+policy loses precisely when its first omission is the last arrival.
+
+For an increasing prefix $P=(i_1,\ldots,i_j)$ let $q(P)$ be the
+probability over the policy coins that the first omission occurs at its
+end, on feeding the indicated observations through slot $i_j$. This
+number is independent of how the observations continue. For a normalized
+policy the total weight of first omissions at rank $j$ is
+\[
+             \sum_{|P|=j}w(P)q(P)=E_j L_j.
+\]
+On every full $K$-path the probabilities of first omission sum to one.
+Sum this identity with product weights over the paths counted by $A$.
+For each prefix ending at rank $j$, admissible completions have weight
+at most $d_j$, since ignoring the prefix only removes restrictions.
+This gives \eqref{cut}, also for the original policy by domination.
+
+\medskip\noindent\textit{Allocating the omissions.}
+Put $b_j=E_j\ell_j$. Call a prefix live if no omission has yet occurred.
+Write $R_j(i)$ for the total product weight of length-$j$ prefixes ending
+by slot $i$, each multiplied by its probability of remaining live
+\emph{after} that decision. Set $R_0(i)=1$ for $0\le i\le n$.
+The live mass just before the decision at rank $j$ and slot $h$ is
+$w_hR_{j-1}(h-1)$, by appending $h$ to a shorter live prefix.
+Define
+\[
+    H_j(i)=\sum_{h=1}^i w_hR_{j-1}(h-1),\qquad
+    R_j(i)=[H_j(i)-b_j]_+\quad (1\le j<K).
+\]
+To realize the second identity, spend up to $b_j$ on omissions at the
+earliest slots first. In slot $h$ with positive incoming mass $x$, omit
+with conditional probability
+$\min\{1,[b_j-H_j(h-1)]_+/x\}$. A zero-mass decision is immaterial.
+These probabilities can be tabulated before play. Thus the expenditure
+is capped by available mass and the resulting rule is online. At rank
+$K$ omit all remaining live prefixes. Success of this construction
+requires just $H_K(n)\le b_K$.
+
+\medskip\noindent\textit{Finding an obstruction.}
+Suppose $H_K(n)>b_K$. For every $j<K$ let $c_j$ be the first $i$ with
+$R_j(i)>0$. Such a slot exists at every level, since positive mass at
+the final level requires a live predecessor at a strictly earlier slot,
+recursively. The same argument gives $c_j<c_{j+1}$ and $c_{K-1}<n$.
+The functions $R_j$ are nondecreasing in $i$, so
+\[
+ R_j(i)=\ind{i\ge c_j}\bigl(H_j(i)-b_j\bigr).
+\]
+For instance the first substitution gives
+\[
+ H_K(n)-b_K=
+ \sum_{i_K>c_{K-1}}w_{i_K}H_{K-1}(i_K-1)
+ -d_{K-1}b_{K-1}-b_K .
+\]
+At each subsequent substitution the factor for rank $j$ imposes
+$i_{j+1}>c_j$. The coefficient of $-b_j$ is the sum over exactly the
+suffixes defining $d_j$. The term reaching $R_0$ contributes $A$. Hence
+\begin{equation}\label{excess}
+       H_K(n)-b_K=A(c)-\sum_{j=1}^K d_j(c)b_j .
+\end{equation}
+This contradicts \eqref{cut} and proves sufficiency.
+
+\medskip\noindent\textit{All cuts are needed.}
+Fix any cut $c$. Recursively choose
+\[
+             H_j(c_j-1)< b_j < H_j(c_j)\qquad (j<K).
+\]
+Each interval has positive length: its width is
+$w_{c_j}R_{j-1}(c_j-1)>0$, using $c_j>c_{j-1}$ when $j>1$.
+These strict inequalities persist on an open set of the first $K-1$
+budgets by continuity. Set $b_K=H_K(n)>0$. The construction is feasible
+and the same expansion \eqref{excess} holds with zero excess, since it
+only uses the given first positive slots. This yields a face of dimension
+at least $K-1$ in a full-dimensional region (take all bounds large).
+For two different cuts consider the largest index $j$ where they differ.
+With later barriers fixed, increasing $c_j$ strictly reduces $d_j$:
+a removed first suffix slot can be followed by the latest possible
+remaining slots. Indeed $c_r\le n-K+r$ since the $K-1-r$ later barriers are strictly increasing and at most $n-1$. Thus the latest slots satisfy the later barriers. Since $d_K=1$, the normals cannot be proportional.
+Positive diagonal rescaling from $b$ to $\ell$ preserves the faces.
+The list is exhaustive apart from coordinate faces: in a finite
+half-space description each facet lies on a defining hyperplane,
+and the only other inequalities are $\ell_j\ge0$.
+\end{proof}
+
+\section{Exact value and computation}
+
+\begin{corollary}\label{value}
+Put $D(c)=\sum_{j=1}^K E_j d_j(c)$. The minimax loss and a least
+favorable count distribution are
+\[
+    t_*=\max_c\frac{A(c)}{D(c)},\qquad
+    \pi_j=\frac{E_jd_j(c^*)}{D(c^*)}
+\]
+for any maximizing cut $c^*$. Every minimax policy has $L_j=t_*$
+for all $j$. The optimal win probability is $1-t_*$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{region} to $\ell_j=t$ for all $j$. At $t_*$ the
+allocation attains the bounds, and \eqref{cut} for $c^*$ gives
+$\sum_j\pi_j L_j\ge t_*$ for every policy. Every $\pi_j$ is positive,
+so a minimax policy can have no strict slack.
+\end{proof}
+
+The number of facets can grow exponentially. For the randomized value
+one can avoid listing them. Start at $t=0$ and run the forward rule with
+$b_j=tE_j$. If the final excess is nonpositive, return $t$ and the last
+cut used. Otherwise form the first positive slots and replace $t$ by
+$A(c)/D(c)$. Equation~\eqref{excess} makes the increase strict. By
+Corollary~\ref{value} the new value never exceeds $t_*$. The initial excess is $E_K>0$.
+
+As $t$ increases, every $R_j(i)$ weakly decreases by induction.
+Consequently the cuts from successive failing passes are coordinatewise
+nondecreasing. They cannot stay identical, since the previous update
+makes the previous cut tight. Each $c_j$ lies between $j$ and $n-K+j$,
+so there are at most $1+(K-1)(n-K)$ updates. The first successful pass
+is optimal, and the last cut attains the maximum.
+
+Each pass needs $O(nK)$ arithmetic operations. The $E_j$ are coefficients
+of $\prod_i(1+w_i z)$ through degree $K$. For a cut, set $T_K(i)=1$
+for $0\le i\le n$, and, with $c_0=0$, compute
+\[
+    T_j(i)=\sum_{h>\max(i,c_j)}^n w_h T_{j+1}(h),
+       \qquad j=K-1,\ldots,0 .
+\]
+Suffix sums give each row in linear time and $T_j(0)=d_j$.
+Together these bounds give $O(n^2K^2)$ arithmetic operations, with
+exact rational updates for rational weights. This count does not price
+individual bit operations.
+
+\paragraph{Four slots.}
+For $n=4$, $K=3$, and unit weights, $(E_1,E_2,E_3)=(4,6,4)$.
+The cuts give the following complete calculation.
+\[
+\begin{array}{c|r|rrr|r|c}
+ c&A&d_1&d_2&d_3&D&A/D\\ \hline
+ (1,2)&4&3&2&1&28&1/7\\
+ (1,3)&3&2&1&1&18&1/6\\
+ (2,3)&2&1&1&1&14&1/7
+\end{array}
+\]
+The middle row gives $\pi=(4/9,1/3,2/9)$. Omit the first arrival
+with probability $2/3$ if it comes in slot one, otherwise mark it.
+While still live, omit the second arrival with probabilities $1,1/2,0$
+in slots two, three and four respectively. Omit the third if still live.
+The resulting omission masses are $2/3,1,2/3$, as required.
+
+\paragraph{Full population cap.}
+When $K=n$ there is just one cut, $c_j=j$. Its only full path uses every
+slot and $d_j=\prod_{h>j}w_h$. Thus
+\[
+       t_*=\left(\sum_{j=1}^n
+                 \frac{E_j}{w_1\cdots w_j}\right)^{-1}.
+\]
+In particular, with unit weights the randomized loss is $1/(2^n-1)$.
+
+\section{Where randomization matters}
+
+\begin{corollary}\label{integer}
+With unit weights a deterministic policy meets the bounds $\ell_j$
+exactly when \eqref{cut} holds with each $E_j\ell_j$ replaced by
+$\lfloor\binom nj\ell_j\rfloor$.
+\end{corollary}
+\begin{proof}
+A deterministic loss mass is the number of losing subsets. This proves
+necessity. In the forward rule, all incoming masses are integer counts
+if earlier decisions were deterministic. At a partly used slot omit a
+fixed number of the live prefixes, for example in lexicographic order.
+Their identities are observable. Every remaining prefix ending there
+admits the same possible next slots, so the same recurrence holds.
+\end{proof}
+
+The ratio update is for randomized policies only. In the deterministic
+case one can search the sorted finite set of fractions
+$a/\binom nj$, $0\le a\le\binom nj$, $1\le j\le K$, using the floored
+test. For $K=n$ the deterministic loss is
+$1/\binom{n}{\lfloor n/2\rfloor}$: the single cut requires at least one
+integer unit in total. At $n=2$ this is $1/2$, versus $1/3$ with coins.
+
+\begin{theorem}\label{order}
+For any fixed number of marks, swapping adjacent weights $x\ge y$
+from $(x,y)$ to $(y,x)$ leaves every previously attainable randomized
+loss vector attainable in the new order. The inclusion can be strict. Thus increasing order weakly minimizes minimax loss and
+decreasing order weakly maximizes it.
+\end{theorem}
+\begin{proof}
+Given a policy for the old order, simulate its observations while playing
+in the new order. Copy observations outside the pair. If the first slot
+of the pair is occupied, simulate a first-slot arrival immediately and
+then copy the second slot. If the first is empty, defer its simulation
+until the second is seen. Two empty slots simulate two empty slots.
+For an arrival in the second slot alone, simulate a first-slot arrival
+alone with probability $(x-y)/x$, and a second-slot arrival alone
+otherwise. Apply the simulated marking decision to the actual arrival.
+
+The delay requires no decision in an empty slot. Simulated arrivals and
+real ones match in order, so the mark budget and the identity of the
+last arrival are preserved. Fix a count and the occupied set outside
+the pair. For pair counts zero and two the observations are forced.
+For a singleton, simulated first-slot weight is
+$y+x(x-y)/x=x$ and second-slot weight is $y$. Thus the simulated
+observations have exactly the old law for every count. Use coins
+independent of the policy and iterate adjacent swaps.
+\end{proof}
+
+For $K=3$, $n=5$, the orders $(1,2,3,4,5)$ and $(5,4,3,2,1)$ give
+$t_*=33/235$ and $1/5$, respectively. Maximizing cuts are $(2,4)$ and
+$(1,3)$, both with $A=165$ and with $D=1175$ and $825$, respectively.
+These distinct minima show strict inclusion between the two orders.
+For a deterministic obstruction,
+take $K=2$ and weights $(2,1,3)$. Omitting a first arrival in slot one and otherwise following the
+normalized rule gives losses
+$(1/3,3/11)$. After sorting to
+$(1,2,3)$, the first loss bound permits first-arrival omissions of
+total weight at most two. The best deterministic choice saves pair
+weight six by omitting in slot two, leaving loss at least $5/11$.
+
+\newpage\section{Finite checks and scope}
+
+A direct check of a proposed policy and prior can avoid the cut formula.
+For a prior $\pi$ write $a_j=\pi_j/E_j$. At a live rank-$j$ prefix
+ending at $i$, divide future Bayes loss mass by the prefix weight. The
+minimum remaining cost satisfies
+\[
+ C_K(i)=a_K,\qquad
+ C_j(i)=\min\left\{a_j,\sum_{h>i} w_h C_{j+1}(h)\right\}.
+\]
+Omitting now loses only on a stream ending here. Marking now continues
+on each possible next arrival. Thus $\sum_i w_iC_1(i)$ checks the dual
+value against unrestricted policies by the normalization argument.
+The accompanying verifier also propagates the supplied conditional
+omission probabilities forward and checks equality of every loss.
+
+The supplied certificate covers 84 finite games. The facet count and the proof for arbitrary positive weights rely on Theorem~\ref{region}.
+
+The order comparison survives smaller mark budgets. The cut proof uses
+the fact that after one omission every later arrival can be covered.
+With two or more required omissions, a first omission need no longer
+settle the remaining decisions. An explicit facet description in that
+setting remains a separate question.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AKM} K. Ano, H. Kakinuma and N. Miyoshi.
+Odds theorem with multiple selection chances.
+\emph{J. Appl. Probab.} 47 (2010), 1093--1104.
+\doi{10.1017/S0021900200007397}.
+\bibitem{B} F. T. Bruss. Odds-theorem and monotonicity.
+\emph{Mathematica Applicanda} 47 (2019), 25--43. \doi{10.14708/ma.v47i1.6481}.
+\bibitem{CDL} X.-H. Chen, A. P. Dempster and J. S. Liu.
+Weighted finite population sampling to maximize entropy.
+\emph{Biometrika} 81 (1994), 457--469. \doi{10.1093/biomet/81.3.457}.
+\bibitem{MA} T. Matsui and K. Ano.
+Lower bounds for Bruss' odds problem with multiple stoppings.
+\emph{Math. Oper. Res.} 41 (2016), 700--714. \doi{10.1287/moor.2015.0748}.
+\bibitem{W} J. W\"astlund. When only the last one will do.
+Preprint (2011). \doi{10.48550/arXiv.1104.3049}.
+\end{thebibliography}
+\end{document}

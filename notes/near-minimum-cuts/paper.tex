@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,url}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\bt}[2]{\binom{#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{How many terminal cuts lie within two edges\\of the minimum?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the order of a connected simple graph and the local edge connectivity
+$k$ of two terminals. We maximize the number of separating shores with
+at most $k+r$ boundary edges. A transformation to internally disjoint
+paths and leaves dominates the entire cumulative distribution. For even
+$r$ the leaves can be dispensed with. At $r=2$ we obtain an exact
+formula using at most fifteen candidate length lists for $k\ge3$ and
+determine every parameter pair where equalizing path lengths fails.
+At $k=2$ the optimal length gap instead grows as the square root of
+the order. The proof encodes shores by changes of side and uses an
+integer exchange inequality.
+\end{abstract}
+
+\section{The question}
+In a finite connected simple undirected graph $G$ of order $n$, fix distinct
+vertices $s,t$. A shore $U$ contains $s$ and excludes $t$. Its cost is
+$|\delta_G(U)|$, the number of edges with one end in $U$. Write
+$k=\min_U|\delta_G(U)|$ and, for integral $r\ge0$, set
+\[
+ C_r(G;s,t)=\#\{U:|\delta_G(U)|\le k+r\},\qquad
+ M_r(n,k)=\max_{G,s,t} C_r(G;s,t),
+\]
+where the maximum fixes $n$ and $k$. We take $1\le k\le n-1$.
+Every shore counts, including those with a disconnected side. In a
+connected graph its boundary determines the shore by propagation from $s$.
+
+For example, take three internally disjoint paths on seven vertices in
+total, sharing just their ends. Lengths $2,3,3$ yield 18 minimum shores
+and 12 further shores within two edges of the minimum. Lengths $2,2,4$
+yield only 16 minimum shores but admit all 32 shores within the budget.
+The tradeoff persists for arbitrarily large graphs. At $k=7$ it
+even disappears and returns. Balance is optimal at $n=17$, loses by
+81 shores at $n=18$ and by 54 at $n=19$, and is optimal again at
+$n=20$.
+
+We give a sharp reduction for every $r$ and solve the resulting optimization
+explicitly for $r=0,1,2$. In particular, for $k\ge8$ a balanced bundle
+fails at $r=2$ exactly when $k+4\le n\le k+7$. For smaller $k$ there
+can be gaps in the set of exceptions. The parameter held fixed is
+terminal connectivity. A graph with large $k$ may still have a bridge.
+
+\newpage
+\section{A simultaneous bound by paths and leaves}
+Put $S=n+k-2$. An admissible list consists of $k$ positive integers
+$a=(a_1,\ldots,a_k)$, at most one equal to 1, and an integer $h\ge0$
+with $\sum a_i+h=S$. Write $H(a,h)$ for $k$ internally disjoint
+$s$--$t$ paths of lengths $a_i$ together with $h$ new leaves adjacent to
+$s$. This simple graph has $2+\sum(a_i-1)+h=n$ vertices. The paths give
+a lower bound of $k$ on connectivity and $\deg(t)=k$ gives equality.
+
+For a polynomial $P$, let $[{\le b}]P$ denote the sum of its coefficients
+through degree $b$, zero for $b<0$. Define
+\[
+ O_L(u)=\sum_{\substack{1\le j\le L\\j\ \mathrm{odd}}}\bt Lj u^j.
+\]
+On a path the positions where membership in the shore changes form an
+odd set. Conversely any odd set of positions gives exactly one assignment
+of the internal vertices. Each leaf independently adds zero or one. Thus
+the generating polynomial of shore costs in $H(a,h)$ is
+\[
+ P_{a,h}(u)=(1+u)^h\prod_{i=1}^k O_{a_i}(u).
+\]
+
+\begin{thm}\label{reduction}
+For every $G,s,t$ there exists an admissible $(a,h)$ and a bijection
+from its shores to those of $H(a,h)$ that never increases cost. Hence
+\[
+ M_r(n,k)=\max_{(a,h)\ \mathrm{admissible}}[{\le k+r}]P_{a,h}(u).
+\]
+\end{thm}
+\begin{proof}
+Take $k$ edge-disjoint simple $s$--$t$ paths by the edge form of Menger's
+theorem. Let $W$ be their vertex union. Assign each nonterminal of $W$
+to one path containing it. First reserve for every nondirect path its
+first internal vertex. These vertices are distinct since the first edges
+are distinct and $G$ is simple. Assign all remaining vertices arbitrarily.
+
+Read the membership word of each path from $s$ to $t$, retaining the
+terminals and just the internal vertices assigned to that path.
+A shortened word with $a_i+1$ letters describes a path of length $a_i$.
+Only the possible direct edge can give $a_i=1$. The number of changes
+cannot increase since between retained unlike letters there was at least
+one change. Across paths these changes charge distinct original edges.
+
+Grow a forest from the roots $W$ by repeatedly joining an unreached
+vertex to a reached one. Connectivity ensures completion. Each of its
+$h=n-|W|$ edges is outside the chosen paths. Encode its crossing bit
+as the crossing bit of a designated leaf edge of $H(a,h)$. The shortened
+words use every vertex in $W$ and the forest bits reconstruct the rest
+in growth order. Thus the encoding is injective, with both sets of size
+$2^{n-2}$. The edge accounting proves cost domination. Taking the
+maximum and using the graphs $H(a,h)$ themselves gives the claim.
+\end{proof}
+
+\newpage
+\section{Why even excess allows paths alone}
+Moving a leaf onto a path need not improve an odd excess. For example,
+at $n=4,k=1$ the length-three path has only three shores of cost at most
+two, whereas a length-two path with one leaf has four.
+
+\begin{lem}\label{absorb}
+For even $r$, add $h$ to any one length in $a$ and call the result $a'$.
+Then $C_r(H(a,h);s,t)\le C_r(H(a',0);s,t)$.
+\end{lem}
+\begin{proof}
+Fix transition sets on all paths except the selected one of length $L$.
+After deducting their sizes from $k+r$, the remaining allowance $b$ is
+odd, since $k-1$ odd sizes were deducted. Negative allowances contribute
+nothing. Among the $h$ leaf edges choose $j$ transitions, and compare
+with the same $j$ positions marked in the $h$ new edges of the extended
+path. Each side has $\bt hj$ choices. Put $m=b-j$.
+
+The old count on the $L$ positions is the sum of $\bt Li$ over odd
+$i\le m$. On the extended path we need $i+j$ odd. For even $j$ the
+counts agree. For odd $j$ the new sum uses even $i$, and $m$ is even.
+If $m\ge0$, the difference is
+\[
+ \sum_{i=0}^{m}(-1)^i\bt Li=\bt{L-1}{m}\ge0,
+\]
+by Pascal cancellation, with out-of-range coefficients zero. For $m<0$
+both counts vanish. Summing over the choices proves the assertion.
+\end{proof}
+
+Write $\B_p(D)$ for the sorted list of $p$ positive integers of sum
+$D\ge p$ differing by at most one, and $B_p(D)$ for their product.
+
+\begin{cor}\label{easy}
+For all feasible orders and connectivities,
+\[
+ M_0(n,k)=B_k(S),\qquad M_1(n,k)=B_{k+1}(S+1).
+\]
+\end{cor}
+\begin{proof}
+For zero excess use Lemma~\ref{absorb} and count one transition on each
+path. For excess one, no path can afford three transitions and the
+count is $(h+1)\prod a_i$. In either case the product at fixed sum is
+maximized by balancing, since $(x+1)(y-1)>xy$ for $y\ge x+2$.
+As $S\ge 2k-1$, the first balanced list has at most one 1. Since
+$S+1\ge 2k$, the second has at most two. Designate a smallest entry as
+$h+1$, leaving at most one 1 among the paths.
+\end{proof}
+
+In particular, an odd excess can make off-path vertices useful even
+though the same vertices are dispensable at both adjacent even excesses.
+The lemma compares cumulative counts. It does not compare coefficients
+separately.
+
+\newpage
+\section{Two extra edges}
+Let $f(x)=(x-1)(x-2)$ and define the integer score
+\[
+ T(a)=6+\sum_i f(a_i),\qquad F(a)=T(a)\prod_i a_i.
+\]
+By Theorem~\ref{reduction} and Lemma~\ref{absorb}, we may take $h=0$.
+Each path starts and ends on opposite sides, so it contributes an odd number of transitions. In particular all costs with $h=0$ have the parity of $k$. There is either one transition per path or one path with three and all
+others with one. Since $6\bt x3=xf(x)$, we obtain
+\[
+                    6M_2(n,k)=\max_a F(a).                 \tag{1}
+\]
+
+\begin{thm}\label{short}
+The following lists suffice in (1).
+\begin{itemize}
+\item For $k=1$ use $(S)$. For $k=2$ take $((S-d)/2,(S+d)/2)$,
+where $0\le d\le S-2$, $d\equiv S\pmod 2$, and $d^2$ is closest
+to $3S-10$ among such choices. Either choice in a tie works.
+\item For $k\ge3$ use $\B_k(S)$ and the lists
+$(\B_{k-1}(S-z),z)$ for $2\le z\le15$ with $S-z\ge2k-3$
+and last entry of the prefix at most $z$.
+\end{itemize}
+\end{thm}
+\begin{proof}
+For $k=2$ put $p=a_1a_2$. Then $F=p(S^2-3S+10-2p)$ is a concave
+quadratic with vertex at $(S^2-3S+10)/4$. Use $4p=S^2-d^2$.
+Balance therefore loses exactly for $S=n\ge6$. At even $n\ge4$ the
+midpoint of the two smallest gap squares is 2, and at odd $n\ge5$ it
+is 5. Larger target values favor a nonminimum gap. At $n=3$ only one
+gap exists. The case $k=1$ is immediate.
+
+For $k\ge3$ choose a sorted maximizer minimizing $\sum a_i^2$.
+Transfer one unit from $z=x+d$ to $x$ for any two entries with $d\ge2$.
+This is admissible. The pair product increases by $d-1$, and $T$ falls
+by $2(d-1)$. The change in $F$, divided by $d-1$ and the product of
+the untouched entries, is therefore
+\[
+ T-2(x+1)(z-1)=(d-2)(d-3)+6-6x+\sum_{\rm untouched}f(a_i). \tag{2}
+\]
+It must be strictly negative, as the transfer decreases the sum of squares.
+
+If the smallest and penultimate entries differ by at least two, use
+them as $x,z$. The untouched largest contributes at least $f(z)$.
+Equation (2) is then at least $(z-4)(z-5)+(d-2)(d+3)\ge0$,
+a contradiction. Thus the first $k-1$ entries are balanced.
+
+If the whole list is unbalanced, use its smallest and largest as $x,z$.
+Now $x\ge2$ by (2), and $(k-2)f(x)<6(x-1)$, so
+$(k-2)(x-2)<6$. Thus $x\le7$, and $(d-2)(d-3)<36$ implies
+$d\le8$. Hence $z\le15$ as required.
+\end{proof}
+
+\newpage
+\section{Exactly when balance fails}
+The two-path exception is persistent. Since the admissible gaps have
+spacing two, Theorem~\ref{short} gives $d=\sqrt{3n}+O(1)$ for $k=2$
+as $n$ grows. For $k\ge3$ the exceptional orders are bounded relative
+to $k$. Put $e=S-2k=n-k-2$, which can be as small as $-1$.
+
+\begin{thm}\label{exceptions}
+For $k\ge3$, the balanced bundle $H(\B_k(S),0)$ falls strictly short
+of $M_2(n,k)$ precisely in the following cases. Ranges are inclusive.
+\[
+\begin{array}{c|l}
+ k & e\text{ for which balance loses}\\ \hline
+ 3 & 2\text{--}18\\
+ 4 & 2\text{--}12\\
+ 5 & 2\text{--}5,\ 7\text{--}9\\
+ 6 & 2\text{--}5,\ 8\text{--}9\\
+ 7 & 2\text{--}5,\ 9\text{--}10\\
+ \ge8 & 2\text{--}5
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+First let $k\ge9$ and suppose balance loses. In the proof of
+Theorem~\ref{short}, $(k-2)(x-2)<6$ forces $x=2$. Thus
+$(d-2)(d-3)<6$, giving $d=2,3,4$. Since $f(y)\ge2(y-2)$ on
+positive integers, (2) gives
+\[
+                 2(e-d)<6-(d-2)(d-3).
+\]
+Consequently $2\le d\le e\le5$. Conversely, at each $e=2,3,4,5$
+the list with a single $2+e$ and $k-1$ twos beats balance. Dividing
+both scores by $2^k$, this is the comparison
+\[
+ (1+e/2)(6+e(e+1))>(3/2)^e(6+2e).
+\]
+
+For $3\le k\le8$, an unbalanced winner of least squared norm has
+$S\le15k$ since its largest entry $z$ is at most 15 by Theorem~\ref{short}. Here is the complete calculation with \texttt{bal} returning
+$\B$ and \texttt{F} the score of Section 4.
+\begingroup\small
+\begin{verbatim}
+from math import prod
+def bal(k,S): return [(S+i)//k for i in range(k)]
+def F(a): return prod(a)*(6+sum((x-1)*(x-2) for x in a))
+for k in range(3,9):
+    for S in range(2*k-1,15*k+1):
+        for z in range(2,min(15,S-2*k+3)+1):
+            a = bal(k-1,S-z)
+            if a[-1] <= z and F(a+[z]) > F(bal(k,S)):
+                print(k,S-2*k)
+                break
+\end{verbatim}
+\endgroup
+Theorem~\ref{short} proves completeness. For a shorter hand check,
+write $x=2+t$ and let $q$ of the $k-1$ prefix entries equal $x+1$,
+the rest $x$. By (2) a necessary condition is
+\[
+ (d-2)(d-3)<(t+1)(6-(k-2)t-2q),\qquad e=kt+q+d .
+\]
+For $0\le t\le5$, $0\le q\le k-2$, $2\le d\le8$ this leaves
+$34,18,13,11,10,8$ triples respectively for $k=3,\ldots,8$.
+Their $e$ values give the table plus two cases. At $(3,19)$ and
+$(6,10)$ the best surviving scores are $84084$ and $78246$, below
+$84096$ and $78336$ for balance. Direct score comparison gives a strict winner over
+balance for each other surviving pair.
+\end{proof}
+
+\newpage
+\section{Context and checks}
+The global extremal problem of Lehel, Maffray and Preissmann
+\cite{LMP} fixes global edge connectivity and counts global minimum
+cuts. Nagamochi, Nishimura and Ibaraki \cite{NNI} and Karger \cite{K}
+study small cuts relative to a global minimum. A bound in those parameters
+does not directly determine the terminal maximum here.
+
+For specified terminals, Picard and Queyranne \cite{PQ} represent the
+minimum cuts of a given network. Berg\'e et al.\ \cite{B} count minimum
+cuts parameterized by their size. In Section 4.1 of \cite{D}, de Berg,
+L\'opez Mart\'inez and Spieksma use the union of edge-disjoint paths to
+study disjoint minimum cuts. Our additional step retains each shared
+vertex just once and tracks the vertices outside the union by forest
+bits. This controls costs beyond the minimum. Balcio\u glu and Wood
+\cite{W} enumerate near-minimum \emph{minimal} terminal cuts.
+Our count includes nonminimal boundaries. For instance three changes
+on a single path can contribute here. We are unaware of a previous
+determination of the exception table under these conventions.
+
+\paragraph{Finite checks.}
+An accompanying integer certificate lists $(k,e,a,M_2)$, specifying
+the graph $H(a,0)$ by its lengths. It covers the finite comparison above,
+the small-surplus check at $k=9$ and samples for $k=1,2$. The verifier
+recomputes the candidate scores and directly enumerates shores of the
+listed graphs up to order eleven. The verifier also compares both seven-vertex examples by direct shore enumeration. The reduction and the completeness of the candidate list require the proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{W} A. Balcioglu and R. K. Wood.
+Enumerating near-min s-t cuts. \url{doi:10.1007/0-306-48109-X_2}.
+\bibitem{B} P. Berg\'e, B. Mouscadet, A. Rimmel and J. Tomasik.
+Fixed-parameter tractability of counting small minimum $(S,T)$-cuts.
+\url{doi:10.1007/978-3-030-30786-8_7}.
+\bibitem{D} M. de Berg, A. L\'opez Mart\'inez and F. Spieksma.
+Finding diverse minimum s-t cuts. \url{doi:10.4230/LIPIcs.ISAAC.2023.24}.
+\bibitem{K} D. R. Karger. Minimum cuts in near-linear time.
+\url{doi:10.1145/331605.331608}.
+\bibitem{LMP} J. Lehel, F. Maffray and M. Preissmann.
+Graphs with largest number of minimum cuts.
+\url{doi:10.1016/0166-218X(95)00043-Q}.
+\bibitem{NNI} H. Nagamochi, K. Nishimura and T. Ibaraki.
+Computing all small cuts in an undirected network.
+\url{doi:10.1137/S0895480194271323}.
+\bibitem{PQ} J.-C. Picard and M. Queyranne.
+On the structure of all minimum cuts in a network and applications.
+\url{doi:10.1007/BFb0120902}.
+\end{thebibliography}
+\end{document}

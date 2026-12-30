@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{F_{n,d}}
+\newcommand{\Ra}{R_{\rm next}}
+\newcommand{\Rf}{R_{\rm full}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The value of adaptive batching in two-expert prediction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two experts predict opposite bits. Under a pathwise budget of $D$ total rounds of delay, what does the adversary gain by adapting future batch lengths to past labels instead of committing to a schedule up front? We give exact finite-horizon minimax values for both protocols. The gain vanishes for $D\le2$ and is strictly positive for $D\ge3$ and $T\ge4D-2$. At budget three it first appears at ten rounds. For $3\le D=o(T)$ the gain is of order $D/\sqrt T$, with an exact recursively computable coefficient for each parity. The proof moves every unavoidable singleton to the front of the game. On the remaining $2D$ rounds a discrete sum of excess regret equals the delay used by each fixed schedule. Choosing between schedules after observing the prefix increases this sum.
+\end{abstract}
+
+\section{What the learner knows}
+A learner can process a batch of labels only when the last label arrives. A batch of length $b$ incurs delays $b-1,\ldots,0$, of total cost $c_b=b(b-1)/2$. Fix integers $T,D\ge0$. The batches partition $T$ rounds into consecutive nonempty pieces and must cost at most $D$ on every play. We compare two worst-case expected regrets.
+\begin{itemize}
+\item For $\Rf$, the adversary announces the full partition before play.
+\item For $\Ra$, the adversary announces each length just before its batch, possibly using the entire past. It must fit the remaining time and budget.
+\end{itemize}
+In either game the learner then supplies all $b$ signed forecasts $u_i\in[-1,1]$ for that batch. The adversary returns arbitrary labels $y_i\in\{-1,1\}$ after seeing the forecasts. The loss $(1-u_i y_i)/2$ is the mixture loss for the two constant experts, with weight $(1+u_i)/2$ on $+1$. Thus twice regret is
+\[
+ \Big|\sum_{i=1}^T y_i\Big|-\sum_{i=1}^T u_i y_i .
+\]
+Only the forecasts are public, with no sampled actions. The price we study is $\Delta=\Ra-\Rf$. At $T=10$ and $D=3$, even a choice between two equal-cost schedules suffices to force a gap of $1/64$.
+
+\newpage
+\section{The exact game and its reduction}
+Write $g(x)=|x|$ and $A_b f(x)=(f(x+b)+f(x-b))/2$. For a partition $P$ put $G_P=(\prod_{b\in P}A_b)g$, counting multiplicities. Translations commute, so the order is immaterial. Let $S_m$ be the sum of $m$ independent fair signs. Define functions on $\R$ by
+\begin{equation}\label{dp}
+ F_{0,d}=g,\qquad \F=\max_{1\le b\le n,\ c_b\le d} A_b F_{n-b,d-c_b}.
+\end{equation}
+All maxima of functions are pointwise. Write $\mathcal P(n,d)$ for the feasible partitions.
+
+\begin{theorem}\label{game}
+We have $2\Ra=F_{T,D}(0)$ and $2\Rf=\max_{P\in\mathcal P(T,D)}G_P(0)$. If $L=2D$ and $m=T-L\ge0$, these become
+\begin{equation}\label{core}
+ 2\Ra=\E F_{L,D}(S_m),\qquad
+ 2\Rf=\max_{P\in\mathcal P(L,D)}\E G_P(S_m).
+\end{equation}
+\end{theorem}
+\begin{proof}
+At cumulative label sum $x$, retain the terminal absolute value and subtract only future signed gains. The functions in \eqref{dp} are even, convex and 1-Lipschitz by induction. After an announcement $b$, write $f=F_{n-b,d-c_b}$. Play the same forecast
+\[
+ u=\frac{f(x+b)-f(x-b)}{2b}
+\]
+throughout the batch. It is feasible by the Lipschitz bound. For any sum $s$ of the labels, the chord bound gives $f(x+s)-us\le A_b f(x)$. This proves the upper bound by backward induction. Conversely choose a maximizing length and repeat a fresh fair sign $b$ times. The expected signed gain is zero for any forecast vector, and the two continuations average to the claimed value. With the schedule specified, omit the maximum throughout to obtain $G_P$.
+
+If $n>2d$, then $\F=A_1 F_{n-1,d}$. Indeed, induct on $n$, with the singleton choice giving one inequality. For each feasible $b\ge2$ we have $n-b>2(d-c_b)$ since $b\le2c_b$. Hence
+\[
+ A_b F_{n-b,d-c_b}=A_1 A_b F_{n-1-b,d-c_b}\le A_1 F_{n-1,d}.
+\]
+This proves the other inequality and iterating gives the first formula in \eqref{core}. For the second, at most $2D$ rounds belong to nonsingletons. Move $m$ singletons to the front by commutation. Conversely any core partition can follow this prefix.
+\end{proof}
+
+The lower strategy uses only previous signs and lengths. It can sample their entire joint sequence privately at time zero. Future lengths can depend on earlier labels, so revealing the full schedule in this joint law could leak label information. We compare an announced commitment with adaptive batching. We do not isolate the value of advance notice for a hidden schedule independent of labels.
+
+\newpage
+\section{An invariant for fixed schedules}
+For $L=2D$ define the excess over immediate feedback at integer $x$ by
+\[
+ h(x)=F_{L,D}(x)-A_1^L g(x),\qquad h_P(x)=G_P(x)-A_1^L g(x).
+\]
+Then $0\le h_P\le h$. Indeed, $A_b f\ge A_1^b f$ for convex $f$ by bounding its values on $[-b,b]$ about $x$ by the chord and taking expectations. All excesses vanish at $|x|\ge L$, where every possible terminal sum lies on the same linear piece of $g$ and the fair increments have zero mean. Put
+\[
+ H_e(D)=\sum_{x\equiv e\ (2)} h(x),\qquad e\in\{0,1\},
+\]
+with sums over both positive and negative integers, including zero for $e=0$.
+
+\begin{lemma}\label{mass}
+For either parity, $\sum_{x\equiv e\ (2)}h_P(x)=\cost(P)=\sum_{b\in P}c_b$.
+\end{lemma}
+\begin{proof}
+Let $Z_P=\sum_{b\in P}b\epsilon_b$ with independent fair signs indexed by batch occurrence. Its support is even. By symmetry,
+\[
+ \E |x+Z_P|-|x|=\E (|Z_P|-|x|)_+.
+\]
+For even $z=2a\ge0$, summing $(z-|x|)_+$ gives $2a+2\sum_{i=1}^{a-1}2(a-i)=2a^2$ on even sites and $2\sum_{i=1}^a(2i-1)=2a^2$ on odd sites, also valid at zero. Subtract the analogous expression for $S_L$. The difference of second moments divided by two is $(\sum b^2-L)/2$.
+\end{proof}
+
+\begin{theorem}\label{strict}
+If $D\le2$, then $\Delta=0$ at every horizon. If $D\ge3$, then $H_e(D)>D$ on both parities and $\Delta>0$ for $T\ge4D-2$.
+\end{theorem}
+\begin{proof}
+For $d\le2$ only singles and pairs fit. Induct in \eqref{dp}. Each first choice followed by an optimal continuation gives a product with at most $\min(d,\lfloor n/2\rfloor)$ pairs. This many are feasible and dominate all smaller counts since $A_2 f\ge A_1^2 f$ for convex $f$. One fixed schedule therefore suffices.
+
+For $D\ge3$ take $P$ of $D$ pairs and $Q$ of one triple, $D-3$ pairs and three singles. Both cost $D$. At $x=L-1,L-2$ only $|Z|=L$ contributes to the positive part in the lemma. Its probability is $2^{1-D}$ for $P$ and $2^{-D}$ for $Q$. Their excesses differ on each parity, so the sum of their pointwise maximum exceeds $D$ on each. Hence $h$ strictly dominates each fixed competitor somewhere on each parity. At $m\ge L-2$ all sites of the relevant parity with $|x|<L$ have positive probability, including at $m=L-2$ when the parity is even. Apply \eqref{core}.
+\end{proof}
+
+\newpage
+\section{The first positive price}
+With three units of delay the optimal policy has a particularly simple form. Set $p_m(j)=\Pr(S_m=j)$, zero off the support.
+
+\begin{theorem}\label{three}
+For $D=3$ the price is zero for $T<6$. For $m=T-6\ge0$,
+\[
+ \Delta(T,3)=
+ \begin{cases}
+ p_m(4)/4 & m\text{ even},\\
+ p_m(5)/8 & m\text{ odd}.
+ \end{cases}
+\]
+Consequently the price is positive exactly for $T\ge10$. For $T\ge6$ the committed-schedule value is $\frac12\E|S_{T-3}+3\epsilon|$ with $\epsilon$ an independent fair sign.
+\end{theorem}
+\begin{proof}
+For $3\le n\le6$ write $B_n=A_3 A_1^{n-3}g$ and $C_n=A_2^{\lfloor n/2\rfloor}A_1^{n\bmod 2}g$. These are the best fixed choices with and without a triple, respectively. At integer sites the differences are as follows, with unlisted entries zero by symmetry and linearity outside the range.
+\[
+\begin{array}{c|rrrrrr}
+ &|x|=0&1&2&3&4&5\\\hline
+ 8(B_3-C_3)&8&8&4&0&0&0\\
+ 8(B_4-C_4)&8&4&0&0&0&0\\
+ 8(B_5-C_5)&4&4&2&0&0&0\\
+ 8(B_6-C_6)&0&1&2&0&-2&-1
+\end{array}
+\]
+The entries follow by averaging the two translates for each batch, starting with $A_b g(x)=\max(|x|,b)$. For $n=3$ excluding a triple leaves at most one pair, so the $D\le2$ case of Theorem~\ref{strict} bounds this adaptive alternative by $C_3$. For $4\le n\le6$ a singleton opening gives $B_n$ if the previous row's optimum is $B_{n-1}$. A pair opening gives $C_n$ by the two-unit result, and a triple gives $B_n$. Induction therefore gives $F_{n,3}=B_n$ for $3\le n\le5$ and $F_{6,3}=\max(B_6,C_6)$ at integer sites. Shorter horizons allow at most one pair.
+
+Averaging the last row against $S_m$ gives a nonnegative difference since $p_m(j)$ decreases weakly as $j\ge0$ increases by two. Thus committing to the triple is optimal in the committed-schedule game. In the other game the adversary switches to three pairs at $|S_m|=4$ or $5$. Summing these improvements and dividing by two gives the formula.
+\end{proof}
+
+For instance, at $T=10$ the full schedule costs the learner $105/64$ in regret. The next-batch value is $53/32$. The entire difference of $1/64$ comes from the two constant four-sign prefixes. This also illustrates why a bound depending only on the Euclidean norm of the batch lengths can miss the effect. Both core schedules have squared norm $12$.
+
+\newpage
+\section{How large is the difference?}
+\begin{theorem}\label{asym}
+For both parities $H_e(D)-D=\Theta(D)$ uniformly over $D\ge3$. As $T\to\infty$ with $3\le D=o(T)$,
+\[
+ \Delta(T,D)=\frac{H_{T\bmod 2}(D)-D}{\sqrt{2\pi T}}
+            +O\!\left(\frac{D^2}{T^{3/2}}\right)
+            =\Theta(D/\sqrt T).
+\]
+\end{theorem}
+\begin{proof}
+First bound the tails of $h$. Fix $x$ and implement the maximizing choices in the fair-sign recursion on the core. Its displacement $Z$ is a sum of conditionally fair steps of predictable sizes $b_j$, padded with zeros to length $L$. On every path $\sum b_j^2=L+2\sum c_{b_j}\le4D$. Since $\cosh t\le e^{t^2/2}$, conditioning successively gives
+\[
+ \E\exp\left(\lambda Z-\tfrac12\lambda^2\sum b_j^2\right)\le1.
+\]
+Each one-sided tail at $t\ge0$ is at most $e^{-t^2/(8D)}$ by taking $|\lambda|=t/(4D)$. For $x\ge0$, $\E|x+Z|-x=2\E(-x-Z)_+$ by centering. Using evenness and Jensen's inequality for the immediate-feedback value gives
+\[
+ 0\le h(x)\le2\int_{|x|}^{\infty}e^{-t^2/(8D)}\,dt.
+\]
+Summing under the integral, there are $O(1+t)$ sites and their squared coordinates sum to $O(1+t^3)$. Hence $\sum h=O(D)$ and $\sum(1+x^2)h(x)=O(D^2)$.
+
+For the lower bound compare $P$ of all pairs with $R$ of one largest affordable batch $k$, then $r=D-c_k<k$ pairs and $L-k-2r$ singles. The last count equals $k(k-2)\ge0$. Both spend $D$. On dividing the displacements by $\sqrt{2D}$, the central limit theorem gives respectively the limits
+\[
+ N(0,2),\qquad N(0,1)+\epsilon
+\]
+with independent fair sign $\epsilon$. Indeed $k/\sqrt{2D}\to1$, the pairs in $R$ have normalized variance $2r/D\to0$, and the singles account for limiting variance one.
+
+For these normalized variables $W$, the potentials $u\mapsto\E|u+W|$ converge uniformly on compacts by bounded second moments, convergence in law and the common Lipschitz bound (use a finite net). The two limit laws differ since the second characteristic function has a zero. Their potentials differ on an interval by at least a positive constant, since the right derivative is $1-2\Pr(W<-u)$ and determines the law. On each parity this interval contains $\Omega(\sqrt D)$ scaled lattice sites. At each, $|h_P-h_R|=\Omega(\sqrt D)$ for large $D$. Hence $H_e\ge D+\frac12\sum_{x\equiv e\ (2)}|h_P(x)-h_R(x)|$ gives the lower bound. Theorem~\ref{strict} handles finitely many smaller budgets.
+
+\newpage
+It remains to average the excesses. For $m\ge1$, on the parity of $m$,
+\[
+ p_m(x)=\sqrt{2/(\pi m)}\left(1+O((1+x^2)/m)\right).
+\]
+Indeed Stirling's formula gives relative error $O(1/m)$ at the central site $m\bmod2$. For $0\le j\le m$ the ratio to the next probability is $p_m(j+2)/p_m(j)=(m-j)/(m+j+2)$ on that parity. Summing the deficits of these ratios bounds the relative drop by $O(x^2/m)$, and outside the support the error bound is automatic. By the moment estimates, replacing $p_m$ by its leading term in either excess average costs $O(D^2/m^{3/2})$ uniformly since $0\le h_P\le h$. The largest fixed mass is $D$ by Lemma~\ref{mass} and the pair schedule. Subtract in \eqref{core}, divide by two and replace $m=T-2D$ by $T$ in the leading factor, incurring the same order of error.
+\end{proof}
+
+\section{Scope and checks}
+Cover's fixed-time two-expert solution is reviewed in \cite[Appendix A]{green}. Fixed lag is treated in \cite{wo}, and known temporal feedback graphs in \cite{gs}. Closest is Qiao and Wu \cite[Theorem 6 and Appendix E.2]{qw}. Their two-expert lower proof already obtains $\frac12\E|\sum b_j\epsilon_j|$ by repeating a fair outcome per batch. We use this construction and a matching chord upper bound. Our question compares commitment and adaptation under a common pathwise constraint $\sum b_j^2\le T+2D$. The singleton reduction, parity identity and resulting additive gap are the proposed contributions. We make no claim for an unknown current length, arbitrary overlapping delays or more experts.
+
+The supplementary finite certificate checks \eqref{dp} on $0\le n\le24$, $0\le d\le12$, $0\le x\le24-n$, including forecasts for every legal announcement and a matching fair-sign witness. The included verifier also compares the two values for delay three through ten rounds by enumerating feasible fixed schedules. General comparisons rely on the proof.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{green} L. Greenstreet, N. J. A. Harvey and V. Sanches Portella.
+Efficient and optimal fixed-time regret with two experts. \emph{ALT}, PMLR 167, 436--464, 2022.
+\bibitem{wo} M. J. Weinberger and E. Ordentlich.
+On delayed prediction of individual sequences. \emph{IEEE Trans. Inform. Theory}, 2002. doi:10.1109/TIT.2002.1013136.
+\bibitem{gs} K. Gatmiry and J. Schneider.
+Adversarial online learning with temporal feedback graphs. arXiv:2407.00571, 2024.
+\bibitem{qw} M. Qiao and K. Wu.
+Adversarially batched online learning. arXiv:2611.17500, 2026.
+\end{thebibliography}
+\end{document}

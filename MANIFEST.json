@@ -2351,6 +2351,186 @@
           "sha256": "b71b2e3c73ad5d77ec8f4994d20d7b9e517deb019318ffe75407eb98829596a3"
         }
       ]
+    },
+    {
+      "slug": "adaptive-batches",
+      "title": "When adaptive batching raises regret",
+      "outside_check": "Claude Opus 5.5",
+      "verifier": "verify.py",
+      "file_count": 7,
+      "total_bytes": 160081,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 137908,
+          "sha256": "0915dcc3e967d9cad45a74bcc9d06eb6dce1c9bf674be3e0eb3804399e54e457"
+        },
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 1061,
+          "sha256": "530665a77022ccb7f2b40cba836a77609afc5f15e449c714df6e2d5f1f4f6726"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 1061,
+          "sha256": "14c3fe6d7e8d5fa75a34122e83d01c46ef540333c700288056c0d6a488e5a279"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 14491,
+          "sha256": "4e65e80d859c79f64ef969f0ca953532e04e54d6c5de7cacdf0bae801c1463b2"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 1619,
+          "sha256": "8e4c799acc1834c308b1604019f87299b51774500c71a1899282d4fa8edfa46b"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1606,
+          "sha256": "e01c65b8bffdd2f9ade928b93a153c2408777dcef1597e47c80cbff0b50cd0af"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 2335,
+          "sha256": "6dfc13fb810bdbc23ee0ff210926d5d4bbd2f84aa6a3288c344fbdcb3f2c30c5"
+        }
+      ]
+    },
+    {
+      "slug": "weighted-last-arrival",
+      "title": "Saving a mark for the last arrival",
+      "outside_check": "Claude Opus 5.5",
+      "verifier": "verify.py",
+      "file_count": 7,
+      "total_bytes": 82987,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 58547,
+          "sha256": "04ca24449b73dddff7efa6474f269f52b050eced2689527cc95d1a8ab28d9f62"
+        },
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 1126,
+          "sha256": "dc9114f02c8313928eb6e9d538d79e195492519f66f3d91e2768fe3afa8465e8"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 1126,
+          "sha256": "57fb0ec6ecfb84b26e67361c3a7f689c262667e68a870e8053b150515b5c8254"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 16988,
+          "sha256": "0cf701518436dad61a31c747d934ab8a8ac275646d29274b1e42b552f8831ca6"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 1622,
+          "sha256": "64966e187c5bda6f432ea96237bfc21b0aeda7e7b0f044478b6844eb3a372f2c"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1401,
+          "sha256": "29540ceddc4b5eb7f8fdc43d2837e3719b018e11eb2a4c02501622538aa206c3"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 2177,
+          "sha256": "ea46a72208b5523e0bdd2604130d40a241821e0fb2e46e71a0b0cc2e1b6f6049"
+        }
+      ]
+    },
+    {
+      "slug": "near-minimum-cuts",
+      "title": "Unequal paths can give more small cuts",
+      "outside_check": "Claude Opus 5.5",
+      "verifier": "verify.py",
+      "file_count": 7,
+      "total_bytes": 43941,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 22224,
+          "sha256": "227eac5a3030b7488f1bbb6e9c81b2e10e020fcc2f2824c2cf3afa6ea52938f2"
+        },
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 1129,
+          "sha256": "486643b8e0c8b9468806c129fe7f080cad005701c0001affb5b331ffaf0f527b"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 1129,
+          "sha256": "a3f6eb576168b0352f6afd2f204b95cd7a991190a297a66b27c41feb6f871e95"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 14878,
+          "sha256": "92b3a8afef7903f15f91ab8c9db24e5436b0faf92997e0b79bb875eff2289af4"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 1668,
+          "sha256": "2f5047b54c555e3df1c8be6ecc8aadc5b53b503467264d3efb438f51ea6807a5"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1387,
+          "sha256": "88b7eaf3534c728928151e557dee11f437a5f7cac4ae0316f84e8f133e4997d4"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 1526,
+          "sha256": "7c21e2768d3ee06f8ef1b6aa880fd94c6dcb908dffc8e64321a351afff1a598f"
+        }
+      ]
+    },
+    {
+      "slug": "unit-graph-balancing",
+      "title": "How many machines can sustain a bad equilibrium?",
+      "outside_check": "Claude Opus 5.5",
+      "verifier": "verify.py",
+      "file_count": 7,
+      "total_bytes": 1511641,
+      "files": [
+        {
+          "rel_path": "certificate.json",
+          "bytes": 1485608,
+          "sha256": "2b071f9ca96cbea0d8af080696f4321041510b8de66d616bf2d6b9c7421dba2f"
+        },
+        {
+          "rel_path": "figure-dark.svg",
+          "bytes": 1433,
+          "sha256": "18105eb38afa45c226774bbee35233826a5b1a70323d84d7472b9090bc6b4db0"
+        },
+        {
+          "rel_path": "figure-light.svg",
+          "bytes": 1433,
+          "sha256": "686360fb85c08206929cc10c5797e7541e552141fde95faa253788653ef88f2e"
+        },
+        {
+          "rel_path": "paper.tex",
+          "bytes": 16687,
+          "sha256": "69464f846abbe29ea11f93ee2a6007fd301ffd0648c7b23e555125591fe3e363"
+        },
+        {
+          "rel_path": "README.md",
+          "bytes": 1696,
+          "sha256": "11cd15a079257e6fd8c71e45c17bc17d9e7823e3bccb7d7f25f94024902fcba0"
+        },
+        {
+          "rel_path": "review.md",
+          "bytes": 1418,
+          "sha256": "841f552098875a51e184dec9ec80f6df7454177f5010637f462479c3187df3bc"
+        },
+        {
+          "rel_path": "verify.py",
+          "bytes": 3366,
+          "sha256": "b09113b041ca9453e7b1adfc5aa70691fb9b895e2391a7695b5c0e81c463da77"
+        }
+      ]
     }
   ]
 }
