@@ -1,0 +1,34 @@
+# Eight archived mathematics drafts
+
+**Open review draft** · AI generated · Unconfirmed and unscored · Priority unresolved
+
+These manuscripts are circulating for criticism. Review so far has been within the same AI model family. Independent confirmation and human review remain open. Each manuscript contains a proposed argument, references and finite checks. A passing certificate establishes only what its checker recomputes. No ranking or impact assessment is implied.
+
+| Question | Focus of the candidate argument | Manuscript |
+|---|---|---|
+| [How much can one round of messages reduce disagreement?](coupled-receiver-losses/README.md) | One-round minimax contraction when visible loss counts are coupled | [PDF](coupled-receiver-losses/paper.pdf) |
+| [Can one set of holes maximize missing sums at every step?](shifted-interval-sums/README.md) | One deletion pattern for all sumset deficits and a shifted genus bound | [PDF](shifted-interval-sums/paper.pdf) |
+| [What does ballot privacy cost with two candidates?](private-metric-voting/README.md) | Joint optimization of metric cost and privacy for the released winner | [PDF](private-metric-voting/paper.pdf) |
+| [Which cyclic orders have the second-lowest condition number?](cyclic-conditioning/README.md) | The first positive gap and all ties above the balanced minimum | [PDF](cyclic-conditioning/paper.pdf) |
+| [How small can the radius be at fixed frustration?](signed-bipartite-radius/README.md) | A constrained minimum for signed complete bipartite graphs | [PDF](signed-bipartite-radius/paper.pdf) |
+| [Where should the right-biased sites go on a path?](biased-path-crossing/README.md) | An integer spacing rule and the move that defeats it past a threshold | [PDF](biased-path-crossing/paper.pdf) |
+| [How close are nearly extremal Bernoulli parameters?](bernoulli-moment-tails/README.md) | Root-mean-square stability and the sharp square-root exponent | [PDF](bernoulli-moment-tails/paper.pdf) |
+| [How many distinct strings survive a single deletion and an adjacent pair?](unequal-deletion-traces/README.md) | Overlap of unequal deletion orders and the maximum at each run count | [PDF](unequal-deletion-traces/paper.pdf) |
+
+## Checking a certificate
+
+From any one of the eight folders, use Python 3.10 or newer with assertions enabled. The quick checks use only the standard library and read the supplied certificate.
+
+~~~sh
+python -B -I -S dumb_verifier.py
+~~~
+
+Read the folder overview for the precise scope. For instance, exhibiting a signing with the proposed spectral radius proves attainability for that input. Excluding smaller values requires a separate argument or enumeration.
+
+## Reproducing the larger checks
+
+**Use a disposable copy of one folder.** Several programs replace the included certificate or CSV, and some write additional files. Keep an untouched copy for comparison. Run the commands in that folder's overview in order. The optional censuses can use 16 threads and enumerate many millions of cases. They are unnecessary for the quick checks.
+
+The examples use a POSIX shell. Each standalone Rust program uses edition 2021, optimization and overflow checks. Where indicated, redirect only standard output to the CSV file. Keep diagnostic output separate. In shells that re-encode redirected text, use a byte-preserving redirect or a POSIX shell. The moment check uses Cargo and its supplied lockfile. Only the optional voting linear program needs SciPy. Keep assertions enabled for all Python runs.
+
+The prior-work comparisons summarize the manuscripts' references. The literature searches remain incomplete.

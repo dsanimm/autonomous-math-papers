@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\K}{\kappa_{\rm F}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-3em}The second smallest Frobenius condition number\\ of a two-weight cyclic bidiagonal matrix}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}\date{\vspace{-3em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Permute two prescribed positive weights around a directed cycle and subtract the resulting shift from the identity. We determine the first two distinct Frobenius condition numbers and all their multiplicities. Balanced circular words give the known minimum of the underlying product sum. For coprime multiplicities a modular inverse singles out two complementary lengths that every nonoptimal ordering must pay for. Otherwise the least excess comes from breaking one residue class of a repeated balanced word. The second level consists of one rotation orbit for greatest common divisor one or two, and two orbits thereafter.
+\end{abstract}
+
+\section{The first gap}
+Write $W e_i=\sqrt{a x^{w_i}}\,e_{i+1}$ on the cyclically indexed standard basis of $\mathbb R^n$, where $a>0$, $x>1$ and $w$ ranges over binary words with $k$ ones. Put $A=I-W$ and $\K(A)=\|A\|_{\rm F}\|A^{-1}\|_{\rm F}$. We take $2\le k\le n-2$ since otherwise there is only one ordering up to rotation. Set
+\[
+ d=\gcd(n,k),\quad p=n/d,\quad q=k/d,\quad P=a^p x^q,\quad
+ D=(x-1)^2/x .
+\]
+Assume $P\ne1$. Define $m_l=\lfloor lk/n\rfloor$, $s_l=lk-nm_l$, and
+\[
+ C=\frac{n+a(n-k+kx)}{(1-P^{d/2})^2},\qquad
+ E_0=\sum_{l=0}^{n-1}a^l x^{m_l}\big[n+(x-1)s_l\big].
+\]
+\begin{theorem}\label{main}
+The smallest two distinct values of $\K(A)^2$ are $CE_0$ and $C(E_0+\Delta)$, where
+\[
+ \Delta=D\begin{cases}
+ B+P/B, & d=1,\quad rq\equiv-1\pmod p,\quad 1\le r<p,\quad
+ B=a^r x^{(rq+1)/p},\\[2pt]
+ \displaystyle\sum_{t=1}^{d-1}P^t,& d>1 .
+ \end{cases}
+\]
+There are $p$ labeled minimizers. The second value occurs $n$ times for $d\le2$ and $2n$ times for $d>2$. The attaining words in both levels are independent of the two weights.
+\end{theorem}
+
+The order of the weights leaves the characteristic polynomial of $W$ equal to $z^n-P^{d/2}$ by expansion along the cycle. Thus eigenvalues alone cannot distinguish even these first two levels. Sections 2--5 give explicit constructions and the proof.
+
+\paragraph{Simultaneous ordering for complex shifts.}
+The same words attain the two levels for every $zI-W$ with $z\ne0$ and $z^n\ne P^{d/2}$. Indeed, factor out $z$ and use the inverse expansion below for $W/z$. Replace $a$ by $a/|z|^2$ throughout, recomputing $P$ and $B$, but use $|1-P^{d/2}/z^n|^2$ with the \emph{original} $P$ in the denominator of $C$. Disjoint supports remove all other phase dependence. The product-sum argument also covers the rescaled $P=1$ as noted in Section 4. At $z=0$ all orderings tie since the singular values of $W$ are its weights.
+
+\newpage
+\section{Products, balance and integer heights}
+
+For the window of length $l$ starting at $i$ let $c_{i,l}=\sum_{j=0}^{l-1}w_{i+j}$, with indices taken modulo $n$. The shift satisfies $W^n=P^{d/2}I$, so
+\[
+ A^{-1}=\frac{I+W+\cdots+W^{n-1}}{1-P^{d/2}}.
+\]
+At $P=1$ the characteristic polynomial shows singularity. Otherwise the displayed powers have disjoint supports, with the nonzero entry of column $i$ in $W^l$ having square $a^l x^{c_{i,l}}$. As $\|A\|_{\rm F}^2=n+a(n-k+kx)$ this gives
+\begin{equation}\label{energy}
+ \K(A)^2=C E(w),\qquad E(w)=\sum_{l=0}^{n-1}\sum_{i=0}^{n-1} a^l x^{c_{i,l}} .
+\end{equation}
+
+\paragraph{The known minimum.}
+The cyclic auxiliary sum in Lampert and Shapira \cite[Claims 8--10 in the preprint]{LS} is this sum of products up to terms independent of the order. They minimize it for two odds below one by balancing every length simultaneously. Holmes, Holroyd and Ram\'irez \cite{HHR} study cyclic products for periodic walks with general probabilities, including the opposite extremum for positive speed. Regular necklaces and their relation to circular balance are treated by Wu \cite{Wu}. In matrix analysis, Chien et al.\ \cite{Chien} and Marionnet \cite{Mar} investigate changes of numerical range or numerical radius under rearrangement of weights. Here the object is the first positive excess in \eqref{energy}, including its full equality set.
+
+\paragraph{A nonnegative decomposition.}
+For each $l$, subtract from $a^l x^c$ the affine function through its values at $m=m_l$ and $m+1$. Call the difference
+\[
+ R_l(c)=a^l\big[x^c-x^m(1+(c-m)(x-1))\big].
+\]
+On integers it is nonnegative by strict convexity, vanishing exactly at $m,m+1$. Since $\sum_i c_{i,l}=lk$, the sum of the affine terms is the corresponding summand of $E_0$. Thus
+\begin{equation}\label{charges}
+ E(w)-E_0=\sum_{i,l} R_l(c_{i,l}),\quad
+ R_l(m-1)=D a^l x^m,\quad R_l(m+2)=D a^l x^{m+1}.
+\end{equation}
+More distant counts on either side cost strictly more. At an integral mean the upper neighbor still costs zero, but any occurrence of it forces a lower count elsewhere. Consequently equality at $E_0$ requires and suffices that every count be a floor or ceiling of its mean. We call such a word \emph{balanced}.
+
+\paragraph{Heights.}
+Extend $w$ periodically and set $H_0=0$, $H_{i+1}-H_i=pw_i-q$. The heights have period $n$, and
+\begin{equation}\label{heights}
+ H_{i+l}-H_i=pc_{i,l}-ql,\qquad H_i\equiv -qi\pmod p .
+\end{equation}
+We allow a common additive constant, usually making the minimum zero.
+
+\newpage
+\section{Representatives and the coprime case}
+
+The $p$ classes of indices modulo $p$ give distinct height residues modulo $p$, each represented $d$ times. Conversely any periodic heights with residues $b-qi\bmod p$ for a fixed $b$ and increments in $\{-q,p-q\}$ yield a word with exactly $k$ ones by telescoping. Its normalized heights are unique. If the range is at most $p$, the increment condition is automatic, since the next alternatives $-p-q,2p-q$ are outside $[-p,p]$.
+
+By \eqref{heights} balance is equivalent to $|H_j-H_i|<p$ for all pairs. Indeed the absolute discrepancy of a count from its real mean must be strictly less than one. The normalized heights of a balanced word therefore fill $0,\ldots,p-1$ with a single value per class. Every choice of the class at zero works, with all other values forced by the congruence. This proves the minimum and its multiplicity.
+
+\subsection*{A compulsory pair of windows}
+
+Suppose $d=1$. Now $p=n$, $2\le q\le p-2$. The step $r$ from Theorem~\ref{main} visits every index in one cycle. Write
+\[
+ H_{i+r}-H_i=1+p z_i,\qquad z_i\in\Z,\qquad \sum_i z_i=-1.
+\]
+If no $z_i$ is positive, one equals $-1$ and the rest vanish. Starting immediately after that exceptional step we visit $p$ consecutive heights, giving balance. Thus every nonminimizer has a step of size at least $p+1$.
+
+Let $j=(rq+1)/p$. That step has window count at least $j+1$ against mean $j-1/p$. Its complement has count at most $q-j-1$ against mean $q-j+1/p$. By \eqref{charges} these two windows together contribute at least
+\[
+ D a^r x^j + D a^{p-r} x^{q-j}=D(B+P/B).
+\]
+This argument works without assuming that a competitor is close to balanced.
+
+\subsection*{The only way to attain the bound}
+
+Equality forces that step to have size exactly $p+1$. Every other unordered pair must differ by less than $p$, since distinct indices have different residues and both directions between them have nonintegral means. Hence the exceptional pair is the minimum and maximum. After translation the remaining $p-2$ distinct heights lie between $2$ and $p-1$ inclusive. The entire set is
+\[
+                         \{0,2,3,\ldots,p-1,p+1\}.
+\]
+Conversely these representatives work in residue order $b-qi$. Even in this larger range the next forbidden increments have magnitude at least $p+2$ because $2\le q\le p-2$. The only offending pair is $0,p+1$, oriented from low to high at distance $r$ by congruence. This gives equality. Choosing the position of zero yields exactly $p=n$ rotations.
+
+\newpage
+\section{Repeated residues}
+
+Let $d>1$ and $T=\sum_{t=1}^{d-1}P^t$. First suppose every class has a constant height. The word then repeats a length-$p$ block $d$ times. If unbalanced, the block has $2\le q\le p-2$, as a single one or zero gives balance. Each length $l<p$ in the block contributes its product sum multiplied by $dP^t$ at length $l+tp$ in the full word, and the balanced sums scale identically. Section 3 therefore gives excess at least
+\[
+ dD(B+P/B)(1+T)\ \ge\ 2dD\sqrt P(1+T)>DT ,
+\]
+using the block's $r,B$. For $P<1$, $T<P(1+T)$, and for $P\ge1$, $T<1+T$. So no repeated nonoptimal block reaches the claimed level.
+
+\begin{lemma}\label{cut}
+For a nonempty proper subset $S$ of $\Z/d\Z$, let $c_t$ count positions outside $S$ whose translate by $t$ belongs to $S$. Then
+$\sum_{t=1}^{d-1}P^t c_t\ge T$, with equality exactly for $|S|\in\{1,d-1\}$.
+\end{lemma}
+\begin{proof}
+For $P=1$, count all ordered crossings to get $\sum_t c_t=|S|(d-|S|)\ge d-1$ with exactly the stated equality cases. Otherwise the translations preserving $S$ form a subgroup of size $h$ consisting of multiples of $d/h$. Exactly there $c_t=0$. Elsewhere $c_t\ge h$, since the crossing set is invariant under this subgroup. Hence for $1\le j<d$,
+\[
+ \sum_{t=1}^j c_t\ \ge\ h\big(j-\lfloor j/(d/h)\rfloor\big)\ \ge\ j.
+\]
+For $h=1$ the floor vanishes, and otherwise $d/h\ge2$ suffices. Since $c_t=|S|-|S\cap(S+t)|=c_{d-t}$, reverse the coefficients if necessary so the weights are strictly decreasing. For decreasing positive weights $b_t$ put $b_d=0$. The excess is $\sum_{j=1}^{d-1}(b_j-b_{j+1})\sum_{t=1}^j(c_t-1)\ge0$, zero only if all $c_t=1$. Their sum is $|S|(d-|S|)$, giving the stated sizes. Both sizes work.
+\end{proof}
+
+\paragraph{A split class.}
+Choose a nonconstant class, index its positions in steps of $p$, and let $S$ be those at its minimum. A crossing into $S$ from outside lowers the height by at least $p$. The length $tp$ count is then at most $tq-1$ against integral mean $tq$, costing at least $DP^t$ by \eqref{charges}. Only these \emph{downward} crossings are charged in the bound. Lemma~\ref{cut} gives $DT$.
+
+Equality permits only one nonconstant class, since the contributions of different classes are disjoint. Every pair across classes must differ by less than $p$ by its nonintegral mean. Another class exists, so both extremes in the split class lie within distance strictly less than $p$ of a common height. Their difference is a positive multiple of $p$ below $2p$, hence $p$.
+
+\newpage
+\section{Attainment, examples and checks}
+
+Normalize the split extremes to $0,p$. All other classes must occupy $1,\ldots,p-1$ in their forced residue order. The lemma requires one of the two extremes to occur just once. Conversely choose such a split. The range is $p$, so the increments are valid. Only within this class can the height difference reach $p$ in magnitude. For each $1\le t<d$ precisely one downward crossing costs $DP^t$, and the upward crossing has count $tq+1$ and costs zero. This proves attainment.
+
+There are $p$ choices of class and $d$ choices of exceptional position. Choosing which extreme is exceptional doubles the count only for $d>2$. These are distinct by uniqueness of normalized heights. Within each choice of exceptional extreme, rotation acts transitively by moving its unique position. When $d=2$ either designation yields the same orbit. This completes Theorem~\ref{main}.
+
+\paragraph{Two examples.}
+For weights $1,2$ we have $a=1,x=4$. At $(n,k)=(7,3)$ the step is $r=2$, $B=4$, $P=64$, giving $\Delta=45$. At $(9,3)$ the gap is again $45$, now from $P+P^2=4+16$ times $D$. The second words in the table are representatives, with $1$ denoting the larger weight.
+\[
+\begin{array}{c|r|cc|c|r}
+(n,k)&E_0&\min\K^2&\text{second }\K^2&\text{second word}&\text{ties at second}\\ \hline
+(7,3)&652&14996/49&16031/49&1100100&7\\
+(9,3)&1134&4374/7&31833/49&101001000&18
+\end{array}
+\]
+
+\paragraph{Finite checks.}
+For weights $1,2$, exact integer enumeration of all $31{,}788{,}691$ labeled words at $(26,11),(26,13),(26,12),(25,10),(24,8)$ agreed with both levels and all predicted ties. The search reports $E$, which must be multiplied by $C$ to obtain $\K^2$. Independently, fraction-free matrix elimination checked $19{,}720$ inputs through order 11, including $348$ singular controls. For $4\le n\le11$, every admissible $k$ and weight pairs $(1,2),(1/3,2/3),(1,3/2)$, the certificate supplies both rational squared condition numbers and all first- and second-place masks. Its verifier enumerates every word in these 108 cases. These checks concern $I-W$ and are independent of the proof.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}
+\bibitem{Chien} M.-T. Chien, S. Kirkland, C.-K. Li and H. Nakazato.
+Numerical ranges of cyclic shift matrices. \emph{Linear Algebra Appl.} 678 (2023), 268--294. \doi{10.1016/j.laa.2023.08.024}.
+\bibitem{HHR} M. Holmes, A. E. Holroyd and A. Ram\'irez. Cyclic products and optimal traps in cyclic birth and death chains. \emph{Electron. J. Combin.} 30 (2023), P2.52. \doi{10.37236/11494}.
+\bibitem{LS} A. Lampert and A. Shapira. On maximizing the speed of a random walk in fixed environments. \emph{Electron. Commun. Probab.} 18 (2013), 40. \doi{10.1214/ECP.v18-2431}. Preprint \href{https://arxiv.org/abs/1210.6846}{1210.6846}.
+\bibitem{Mar} S. Marionnet. Minimizing numerical radius of weighted cyclic matrices under permutation of the weights. \emph{Linear Algebra Appl.} 737 (2026), 55--79. \doi{10.1016/j.laa.2026.02.007}.
+\bibitem{Wu} T. Wu. On regular configurations and disjoint cycles in shift graphs (2007). \doi{10.48550/arXiv.0710.0125}.
+\end{thebibliography}
+\endgroup
+\end{document}

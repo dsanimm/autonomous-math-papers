@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\title{Alternating tails and stability at the last\\ unmatched Bernoulli moment}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two sums of $d$ independent Bernoulli variables with equal moments
+through degree $d-1$ have a one-dimensional vector of tail differences.
+Its signs alternate unless the laws agree. We transfer the Chebyshev
+bound for the ideal Prouhet--Tarry--Escott constant to sharp simultaneous
+tail and total variation bounds. We then prove a stability statement.
+If a single tail gap attains a fraction $1-\delta$ of its maximum,
+where $\delta<1/(8\pi^2d^2)$, each parameter multiset can be matched
+to the corresponding extremal multiset with root-mean-square error
+at most $\pi\sqrt{\delta}/(2d)$. The square-root exponent is optimal.
+\end{abstract}
+
+\section{One missing moment}
+Write $X_p$ for a sum of independent Bernoulli variables with
+success probabilities $p=(p_1,\ldots,p_d)\in[0,1]^d$, $d\ge2$.
+We compare two such sums with identical raw moments through degree
+$d-1$. This differs from learning a Poisson-binomial law from samples
+\cite{learn} or computing its tails from given parameters \cite{tail}.
+Daskalakis and Papadimitriou~\cite{covers}
+bound total variation exponentially in the number of matched moments
+when all parameters lie in the same half of the unit interval. Here
+the number matched is exactly one below the trial count for distinct
+laws, and the parameters may range across the entire interval.
+The associated parameter problem is the real analogue of an ideal
+Prouhet--Tarry--Escott problem, for which the integer case is studied
+in \cite{ideal}. The sharp polynomial bound and equality configuration
+are given by Niedbala Giraudin~\cite[Theorem 1 and Remark 5]{ng}, who bounds the constant by $4(R/4)^d$ for diameter $R$. Section 4 of that work studies integer families approaching equality in particular degrees. Our question is how a measured deficit limits the displacement of all real parameters at any degree. We include a proof to derive
+a quantitative estimate on the individual Bernoulli parameters.
+
+\begin{lemma}\label{gap}
+Under the moment hypothesis, the monic polynomials
+$P_p(x)=\prod_i(x-p_i)$ and $P_q$ satisfy $P_q-P_p=c$ for a real
+constant $c$. For all $1\le k\le d$,
+\[
+ \Pr(X_q\ge k)-\Pr(X_p\ge k)=c(-1)^k\binom{d-1}{k-1},
+ \qquad d_{\rm TV}(X_p,X_q)=2^{d-1}|c|.
+\]
+Conversely a constant polynomial difference suffices for moment matching.
+\end{lemma}
+\begin{proof}
+The generating polynomial is
+$G_p(z)=(1-z)^d P_p(1/(1-z))$ by multiplication, with the value at
+one supplied by continuity. Its derivatives at one give the falling
+factorial moments, equivalent to the ordinary moments by triangularity.
+Hence $G_q-G_p=c(1-z)^d$, equivalently $P_q-P_p=c$. Summing coefficients
+from $k$ to $d$ gives the tail formula by Pascal cancellation. Half
+the sum of absolute coefficients gives total variation.
+\end{proof}
+
+The tail formula alone follows for arbitrary distributions supported
+on $\{0,\ldots,d\}$ by the same generating function argument. The
+Bernoulli restriction enters in bounding $c$. If $c\ne0$ no root is
+shared. Matching also degree $d$ forces $c=0$ and equality of parameter
+multisets. Thus $d$ is the smallest common number of trials permitting
+different laws with $d-1$ matched moments, once existence is shown.
+
+\section{Extremal parameters and near equality}
+Write $T_d(\cos\theta)=\cos(d\theta)$ and put $F(x)=T_d(2x-1)$.
+Its leading coefficient is $L=2^{2d-1}$ by the cosine recurrence.
+Let $E_+$ and $E_-$ denote the multiset roots of $F-1$ and $F+1$.
+At $x_j=(1+\cos(j\pi/d))/2$, $0\le j\le d$, the sign is $(-1)^j$.
+Each interior extremum has multiplicity two in the corresponding
+level polynomial, and the endpoints have multiplicity one, by the
+quadratic expansion of cosine (also in the change of variable at the
+endpoints). These account for all roots.
+
+\begin{theorem}\label{stable}
+Order the two vectors so that $c\ge0$. Then $c\le 2/L=4^{1-d}$,
+with equality precisely at $(E_+,E_-)$ up to permutations.
+Put $\delta=1-Lc/2$. If $\delta<1/(8\pi^2d^2)$, there are enumerations
+$e_i^+$ of $E_+$ and $e_i^-$ of $E_-$ such that
+\[
+ \sum_{i=1}^d\left((p_i-e_i^+)^2+(q_i-e_i^-)^2\right)
+ \ \le\ \frac{\pi^2}{4d}\delta .
+\]
+\end{theorem}
+\begin{proof}
+Newton's identities give equal parameter power sums below degree $d$
+and $\sum_i(p_i^d-q_i^d)=dc$, since only the constant coefficient
+changes. Thus
+\[
+  \sum_i(F(p_i)-F(q_i))=Ldc\le2d.
+\]
+The proposed extremizers attain the bound since their monic polynomial
+difference is $2/L$. We prove the stability assertion, which also
+establishes uniqueness at $\delta=0$.
+
+Represent every parameter by its angle $\theta=\arccos(2x-1)$, with
+sign $\sigma=1$ for $p$ and $-1$ for $q$. Round each angle to a nearest
+$\phi=j\pi/d$ having $(-1)^j=\sigma$, breaking ties arbitrarily.
+Then $|\theta-\phi|\le\pi/d$. Summing over the $2d$ signed entries,
+\[
+ 2d\delta=\sum(1-\sigma\cos(d\theta))
+ =\sum(1-\cos(d(\theta-\phi)))
+ \ \ge\ \frac{2d^2}{\pi^2}\sum(\theta-\phi)^2 ,
+\]
+where the inequality follows from concavity of sine on $[0,\pi/2]$.
+Cauchy--Schwarz gives $\sum|\theta-\phi|\le\pi\sqrt{2\delta}$.
+What remains is to rule out incorrect multiplicities after rounding.
+
+Let $b_j$ be the signed number rounded to node $j$ minus the signed
+multiplicity there in $(E_+,E_-)$. Set
+$S_k=\sum_{j=0}^d b_j\cos(kj\pi/d)$. Both configurations have
+$d$ entries of each sign and the sign is fixed by the node, so
+$S_0=S_d=0$. For $0<k<d$, the unrounded signed cosine sums vanish
+for both configurations because $T_k(2x-1)$ has degree $k$.
+Consequently
+\[
+ |S_k|\le k\sum|\theta-\phi|\le k\pi\sqrt{2\delta}<1/2 .
+\]
+With $w_0=w_d=1/2$ and other $w_j=1$, cosine inversion gives
+\[
+ b_j=\frac{2w_j}{d}\sum_{k=0}^d w_k S_k\cos(kj\pi/d).
+\]
+Indeed the weighted sum of $\cos(kh\pi/d)$ over $k$ is zero for
+$1\le h<2d$ by summing the $2d$ roots of unity to power $h$, and
+is $d$ for $h=0,2d$. Applying the cosine product formula yields the
+display. Hence $|b_j|<1$ and integrality forces $b_j=0$ everywhere.
+Finally $x=(1+\cos\theta)/2$ is $1/2$-Lipschitz. Applying this to the
+squared angular bound proves the claim.
+\end{proof}
+
+\section{Sharpness and examples}
+Lemma~\ref{gap} and Theorem~\ref{stable} give sharp absolute gaps
+$4^{1-d}\binom{d-1}{k-1}$ simultaneously, and sharp total variation
+$2^{1-d}$. The relative deficit at any single cutoff equals $\delta$.
+The displayed sum in Theorem~\ref{stable} bounds either individual
+sum of squares, giving the stated root-mean-square guarantee.
+
+For $0<t<1$ use the roots of $F-t$ and $F+t$. Each level has exactly
+one root in each of the $d$ open monotonicity intervals, so both
+vectors have distinct interior entries and are disjoint. Rational $t$
+gives algebraic entries. Here $c=2t/L$ and $\delta=1-t$. Every
+positive gap scale below the maximum is therefore attained, and the
+maximum is a strict supremum for distinct interior parameters.
+At the interior node $j=1$ the two nearby roots of $F+t$ have
+angles $\pi/d\pm\arccos(t)/d$. For fixed $d$ their distances to
+the nearest point of $E_-$ are asymptotic to
+$\sin(\pi/d)\sqrt{2\delta}/(2d)$ as $t\uparrow1$. No larger power
+of $\delta$ can hold uniformly even at fixed degree.
+
+For example at $d=3$ the extremal multisets are
+$\{1,1/4,1/4\}$ and $\{0,3/4,3/4\}$. Their signed tail differences
+are $(-1,2,-1)/16$. For $d=1$, outside the theorem, matching only
+mass places no restriction and the maximum gap is one.
+
+\paragraph{Exact checks.}
+The ancillary integer certificate gives $d,L,F-1,F+1$ (coefficients
+in ascending order) and the tail numerators over $L$ for $2\le d\le64$.
+The Python checker reconstructs the recurrences, checks
+$F^2-1=4x(x-1)U_{d-1}(2x-1)^2$ with $U$ the second-kind Chebyshev
+polynomial, and expands the two generating polynomials, checking
+moments and tails. The Rust program evaluates their difference at
+$d+1$ integers through degree 256 and checks each transformed polynomial separately by a homogeneous Chebyshev recurrence. These checks illustrate the identities.
+The stability proof uses no numerical root approximations.
+
+\begin{thebibliography}{9}
+\bibitem{ideal} D. Coppersmith, M. Mossinghoff, D. Scheinerman and
+J. VanderKam, Ideal solutions in the Prouhet--Tarry--Escott problem,
+\emph{Math. Comp.} 93 (2024), 2473--2501. \doi{10.1090/mcom/3917}.
+\bibitem{learn} C. Daskalakis, I. Diakonikolas and R. A. Servedio,
+Learning Poisson binomial distributions, \emph{Algorithmica} 72
+(2015), 316--357. \doi{10.1007/s00453-015-9971-3}.
+\bibitem{covers} C. Daskalakis and C. Papadimitriou, Sparse covers for
+sums of indicators, \emph{Probab. Theory Related Fields} 162 (2015),
+679--705. \doi{10.1007/s00440-014-0582-8}.
+\bibitem{ng} D. Niedbala Giraudin, A Chebyshev bound for the constant
+in the Prouhet--Tarry--Escott problem, preprint (2026).
+\url{https://hexagonmath.org/pdf/2611.00618v1}.
+\bibitem{tail} N. Peres, A. R. Lee and U. Keich, Exactly computing
+the tail of the Poisson-binomial distribution, \emph{ACM Trans.
+Math. Software} 47 (2021), 1--19. \doi{10.1145/3460774}.
+\end{thebibliography}
+\end{document}

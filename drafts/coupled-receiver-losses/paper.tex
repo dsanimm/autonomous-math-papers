@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\url{doi:#1}}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{One round of Byzantine approximate agreement\\under coupled receiver losses}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Nine processes exchange scalar inputs. One may equivocate and two incoming
+messages may be erased at each correct receiver. The best worst-case
+diameter ratio is $1/2$. If only two erasures are available in total,
+the ratio improves to $1/3$, although every individual receiver has the
+same possible observations. We give the exact ratio for any symmetric
+downward-closed set of feasible pairs of loss counts. An optimal rule
+averages ranks chosen from the local loss count. A matching lower bound
+uses binary executions and allows arbitrary deterministic dependence on
+identities. A weighted path argument reduces the formula to alternating
+a single pair of counts.
+\end{abstract}
+
+\section{The observation model}
+
+Let $n$ named processes exchange real inputs once, with at most $f$ faulty
+processes. Throughout, $f\ge1$, $s\ge0$ and $n>2f+s$, all integers.
+Each correct receiver obtains a row of $n$ labeled slots. A correct
+sender supplies its input to every row. A faulty sender may supply an
+arbitrary real to each row independently. The channel can then replace
+entries by the visible erasure symbol $\bot$, except in the receiver's
+own slot. A missing submission from a faulty sender is filled by a fixed
+real before channel losses. Thus a sender cannot manufacture a free
+$\bot$. This distinction matters in a system where timeouts and link
+failures look alike. One possible implementation is a collection service
+that supplies defaults at a deadline, followed by a lossy delivery stage.
+
+Write $a$ for a correct row's number of erasures, at most $s$. Let
+$E\subseteq\{0,\ldots,s\}^2$ be symmetric, contain $(s,0)$ and be closed
+under decreasing either coordinate. We assume two properties.
+\begin{enumerate}
+\item Every two distinct correct rows have counts $(a,b)\in E$.
+\item For each such pair of processes and each $(a,b)\in E$, arbitrary
+masks of those sizes can occur together with all other correct rows
+full, independently of inputs, faulty set and faulty reports.
+\end{enumerate}
+Masks always respect self-delivery. The second property permits any
+single row in isolation, by taking $b=0$. Global restrictions may exclude
+some vectors whose pairs all pass the first test.
+
+A decision is a deterministic function of the receiver's identity and
+row, with public parameters and names known. Validity requires every
+correct output to lie between the minimum and maximum correct inputs.
+Define $\rho(A)$ as the supremum of
+$\diam(\text{correct outputs})/\diam(\text{correct inputs})$
+over positive input diameters. Here diameter means maximum minus
+minimum. Validity also constrains unanimous executions.
+
+\section{Exact contraction}
+
+For $k\ge1$, set
+\[
+ H_k=\max_{(a,b)\in E}
+ \left(\left\lceil\frac{k+1}{2}\right\rceil a+
+       \left\lfloor\frac{k+1}{2}\right\rfloor b\right),
+ \qquad H_0=s.
+\]
+\begin{theorem}\label{main}
+The minimum of $\rho(A)$ over valid rules equals $1/D$, where
+\[
+ D=\min\{k\ge1:kf+H_k\ge n-2f\}.
+\]
+It is attained by an average of $D$ order statistics. In particular a
+strict contraction exists exactly when $n>3f+\max_{(a,b)\in E}(a+b)$.
+\end{theorem}
+
+The parameter $D$ counts links in a chain of local observations across
+different possible executions. All communication takes place in one
+round. Finiteness follows from $f>0$. For $s=0$ the formula reduces to
+$D=\lceil(n-2f)/f\rceil$.
+
+\begin{lemma}\label{walk}
+Among words $a_0,\ldots,a_k$ with consecutive pairs in $E$, the
+largest sum of letters is $H_k$.
+\end{lemma}
+\begin{proof}
+Alternation of a maximizing pair attains the stated sum. For $k$ odd
+partition the word into consecutive disjoint pairs for the upper bound.
+For $k=2m$, $m\ge1$, write $u_i=a_{2i}$ and $v_i=a_{2i+1}$.
+For each $0\le i<m$ both
+$(m+1)u_i+mv_i$ and $(m+1)u_{i+1}+mv_i$ are at most $H_{2m}$,
+using symmetry. Weight the two inequalities by $m-i$ and $i+1$,
+respectively, and add over $i$. Each letter has coefficient $m(m+1)$,
+and the weights sum to $m(m+1)$. Division gives the claim. The
+single-letter case is immediate.
+\end{proof}
+
+\subsection{Ranks that depend on local losses}
+Define an integer table, indexed by the loss count $b$, by
+\begin{equation}\label{rec}
+ R_0(b)=f,\qquad R_{i+1}(b)=f+\max_{(a,b)\in E}\{R_i(a)+a\}.
+\end{equation}
+By induction $R_i(b)$ equals $(i+1)f$ plus the largest sum of
+the first $i$ letters of an admissible word of length $i+1$ ending
+at $b$. Consequently
+\begin{equation}\label{stop}
+ \max_b(R_i(b)+b)=(i+1)f+H_i.
+\end{equation}
+The table increases in $i$ by at least $f$ in each column, first by
+\eqref{rec} at $i=0$ and then by induction. A row with $a$ erasures
+sorts its $n-a$ real entries in descending order as $z_1,\ldots,z_{n-a}$
+and returns
+\[
+                 A=\frac1D\sum_{i=0}^{D-1}z_{R_i(a)+1}.
+\]
+For $i<D$, \eqref{stop} gives $f\le R_i(a)< n-f-a$. At least $f$
+positions on each side of every selected rank protect validity, even
+if all faulty entries lie outside the correct range.
+
+Fix a threshold $t$ and two correct rows with losses $a,b$. Let $x,y$
+count their respective real entries strictly above $t$. A correct
+sender contributing only to $y$ must be erased on the first row.
+The faulty senders can contribute at most $f$ additional discrepancies.
+Hence
+\[
+                 y\le x+a+f,\qquad x\le y+b+f.
+\]
+If $y>R_{i+1}(b)$ then $x>R_i(a)$ by \eqref{rec}. Thus the number
+of selected entries above $t$ in the second row exceeds the first
+row's count by at most one, since only index zero has no predecessor.
+The reverse inequality follows by symmetry. For correct input range
+$[L,U]$, each selected value $z$ satisfies
+$z=L+\int_L^U {\bf1}_{z>t}\,dt$. Integrating the count bound proves
+$|A_1-A_2|\le(U-L)/D$.
+
+All columns can be computed in $O(s+1)$ operations per layer from
+prefix maxima of $R_i(a)+a$, given the largest admissible neighbor of
+each column. This uses downward closure. The ranks can be precomputed
+before the exchange.
+
+\subsection{Adversarial pairs with common labeled observations}
+
+A binary row has type $(a,x,h)$ for $a$ erasures, $x$ ones and
+self-bit $h$. Two rows of the same type can be mapped to one another
+by a permutation sending receiver to receiver and matching the three
+slot classes away from self.
+
+\begin{lemma}\label{edge}
+Suppose $(a,b)\in E$ and
+\[
+ f\le x<n-f-a,\qquad x<y\le n-f-b,\qquad y\le x+a+f.
+\]
+A correct row of type $(a,x,0)$ can coexist with a distinct correct
+row of type $(b,y,h)$ for $h=1$, and also for $h=0$ if $y<n-f-b$.
+\end{lemma}
+\begin{proof}
+Choose exactly $f$ faulty senders. Give $u=\max(x,y-f)$ correct
+senders input one and the remaining $n-f-u$ input zero. Since $u\ge1$
+and $u\le y-1$, at least one correct zero exists, and at least two
+exist when $y<n-f-b$. Designate the two receivers with the required
+bits.
+
+Give the first row all faulty reports zero. Erase $u-x$ correct ones
+and $a-(u-x)$ correct zeros. The former number lies in $[0,a]$ and
+$n-f-x-a\ge1$ correct zeros remain, so self is safe. Give the second
+row $y-u$ faulty ones, between zero and $f$, with the rest zero.
+Erase $b$ correct zeros there. Since $n-f-u\ge b+1$, this too can
+preserve self. All other correct rows can be full.
+\end{proof}
+
+Take a maximizing word $a_0,\ldots,a_D$ in Lemma~\ref{walk}.
+Start with $x_0=f$ and put
+$x_{i+1}=x_i+a_i+f$ for $0\le i<D-1$.
+Every prefix ending at $i<D$ satisfies $x_i<n-f-a_i$ by minimality
+of $D$. Put $x=x_{D-1}$. The crossing inequality at $D$ gives
+$n-f-a_D\le x+a_{D-1}+f$. To ensure a strictly increasing last step,
+replace the final letter and choose the last count by
+\begin{equation}\label{clip}
+ b=\min(a_D,n-f-x-1),\qquad
+ x_D=n-f-b=\max(n-f-a_D,x+1).
+\end{equation}
+Here $b\ge0$, downward closure keeps the last pair feasible, and
+$x_D\le x+a_{D-1}+f$ since $f\ge1$.
+For example, when $(n,f,s)=(6,1,2)$ and $a+b\le2$, the maximizing
+word $(2,0,2)$ gives $x_0=1,x_1=4$. Using the original final loss
+would demand a drop to three. Formula~\eqref{clip} uses zero final
+losses and five ones.
+
+Take self-bit zero up to the final row, which has self-bit one.
+Lemma~\ref{edge} realizes each step. After choosing the first execution,
+rename the next execution so that its first receiver and entire labeled
+row equal the previous second receiver and row. Continue in this way.
+The pair realization assumption guarantees legality after renaming.
+The decision rule itself need have no permutation symmetry. A shared
+receiver sees identical information and so has the same output in both
+executions.
+
+The first labeled row can also occur with all correct inputs zero,
+by declaring its $f$ ones faulty and using just that row's erasures.
+Likewise the final row has exactly $f$ visible zeros, all of which can
+be faulty in a unanimous-one execution. Neither change makes the
+designated receiver faulty. Validity forces endpoint outputs zero
+and one. Every step in the chain has correct input diameter one, so
+the triangle inequality gives $1\le D\rho(A)$ for every valid rule.
+This proves Theorem~\ref{main}.
+
+\section{Consequences of coupling}
+
+\begin{corollary}
+Suppose each correct row loses at most $s$ entries and all correct
+rows together lose at most $B$, an integer with $s\le B\le2s$. Then
+\[
+ H_{2m}=mB+s,\qquad H_{2m+1}=(m+1)B\qquad(m\ge0).
+\]
+\end{corollary}
+\begin{proof}
+The feasible pairs are exactly $a+b\le B$ in the square, since the
+remaining rows can be full. The pair $(s,B-s)$ attains both maxima.
+\end{proof}
+
+If there is only the local cap, the square is unrestricted and the
+formula at $B=2s$ applies even though more than $2s$ erasures can
+occur globally. Thus $D=\lceil(n-2f-s)/(f+s)\rceil$ in that case.
+At $n=9,f=1,s=2$ this gives $D=2$. A total cap of two gives $D=3$.
+The rank table under that total cap is particularly small.
+\[
+\begin{array}{c|ccc|c}
+\text{losses}&R_0+1&R_1+1&R_2+1&\text{available entries}\\ \hline
+0&2&5&6&9\\
+1&2&4&6&8\\
+2&2&3&6&7
+\end{array}
+\]
+The middle rank changes with the number of erasures. Indeed no rule
+whose output on binary observations depends only on the number of ones and the self-bit
+can attain $1/3$ here. Lemma~\ref{edge} allows the two pairs of types
+\[
+ (2,1,0)\longrightarrow(0,4,0),\qquad
+ (2,4,0)\longrightarrow(0,6,1).
+\]
+Such a rule identifies the middle observations and identifies the last
+with $(2,6,1)$, forced to one. The first is forced to zero, so one of
+the two steps costs at least $1/2$.
+
+\paragraph{Equal peak losses, different optima.}
+Even knowing both $s$ and the largest feasible sum need not determine
+the optimum. Take $s=5$ and form symmetric downward closures of
+\[
+ E_1:\ \{(5,0),(3,3)\},\qquad E_2:\ \{(5,1)\}.
+\]
+Both have $H_1=6$, but $H_2$ is ten and eleven respectively.
+For $f=1,n=15$ the target is thirteen. The first model reaches it
+at $D=3$ and the second at $D=2$. The distinction comes from the
+extra occurrence of one endpoint in a word with an odd number of
+letters.
+
+\section{Scope and prior work}
+
+Dolev, Lynch, Pinter, Stark and Weihl~\cite{dl} established the
+classical real-valued problem, including trimmed selection and
+convergence lower bounds. Fekete~\cite{fek} studied optimal asymptotic
+rates for several failure models. Plunkett and Fekete gave algorithms
+and lower bounds for mixed processor faults and for send omissions
+\cite{mix,send}. A sender budget ties missing messages to a set of
+processes. Our erasures may instead strike arbitrary slots of correct
+senders, even when the faulty set is fixed. Kieckhafer and
+Azadmanesh~\cite{ka,om} analyzed mixed-mode voting and the use of
+omissive behavior. Exploiting missing reports is therefore an established
+idea.
+
+Schmid's perception-based model~\cite{sch} is especially close in
+considering the observations of two nonfaulty processes for single-round
+agreement. Biely, Schmid and Weiss~\cite{bsw} also treat hybrid link
+and process failures for synchronous consensus. The specific result
+here is the optimum over all local decision maps for an arbitrary
+downward-closed relation on two loss counts, including the reduction
+to one alternating pair. Neither the rank method nor pairwise fault
+accounting is claimed as new. Bibliographic searches and selected text
+checks leave priority provisional.
+
+Our result requires visible channel erasures and freedom to realize
+the two masks. Correlated failures of a fixed set of senders may break
+the latter assumption. The chain uses different executions, possibly
+with different faulty sets. It gives no matching lower bound on the
+rate of protocols that retain histories over several rounds.
+
+\section{Finite checks}
+
+An exhaustive binary check at $(n,f,s,B)=(9,1,2,2)$ fixes exactly one
+faulty identity in turn. For each of the $2^8$ correct input vectors,
+there are 56 erasable correct-to-correct slots and eight faulty-to-correct
+slots. If $j$ of the latter are erased among $h$ erasures, there are
+$2^{8-j}$ visible faulty reply vectors. Thus the total is
+\[
+ 9\cdot2^8\sum_{h=0}^2\sum_{j=0}^h
+ \binom8j\binom{56}{h-j}2^{8-j}=1\,080\,557\,568.
+\]
+Integer numerators over three gave no validity or contraction violations.
+The output diameter reached $1/3$ in $779\,995\,404$ cases.
+
+A separate check enumerated full labeled rows for all 30 parameter
+choices with $n\le6$ in the grid below. It joined rows when they
+coexisted in a binary execution, then measured the shortest distance
+between rows possible under opposite unanimous correct inputs.
+All distances agreed with $D$. The graph includes all fault counts
+through $f$ and retains receiver identities.
+
+The finite certificate contains 1,488 records for $0\le s\le4$,
+$1\le f\le3$, $1\le n-2f-s\le16$ and all admissible relations.
+Each stores $(n,f,e,R,w,x)$ with $e_a=\max\{b:(a,b)\in E\}$, the
+$D$ safe layers, a loss word after the endpoint adjustment and its
+counts. The verifier checks grid coverage, the recurrence, safe ranks,
+the first crossing and feasible steps of the matching chain. These
+finite checks complement the proof and do not establish its universal
+quantifiers.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{dl} D. Dolev, N. Lynch, S. Pinter, E. Stark and W. Weihl.
+Reaching approximate agreement in the presence of faults.
+JACM, 1986. \doi{10.1145/5925.5931}.
+\bibitem{fek} A. Fekete. Asymptotically optimal algorithms for approximate
+agreement. Distributed Computing, 1990. \doi{10.1007/BF01783662}.
+\bibitem{mix} R. Plunkett and A. Fekete. Approximate agreement with mixed
+mode faults: Algorithm and lower bound. DISC, 1998. \doi{10.1007/BFb0056493}.
+\bibitem{send} R. Plunkett and A. Fekete. Optimal approximate agreement
+with omission faults. ISAAC, 1998. \doi{10.1007/3-540-49381-6_49}.
+\bibitem{ka} R. Kieckhafer and M. Azadmanesh. Reaching approximate
+agreement with mixed-mode faults. IEEE TPDS, 1994. \doi{10.1109/71.262588}.
+\bibitem{om} R. Kieckhafer and M. Azadmanesh. Exploiting omissive faults
+in synchronous approximate agreement. IEEE TC, 2000. \doi{10.1109/12.888039}.
+\bibitem{sch} U. Schmid. A perception-based fault model for single-round
+agreement algorithms. 2001.
+\bibitem{bsw} M. Biely, U. Schmid and B. Weiss. Synchronous consensus
+under hybrid process and link failures. TCS, 2011.
+\doi{10.1016/j.tcs.2010.09.032}.
+\end{thebibliography}
+\end{document}

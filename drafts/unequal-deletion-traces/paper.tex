@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\ind}[1]{[#1]}
+\setlength{\emergencystretch}{2em}
+\title{How many traces survive a singleton and a double deletion?}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Delete three positions of a word, requiring at least two of them to be consecutive. We determine the maximum number of distinct outputs at every length, alphabet size and prescribed number of runs. A pair of mismatches identifies the retained interval between the deletions. After removing the common traces from consecutive triple deletions, the two burst orders overlap once per internal block of equal adjacencies. This gives a linear-time formula for an individual word and a sharp transition in the extremizers. Binary optima have changes at roughly half the positions, ternary optima cycle through three symbols, and four symbols suffice to distinguish every admissible position set.
+\end{abstract}
+
+\section{A restricted deletion ball}
+
+For $x=x_1\cdots x_n$ on an alphabet of size $q\ge2$, let $B(x)$ consist of the distinct subsequences produced by deleting a singleton and a disjoint consecutive pair, in either order along $x$. They may touch. Thus each set of three consecutive positions counts as one deletion pattern, even though it admits both descriptions. Put $L=n-1$, $m=n-3=L-2$, and assume $n\ge3$. Define
+\[
+ d_i=\ind{x_i\ne x_{i+1}},\quad w=\sum_{i=1}^L d_i,\quad s=L-w,\qquad
+ M_q(n,w)=\max_{x:\,\sum d_i=w}|B(x)|.
+\]
+Brackets denote indicators. The word has $w+1$ runs. Its ball size measures the number of distinct received strings a codeword occupies in a packing problem. We study that size alone.
+
+There are $(m+1)^2$ deletion patterns. Indeed, the retained middle segment is either empty, with $m+1$ cut locations, or occupies one of $\binom{m+1}{2}$ nonempty intervals of the output with two choices of order. Several patterns may give the same trace. For example, at length six the binary alternating word gives only four traces. The word $011001$ gives all eight binary strings of length three.
+
+In the ordinary deletion channel the run constraint already leads to a substantial extremal problem. Liron and Langberg \cite[Thm.~III.1]{LL} show that equal run lengths maximize the binary count for unrestricted deletions when the run count divides the length. Li, Wang and Fu \cite[Thm.~17]{Li} give a corresponding nonbinary result using balanced lengths and periodic run symbols. The admissible position sets here exclude three isolated deletions. In particular, for an alternating binary input the present count grows only linearly, while the maximum is quadratic.
+
+\newpage
+\section{Results}
+
+Write $\pos{a}=\max(a,0)$, and let
+\[
+ R=\min(w,s+1),\qquad H=\min(s,w+1),\qquad E=R-H+1.
+\]
+These are respectively the largest numbers of one-blocks and zero-blocks of $d$, and the number of one endpoints when both maxima hold. A block means a maximal nonempty constant interval.
+
+\begin{theorem}\label{profile}
+For $0\le w\le L$, $M_q(n,0)=1$. For $w>0$ and $q\ge3$,
+\begin{equation}\label{nonbinary}
+ M_q(n,w)= L+w(w-2)+(w-1)(H-1)
+ -\pos{s-2H}-\ind{q=3}\pos{w-2R}.
+\end{equation}
+For the binary alphabet $M_2(n,L)=L-1$. If $w,s>0$ then
+\begin{align}
+ M_2(n,w)={}&2+w-R+(w-1)(R+H-1)+2(R-E)\notag\\
+ &-(2-\ind{E>0})\ind{w>R}-\pos{2H-s}-\pos{2H-s-2+E}.\label{binary}
+\end{align}
+\end{theorem}
+
+The formulas require no search over integer partitions. Sections 4 and 5 give constructions. For instance, at length nine the complete profiles are
+\[
+\begin{array}{c|rrrrrrrrr}
+w&0&1&2&3&4&5&6&7&8\\\hline
+2&1&4&10&16&22&24&22&16&7\\
+3&1&4&10&17&25&31&37&40&43\\
+4&1&4&10&17&25&31&37&43&49
+\end{array}
+\]
+At $w=8$, a third symbol makes it possible to keep symbols two positions apart distinct, raising the maximum from seven to 43.
+
+\begin{theorem}\label{global}
+For $n\ge6$ the binary maximum over $w$ is
+\[
+ \begin{cases}
+  2l^2 & L=2l+1,\\
+  2l(l-1)& L=2l.
+ \end{cases}
+\]
+In the odd case $d=(10)^l1$ is necessary and sufficient. In the even case $d=(10)^{l-1}11$ or its reversal is necessary and sufficient.
+
+For $n\ge7$ the ternary maximum is $(L-1)^2-(L-2)$, attained precisely by cycling through the three symbols. For $q\ge4$ and $n\ge7$ it is $(L-1)^2$, attained precisely when every four consecutive symbols are distinct.
+\end{theorem}
+
+The equal-length burst models of Ye et al.~\cite{Ye}, Wang et al.~\cite{Wang} and Lan et al.~\cite{Lan} fix one common burst length. In the last model even the maximum ball size is an explicit object of study. The union of the two orders of unequal lengths requires an additional overlap count. The next lemma isolates it. Our comparison concerns these specific models and makes no claim of exhaustive priority.
+
+\newpage
+\section{Counting the union of two orders}
+
+Write $v_i=\ind{x_i\ne x_{i+2}}$ for $1\le i\le L-1$, and put
+\[
+ U=\sum_{i=1}^{m}\ind{x_i\ne x_{i+3}},\qquad
+ P=\sum_{j=1}^{L-1}v_j(w-d_j-d_{j+1}).
+\]
+Let $r,h$ be the numbers of one-blocks and zero-blocks of $d$. When $w>0$, $r-1$ counts the zero-blocks with a one on each side.
+
+\begin{lemma}\label{count}
+For every alphabet and every word, $|B(x)|=1+U+P-\pos{r-1}$.
+\end{lemma}
+\begin{proof}
+A constant word has $U=P=r=0$ and one trace. Assume $w>0$. At output coordinate $i$ the original symbol has index $i$, $i+b$ or $i+3$, in successive segments, where $b\in\{1,2\}$ is the first burst length. Denote the first and last possible symbols by $A_i=x_i$ and $C_i=x_{i+3}$. A trace formed by switching directly from $A$ to $C$ is obtained by deleting a consecutive triple. Moving the cut across coordinate $i$ changes just that coordinate if $A_i\ne C_i$. No changed coordinate ever changes back. There are exactly $1+U$ such traces.
+
+For any trace $y$ let $a$ be the first disagreement with $A$ and $c$ the last disagreement with $C$, with defaults $m+1$ and $0$. If $a>c$, a cut after $c$ realizes $y$ directly. Conversely any direct switch has $a>c$. Otherwise both ends $a,c$ must lie in the retained middle segment of any realization. It can be trimmed to $[a,c]$, since the earlier symbols equal $A$ and the later ones equal $C$. Hence for given $a\le c$ and $b$ there is exactly one candidate. It qualifies precisely under the indicated condition:
+\[
+\begin{array}{c|cc}
+ b& y_a\ne A_a & y_c\ne C_c\\\hline
+ 1 & d_a=1 & v_{c+1}=1\\
+ 2 & v_a=1 & d_{c+2}=1
+\end{array}
+\]
+Both rows work also when $a=c$. These choices correspond bijectively before deduplication to pairs $(i,j)$ with $d_i=v_j=1$ and $i\notin\{j,j+1\}$. Indeed $i<j$ gives $(a,c)=(i,j-1)$ and $i>j+1$ gives $(j,i-2)$. Thus there are $P$ choices.
+
+Different intervals cannot collide since $a,c$ are read from the trace. For the same interval the two middles agree exactly when $d_{a+1}=\cdots=d_{c+1}=0$. The endpoint tests then reduce to $d_a=d_{c+2}=1$. This identifies one duplicate per internal zero-block. In particular the intersection of the two orders consists of $1+U$ direct switches and $r-1$ additional traces.
+\end{proof}
+
+All three statistics are computable in one scan with constant working space in machine words. For a concrete collision take $x=0110$. Keeping either of the central ones gives the same trace $1$, and a direct switch gives $0$.
+\newpage
+\section{Three or more symbols}
+
+Let $T=r+h-1$ count the transitions of $d$. A pair $d_id_{i+1}$ of type $00$ forces $v_i=0$, and a transition forces $v_i=1$. A pair $11$ allows either value. Call it a return if $v_i=0$, so the original three symbols have the form $ABA$ with $A\ne B$. Write $k$ for the number of returns. Since there are $w-r$ pairs $11$, Lemma~\ref{count} gives
+\begin{align*}
+ P&=(w-1)T+(w-2)(w-r-k),\\
+ |B(x)|&=2+w(w-2)+(w-1)(h-1)+U-(w-2)k.
+\end{align*}
+We optimize the last two terms together. Write $N_0,N_1$ for the numbers of triples $000,111$ in $d$, allowing overlaps. A triple $000$ contributes zero to $U$. In the ternary case a triple $111$ without a return also contributes zero. Indeed, after three distinct symbols the fourth must repeat the first if it differs from the second and third. A return can belong to at most two triples $111$, and at most one when $w=3$. There are no such triples for $w\le2$. Consequently for $w\ge2$ the number of exceptional triples is at most $(w-2)k$. For $w=1$, $k=N_1=0$. Thus for every $w>0$
+\[
+ U-(w-2)k\le L-2-N_0-\ind{q=3}N_1.
+\]
+For fixed $d$, color the successive runs of $x$ cyclically from $0$ through $\min(q,4)-1$. There are no returns, and the two ends of each four-symbol window agree precisely when its number of changes is a multiple of the cycle length. This attains the bound, even for a window containing changes separated by an equality.
+
+A block of length $a$ contributes $\pos{a-2}$ constant triples. Distributing lengths as evenly as possible among blocks of each symbol gives the simultaneous minima $\pos{s-2h},\pos{w-2r}$. The resulting objective is nondecreasing in both $h$ and $r$. The pair $(R,H)$ is feasible, since the block counts differ by at most one and we can alternate the blocks starting with the more numerous type. This also covers $s=0$. Substitution proves \eqref{nonbinary}.
+
+\paragraph{Global equality.}
+Before subtracting either positive part in \eqref{nonbinary}, the shortfall from $(L-1)^2$ is
+\[
+ s(L+w-3)-(w-1)H\ge s(L-2).
+\]
+For $L\ge6$, $s\ge2$ therefore cannot maximize. At $s=1$ the ternary deduction $\pos{w-2R}=L-5$ is strictly positive, and $q\ge4$ already has a strict shortfall. Constants are plainly suboptimal. At $s=0$ the construction attains the stated values. Any return costs $L-2$ and can rescue at most two ternary triples, so every maximizer has $k=0$. This forces ternary cycling. For $q\ge4$ equality further requires $U=L-2$, exactly the missing distance-three condition.
+
+\newpage
+\section{The binary profile}
+
+Now $v_i=1$ exactly at transitions of $d$, so for $w>0$
+\[
+ |B(x)|=2-r+(w-1)T+U.
+\]
+If $s=0$ this gives $L-1$. Assume henceforth $w,s>0$. Write $e=r-h+1=d_1+d_L$ and let $I_j$ count singleton blocks of $j$ strictly internal to $d$. Then
+\begin{equation}\label{parity}
+ U=w-d_2-d_{L-1}+2(I_1-I_0).
+\end{equation}
+Indeed a triple contributes its parity. Start with its middle bit $d_i$, add $1-2d_i$ for each neighbor different from it, then subtract $2(1-2d_i)$ if both differ. Summing over middle sites $2,\ldots,L-1$, the linear transition terms cancel across each interior transition. The left boundary contributes $d_1-d_2$ and the right $d_L-d_{L-1}$. Adding these to $w-d_1-d_L$ yields \eqref{parity}. For $L=2$ both sides vanish directly.
+
+\paragraph{Optimal lengths.}
+The penalty $d_2+d_{L-1}$ charges each endpoint one-block of length at least two, and each endpoint zero-block of length one. For one-blocks the largest reward from internal singletons is $2(r-e)$. When $w>r$, excess ones must either destroy an internal reward or incur an endpoint charge. Place them all in one endpoint block if available, and otherwise in one internal block. This costs exactly
+\[
+ A=(2-\ind{e>0})\ind{w>r}.
+\]
+For zeros, singleton costs are two in the interior and one at an endpoint. Use the $s-h$ extra zeros to lengthen distinct internal blocks first, then endpoint blocks, putting any remaining surplus into an already lengthened block. At least $\pos{2h-s}$ singletons remain, with at most $2-e$ at endpoints. Hence the minimum cost is $C=\pos{2h-s}+\pos{2h-s-2+e}$. The best value at fixed block counts is therefore
+\[
+ F(r,h)=2+w-r+(w-1)T+2(r-e)-A-C.
+\]
+
+\paragraph{Increasing the block count.}
+Feasible pairs satisfy $1\le r\le w$, $1\le h\le s$, $|r-h|\le1$. Unless $(r,h)=(R,H)$, one count can be increased by one: increase a smaller count if possible, and in a tie any unsaturated count. If the smaller count is saturated, the larger is already as large as alternation permits.
+
+Increasing $h$ lowers $e$ by one. The gain before $A,C$ is $w+1$, while $C$ rises by at most three and $A$ by at most one. Increasing $r$ raises $e$ by one. The gain before costs is $w-2$, $C$ rises by at most one and $A$ cannot increase. Both moves thus gain at least $w-3$.
+
+\newpage
+\paragraph{Small weights and conclusion.}
+For $w=1,2$, increasing $r$ is possible only from $r=1$ to $2$ at $w=2$, saving at least one in $A$. When increasing $h$ at $r=1$, we have $h=1$ and $s\ge2$. The new $C$ is at most two, and $A$ is unchanged for $w=1$ or rises by one for $w=2$. The remaining case $w=r=2$ has $A=0$ throughout and gain three before costs. Thus neither move decreases $F$. This proves \eqref{binary}. A maximizing $d$ constructed as above determines a binary word after freely choosing its first bit.
+
+\section{The binary maximum and its rigidity}
+
+Suppose $L\ge5$. The endpoints $w=0,L$ give $1,L-1$. In the range $0<w<s$, substituting $R=w,H=w+1$ gives at most $2+2w^2$, reduced to $2+2w^2-2w$ when $s=w+1$. For $w=s$ the answer is $2w^2-3w+2$. In the remaining range $w>s>0$, substitution gives
+\[
+ M_2(n,w)=
+ \begin{cases}
+  2s^2 & w=s+1,\\
+  2s(w-1)+w-s-2 & w\ge s+2.
+ \end{cases}
+\]
+For $L=2l$ with $l\ge3$, the second line equals $2l(l-1)-2(w-l-1)^2$. Both $2+2(l-1)^2$ and $2l^2-3l+2$ are strictly smaller than $2l(l-1)$. For $L=2l+1$ with $l\ge2$, write $w=l+1+t$. The second line becomes $2l^2-2t(t-1)-1$ for $t\ge1$. The first line gives $2l^2$, strictly exceeding both $2+2(l-1)^2$ and $2+2l^2-2l$. In both parities the endpoints also lose.
+
+At the winning weight, all block increments are strict for $w\ge4$. For $L=5$, $w=3,s=2$ wins. A final step to $(3,2)$ must increase $r$ from two, saving at least one in $A$ and hence giving a strict gain. Thus $r=s+1$ and $h=s$ are necessary in all cases. Every zero is isolated and both endpoints are ones. In odd $L$ all ones are isolated too. In even $L$ one extra one must double an endpoint block, since doubling an internal one costs two instead of one. This proves Theorem~\ref{global}.
+
+\paragraph{A consequence.}
+At $w=L$ the binary and ternary profiles differ by $(L-2)^2$. Even after optimizing over $w$, the binary maximum is asymptotically only half the ternary one. The obstruction comes from the two distances competing: forcing every adjacent pair to differ in binary forces every distance-two pair to agree.
+
+\newpage
+\section{Independent checks and scope}
+
+We tested the mismatch count by enumerating words with first symbol fixed to zero. Any word can be brought to this form by a permutation of the alphabet, preserving the number of runs and the trace count. No restriction was imposed on the order of first appearances of the other symbols.
+
+\begin{center}
+\begin{tabular}{crrr}
+Alphabet & Lengths & Words & $(n,w)$ classes\\\hline
+2 & $3$--$24$ & 16,777,212 & 297\\
+3 & $3$--$15$ & 7,174,449 & 117\\
+4 & $3$--$12$ & 5,592,400 & 75\\
+\end{tabular}
+\end{center}
+
+For each word a parallel Rust program formed the traces directly using two-bit symbols and retained full keys to resolve hash collisions. It compared the size of the resulting set with Lemma~\ref{count} (using zero duplicate corrections for constants). The maxima from the sets were compared with Theorem~\ref{profile} for all 489 classes. Each class contained $\binom{n-1}{w}(q-1)^w$ words, since both the positions of changes and the new symbols can be chosen freely.
+
+A second enumeration used set partitions of the positions through length ten. Label each block in order of first appearance. This enumerates every word up to alphabet permutation, so the same partition with $j$ blocks is eligible for every $q\ge j$. For each of the 142,414 partitions of lengths three through ten we deleted triples of indices having a consecutive pair and counted distinct retained tuples. This also tests the equality descriptions in Theorem~\ref{global} throughout their applicable range at these lengths. Neither enumeration found a violation.
+
+The accompanying finite certificate gives a maximizing word and size for every class in the table. Its verifier recomputes the distinct traces and the displayed profile, and exhausts all normalized words through length seven for the three tabulated alphabets. The upper bounds at general lengths follow from the proofs. The certificate does not formalize them.
+
+For longer unequal bursts the shift comparison in Lemma~\ref{count} would involve equality at a distance greater than one when the lengths differ by more than one. The reduction to ordinary constant blocks then needs replacement. We leave the general unequal-length problem open here.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{LL} Y. Liron and M. Langberg.
+A characterization of the number of subsequences obtained via the deletion channel.
+arXiv:1202.1644 (2012).
+\bibitem{Ye} Z. Ye, Y. Sun, W. Yu, G. Ge and O. Elishco.
+Codes correcting two bursts of exactly $b$ deletions.
+arXiv:2408.03113 (2024).
+\bibitem{Lan} Z. Lan, Y. Sun, W. Yu and G. Ge.
+Sequence reconstruction under channels with multiple bursts of insertions or deletions.
+arXiv:2504.20460 (2025).
+\bibitem{Li} H. Li, X. Wang and F.-W. Fu.
+On the number of subsequences in the nonbinary deletion channel.
+arXiv:2601.06493 (2026).
+\bibitem{Wang} C. Wang, X. Kong, E. Yaakobi and T. M. Duman.
+Bounds on multiple $b$-burst deletion-correcting codes.
+arXiv:2606.01245 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

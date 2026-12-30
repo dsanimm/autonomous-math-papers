@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\opt}{\mathcal D}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The exact privacy cost of two-candidate\\ metric voting}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much must a voting rule sacrifice in expected social cost to protect a block of ballots? For two candidates we determine the minimum worst-case metric distortion at every electorate size, block size and approximate privacy budget. A maximizing pair of vote counts and a split of a shortest path certify optimality. A monotone rule attains the bound. For a range of additive budgets, only privacy comparisons straddling a central count determine whether the nonprivate optimum survives. In particular, for even $n\ge4$ and additive budget $1/n$, single-ballot privacy preserves distortion two exactly when $e^\varepsilon\ge1+2/n$. We also derive the limiting distortion throughout the transition to this threshold.
+\end{abstract}
+
+\section{Two candidates and a private winner}
+Each of $n\ge2$ voters reports a strict ranking of $X,Y$. A rule releases one winner. In an unknown metric consistent with the rankings, let $C(Z)$ be the sum of distances to $Z$. We seek the smallest $D$ such that expected cost is at most $D\min(C(X),C(Y))$ on every instance. This inequality includes zero optimum. Allowing coincident locations and weak distance ties consistent with the reports gives the same bounds as taking limits of strict instances.
+
+Fix $1\le b\le n$, $A=e^\varepsilon\ge1$ finite and $0\le\delta\le1$. For every ordered pair of profiles differing in at most $b$ ballots and each winner, its probability at the first profile must be at most $A$ times its probability at the second plus $\delta$. These two singleton events suffice. The budget applies directly to the entire change. Only the winner is released.
+
+Write $\opt$ for the optimum, allowing infinity. Averaging a rule over voter permutations preserves both guarantees by linearity and invariance under relabelling. It therefore suffices to optimize the probability $p_i$ of $X$ at each support count $i$ for $X$. Counts are adjacent precisely when their difference in absolute value is at most $b$, since nested supporter sets realize this distance. Lower bounds after averaging apply to arbitrary rules.
+
+\paragraph{Context.}
+Anshelevich and Postl \cite{ap} give the optimal nonprivate two-candidate guarantee via probabilities proportional to squared support. Sakaue et al.\ \cite{sf} study private metric voting for general candidate sets. In particular their Proposition E.6 gives $\delta\ge1/(1+A+\cdots+A^{n-1})$ for finite distortion with $b=1$. They also give order bounds for distortion bounded away from three at $\delta=1/n$. We seek exact finite values for two candidates. Li et al.\ \cite{li} study a different set of objectives, including approximate Condorcet and efficiency axioms.
+
+Binary private mechanisms on graphs have a substantial prior theory. D'Oliveira et al.\ \cite{do} solve boundary problems using line graphs. Torkamani et al.\ \cite{te} give iterated probability bounds and extensions from prescribed boundary data (Lemma 1 and Algorithm 1 of the preprint). We use that propagation principle. The feasibility test at unanimity is a direct consequence of binary propagation. Here every vertex has two metric constraints depending on a common unknown loss, and no majority target is prescribed. Our focus is their joint optimization, the resulting central-count test and the exact scaling curve. Priority is provisional.
+
+\section{A formula with matching witnesses}
+Put $a_i=i/(n-i)$ for $0\le i<n$, and $S_r=\sum_{u=0}^{r-1}A^u$, including $S_0=0$. For $t\ge0$, the target $D=1+2t$ is equivalent to
+\begin{equation}\label{caps}
+ p_i\le t a_i,\qquad 1-p_i\le t a_{n-i},
+\end{equation}
+where a constraint with subscript $n$ is omitted. Indeed, normalize candidate distance to one (zero distance is harmless). If $Y$ is optimal, $C(Y)\ge i/2$ by the triangle inequality and $C(X)-C(Y)\le n-i$. These bounds are simultaneously approached by placing the $i$ supporters of $X$ just on its side of the midpoint and everyone else near $Y$ on the unit segment, using distinct points if necessary. This forces the first cap, including $p_0=0$ by a limit. Interchanging names gives the other cap, including $p_n=1$.
+
+\begin{theorem}\label{main}
+Let $B=\ceil{n/b}$. Finite distortion is possible exactly when
+\begin{equation}\label{boundary}
+ \delta(S_{\floor{B/2}}+S_{\ceil{B/2}})\ge1.
+\end{equation}
+If so, $\opt=1+2t_*$, where
+\begin{equation}\label{value}
+ t_*=\max\frac{1-\delta(S_r+S_s)}{A^r a_i+A^s a_\ell}.
+\end{equation}
+Take nonnegative integers $i,\ell<n$ with $0<i+\ell\le n$ and nonnegative integer splits $r+s=\ceil{(n-i-\ell)/b}$. An anonymous, neutral, universally truthful rule attains this value.
+\end{theorem}
+
+\begin{proof}
+First allow $i=\ell=0$ as well. Connect $i$ to $j=n-\ell$ by a shortest increasing path, of length $d=\ceil{(j-i)/b}$. After $r$ edges, privacy bounds the probability of $X$ by $A^r t a_i+\delta S_r$. The same vertex is $s=d-r$ edges from $j$, so the probability of $Y$ there is at most $A^s t a_\ell+\delta S_s$. Adding gives
+\begin{equation}\label{dual}
+ 1\le t(A^r a_i+A^s a_\ell)+\delta(S_r+S_s).
+\end{equation}
+This is a sparse LP dual certificate: each chain uses successive nonnegative powers of $A$ as multipliers on the original privacy inequalities, together with its starting cap. For $i=\ell=0$ the strongest split is balanced since the increments of $S$ are nondecreasing. This yields \eqref{boundary}. For $b=1$, it strictly improves the one-direction bound $1/S_n$ when $A>1$. For other pairs we obtain \eqref{value}, positive already at $d=0$.
+
+Conversely suppose \eqref{dual} holds throughout. Write $u_i=\min(1,t a_i)$ with $u_n=1$ and define
+\[
+ L(x)=Ax+\delta,\qquad R(x)=1-(1-x-\delta)/A,\qquad
+ F(x)=\min\{1,L(x),R(x)\}.
+\]
+For $0\le x\le y\le1$, the four directed privacy inequalities for probabilities $x,y$ are equivalent to $y\le F(x)$. Set
+\begin{equation}\label{env}
+ p_j=\min_{0\le i\le j} F^{\ceil{(j-i)/b}}(u_i),
+\end{equation}
+where exponents denote iteration. This lies in $[0,u_j]$. It is nondecreasing since $F$ is nondecreasing, $F(x)\ge x$ on $[0,1]$, and the new term $u_{j+1}$ is at least $u_j$. For $k<j\le k+b$, extend a minimizing path to $k$ by one edge. Its new length is at least the shortest length to $j$, hence $p_j\le F(p_k)$.
+
+It remains to verify every lower cap. In expanding $F^d$, clipping can be postponed to the end since $L,R$ preserve $[1,\infty)$. Monotonicity distributes each map over minima. Among words with $r$ copies of $L$ and $s$ copies of $R$, applying all $L$ first minimizes the result, because
+\[
+ L(R(x))-R(L(x))=(A-1)(A-1+2\delta)/A\ge0.
+\]
+Thus for $j>0$ and $i\le j$ with $u_i<1$, each potentially minimizing unclipped value is
+\[
+ R^s(L^r(t a_i))=1-\frac{1-A^r t a_i-\delta(S_r+S_s)}{A^s}
+ \ \ge\ 1-t a_{n-j}
+\]
+by \eqref{dual}. A clipped value or a term starting at one also suffices. This proves \eqref{caps}. Taking $t=t_*$ proves attainment.
+
+Finally average $p_j$ with $1-p_{n-j}$. Both are feasible and nondecreasing. For a common uniform draw in $(0,1)$ elect $X$ if the draw is at most the averaged probability. Each fixed draw gives a monotone binary rule, so no voter gains by misreporting. Privacy is asserted for the randomized output only.
+\end{proof}
+
+\paragraph{Evaluation.}
+For a fixed $d$ and split with positive numerator, only $i+\ell=m=\max(0,n-db)$ matters: reducing a larger sum to $m$ preserves $d$ and decreases the denominator. When $m=0$, \eqref{boundary} rules out positive numerators. Otherwise minimize
+$A^r x/(n-x)+A^s(m-x)/(n-m+x)$ on $[\max(0,m-n+1),\min(m,n-1)]$.
+This is convex, so test the bounding integers around the clipped stationary point
+\[
+ x=\frac{n A^{s/2}-(n-m) A^{r/2}}{A^{r/2}+A^{s/2}}.
+\]
+This leaves $O(B^2)$ candidate comparisons in real arithmetic, without a bit-complexity claim. For rational $A,\delta$ one can instead locate the minimum by binary search comparing adjacent rational values, avoiding square roots. Once $t$ is known, \eqref{env} takes linear time via $p_0=0$ and
+$p_j=\min\{u_j,F(p_{\max(0,j-b)})\}$: the latest $b$ starting caps are at least the cap at $j-b$ when that index exists, and older paths lose exactly one edge on truncation there.
+
+\section{The cost of keeping the nonprivate optimum}
+Let $k=\floor{n/2}$, $h=n-k$ and $t_0=kh/(k^2+h^2)$. Without privacy the two caps must sum to at least one at each interior count. The largest required $t$ is $t_0$, since $i(n-i)/(i^2+(n-i)^2)$ is maximized at $k,h$. The rule
+\[
+ g_i=t_0 a_i\quad (i\le k),\qquad g_i=1-g_{n-i}\quad(i>k)
+\]
+satisfies both caps and is nondecreasing. At $k,h$ the caps force equality for every optimal anonymous rule.
+
+\begin{theorem}\label{center}
+If $1\le b\le k$ and $\delta\ge g_b$, the least multiplier preserving $\opt=1+2t_0$ is
+\[
+ A_*=\max\left\{1,\ \max_{\max(1,k-b)\le i\le k}
+ \frac{g_{i+b}-\delta}{g_i}\right\}.
+\]
+One and the same rule $g$ works throughout this region whenever $A\ge A_*$.
+\end{theorem}
+\begin{proof}
+For the stated indices any optimal rule after averaging has $p_i\le g_i$ and $p_{i+b}\ge g_{i+b}$, including the forced count $k$. Privacy gives the lower bound.
+
+For sufficiency, monotonicity and reflection reduce all comparisons to $g_{i+b}-A g_i\le\delta$: any shorter interval extends to width $b$, and reflection handles the other outcome. If $i\ge h$, its reflected interval starts at $n-i-b$ and has difference at least as large, since the reflected difference minus the original is $(A-1)(g_i+g_{i+b}-1)\ge0$. Central intervals are covered by the formula or by $i=0$. On $0\le x\le k-b$ interpolate the lower half by $g(x)=t_0 x/(n-x)$. The derivative of $g(x+b)-Ag(x)$ has the sign of
+$((n-x)/(n-x-b))^2-A$, which changes sign only from negative to positive. The difference $g(x+b)-Ag(x)$ therefore attains its maximum at an endpoint, covered by $\delta\ge g_b$ or the central test.
+\end{proof}
+
+The restriction on $\delta$ guarantees that $g$ can leave unanimity fast enough. It is unnecessary in general: for $n=4,b=1,A=4,\delta=1/10$, the probabilities $(0,1/10,1/2,9/10,1)$ satisfy privacy and attain two despite $g_1=1/6$. In contrast, even within the stated range a comparison strictly across the center can matter. At $n=12,b=3,\delta=1/4$, the edge $4\to7$ requires $A\ge11/7$, while $3\to6$ requires only $3/2$ and the other central edges require less.
+
+\section{A sharp single-ballot transition}
+Fix even $n=2k\ge4$, $b=1$ and $\delta=1/n$. Here $g_1\le1/n$. The edge $k-1\to k$ in Theorem~\ref{center} gives $A_*=1+2/n$, since the reflected edge is weaker. Below this point the entire optimum has a simpler one-dimensional description.
+
+\begin{theorem}\label{single}
+For $1\le A\le1+2/n$ set $q_k=1/2$ and $q_i=\max(0,(q_{i+1}-1/n)/A)$ down to $i=0$. Then
+\[
+ \opt=1+2\max_{1\le i\le k}q_i(n-i)/i .
+\]
+For $A\ge1+2/n$ the optimum is two.
+\end{theorem}
+\begin{proof}
+After neutralization the tie probability is $1/2$, forcing $p_i\ge q_i$ by privacy. Reflect $q$ above $k$. Below the tie, $q_i\le i/n$ by downward induction so $q_0=0$. The sequence is nondecreasing and $q_{i+1}\le A q_i+1/n$. The complementary comparison is weaker because $q_i+q_{i+1}\le1$. Reflection gives all other comparisons.
+
+Let $t$ denote the displayed maximum. The upper caps hold below the tie. For the opposite caps, $t\ge1/2$ and $w_i=1-t(n-i)/i$ has increments $tn/[i(i+1)]\ge2/n$ for $1\le i<k$. But $q_{i+1}-q_i\le(A-1)/2+1/n\le2/n$, and $q_k\ge w_k$. Thus $q_i\ge w_i$ throughout, proving attainment. Theorem~\ref{center} supplies the remaining range.
+\end{proof}
+
+\begin{cor}
+Take $A=1+c/n$ for fixed $c\ge0$ along even electorates. The limiting optimum is three at $c=0$ and two at $c\ge2$. For $0<c<2$ put
+\[
+ H(x)=(1/2+1/c)e^{-c(1/2-x)}-1/c .
+\]
+There is a unique $x_c\in(0,1/2)$ with $x_c(1-x_c)H'(x_c)=H(x_c)$. The limit is $1+2H(x_c)(1-x_c)/x_c$.
+\end{cor}
+\begin{proof}
+At $c=0$, $q_i=i/n$ and the optimum is $3-2/n$. For $0<c<2$ the recursion gives the positive part of $(1/2+1/c)(1+c/n)^{i-k}-1/c$. At $x=i/n$ the unclipped expression converges uniformly to $H(x)$ by the logarithm expansion. Since $H(0)<0$, clipping kills a fixed neighborhood of zero for all large $n$. On the remaining compact interval uniform convergence and mesh refinement give the continuous maximum. Before clipping the derivative of $H(x)(1-x)/x$ has the sign of $G=x(1-x)H'-H$. We have $G(0)>0$, $G(1/2)=c/8-1/4<0$ and $G'=x(c(1-x)-2)H'<0$ in the interior. The maximum is positive and unique.
+\end{proof}
+
+\section{Checks and scope}
+A rational scan tested Theorem~\ref{center} for $2\le n\le101$, all $1\le b\le k$ and $\delta=g_b+(1-g_b)z/4096$ for $0\le z<4096$ integral. Across $10{,}444{,}800$ triples, the maximum over all width-$b$ comparisons for $g$ agreed with the central lower bound. In $2{,}627{,}748$ cases the multiplier exceeded one. This scan tests a specific candidate, with a matching lower bound from forced inequalities.
+
+A separate exact check uses 342 instances of Theorem~\ref{main}. Each record contains the input, $t$, the primal probabilities and $(i,\ell,r)$ for a tight inequality \eqref{dual}, or a contradictory zero-coefficient inequality for infinite distortion. A numerical LP check used 880 instances, including 300 with variables for all labelled profiles. All feasibility decisions agreed, and finite objective discrepancies in $t$ were below $10^{-7}$. These calculations test the formulas on finite inputs. The proofs cover arbitrary real budgets. They rely on a binary output and a one-dimensional support count, and give no corresponding claim for three candidates or for public release of the random seed.
+
+\paragraph{Reproduction.}
+The counts above are reported computations. Independent replay requires the programs and certificate distributed with this note. The accompanying \texttt{search.rs} compares exact ratios using cross multiplication. Compile it and \texttt{solve.rs} separately with \texttt{rustc -O -C overflow-checks=yes}. The latter writes \texttt{certificate.json}. Run \texttt{python dumb\_verifier.py} in that directory to check both caps and both privacy events in each direction, then compare the claimed value with the path witness. Run \texttt{python falsify.py} with SciPy for the numerical test. Its labelled cases use every binary string of length $n$ and impose all directed Hamming-neighborhood constraints without symmetry reduction.
+
+\begin{thebibliography}{9}
+\bibitem{ap} E. Anshelevich and J. Postl. Randomized social choice functions under metric preferences. \emph{JAIR}, 2017. \url{doi:10.1613/jair.5340}.
+\bibitem{do} R. G. L. D'Oliveira, M. M\'edard and P. Sadeghi. Differential privacy for binary functions via randomized graph colorings. \emph{ISIT}, 2021. \url{doi:10.1109/ISIT45174.2021.9517935}.
+\bibitem{te} S. Torkamani, J. B. Ebrahimi, P. Sadeghi, R. G. L. D'Oliveira and M. M\'edard. Optimal binary differential privacy via graphs. \emph{IEEE JSAIT}, 2024. \url{doi:10.1109/JSAIT.2024.3384183}. Preprint 2310.20486.
+\bibitem{li} Z. Li, A. Liu, L. Xia, Y. Cao and H. Wang. Trading off voting axioms for privacy. Preprint, 2023. \url{doi:10.48550/arXiv.2307.07219}.
+\bibitem{sf} S. Sakaue, K. Fujii, S. Kumabe and Y. Yoshida. Sensitivity and differential privacy in metric voting with distortion below three. Preprint, 2026. \url{doi:10.48550/arXiv.2607.26388}.
+\end{thebibliography}
+\end{document}

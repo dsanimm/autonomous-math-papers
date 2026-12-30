@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries An integer threshold for the fastest crossing\\[4pt]
+of a path with biased sites\par}
+\vspace{6pt}
+\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}
+\end{center}
+\begin{abstract}
+A reflected walk crosses a fair interval containing a prescribed number of identical right-biased sites. The real minimizer of its mean crossing time is known. We identify a sharp regime with a closed form for the integer minimum for lengths \(m+1\) edges above or below a length admitting an integral real optimum with \(md\) biased sites. Shortening requires the baseline interior gap \(a\ge2\). Changing precisely every \(d\)th gap by one is uniquely optimal when \(r\sum_{j=0}^{m-2}r^{dj}<1\), where \(r\) is the left-to-right odds at a biased site. Above the threshold a single relocation improves the correction. The proof turns an unrestricted signed integer problem into a particle problem and balances discrete supporting slopes at all interior particles.
+\end{abstract}
+
+\section{The finite problem}
+From 0 the walk steps to 1. At each of \(k\) selected sites in
+\(\{1,\dots,N-1\}\) it steps right with probability \(p=1/(1+r)\),
+\(0<r<1\), and left otherwise. At the other interior sites it steps either
+way with equal probability. We minimize \(H=\E_0 T_N\) over all choices of
+the \(k\) sites. Consecutive distances between 0, the selected sites in order,
+and \(N\) form a positive integer vector \(g=(g_0,\ldots,g_k)\) of sum \(N\).
+Each such vector determines one environment.
+
+Procaccia and Rosenthal \cite[Prop.~2.2]{PR} treated this very segment
+problem in their study of speed on the line. They obtained the quadratic
+penalty above the real minimum
+\[
+ H_{\rm real}=\frac{N^2}{1+(2p-1)k}
+\]
+and identified when the real optimizer is integral. For nonintegral
+optima the penalty couples the rounding errors. Which coordinates should
+move together? We give an exact answer for a family in which the number
+of corrections can grow proportionally to the number of sites.
+
+Fix integers \(B>a\ge1,\ m\ge2,\ d\ge1\), and set
+\[
+ r=1-a/B,\quad k=md,\quad b=(B,a,\ldots,a,B),\quad
+ L=2B+(k-1)a,\quad C=2B-a .
+\]
+The vector \(b\) has length \(k+1\). Choose \(\epsilon=1\), or
+\(\epsilon=-1\) if \(a\ge2\). Write \(s=m+1,\ N=L+\epsilon s\).
+The special length \(L\) admits the real optimum \(b\). At length \(N\)
+we will test the feasible prescription
+\[
+             g_i^*=b_i+\epsilon\one_{\{d\mid i\}},\qquad 0\le i\le k .
+\]
+The equal spacing here refers to indices in the gap list. The physical
+distances between biased sites can vary.
+
+\newpage
+\section{Sharp rule and consequences}
+Put \(t=r^d\), \(A_j=1+t+\cdots+t^{j-1}\) for \(j\ge1\), and \(A_0=0\).
+\begin{theorem}\label{th}
+If \(r A_{m-1}<1\), then \(g^*\) is the unique minimizer and
+\begin{equation}\label{val}
+\min H=C(L+2\epsilon s)+s+2\sum_{h=1}^m(s-h)t^h .
+\end{equation}
+If \(r A_{m-1}>1\), moving the correction at index \(d\) to \(d-1\)
+strictly improves \(g^*\). The change in \(H\), new minus old, is
+\begin{equation}\label{move}
+             2(1-r)r^{d-1}(1-r A_{m-1}).
+\end{equation}
+These alternatives exhaust the stated integer parameters.
+\end{theorem}
+The sum in \eqref{val} is
+\(t[m-(m+1)t+t^{m+1}]/(1-t)^2\).
+The theorem locates the exact loss of optimality of one prescription.
+We leave the general minimizer on the far side of the threshold open.
+
+\begin{corollary}
+For fixed \(B,a,d\) and admissible sign, the prescription works for every
+\(m\ge2\) if and only if \(r+r^d\le1\).
+\end{corollary}
+\begin{proof}
+The quantities \(r A_{m-1}\) increase strictly to \(r/(1-r^d)\).
+Every finite one lies strictly below this limit.
+\end{proof}
+
+\paragraph{Failure of nearest rounding.}
+Take \(B=2,\ a=1,\ d=5,\ \epsilon=1\).
+For every \(m\ge2\) the unique optimum puts its first biased site at 3.
+The real optimum at length \(N\) is \(Nb/L\), as verified below.
+Its first site is at
+\[
+                 2+\frac{2(m+1)}{5m+3}<2+\frac12 .
+\]
+Thus even the first coordinate of the nearest-integer rounding of the
+real site locations misses. Here \(k=5m\) tends to infinity.
+
+\paragraph{A switch with fixed odds.}
+Take \(B=3,\ a=1,\ d=2,\ \epsilon=1\).
+For \(m=3\) the test gives \(26/27<1\), whereas at \(m=4\) it gives
+\(266/243>1\). Thus the rule fails from \(m=4\) onwards although the
+odds and period stay fixed. The improvement arises near an endpoint.
+For \(d=1\) a moved correction even stacks on an existing correction.
+The proof must allow this as well as possible negative residual counts.
+
+\newpage
+\section{From first passage to signed corrections}
+\subsection*{The gap kernel}
+Let \(\rho_i\) be the left-to-right odds at site \(i>0\) before absorption.
+With \(v_i=\E_i T_N\), let \(h_i=v_i-v_{i+1}\), \(0\le i<N\).
+These expectations are finite since a block of \(N\) steps has uniformly
+positive probability of reaching \(N\) from any transient state.
+The first-step equations give
+\[
+ h_0=1,\qquad h_i=1+\rho_i(1+h_{i-1}),\qquad H=\sum_{i=0}^{N-1}h_i .
+\]
+Expanding, each edge contributes one and each pair of distinct edges
+contributes twice the product of the odds at the sites separating them.
+Edges in gaps \(i,j\) are separated by \(|i-j|\) biased sites. Grouping
+pairs, including those within a single gap, gives
+\begin{equation}\label{gap}
+ H=g^\top K g,\qquad K_{ij}=r^{|i-j|},\qquad 0\le i,j\le k .
+\end{equation}
+This is the gap-coordinate form of the known quadratic calculation.
+
+Since \(a=(1-r)B\), the endpoint weights \(B\) can be obtained by
+folding the geometric tails of the constant weights \(a\) on \(\Z\)
+onto \(0,k\). More explicitly, for \(0\le i\le k\) the terms with
+\(j\le0\) sum to \(a r^i/(1-r)=Br^i\), and similarly at the right.
+Thus \(Kb=a(1+r)/(1-r)\,\one=C\one\).
+Positive definiteness follows from \eqref{prefix} below. This proves that
+\(Nb/L\) uniquely minimizes the real quadratic form at fixed sum.
+Indeed any zero-sum change kills its linear term.
+
+For a feasible \(g\) let \(z=\epsilon(g-b)\). Then \(z\) is integral,
+\(\sum_i z_i=s\), and
+\begin{equation}\label{shift}
+ H=CL+2\epsilon Cs+Q(z),\qquad Q(z)=z^\top K z .
+\end{equation}
+Dropping \(b+\epsilon z\ge\one\) enlarges the search space. We first
+minimize over \emph{all} signed integer vectors of sum \(s\). The next
+lemma justifies a reduction that would be unsafe to assume from the
+positive entries of \(K\) alone.
+
+\begin{lemma}\label{positive}
+For any \(0<r<1\), any \(k\ge1\) and positive integer \(s\), every
+integer minimizer of \(Q\) with sum \(s\) is nonnegative.
+\end{lemma}
+\begin{proof}
+Extend \(z\) by zero and put \(X_i=\sum_{j\le i}z_j\) on \(\Z\).
+Then \(X_i=0\) for \(i<0\) and \(X_i=s\) for \(i\ge k\).
+We have
+\begin{equation}\label{prefix}
+ Q(z)=(1-r)^2\sum_{i<j}r^{j-i-1}(X_j-X_i)^2=:\mathcal E(X).
+\end{equation}
+\newpage
+Indeed the coefficient of the ordered product \(z_u z_v\), \(u\le v\),
+sums over \(i<u,\ j\ge v\), giving \(r^{v-u}\) by two geometric sums.
+Absolute convergence follows by expanding over finitely many \(u,v\).
+Nearest pairs alone give the lower bound \((1-r)^2\sum_i z_i^2\).
+Hence \(K\) is positive definite even over the reals, and an integer
+minimum exists.
+
+Clipping \(X\) to \([0,s]\) preserves feasibility and can only decrease
+each squared difference. Any clipped entry gives a strict decrease
+against a fixed boundary value. Thus every minimizer already lies
+in this range. Take such a minimizer and set \(Y_i=X_{i+1}\).
+By translation, \(Y\) minimizes the same energy with the free index
+window shifted from \([0,k-1]\) to \([-1,k-2]\).
+The pointwise minimum \(X\wedge Y\) is feasible in the original window
+and \(X\vee Y\) in the shifted one, by the range bound.
+For each pair of indices, sorting the two values at both indices in
+the same order decreases or preserves the sum of squared differences.
+For opposite strict orders the saving before weighting is
+\(2|X_i-Y_i||X_j-Y_j|>0\). Therefore
+\[
+ \mathcal E(X\wedge Y)+\mathcal E(X\vee Y)
+ \le \mathcal E(X)+\mathcal E(Y)
+\]
+with strict inequality if the sequences cross strictly anywhere in
+both directions. Minimality forbids strictness. Since \(X\) rises from
+0 to \(s>0\), some \(i\) satisfies \(X_i<Y_i\).
+Consequently \(X_j\le Y_j\) everywhere, proving the lemma.
+\end{proof}
+
+\section{A finite interval of repelling particles}
+Write a nonnegative \(z\) as the occupation counts of \(s=m+1\)
+ordered particles at integer positions
+\(0\le x_0\le\cdots\le x_m\le md\), with repetitions allowed. Then
+\[
+             Q=s+2\sum_{0\le i<j\le m}r^{x_j-x_i}.
+\]
+We test \(x_i^*=id\). For \(n\ge1\) and integer \(u\ge0\), convexity
+on the integers gives
+\begin{equation}\label{support}
+ r^u-r^n\ \ge\ -(1-r)r^n c(u-n),\qquad 1\le c\le1/r.
+\end{equation}
+The two extremal slopes are the forward and backward differences at
+\(n\). This follows by summing the increasing successive differences
+from one argument to the other. In particular if \(c<1/r\), then
+\(u<n\) forces strict inequality. Choosing a separate
+slope for each pair gives the following balance.
+
+\newpage
+\subsection*{Proof of Theorem \ref{th}}
+Suppose \(rA_{m-1}\le1\). Apply \eqref{support} to each pair with
+\(n=d(j-i)\), \(u=x_j-x_i\). Choose
+\[
+ c_{0i}=A_{m-i},\qquad c_{im}=A_i\qquad(1\le i<m),
+ \qquad c_{ij}=1\ \text{for all other pairs}.
+\]
+All coefficients lie in \([1,1/r]\). Let \(w_{ij}=t^{j-i}c_{ij}\).
+At interior index \(i\) the sums of weights on its left and right are
+\[
+ \sum_{j<i}w_{ji}=t^i A_{m-i}+t A_{i-1}
+ =\sum_{h=1}^{m-1}t^h
+ =t^{m-i}A_i+t A_{m-i-1}=\sum_{j>i}w_{ij}.
+\]
+Consequently, if \(y_i=x_i-id\), then
+\[
+ \frac{Q(x)-Q(x^*)}{2(1-r)}
+ \ \ge\ -\sum_{i<j}w_{ij}(y_j-y_i)
+ =y_0\sum_{j>0}w_{0j}-y_m\sum_{i<m}w_{im}\ \ge0 .
+\]
+Here \(Q(x)\) denotes the energy of the occupation counts. The signs
+come from the interval endpoints. If \(r A_{m-1}<1\), all \(c_{ij}<1/r\).
+Equality requires every adjacent distance to be at least \(d\).
+The interval has length \(md\), so all distances between neighbors
+are exactly \(d\) and the endpoints are occupied. This proves uniqueness.
+
+By Lemma \ref{positive} this is a global bound for the signed problem.
+The minimizing counts at \(0,d,\dots,md\) give positive gaps for either
+allowed sign. Thus \eqref{shift} attains the bound. Counting the \(s-h\)
+pairs at distance \(dh\) gives \eqref{val}.
+
+For the converse change \(x_1=d\) to \(d-1\). Its interaction with
+\(x_0\) increases by \((1-r)r^{d-1}\), and the interactions to its right
+decrease in total by \((1-r)\sum_{h=1}^{m-1}t^h\).
+Doubling gives \eqref{move}. If \(d=1\) and the sign is negative the
+new endpoint gap is \(B-2\ge1\), since \(B>a\ge2\).
+All other cases also preserve positivity. Hence the proposed solution
+loses strictly above the threshold.
+
+Finally, for \(m=2\) the test quantity is \(r<1\). For \(m\ge3\)
+the polynomial \(\sum_{j=0}^{m-2}r^{1+dj}-1\) is monic with constant
+term \(-1\), so it has no rational root in \((0,1)\).
+Equality can give a tie in the auxiliary particle problem with real
+odds, never in the integer-base walk.\hfill\qedsymbol
+
+\newpage
+\section{Scope and checks}
+\paragraph{Relation to earlier work.}
+The baseline and the continuous minimizer come from \cite{PR}.
+Lampert and Shapira \cite{LS} study two strictly right-biased site types
+and asymptotically optimal spacing. Cassel, Mannor and Tennenholtz
+\cite{CMT} maximize traversal time over permutations. Our finite minimum
+depends on an arithmetic restriction on the length. We make no claim
+to settle general drift placement or speed on the infinite line.
+
+In kernel language Alfonsi and Schied \cite{AS} minimize energy over
+measures of fixed mass on a real interval. Emmerich \cite{E} studies
+continuous particle locations, including endpoint clustering for the
+exponential potential. Here both the masses in the signed problem and
+the particle locations after uncrossing are integral. The proposed
+contribution is the finite threshold and its use in the integer
+correction to the crossing time. Bibliographic searches cannot establish
+priority.
+
+\paragraph{Exact checks.}
+The following enumeration eliminates the hitting equations by first
+differences with a common denominator \(B^k\). Each row scans all
+\(\binom{N-1}{k}\) labeled environments. The last column records whether any are
+strictly better than the prescription.
+\begin{center}
+\begin{tabular}{@{}rrrrcrrrl@{}}
+\toprule
+\(m\)&\(d\)&\(B\)&\(a\)&sign&\(N\)&\(k\)&chains&better?\\
+\midrule
+8&2&2&1&+&28&16&13,037,895&no\\
+12&1&2&1&+&28&12&17,383,860&no\\
+6&2&4&2&$-$&23&12&646,646&no\\
+10&1&3&1&+&26&10&3,268,760&yes\\
+5&2&3&1&+&21&10&184,756&yes\\
+3&2&3&1&+&15&6&3,003&no\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each predicted minimum was unique. A separate Cramer-rule calculation
+checked 36,824 environments in 46 smaller parameter sets.
+The accompanying finite certificate checks 160 prescribed environments,
+the slope identities and the relocation costs. The proof uses no enumeration.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{AS} A. Alfonsi and A. Schied. Capacitary measures for completely
+monotone kernels via singular control. \doi{10.1137/120862223}.
+\bibitem{CMT} A. Cassel, S. Mannor and G. Tennenholtz. The pendulum
+arrangement: maximizing the escape time of heterogeneous random walks.
+\doi{10.48550/arXiv.2007.13232}.
+\bibitem{E} M. T. M. Emmerich. Critical phase transitions in minimum-energy
+configurations for the exponential kernel family \(e^{-|x-y|^q}\) on the
+unit interval. \doi{10.48550/arXiv.2603.28179}.
+\bibitem{LS} A. Lampert and A. Shapira. On maximizing the speed of a random
+walk in fixed environments. \emph{Electron. Commun. Probab.} 18 (2013).
+\doi{10.1214/ECP.v18-2431}.
+\bibitem{PR} E. B. Procaccia and R. Rosenthal. The need for speed:
+maximizing the speed of random walk in fixed environments.
+\emph{Electron. J. Probab.} 17 (2012). \doi{10.1214/EJP.v17-1800}. Proposition numbering follows \doi{10.48550/arXiv.1109.0832}.
+\end{thebibliography}
+\end{document}

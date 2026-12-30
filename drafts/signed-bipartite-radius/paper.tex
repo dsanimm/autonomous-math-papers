@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,url}
+\setlength{\emergencystretch}{2em}
+\date{}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\begin{document}
+\title{The least spectral radius at prescribed frustration in signed $K_{4,n}$}\maketitle
+
+\begin{abstract}
+We determine the minimum adjacency spectral radius among all signings of $K_{4,n}$ with a given frustration index. Below index $n$, every minimizer can be switched to a union of negative stars whose sizes differ by at most one. At and above $n$, the minimum squared radius is usually the least multiple of four at least $n$. When $4$ divides $n$, however, the minimum oscillates with the parity of the index, with a jump of $2\sqrt{3}$. The proof uses the two orthogonal bases formed by projective sign vectors of length four.
+
+\end{abstract}
+\section{The constrained minimum}
+
+Write $B$ for the $4\times n$ matrix of edge signs. The adjacency matrix has off-diagonal blocks $B,B^\top$ and zero diagonal blocks, so its squared spectral radius is $\rho^2=\lambda_{\max}(BB^\top)$. Switching multiplies individual rows or columns by $-1$. The frustration index $f$ is the fewest negative entries left after switching. Equivalently it is the fewest edges to delete to make every cycle positive. Indeed, a signing with positive cycle products can be switched positive by first making a spanning forest positive, after which each remaining edge closes a positive fundamental cycle. Conversely, deleting the negatives after any switching leaves only positive cycles.
+
+Let $M(n,f)$ be the minimum of $\rho^2$ at index $f$. In matrix terms we minimize $\|B\|_2^2$ at fixed $\|B\|_{\infty\to1}=4n-2f$. The latter norm is the largest sum of entries after switching, by maximizing a bilinear form over the vertices of two cubes.
+
+\textbf{Theorem 1.} Let $n\ge4$ and $f$ be a nonnegative integer. Every $f<n$ is possible. For $f=n+h$ with $h\ge0$, put $L=n-4h$. Such an index is possible precisely when $L\ge2$ or when $L=0$ and $h$ is even. For possible indices, writing $d=n-f$ and $f=4q+r$, $0\le r<4$, we have
+\[
+M(n,f)=\begin{cases}
+4q+2(d+1+\sqrt{(d-1)^2+dr}) & f<n,\\
+n+2\sqrt{3} & f\ge n,\quad 4\mid n,\quad h\ \text{odd},\\
+4\lceil n/4\rceil & \text{otherwise}.
+\end{cases}
+\]
+For $f<n$ the minimizer is unique up to switching and permutations within the parts. It has $d$ positive columns and $f$ columns each with one negative entry, distributed among the four rows as evenly as possible.
+
+For instance, at $n=16$ the five indices from $16$ through $20$ give successive minima $16,16+2\sqrt{3},16,16+2\sqrt{3},16$. Thus increasing frustration need not decrease even the smallest attainable squared radius.
+
+\textbf{Relation to previous work.} Bowlin~\cite{r1} gives exact maximum frustration for complete bipartite graphs with smaller part at most seven. Sol\'e and Zaslavsky~\cite[pp.~547--548]{sz} already give the four-row endpoint. We include it for completeness. Stani\'c~\cite{r2} relates the largest eigenvalue to frustration by general inequalities. Conde, Dratman and Grippo~\cite{r3} study spectral maximization over unbalanced bipartite graphs. For the opposite extremum considered here, we fix both parts and the exact switching minimum.
+
+The spectra of the examples themselves have substantial precedent. Negative matchings~\cite{r4} cover the construction for $f\le4$ in the first regime. More generally its nonempty negative stars are disjoint complete bipartite graphs, a class explicitly treated by Pirzada, Shamsher and Bhat~\cite{r5,r6}. For regular negative edges see also Ou, Qiu and Tang~\cite{r7}. Our question is whether any signing at the same frustration can improve upon these constructions, including when the star description ceases to apply. We make no claim of priority for a spectrum calculation on a prescribed negative subgraph.
+
+\section{Two bases and a switching constraint}
+
+Up to overall sign there are eight length-four sign columns. Normalize them to length one. Those with an even number of minus signs form an orthonormal basis $U$, and those with an odd number form another, $V$. Indeed distinct classes of the same parity differ in two positions, while opposite parities give inner products of absolute value $1/2$. Write $x_i,y_j$ for the multiplicities in these bases, $S,T$ for their sums and $X,Y$ for their maxima. In particular $S+T=n$. Put
+\[
+G=BB^\top/4=U\operatorname{diag}(x)U^\top+V\operatorname{diag}(y)V^\top,\qquad \lambda=\lambda_{\max}(G).
+\]
+For a row switching vector of type $U_i$, optimizing column signs gives sum $4x_i+2T$. The other basis gives $4y_j+2S$. Hence
+\[
+d=n-f=\max(2X-S,2Y-T).
+\]
+Interchange the bases as needed to have $2X-S=d$. Testing $G$ on a most frequent vector of either basis gives
+\[
+\lambda\ge\max(X+T/4,Y+S/4). \tag{1}
+\]
+
+\section{Below the threshold}
+
+Suppose $d>0$. Write $S=d+2k$, $X=d+k$ with $k=S-X\ge0$, so $T=f-2k$. By (1),
+\[
+\lambda\ge d+f/4+k/2. \tag{2}
+\]
+For $k=0$, take $x=(d,0,0,0)$ and balance $y$ at sum $f$ by giving $r$ entries value $q+1$ and the others $q$. This is feasible since $2\lceil f/4\rceil\le n$ for $f<n$ and $n\ge4$, so $2Y-T\le d$.
+
+In the $V$ basis, after changing signs of basis vectors, $G$ is $\operatorname{diag}(y)+(d/4)\mathbf{1}\mathbf{1}^\top$ with $\mathbf{1}$ the four-vector of ones. Its largest eigenvalue is the unique $z>Y$ satisfying
+\[
+1=\frac d4\sum_{j=1}^4\frac{1}{z-y_j}. \tag{3}
+\]
+Indeed a coordinate test gives strict excess over $Y$, and solving the eigenvector equation above $Y$ gives (3), with strictly decreasing right side. For fixed sum, balancing uniquely minimizes this root up to permutation. Moving one unit from a larger entry to a smaller one when the gap is at least two strictly decreases the sum at the old root by strict convexity of $t\mapsto1/(z-t)$. The new maximum entry has not increased, so the root strictly decreases.
+
+For balanced counts put $w=z-q$. If $r>0$, (3) reduces to $w^2-(d+1)w+d(4-r)/4=0$, with $w>1$, giving
+\[
+z=q+\frac{d+1+\sqrt{(d-1)^2+dr}}2.
+\]
+For $r=0$ this also gives $q+d$ directly. In all cases $z\le d+f/4+1/4$. Indeed $\sqrt{(d-1)^2+dr}\le d-1+(r+1)/2$ since the difference of the squared sides, right minus left, is $d-1+(r-1)^2/4$. Thus (2) excludes all $k\ge1$. Switching the repeated type to the all-positive vector makes the opposite types single flips up to column signs. Row permutations permute those four types arbitrarily, proving the equality assertion.
+
+\section{At and above the threshold}
+
+Let $h=-d\ge0$. Put $a=S-2h$, $b=T-2h$. Both are nonnegative since $S/4\le X\le(S-h)/2$ and similarly for $Y$. They sum to $L$. For a group of size $2h+c$ its largest count must be at most $(h+c)/2$. Thus even the balanced distribution requires
+\[
+2\lceil(2h+c)/4\rceil\le h+c. \tag{4}
+\]
+For even $h$ this excludes just $c=1$ among nonnegative integers, and for odd $h$ just $c=0$, by reduction modulo four. Thus $L=1$ is impossible, as is $L=0$ for odd $h$. Conversely choose $a=0$ for even $h$ or $a=1$ for odd $h$, set $b=L-a$, and balance each group separately. In the stated feasible range both satisfy (4), with equality for the first group. This realizes exactly $f$.
+
+\textbf{The integral lower bound.} Define deficits $p=4X-S$ and $t=4Y-T$. They are sums of the differences between the maximum count and each count within a group. By (1),
+\[
+4\lambda\ge n+\max(p,t).
+\]
+We show $\lambda\ge\lceil n/4\rceil$. For $4\mid n$ this is immediate. Otherwise set $s=4\lceil n/4\rceil-n\in\{1,2,3\}$. If $\lambda<\lceil n/4\rceil$, then $p,t<s$ and $p+t\equiv s\pmod4$, forcing $p+t=s$. The two summands of $G$ have top eigenspaces of dimensions at least $4-p$ and $4-t$. These dimensions sum to more than four, so a common top vector gives $\lambda=X+Y=(n+s)/4$, a contradiction.
+
+\textbf{The parity obstruction.} Suppose $4\mid n$ and $h$ is odd. If $\lambda\ge n/4+1$ the desired bound already holds. Otherwise $p,t\le3$. Since $2X-S=-h$, $S$ is odd, and so is $T$. Thus $p,t$ are odd and sum to a multiple of four, so they are $1,3$ in some order. A deficit of one gives three maximal counts. If the other group has two or more maximal counts, the same intersection argument gives $\lambda=X+Y=n/4+1$. Otherwise its three lesser counts are all exactly one below its unique maximum. It follows that
+\[
+G=(n/4)I-uu^\top+vv^\top
+\]
+for unit vectors from opposite bases, with the scalar fixed by the trace. The last two terms have rank two, trace zero and squared Frobenius norm $\operatorname{tr}((vv^\top-uu^\top)^2)=2(1-1/4)$. Their nonzero eigenvalues are $\pm\sqrt{3}/2$. This proves the stronger lower bound.
+
+\textbf{Attainment.} Use the balanced groups just constructed. For even $h$, the first summand is $(h/2)I$, so $\lambda=h/2+\lceil T/4\rceil=\lceil n/4\rceil$. For odd $h$, put $m=(h+1)/2$ and write $T=4j+e$, $0\le e<4$. The first summand is $mI-uu^\top$, and the second is $jI+P$ for a projection onto $e$ members of the opposite basis. Here $n=4(m+j)-1+e$. For $e=0$ the largest eigenvalue is $m+j$. For $e=2,3$ the range of $P$ meets $u^\perp$ nontrivially, so it is $m+j+1$. These are the rounded bounds. For $e=1$ we obtain exactly the rank-two calculation above. This completes the proof.
+
+\section{Finite checks}
+
+An independent enumeration used all weak compositions of $n$ into eight column counts for $4\le n\le32$. The $76{,}904{,}520$ vectors gave $660$ distinct pairs $(n,f)$. The check computed $f$ by Hamming distances under all projective row switches. To compare the largest Gram eigenvalue with a proposed value $M$, translate $\det(zI-BB^\top)$ by $z=M+w$. Its roots in $w$ are real. All coefficients are strictly positive exactly when the largest eigenvalue is below $M$, by factorization in one direction and positivity on $w\ge0$ in the other. Nonnegative coefficients with zero constant term certify equality. Each sign comparison needs only integer arithmetic in a single square root. Every pair had an equality example and none had a smaller value. The proof for arbitrary $n$ is independent of this computation.
+
+For reproducibility, the Rust search centers the Gram matrix by subtracting $nI$. Write its characteristic polynomial as $z^4-Pz^2-Qz+D$. The off-diagonal entries have absolute value at most $32$, giving bounds $6\cdot32^2$, $8\cdot32^3$ and $9\cdot32^4$ on $|P|,|Q|,|D|$ by determinant expansion. Write $M-n=A+\sqrt B$ using the displayed formula without simplifying the radical. Then $|A|\le34$ and $0\le B\le4228$. Expanding at this point gives coefficients $x+y\sqrt B$ with $|x|<110{,}000{,}000$ and $|y|<1{,}500{,}000$ by substitution of these bounds. Hence both $x^2$ and $By^2$ fit signed 64-bit arithmetic. The separate Python verifier uses arbitrary integers. It checks all $660$ witnesses and repeats exhaustive comparison only for $n=4,5$.
+
+\begin{thebibliography}{9}
+\bibitem{sz} P. Sol\'e and T. Zaslavsky. A coding approach to signed graphs. SIAM J. Discrete Math. 7 (1994), 544--553. \url{https://doi.org/10.1137/S0895480189174374}.
+\bibitem{r1} Bowlin. Maximum Frustration in Bipartite Signed Graphs (2012). \url{https://doi.org/10.37236/2204}.
+\bibitem{r2} Stani\'c. Some relations between the largest eigenvalue and the frustration index of a signed graph (2022). \url{https://doi.org/10.63151/amjc.v1i.7}.
+\bibitem{r3} Conde, Dratman and Grippo. On the spectral radius of unbalanced signed bipartite graphs (2024 preprint). \url{https://doi.org/10.48550/arxiv.2408.07195}.
+\bibitem{r4} Akbari, Maimani and Majd. On the spectrum of some signed complete and complete bipartite graphs (2018). \url{https://doi.org/10.2298/fil1817817a}.
+\bibitem{r5} Pirzada, Shamsher and Bhat. On the eigenvalues of signed complete bipartite graphs (2021 preprint). \url{https://doi.org/10.48550/arxiv.2111.07262}.
+\bibitem{r6} Pirzada, Shamsher and Bhat. On the eigenvalues of complete bipartite signed graphs (2024). \url{https://doi.org/10.26493/1855-3974.3180.7ea}.
+\bibitem{r7} Ou, Qiu and Tang. Note on the spectra of signed complete bipartite graphs with regular negative edges (2026). \url{https://doi.org/10.1016/j.dam.2026.03.001}.
+\end{thebibliography}
+\end{document}
