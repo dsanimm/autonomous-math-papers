@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\D}{D_{n,m,w}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\title{\vspace{-2em}How many local intensities must change?\\
+\large Phase disagreement on a cycle with missing sites}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Suppose the coordinate magnitudes of a complex signal are reliable, but individual
+two-site intensity readings may be corrupted. We minimize the number of changed
+readings over supports of given size and pairs that disagree at $s$ or more sites
+after the best global phase alignment. For every nonincreasing repetition schedule
+on a cycle and $s$ up to half the support, two constant-ratio intervals separated
+by nearly equal gaps attain the minimum. For larger disagreements we give a second
+bound and characterize its attainment by an integer packing test when the first
+lag is strictly preferred. This includes the entire profile on full support.
+The reduction to a partition problem is exact even when the two quadratures
+are charged separately. Conjugate signals realize every partition at a cost of
+one changed scalar per crossing edge per repetition.
+\end{abstract}
+
+\section{Measurement model and sharp profile}
+For integers $n\ge3$ and $1\le r<n/2$, write $V=\Z/n\Z$. For every $i\in V$
+and $1\le d\le r$, record $w_d$ copies of each scalar
+\begin{equation}\label{eq:sensors}
+ |x_i+x_{i+d}|^2,\qquad |x_i+\mathrm i x_{i+d}|^2,
+ \qquad w_1\ge\cdots\ge w_r\ge1,\quad w_d\in\Z .
+\end{equation}
+All copies have distinct addresses. The vector of magnitudes $|x|$ is given
+separately and is trusted. Compare $x,y\in\C^V$ with $|x|=|y|$ and common
+support $S$ of size $2\le m\le n$. Write $z=n-m$ and
+\[
+ h(x,y)=\min_{|\lambda|=1}\#\{i\in S:y_i\ne\lambda x_i\}.
+\]
+Let $\D(s)$ be the least Hamming distance of the scalar records
+\eqref{eq:sensors} among all such pairs with $h\ge s$, for an integer $1\le s<m$.
+The minimum ranges over the placement of the $z$ zeros. Our constructions
+allow arbitrary positive magnitudes on the support they use.
+
+\begin{theorem}[Two intervals]\label{th:two}
+For $1\le s\le\lfloor m/2\rfloor$, put $u=\lfloor z/2\rfloor$ and
+$v=\lceil z/2\rceil$. Then
+\begin{equation}\label{eq:two}
+ \boxed{\displaystyle\D(s)=\sum_{d=1}^r w_d
+ \left[\min\{s,\pos{d-u}\}+\min\{s,\pos{d-v}\}\right].}
+\end{equation}
+The two terms are both counted when $u=v$. In cyclic order an attaining
+configuration consists of $s$ sites, $u$ zeros, $m-s$ sites and $v$ zeros,
+with different constant phase ratios on the two occupied intervals.
+\end{theorem}
+
+For example, take $n=17$, $m=14$, $r=4$ and one copy per lag.
+The two gaps have lengths one and two. The profile at $s=1,2,3$ is
+$5,8,9$, respectively, and stays at nine through $s=7$.
+Thus four arbitrary scalar replacements can make two signals at distance
+two consistent with the same record, but cannot do so at distance three.
+More generally a received record can lie within $t$ replacements of both
+members of some pair at distance at least $s$ exactly when $2t\ge\D(s)$.
+Necessity is the triangle inequality. For sufficiency split the differing
+addresses of a minimizing pair into two sets of size at most $t$ and copy
+one record on each set. This is a statement about the diameter of a
+consistency set. At $s=1$ it gives the uniform unique recovery threshold.
+For unit weights $\D(1)=\max(2r-z,0)$.
+
+\paragraph{Context.}
+Graph polarization and propagation of relative phases are established tools
+\cite{abfm}. Local correlation measurements and angular synchronization
+admit algorithmic recovery guarantees \cite{ivw,ipsv}. The coordinate
+and two-site masks already appear in \cite[Example 2]{ipsv}, up to
+the quadrature sign convention. Cheng et al.\
+\cite{cddl} relate stability to connectivity of a signal-dependent graph.
+Minimum cuts also govern statistical recovery from pairwise observations
+\cite{csg}, and adversarial outliers have been studied for Gaussian
+PhaseLift \cite{hlx}. Our objective counts individual changed local scalars
+at prescribed aligned Hamming separation. It involves neither a distribution
+of errors nor a norm stability estimate. After deleting $z$ sites,
+the remaining components must have size at most $m-s$ after edge
+removal, a weighted instance of the mixed connectivity question
+proposed in \cite{sb}. The discrete circle rearrangement we use
+is due to Pruss \cite[Theorem 5.1]{pruss}, as noted by Yao and Mow
+\cite[Theorem 1 and Remark 1]{ym}.
+Vasilev \cite[Theorem 1]{kv} also gives the internal-edge maximum for
+unit weights on powers of cycles. Summing such maxima with coefficients
+$w_d-w_{d+1}$ gives the weighted internal statement, with $w_{r+1}=0$.
+We include the elementary
+indicator argument to specify the parity conventions. Our results concern
+the resulting support optimization, the extension from two phase ratios to
+arbitrary ratios, and the equality conditions for the second bound below.
+
+\section{From scalar readings to cuts}
+Use the graph on $V$ joining sites at cyclic distance $d\le r$ with weight
+$w_d$. Each unordered edge occurs once before repetition, since $2r<n$.
+Write $E(A)$ for its internal weight on $A$ and $K(A,B)$ for the weight
+between disjoint sets.
+
+\begin{lemma}[Simultaneous scalar attainment]\label{lem:phase}
+$\D(s)$ equals the least total weight of edges between distinct classes of
+a partition of $m$ occupied vertices with every class of size at most $m-s$.
+\end{lemma}
+\begin{proof}
+Partition $S$ by $\rho_i=y_i/x_i$. The largest class has size $m-h$.
+The two readings, after subtraction of the common squared magnitudes, give
+twice the real and imaginary parts of $x_i\overline{x_j}$ for $j=i+d$.
+The product changes exactly when both endpoints are occupied and their
+ratios differ. At least one scalar then changes per copy.
+
+Conversely choose distinct unit ratios $\rho$ for the classes. For each
+class choose $\theta$ with $e^{-2\mathrm i\theta}=\rho$ and put
+$x_i=a_i e^{\mathrm i\theta}$, $y_i=\overline{x_i}$ there, with $a_i>0$.
+All products are conjugated, so every first reading is preserved. A changed
+product changes exactly the second reading. This works on all edges at once.
+\end{proof}
+
+\begin{corollary}[Zero distance]\label{cor:zero}
+For every $1\le s<m$, let $c=m-s$ and $q=\lceil m/c\rceil$.
+Then $\D(s)=0$ if and only if $z\ge qr$.
+\end{corollary}
+\begin{proof}
+At least $q\ge2$ classes are needed. In the cyclic sequence of occupied sites
+there are at least $q$ transitions between different classes, each requiring
+at least $r$ intervening zeros to avoid a crossing edge. Conversely use
+$q$ nonempty intervals of size at most $c$ with at least $r$ zeros in each
+gap. Every path along the cycle between classes then has length greater than $r$.
+\end{proof}
+
+\section{Interval rearrangement and the two-class bound}
+\begin{lemma}[Circle ordering]\label{lem:circle}
+Among sets of fixed size, an interval maximizes $E$. Among disjoint $A,B$
+of fixed sizes, $K(A,B)$ is minimized by intervals with the two intervening
+gaps differing by at most one.
+\end{lemma}
+\begin{proof}
+Extend the weights to a nonincreasing kernel $k$ on cyclic distances by
+$k(0)=w_1$ and zero beyond $r$. Consider
+$\sum_{i,j} f_i g_j k(\operatorname{dist}(i,j))$ for two indicators.
+Choose a point $p$ a quarter step clockwise from vertex zero on the
+geometric circle. Its distances to vertices are distinct. Reflect in any
+diameter preserving the vertex set. In each reflected pair place the larger
+value of each function on the side containing $p$.
+
+This sorting cannot decrease the sum. For two pairs, distances within the
+preferred semicircle are no larger than distances to the reflected partners.
+Indeed for angles $\alpha,\beta\in[0,\pi]$ from the diameter one has
+$|\alpha-\beta|\le\min(\alpha+\beta,2\pi-\alpha-\beta)$.
+The resulting two-by-two kernel has equal diagonal entries at least as large
+as its equal off-diagonal entries. Matching the larger values maximizes the
+diagonal contribution for fixed totals. This argument also covers one pair
+against itself, while fixed vertices see equal distances to both partners.
+
+Whenever either indicator is out of order by distance to $p$, reflect
+through the diameter bisecting an inverted pair. The closer vertex lies on
+the preferred side. The sum of the distance ranks occupied by both
+indicators strictly decreases, so the procedure ends with two initial
+segments of $0,1,-1,2,-2,\ldots$ modulo $n$. Taking both indicators equal
+gives the internal assertion after removing the constant diagonal and
+dividing by two. Taking $f=1_A$ and $g=1_{V\setminus B}$ gives the other
+assertion by subtracting the sum from $|A|$ times the constant row sum.
+The two initial segments are nested. The extra $z=n-|A|-|B|$ vertices
+alternate between the two ends, giving the stated gaps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+For a binary split of sizes $a,m-a$, let $F(a)$ be the minimum crossing
+weight over placements. Suppose $a\le m-a$. In the arrangement of
+Lemma~\ref{lem:circle}, count edges at lag $d$ traversing a gap of size
+$g=u$ or $v$. If $d>g$, endpoint depths from the two facing ends sum
+to $d-g-1$, starting at depth zero. Since
+$d-g\le\lfloor m/2\rfloor\le m-a$ by $2d<n$, the longer interval never
+truncates the count. There are $\min(a,\pos{d-g})$ choices. Each short arc
+between the two classes traverses exactly one gap, including a possible
+zero-length gap. Thus $F(a)$ is the right side of \eqref{eq:two} with $s$
+replaced by $\min(a,m-a)$, also giving $F(0)=F(m)=0$.
+
+Each summand is a positive multiple of the minimum of $a,m-a$ and a
+constant. Hence $F$ is concave on the integers and symmetric about $m/2$.
+For any partition of sizes $a_1,\ldots,a_j$ and crossing weight $W$,
+counting each class against its complement gives
+\[
+ 2W\ \ge\ \sum_i F(a_i)\ \ge\ F(m-s)+F(s)=2F(s).
+\]
+For the second inequality transfer one unit from a smaller positive part
+to a weakly larger one below the cap $m-s$, repeating until at most one
+positive part is below the cap. Concavity makes each transfer nonincreasing
+in the sum, and the sum of squared sizes strictly increases. Since $s\le m/2$,
+the terminal nonzero sizes are $m-s,s$. Lemma~\ref{lem:phase} realizes the
+binary minimizer, proving equality.
+\end{proof}
+
+\section{Beyond half the support}
+For $s>m/2$ a binary split is impossible. A different estimate accounts
+separately for missing edges and edges saved within a class. It also gives
+a sharp test of when these two optimizations are compatible.
+
+Use $c=m-s$, $q=\lceil m/c\rceil$, $\ell=m-(q-1)c$ and set
+\[
+ J(a)=\sum_{d=1}^r w_d\big[\pos{a-d}+\pos{a+d-n}\big],
+ \qquad B=(n-2z)\sum_{d=1}^r w_d-(q-1)J(c)-J(\ell).
+\]
+Here $J$ includes both directions in which an interval can overlap a
+translate, so it applies even to an interval longer than half the cycle.
+Set $w_{r+1}=0$.
+
+\begin{theorem}[Packing criterion]\label{th:packing}
+For every $1\le s<m$, $\D(s)\ge B$. Equality holds if
+\begin{equation}\label{eq:fit}
+ z\le1\quad\text{or}\quad
+ (z-1)\left\lceil\frac r c\right\rceil+
+ \left\lceil\frac{\pos{r-\ell}}c\right\rceil\le q-1 .
+\end{equation}
+When $w_1>w_2$ this condition is also necessary.
+In particular $B$ is the exact profile at every separation for $z=0,1$.
+\end{theorem}
+
+\begin{proof}
+Write $H=V\setminus S$ and denote the classes by $A_i$. Removing all
+edges incident to holes subtracts twice the internal weight of $H$ in
+the degree sum, giving
+\begin{equation}\label{eq:id}
+ W=(n-2z)\sum_d w_d+E(H)-\sum_i E(A_i).
+\end{equation}
+An interval of length $a$ has internal weight $J(a)$ by counting starting
+points at each lag, with the second positive part accounting for wraparound.
+Lemma~\ref{lem:circle} gives $E(A_i)\le J(|A_i|)$. The function $J$ is
+convex as a sum of positive parts of affine functions. The transfers
+used above now increase the sum weakly, ending at $q-1$ parts of size
+$c$ and one of size $\ell$. Dropping $E(H)\ge0$ proves the bound.
+
+Place these $q$ blocks in a circle. For $z=0,1$ they can be intervals with
+no hole pair. For $z\ge2$, separate consecutive holes by groups of whole
+blocks containing at least $r$ occupied sites each. The group with the
+$\ell$-block needs $\lceil\pos{r-\ell}/c\rceil$ full blocks and each of the
+other $z-1$ groups needs $\lceil r/c\rceil$. Exactly condition
+\eqref{eq:fit} permits this construction, with surplus blocks placed
+arbitrarily in the groups. Then $E(H)=0$ and all internal maxima are met.
+
+For necessity assume equality, $z\ge2$ and $w_1>w_2$. Each class must be
+an interval. Indeed split off the positive nearest-neighbor weight $w_1-w_2$
+and apply Lemma~\ref{lem:circle} to the remaining nonincreasing kernel.
+A nonempty proper subset of size $a$ with $b$ runs saves $a-b$ nearest
+edges, so equality forces one run. Similarly the nearest-neighbor part of
+the sum of the interval maxima is proportional to $m-j$ for $j$ classes.
+The remaining kernel still has convex interval weight, hence cannot
+compensate for $j>q$. Thus $j=q$. Also $E(H)=0$, so every gap between
+consecutive holes contains at least $r$ sites and is a union of whole classes.
+
+If $c\ge r$ and $z<q$, \eqref{eq:fit} follows immediately. If $c\ge r$
+and $z\ge q$, there must be exactly $q=z$ groups, one class each, and
+$m\ge qr$. To see why the possibly smaller residual block matters, suppose
+$\ell<r$. Starting with all sizes at least $r$, a sequence of transfers to
+the packed sizes must reduce some donor from $r$ to $r-1$. Its lost
+increment $J(r)-J(r-1)=\sum_{d<r}w_d$ is strictly smaller than the gain
+at a recipient of size at least $r$, which is at least $\sum_{d\le r}w_d$.
+This contradicts equality in the convex bound. Hence $\ell\ge r$ and
+\eqref{eq:fit} holds.
+
+Finally if $c<r$, the successive increments of $J$ strictly increase up
+to size $c$ because each new lag has positive weight and $2r<n$.
+Any transfer would be strictly improving. The actual sizes must therefore
+already be $c,\ldots,c,\ell$. Counting the blocks between holes proves
+\eqref{eq:fit} in this last case.
+\end{proof}
+
+\paragraph{Why the first weight matters.}
+Take $n=8$, $m=6$, $s=4$, $r=3$ and $w=(1,1,1)$.
+Here $c=\ell=2$, $q=3$ and $z=2$. The left side of the packing inequality
+is three, exceeding $q-1=2$. Yet holes at $0,4$ and classes
+$\{1,2\},\{3,6\},\{5,7\}$ attain $B=9$. The graph omits exactly the
+antipodal pairs, so the holes are independent and each class saves one
+edge. For $w=(2,1,1)$ the same parameters force strict inequality.
+
+\section{Finite checks and scope}
+The proofs use no enumeration. We tested the scalar reduction, the two
+formulas and the strictness assertion by three different computations.
+\begin{itemize}
+\item A 16-worker Rust enumeration took all $4^{13}=67{,}108{,}864$ vectors
+over $\{0,1,1+\mathrm i,\mathrm i\}$ paired with their conjugates. Integer
+squared moduli give a four-by-four cost table. The three nonzero letters
+realize distinct ratios. For $1\le r\le6$ we used $w_d=r+1-d$, recording
+the minimum over all observed separations at least $s$. There were
+336 triples $(m,s,r)$ with $q\le3$. Of these 122 attained $B$ and 214
+exceeded it, exactly as predicted. Whenever a formula asserts attainment
+in this range it has a witness with at most three classes.
+\item A subset dynamic program allowed unrestricted class counts through
+$n=11$. On a subset $T$, maximize saved internal weight by choosing a
+class $A\subseteq T$ containing the first site, $|A|\le c$, and adding
+$E(A)$ to the optimum on $T\setminus A$. Subtract from $E(T)$ and minimize
+over $|T|=m$. Across 2,196 parameter choices with flat, descending and
+first-lag-enhanced weights, all checks passed. Three flat cases attained
+$B$ despite failing \eqref{eq:fit}, including the example above.
+\item The accompanying certificate lists 206 rows $(n,m,s,r,\D(s),B,b)$,
+where $b$ flags \eqref{eq:fit}, for $3\le n\le8$ and descending weights
+$r+1-d$. The verifier independently enumerates every partition of every
+support, using zero for holes and labeling classes by order of first
+appearance. It checks the formulas and the complete table by integer
+arithmetic. This finite check does not formalize the infinite proof.
+\end{itemize}
+
+The results allow exact replacements at addressed readings. They do not
+cover uncertain magnitudes or a tolerance for near equality. When
+$s>m/2$, \eqref{eq:fit} fails and $z<qr$, the general value beyond the
+stated bounds remains open here.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{abfm} B. Alexeev, A. S. Bandeira, M. Fickus and D. G. Mixon.
+Phase retrieval with polarization. \emph{SIAM J. Imaging Sci.} (2014).
+\href{https://doi.org/10.1137/12089939X}{doi:10.1137/12089939X}.
+\bibitem{ivw} M. A. Iwen, A. Viswanathan and Y. Wang.
+Fast phase retrieval from local correlation measurements.
+\emph{SIAM J. Imaging Sci.} (2016). \href{https://doi.org/10.1137/15M1053761}{doi:10.1137/15M1053761}.
+\bibitem{ipsv} M. A. Iwen, B. Preskitt, R. Saab and A. Viswanathan.
+Phase retrieval from local measurements: Improved robustness via eigenvector-based angular synchronization.
+\emph{Appl. Comput. Harmon. Anal.} (2020).
+\href{https://doi.org/10.1016/j.acha.2018.06.004}{doi:10.1016/j.acha.2018.06.004}.
+\bibitem{cddl} C. Cheng, I. Daubechies, N. Dym and J. Lu.
+Stable phase retrieval from locally stable and conditionally connected measurements.
+\emph{Appl. Comput. Harmon. Anal.} (2021).
+\href{https://doi.org/10.1016/j.acha.2021.07.001}{doi:10.1016/j.acha.2021.07.001}.
+\bibitem{csg} Y. Chen, C. Suh and A. J. Goldsmith.
+Information recovery from pairwise measurements. \emph{IEEE Trans. Inform. Theory} (2016).
+\href{https://doi.org/10.1109/TIT.2016.2600566}{doi:10.1109/TIT.2016.2600566}.
+\bibitem{hlx} G. Huang, S. Li and H. Xu.
+Robust outlier bound condition to phase retrieval with adversarial sparse outliers.
+\emph{Appl. Comput. Harmon. Anal.} (2026).
+\href{https://doi.org/10.1016/j.acha.2025.101819}{doi:10.1016/j.acha.2025.101819}.
+\bibitem{sb} N. Shank and A. Buzzard.
+\href{https://www.moravian.edu/static/soar/proposals/2015/Shank_Buzzard_Proposal2015.pdf}{Analyzing network reliability: Mixed component order connectivity functions}.
+SOAR research proposal (2015), p.~2.
+\bibitem{pruss} A. R. Pruss. Discrete convolution-rearrangement inequalities and
+the Faber-Krahn inequality on regular trees. \emph{Duke Math. J.} 91 (1998), 463--514.
+\bibitem{ym} Y. Yao and W. H. Mow.
+Optimal index assignment for scalar quantizers and M-PSK via a discrete
+convolution-rearrangement inequality. \emph{IEEE ISIT} (2021).
+\href{https://doi.org/10.1109/ISIT45174.2021.9517984}{doi:10.1109/ISIT45174.2021.9517984}.
+\bibitem{kv} K. Vasilev. The edge-isoperimetric inequality for powers of cycles.
+\emph{Math. Educ. Math.} 55 (2026), 78--84.
+\href{https://doi.org/10.55630/mem.2026.55.078-084}{doi:10.55630/mem.2026.55.078-084}.
+\end{thebibliography}
+\end{document}

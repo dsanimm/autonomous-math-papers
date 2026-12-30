@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,graphicx,url}
+\usepackage[margin=.95in]{geometry}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.2em}Chromatic twins with different vertex bipartization numbers}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+Among simple graphs with the same degree multiset and chromatic polynomial, the first discrepancy in the minimum number of vertices whose removal destroys all odd cycles occurs at order seven. A pair of biconnected graphs attains this order. A clique join makes the discrepancy arbitrarily large at any prescribed lower bound on vertex connectivity. A separate construction preserves maximum degree four and chromatic number three.
+
+\end{abstract}
+\section*{Introduction}
+
+The chromatic polynomial $P_G(z)$ counts proper colorings with $z$ labeled colors at each positive integer $z$. Its evaluation at two decides bipartiteness for a nonempty graph. We ask how much information remains about distance to bipartiteness when we also know every degree. Write $\tau(G)$ for the smallest number of vertices whose deletion leaves a bipartite graph. Throughout, graphs are finite, simple and undirected.
+
+\section*{Related work}
+
+Chromatic equivalence [1,4] and chromatic vertex stability [2] provide two perspectives on the question. On a graph of chromatic number three, the minimum deletion lowering that number equals $\tau$. Knor, Petru\v{s}evski and \v{S}krekovski [3, Theorems 3 and 9] give graphs of maximum degree four and chromatic number three in which ordinary vertex stability is two and independent vertex stability is three. Cambie, Haslegrave and Kang [6, Remark 10] obtain an unbounded gap between these parameters within a graph. We compare the same deletion parameter across two graphs of matching degrees and chromatic polynomial.
+
+The chromatic equality also follows from the clique-overlap rule of Xu [5, Theorem 2]. Each small witness is assembled from three triangles and one square by edge overlaps. In the chain construction a connecting square is glued to an edge of each neighboring copy. The point is to preserve degrees while separating deletion costs, and to determine the first order where that is possible. Without the degree requirement two disjoint triangles and a diamond with a disjoint edge already give costs two and one with common polynomial $z^2(z-1)^2(z-2)^2$.
+
+\section*{Theorem}
+
+Seven is the minimum order of graphs with equal degree multisets and equal chromatic polynomials but unequal $\tau$, even if both witnesses must be biconnected. For every $r\ge2$ and $k\ge1$ there are such graphs of order $7k+r$ with vertex connectivity at least $r$ and difference $k$ in $\tau$. For each $k$ the same gap also occurs on $7k$ vertices in biconnected graphs of chromatic number three and maximum degree four.
+
+\section*{Proof}
+
+In the table, $ij$ denotes the edge joining $i$ and $j$. The last column lists two independent sets after deleting the indicated vertices.
+
+\begin{center}\begin{lrbox}{0}\small\begin{tabular}{cccc}\hline
+Graph & Edges on $0,\ldots,6$ & Delete & Parts\\\hline
+$G$ & 01 02 04 06 14 24 25 26 35 36 & 0 & 123 / 456\\
+$H$ & 01 02 12 14 16 23 34 45 46 56 & 2,4 & 036 / 15\\
+\hline\end{tabular}\end{lrbox}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi\end{center}
+
+Both degree multisets are $(2,2,2,3,3,4,4)$. For $G$ start with the cycle $0,1,4,2,6,0$ and add the path $2,5,3,6$. For $H$ use the spanning cycle $0,1,6,5,4,3,2,0$. Each construction stays connected after deletion of any one vertex, since remaining segments of the added path attach to the remaining cycle. The triangle $014$ in $G$ and disjoint triangles $012,456$ in $H$ give lower bounds matching the table. Hence the two values are one and two.
+
+Here is a finite computation of both polynomials and the minimality bound. It specifies the entire enumeration, independently of any graph catalog. For a partition $\pi$ into independent nonempty blocks let $b(\pi)$ count blocks and $s(\pi)$ sum the two largest sizes, padding by zero. Then
+\[P_G(z)=\sum_\pi (z)_{b(\pi)},\qquad \tau(G)=|V(G)|-\max_\pi s(\pi),\]
+where $(z)_j=\prod_{i=0}^{j-1}(z-i)$. Indeed, a coloring assigns distinct colors to its classes. A union of two classes is bipartite, and conversely any induced bipartite subgraph extends to a partition by taking its nonempty color classes and making all remaining vertices singletons. The falling factorials are monic with distinct degrees, hence independent.
+
+For reproducibility the following pseudocode uses vertices in numerical order. Each partition occurs once by ordering blocks by first appearance.
+
+\begin{verbatim}
+For each subset of the n choose 2 possible edges:
+    Set counts[0..n] and best to zero.
+    Visit the empty list of blocks.
+    Record n-best under (sorted degrees, counts).
+Visit(blocks):
+    v = sum of the block sizes
+    If v == n:
+        Increment counts[number of blocks].
+        Update best with the sum of the largest two sizes.
+        Return.
+    For each block with no neighbor of v:
+        Visit a copy with v added to this block.
+    Visit a copy with a new last block containing v.
+\end{verbatim}
+
+For each displayed witness the counts at indices zero through seven are $(0,0,0,3,25,32,11,1)$. For smaller orders the complete computation gives the following totals. A split means that the recorded set under one key has size greater than one.
+
+\begin{center}\begin{lrbox}{0}\small\begin{tabular}{cccc}\hline
+Order & Edge subsets & Keys & Splits\\\hline
+1 & 1 & 1 & 0\\
+2 & 2 & 2 & 0\\
+3 & 8 & 4 & 0\\
+4 & 64 & 11 & 0\\
+5 & 1024 & 34 & 0\\
+6 & 32768 & 145 & 0\\
+\hline\end{tabular}\end{lrbox}
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox{0}}\else\usebox{0}\fi\end{center}
+
+The empty graph is unique at order zero. This proves the first assertion by finite exhaustion.
+
+For $J=G,H$ take $k$ disjoint copies of $J$ and join every old vertex to every vertex of a new clique of size $r$. Fewer than $r$ deletions leave a universal vertex. Old degrees increase by $r$ and the new degrees are all $7k+r-1$. Choosing the clique colors first gives polynomial $(z)_r P_J(z-r)^k$.
+
+Deleting the clique and then optimal sets in each copy costs $r+k\tau(J)$. At most two clique vertices can survive. If two survive, no old vertex can remain, costing $r-2+7k$. If one survives, each remaining copy must be independent. A maximum independent set in $J$ omits at least one vertex, and adding one omitted vertex yields a bipartite subgraph. Thus an independent set has size at most $7-\tau(J)-1$. The cost is at least $r-1+k(\tau(J)+1)$. Neither case improves the proposed deletion. This proves the claimed gap.
+
+\section*{A bounded-degree construction}
+
+Take $k$ separate copies of $J$. Designate ordered left and right edges $14,36$ for $G$ and $02,56$ for $H$. Connect each right edge to the next left edge by joining first endpoints and joining second endpoints, with no identifications. All designated edges have ordered endpoint degrees $(2,3)$ and the two edges in a copy are disjoint. Thus the degree multisets still match and the maximum stays four. Deleting one vertex leaves every copy connected and at least one edge across each join.
+
+For $z\ge3$, fix a coloring up to a join. The next left edge can receive $z(z-1)-2(z-1)+1=z^2-3z+3$ ordered color pairs by excluding a match on either connecting edge. By color permutation symmetry each such assignment extends in $P_J(z)/(z(z-1))$ ways. Multiplying these equal extension counts along the chain proves polynomial equality at infinitely many integers. The chains are three-colorable by this count and contain triangles.
+
+Each copy requires at least $\tau(J)$ local deletions. In $G$ remove vertex 0 as before. In $H$ remove 1 and 4, leaving just edges 02, 23 and 56. The designated edges survive in both cases. Flip each successive bipartition as needed to give opposite colors at the first connected endpoints. The second connected endpoints then also have opposite colors. Thus the deletion cost is exactly $k\tau(J)$.
+
+\section*{Limitations and open questions}
+
+Minimality uses a finite computation. The two amplifications preserve different structural constraints. The original draft asked whether an unbounded gap occurs in cubic biconnected graphs. The separate open-review note \emph{One chromatic polynomial, many maximum cuts} proposes a construction in that setting. Its argument is independent of this one.
+
+\section*{References}
+
+\footnotesize\raggedright
+\noindent [1] Ruth A. Bari (1974). Chromatically equivalent graphs. \url{https://doi.org/10.1007/bfb0066441}\par
+
+\noindent [2] Saieed Akbari, Arash Beikmohammadi, Sandi Klav\v{z}ar, Nazanin Movarraei (2022). On the chromatic vertex stability number of graphs. \url{https://doi.org/10.1016/j.ejc.2021.103504}\par
+
+\noindent [3] Martin Knor, Mirko Petru\v{s}evski and Riste \v{S}krekovski. On chromatic vertex stability of 3-chromatic graphs with maximum degree 4. Discrete Mathematics Letters 10 (2022), 75--80. \url{https://doi.org/10.47443/dml.2022.066}\par
+
+\noindent [4] Kerri Morgan (2010). Pairs of Chromatically Equivalent Graphs. \url{https://doi.org/10.1007/s00373-010-0984-z}\par
+\noindent [5] Shaoji Xu. Classes of chromatically equivalent graphs and polygon trees. Discrete Mathematics 133 (1994), 267--278. \url{https://doi.org/10.1016/0012-365X(94)90033-7}\par
+
+\noindent [6] Stijn Cambie, John Haslegrave and Ross J. Kang. When removing an independent set is optimal for reducing the chromatic number. European Journal of Combinatorics 115 (2024), 103781. \url{https://arxiv.org/abs/2203.13833}\par
+\end{document}

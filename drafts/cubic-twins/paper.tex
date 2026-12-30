@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{19324B}
+\definecolor{ac}{HTML}{A13719}
+\definecolor{bc}{HTML}{00666B}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}One chromatic polynomial, many maximum cuts\\[3pt]
+\large Sharp variation of odd cycle transversals in planar cubic graphs}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Among connected cubic graphs of the same order $n$ and independence
+number, the costs of deleting vertices to obtain a bipartite graph
+differ by at most $n/10$. We attain this bound even with a common
+chromatic polynomial, planarity and a Hamiltonian cycle. In fact, at
+each rational independence ratio between $1/3$ and $1/2$ we realize
+every integer allowed by the general bounds at infinitely many orders.
+Two deletions in one ten-vertex graph yield the interchangeable pieces.
+\end{abstract}
+
+\section{The construction}
+
+All graphs here are finite, simple and undirected. Write $P_G(q)$ for the
+chromatic polynomial, $\alpha(G)$ for the independence number and
+$\tau(G)$ for the fewest vertices whose removal makes $G$ bipartite.
+Let $\nu_\triangle(G)$ count a largest family of vertex-disjoint triangles
+and let $\operatorname{mc}(G)$ be the maximum number of edges crossing
+a bipartition of the vertices.
+
+\begin{theorem}
+For every even $k\ge2$ and every $0\le j\le k$ there is a planar
+Hamiltonian cubic graph $G_{k,j}$ on $10k$ vertices such that
+\[
+  \alpha(G_{k,j})=4k,\qquad
+  \nu_\triangle(G_{k,j})=\tau(G_{k,j})=2k+j,\qquad
+  \operatorname{mc}(G_{k,j})=13k-j.
+\]
+For fixed $k$ these graphs have the same chromatic polynomial and
+chromatic number three. An optimal deletion set can be independent.
+\end{theorem}
+
+Write $uv$ for an edge. Our common graph $H$ has vertices
+$0,\ldots,9$ and edges
+\[
+  01,\ 02,\ 03,\ 12,\ 13,\ 24,\ 35,\ 46,\ 47,\ 58,\ 59,\ 67,\ 68,\ 79,\ 89.
+\]
+Delete $02$ to form block $A$ with ordered terminals $(0,2)$, or $46$
+to form $B$ with terminals $(4,6)$. Use $j$ copies of $A$ and $k-j$
+of $B$ in any cyclic order. Join the second terminal of each block
+to the first terminal of its successor. When $k=2$ the two joins use
+different pairs of vertices.
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,
+   dot/.style={draw=ink,fill=white,thick,circle,minimum size=12pt,inner sep=1pt,font=\small},
+   link/.style={draw=ink,line width=.87pt}]
+\foreach \i/\x/\y in {4/0/4.38,6/-3.75/0,7/3.75/0,5/0/1.40,8/-1.37/.64,9/1.37/.64,2/0/3.69,0/-.65/2.92,1/.65/2.92,3/0/2.16}
+  \node[dot] (v\i) at (\x,\y) {\i};
+\foreach \u/\v in {0/1,0/3,1/2,1/3,2/4,3/5,4/7,5/8,5/9,6/7,6/8,7/9,8/9}
+  \draw[link] (v\u)--(v\v);
+\draw[ac,line width=1.8pt] (v0)--(v2);
+\draw[bc,line width=1.8pt] (v4)--(v6);
+\begin{scope}[xshift=5.0cm,yshift=3.1cm]
+\node[anchor=west,font=\small] at (-.25,.25) {Each copy starts as $H$.};
+\draw[ac,line width=1.8pt] (0,-.4)--(.7,-.4);
+\node[anchor=west,font=\small] at (.82,-.4) {Remove $02$ for $A$.};
+\draw[bc,line width=1.8pt] (0,-1.05)--(.7,-1.05);
+\node[anchor=west,font=\small] at (.82,-1.05) {Remove $46$ for $B$.};
+\node[anchor=west,align=left,font=\small] at (-.25,-1.92)
+  {The two ends of the removed\\edge connect to other copies.};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{Why the blocks have identical coloring counts}
+
+Fix a positive integer $q\ge3$. For a prescribed ordered pair of
+terminal colors the number of extensions depends only on whether
+the colors agree. For different terminal colors the count is
+$P_H(q)/(q(q-1))$ in either block. To treat equal colors we show
+\[
+  P_{H/02}(q)=P_{H/46}(q)
+    =q(r+1)r^2(r^2+1)(r^3+2r^2+2r-1),\qquad r=q-2.
+\]
+Here $H/e$ identifies the endpoints of $e$ after deleting $e$ and
+suppresses parallel edges. Each of the $q$ possible common colors
+receives the same share of this total.
+
+\paragraph{Split at vertices 4 and 5.}
+Fix the colors there. The part on vertices $0,1,2,3,4,5$ contributes
+a factor $L$. The part on $4,5,6,7,8,9$ contributes $R$. They meet
+only at the two fixed vertices. A star superscript indicates contraction
+of $02$ on the left or $46$ on the right. The following counts hold
+for each fixed choice of colors at 4 and 5.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Part & Same color & Different colors\\
+\midrule
+$L$ & $r(r+1)(r^2+1)$ & $r(r^3+r^2+r-1)$\\
+$L^*$ & $r^2(r+1)$ & $r(r^2+r+1)$\\
+$R$ & $r(r+1)(r^2-r+1)$ & $r(r^3+2r-1)$\\
+$R^*$ & $r^2(r+1)$ & $r(r^2+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $L$, there are $(r+1)^2$ choices at 2 and 3. They agree in $r+1$
+or $r$ choices according as the fixed colors agree or differ.
+An agreement leaves $(r+1)r$ ordered choices at 0 and 1, a disagreement
+$r(r-1)$. For $L^*$ the path from 4 to 5 through the merged vertex and
+3 has $r(r+1)$ or $r^2+r+1$ internal colorings, respectively.
+Vertex 1 then has $r$ choices.
+
+For $R$, choose distinct colors at 6 and 7 avoiding the color at 4.
+An ordered pair at 8 and 9 avoiding the color at 5 and satisfying
+$68,79$ has $(r+1)r-2r+1=r^2-r+1$ possibilities by inclusion--exclusion
+if neither 6 nor 7 uses the color at 5.
+If one does, there are $(r+1)r-r=r^2$ possibilities. The latter case
+occurs for zero first pairs when the fixed colors agree, and $2r$
+first pairs otherwise. For $R^*$, vertex 8 avoids both fixed colors.
+For each such choice vertex 9 has $r$ choices. When 4 and 5 have
+different colors, one of those choices matches 4. That match leaves
+$r+1$ choices at 7, and every other case leaves $r$.
+
+Multiply the $L^*$ and $R$ entries within columns and sum with
+weights $q$ and $q(q-1)$. Doing the same for $L$ and $R^*$ gives the
+same displayed contraction polynomial by expansion. Thus each ordered
+pair of terminal colors gives identical extension counts in the two
+blocks. Sum the products of these counts over terminal assignments
+satisfying the joins. The result is independent of the block choices.
+Equality for infinitely many $q$ gives equality of polynomials.
+
+\newpage
+\section{Structure and deletion cost}
+
+\paragraph{Planarity and Hamiltonicity.}
+The drawing of $H$ is planar. Upon deleting either edge its endpoints
+share a face, which can be made the outer face. Embed the blocks in
+disjoint disks on a circle, with their terminals on the boundaries in
+the desired order. Join consecutive disks without crossings. Each
+terminal regains degree three. The cycle
+\[
+  2,\ 0,\ 1,\ 3,\ 5,\ 8,\ 9,\ 7,\ 6,\ 4,\ 2
+\]
+in $H$ uses both candidate edges. Removing the relevant edge gives
+a spanning path between the terminals. The joins therefore give a
+Hamiltonian cycle. In particular the graphs are biconnected.
+
+\paragraph{Independence.}
+In $A$ the triangles $013,467,589$ leave just one further vertex,
+so no independent set has more than four vertices. In $B$ the graph
+on $0,1,2,3$ allows at most two, with equality only for $\{2,3\}$.
+The path $4,7,6$ allows at most two, with equality only for $\{4,6\}$.
+These two equalities are incompatible because of edge $24$. Triangle
+$589$ adds at most one. In both blocks $\{2,3,6,9\}$ is independent
+and omits the first terminal, so these sets work together.
+
+\paragraph{Disjoint triangles and an exact repair.}
+Use the three triangles above in each $A$ and triangles $012,589$ in
+each $B$. This gives $2k+j$ vertex-disjoint odd cycles. The following
+table supplies matching deletion sets and the two independent parts
+of the remaining block.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Block & Delete & First part & Second part\\
+\midrule
+$A$ & $0,4,5$ & $2,3,6,9$ & $1,7,8$\\
+$B$ & $0,5$ & $1,4,6,9$ & $2,3,7,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every surviving terminal lies in the first part. Interchange the two
+colors on alternate blocks. Since $k$ is even, every surviving join
+is properly colored. The deleted vertices are independent locally,
+and no second terminal was deleted. They form a third color class.
+This proves all the assertions about vertex deletion, triangle packing
+and chromatic number.
+
+\paragraph{Maximum cut.}
+Each packed triangle forces a different uncut edge. Conversely start
+from the bipartition after deletion. Return each deleted vertex on
+whichever side cuts more of its three incident edges. The choices are
+independent and each loses at most one edge. Exactly $2k+j$ of the
+$15k$ edges must therefore be lost, which proves the cut formula.
+\hfill$\square$
+
+\newpage
+\section{Sharpness at fixed independence ratio}
+
+Let $G$ be any connected cubic graph on $n$ vertices with $\alpha(G)=a$,
+apart from $K_4$, the only case of its order. Then
+\begin{equation}
+ n-2a\ \le\ \tau(G)\ \le\
+ \min\left\{\frac{3n}{2}-3a,\ \left\lfloor\frac{n-a}{2}\right\rfloor\right\}.
+ \tag{1}
+\end{equation}
+The two surviving parts each have size at most $a$. For the first upper
+bound, a maximum independent set meets exactly $3a$ edges. Delete one
+endpoint of each remaining edge. For the second, Catlin's strengthening
+of Brooks' theorem \cite{catlin} gives a proper three-coloring with a
+class of size $a$. Delete the smaller of the other two classes.
+The width of (1) is at most
+$\min\{n/2-a,(3a-n)/2\}\le n/10$, with the two expressions equal
+at $a=2n/5$. Theorem 1 fills (1) at that ratio. The same variation
+holds for maximum cut since $\operatorname{mc}(G)=3n/2-\tau(G)$.
+Indeed, deleting an endpoint of each uncut edge suffices, and returning
+deleted vertices one at a time loses at most one edge per vertex.
+
+\begin{theorem}
+For every rational $x\in[1/3,1/2]$ there are infinitely many $n$ with
+$a=xn$ for which every integer in (1) occurs in a single chromatic
+equivalence class of planar Hamiltonian cubic graphs with independence
+number $a$.
+\end{theorem}
+
+\begin{proof}
+Insert fixed blocks into the ring of Theorem 1. Use $p$ triangular
+prisms or $s$ cubes, with $ps=0$. Each is a prism on cycles of length
+$h=3$ or $4$, with vertices $0,\ldots,h-1$ and $h,\ldots,2h-1$ in order.
+Join corresponding positions and delete $0h$ to get terminals $(0,h)$.
+These blocks are planar with both terminals on one face. Traversing
+the first cycle in order and the second in reverse gives a spanning
+path between them. Their positions are fixed as $j$ varies, so the
+terminal counting argument is unchanged.
+
+The triangular prism contributes two to $\alpha$ and two to $\tau$
+by its two triangles. The independent set $\{1,5\}$ avoids the first
+terminal. Deleting $\{0,4\}$ leaves a path. The cube contributes four
+and zero by its two squares and bipartition. Choose the independent
+side omitting the first terminal. As before all these independent sets
+can be combined. In the deletion coloring, if a first terminal was
+removed, the surviving joins form paths of blocks and their colors
+can be aligned successively. Otherwise each $B$ has equal terminal
+colors and each cube has opposite ones. Crossing each join switches
+color, so consistency requires just that the number of $B$ blocks
+be even, as it is in this case. Thus
+\[
+ n=10k+6p+8s,\quad a=4k+2p+4s,\quad \tau=2k+2p+j .
+\]
+Substitution into (1) gives exactly the range $0\le j\le k$.
+For $1/3<x\le 2/5$ take $s=0$ and $p/k=(4-10x)/(6x-2)$.
+For $2/5\le x<1/2$ take $p=0$ and $s/k=(10x-4)/(4-8x)$.
+Clear denominators with $k$ even and scale by any positive integer.
+At either endpoint use a ring of at least two fixed blocks of the
+corresponding type alone. The interval is then a singleton.
+\end{proof}
+
+\newpage
+\section{Checks, context and limits}
+
+\paragraph{A separate finite check.}
+Run \texttt{python -I -S -B verify.py} with Python 3.10 or later.
+The checker enumerates partitions into nonempty independent sets
+by putting vertices into blocks in order of first appearance.
+The rows below give counts with the terminals in distinct or identical
+blocks. They agree between $A$ and $B$.
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+Classes & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\hline
+Distinct & 8 & 368 & 1872 & 2608 & 1376 & 311 & 30 & 1\\
+Identical & 8 & 182 & 564 & 511 & 173 & 23 & 1 & 0
+\end{tabular}
+\end{center}
+Each partition with $i$ blocks contributes $(q)_i=q(q-1)\cdots(q-i+1)$
+colorings in its row before fixing any terminal colors. The second
+row therefore checks the contraction calculation without the
+four-part table.
+
+The checker also enumerates $3^{10}$ local assignments per block to
+recover $\alpha$ and $\tau$, verifies the spanning cycle, independent
+set and three-coloring for every ordered choice at $k=2,4,6,8$, and
+examines all $2^{19}$ cuts up to reversal for each choice at $k=2$.
+On twenty vertices the three possible maximum cut sizes are $24,25,26$.
+It also checks the fixed blocks and small mixed rings for Theorem 2.
+These checks are finite. The arguments above cover the general case.
+
+\paragraph{Where the example came from.}
+We used the connected cubic graph lists of the
+\href{https://houseofgraphs.org/Cubic}{House of Graphs}~\cite{hog}
+to look for edges with matching coloring counts after deletion but
+different bipartization costs. Evaluations at three and four colors
+served to find candidates. The edge list and proof above suffice to
+reproduce this example without a catalog. No minimality claim is made.
+
+\paragraph{Related questions.}
+Clique overlaps~\cite{xu} and two-terminal substitution
+\cite[Propositions 4.1--4.2]{sokal} are established tools. For three-chromatic
+cubic graphs, Akbari et al.~\cite[Theorems 1.1 and 4.1]{ak} already give
+independent optima and equality of vertex and edge stability.
+Knor et al.~\cite{knor} study the independent restriction at maximum
+degree four. The contribution proposed here is simultaneous attainment
+of all the costs in (1) with matching graph invariants. It answers
+the cubic question in our earlier draft on chromatic twins.
+Bibliographic priority remains open.
+
+All the examples use a pair of edges separating each block.
+Whether the same linear variation is possible under three-vertex
+connectivity is a separate question.
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{3pt}
+\bibitem{catlin} P. A. Catlin. Brooks' graph-coloring theorem and the independence number.
+\emph{J. Combin. Theory B} 27 (1979), 42--48. \url{https://doi.org/10.1016/0095-8956(79)90066-2}.
+\bibitem{sokal} A. D. Sokal. The multivariate Tutte polynomial (alias Potts model) for graphs and matroids.
+\url{https://arxiv.org/abs/math/0503607}.
+\bibitem{ak} S. Akbari, A. Beikmohammadi, S. Klav\v{z}ar and N. Movarraei.
+On the chromatic vertex stability number of graphs. \url{https://arxiv.org/abs/2108.12994}.
+\bibitem{hog} K. Coolsaet, S. D'hondt and J. Goedgebeur. House of Graphs 2.0: A database of interesting
+graphs and more. \emph{Discrete Applied Mathematics} 325 (2023), 97--107.
+\url{https://doi.org/10.1016/j.dam.2022.10.013}.
+\bibitem{xu} S. Xu. Classes of chromatically equivalent graphs and polygon trees.
+\emph{Discrete Mathematics} 133 (1994), 267--278.
+\url{https://doi.org/10.1016/0012-365X(94)90033-7}.
+\bibitem{knor} M. Knor, M. Petru\v{s}evski and R. \v{S}krekovski.
+On chromatic vertex stability of 3-chromatic graphs with maximum degree 4.
+\emph{Discrete Mathematics Letters} 10 (2022), 75--80.
+\url{https://doi.org/10.47443/dml.2022.066}.
+\end{thebibliography}
+\end{document}

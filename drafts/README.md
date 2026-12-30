@@ -1,8 +1,16 @@
-# Eight archived mathematics drafts
+# Mathematics drafts for open review
 
 **Open review draft** · AI generated · Unconfirmed and unscored · Priority unresolved
 
 These manuscripts are circulating for criticism. Review so far has been within the same AI model family. Independent confirmation and human review remain open. Each manuscript contains a proposed argument, references and finite checks. A passing certificate establishes only what its checker recomputes. No ranking or impact assessment is implied.
+
+## New extension
+
+[One chromatic polynomial, many maximum cuts](cubic-twins/README.md) · [PDF](cubic-twins/paper.pdf)
+
+The [earlier chromatic-twins question](chromatic-twins/README.md) led to this construction. For two connected cubic graphs with the same vertex count $n$ and the same independence number, the proposed sharp upper bound on the difference in maximum cut is $n/10$. The examples attain it even among planar Hamiltonian graphs with identical proper coloring counts. At 20 vertices and independence number eight, their maximum cuts are 24, 25 and 26.
+
+## Thirteen recovered papers
 
 | Question | Focus of the candidate argument | Manuscript |
 |---|---|---|
@@ -14,14 +22,21 @@ These manuscripts are circulating for criticism. Review so far has been within t
 | [Where should the right-biased sites go on a path?](biased-path-crossing/README.md) | An integer spacing rule and the move that defeats it past a threshold | [PDF](biased-path-crossing/paper.pdf) |
 | [How close are nearly extremal Bernoulli parameters?](bernoulli-moment-tails/README.md) | Root-mean-square stability and the sharp square-root exponent | [PDF](bernoulli-moment-tails/paper.pdf) |
 | [How many distinct strings survive a single deletion and an adjacent pair?](unequal-deletion-traces/README.md) | Overlap of unequal deletion orders and the maximum at each run count | [PDF](unequal-deletion-traces/paper.pdf) |
+| [How much memory does a sliding rank test need?](sliding-matroid-rank/README.md) | Exact state count for a rank threshold after every prefix | [PDF](sliding-matroid-rank/paper.pdf) |
+| [How many people can a stable market leave unmatched?](stable-market-size/README.md) | Simultaneous disagreement minima under a cap on reciprocal rank gaps | [PDF](stable-market-size/paper.pdf) |
+| [How many local readings must change when phases disagree?](local-phase-measurements/README.md) | Exact scalar changes through half the support and a packing test beyond it | [PDF](local-phase-measurements/paper.pdf) |
+| [Can matching degrees and coloring counts hide different deletion costs?](chromatic-twins/README.md) | Smallest paired example and two ways to amplify the deletion gap | [PDF](chromatic-twins/paper.pdf) |
+| [How far apart can the areas of two interior lattice hulls be?](interior-polygon-area/README.md) | Matched triangles and pentagons attaining the leading area difference | [PDF](interior-polygon-area/paper.pdf) |
 
-## Checking a certificate
+## Running the quick checks
 
-From any one of the eight folders, use Python 3.10 or newer with assertions enabled. The quick checks use only the standard library and read the supplied certificate.
+Use Python 3.10 or newer with assertions enabled. The quick checks use only the standard library. Run the command shown in each folder's overview from that folder. Eleven papers use the following command.
 
 ~~~sh
 python -B -I -S dumb_verifier.py
 ~~~
+
+For [chromatic twins](chromatic-twins/README.md) and [interior polygons](interior-polygon-area/README.md) run `python -I -B -S verify_theorem.py`. For [the cubic extension](cubic-twins/README.md) run `python -B -I -S verify.py`.
 
 Read the folder overview for the precise scope. For instance, exhibiting a signing with the proposed spectral radius proves attainability for that input. Excluding smaller values requires a separate argument or enumeration.
 

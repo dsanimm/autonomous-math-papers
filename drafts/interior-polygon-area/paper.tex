@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,url}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\title{Interior-area variation among Ehrhart-equivalent polygons of fixed lattice width}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We ask how far apart the areas of two interior lattice hulls can be if the outer polygons have equal Ehrhart polynomial, lattice width and cyclic lattice edge lengths. At fixed width $w\ge4$ the optimal linear coefficient in the common interior count is $1/(w-1)-1/\lfloor w^2/4\rfloor$. Triangles with common edge lengths realize the coefficient exactly along an infinite sequence. Adding a vertical segment gives matched pentagons. At width four they realize every positive integer gap. A separate pair realizes half a unit.
+
+\end{abstract}
+\section{Invariants and result}
+
+For a convex lattice polygon $P$ of positive area let $I(P)$ count its strictly interior lattice points, and let $A(P)$ denote the area of their convex hull, with area zero in dimensions below two or for the empty set. Width is the minimum range of a nonzero integral linear form on $P$. Edge length here means the gcd of the absolute coordinate differences. By Pick's theorem, if $B$ is the sum of edge lengths and $V$ the area, the lattice-point count in $tP$ is $Vt^2+Bt/2+1$ for positive integer $t$, and $I=V-B/2+1$.
+
+Our question concerns simultaneous attainment under matching outer data. We use established slice geometry and distinguish below the known endpoint estimates from the examples. See also \cite{r1,r2,r3} for the geometry of interior polygons, minimal polygons of fixed width and classification by interior count.
+
+\textbf{Theorem.} Fix $w\ge4$ and put $d=\lfloor w^2/4\rfloor$. For two polygons of width $w$ and equal interior count $I$,
+\[
+ |A(P)-A(Q)|\le\left(\frac1{w-1}-\frac1d\right) I+O_w(1).
+\]
+Write $C_w$ for the coefficient. For infinitely many counts the gap equals $C_w I$ for triangles with a fixed common cyclic edge-length sequence and matching Ehrhart polynomials. With pentagons under the same matching requirements the gap $C_w(I-w+1)$ also occurs infinitely often. Width four is the least possible width for unbounded variation at equal interior count.
+
+\section{Known endpoints and the comparison}
+
+Write $F$ for the interior hull. When it is two-dimensional with $r$ boundary lattice points, Pick gives $A(P)=I-r/2-1$. The identity of Koelman discussed in \cite[Sec.~2.6]{r1}, in the area form of Bohnert \cite[Theorem 1.3 and Lemma 4.9]{b}, gives
+\[
+ V(P)+A(P)=2I+4-\eta(P)/2,
+\]
+where $\eta$ counts rays in the specified smooth refinement of the normal fan. Equal Ehrhart polynomials thus give an area difference of $|\eta(P)-\eta(Q)|/2$. This identity leaves the range of $\eta$ to be determined.
+
+For large $I$ the first and last interior columns in a width direction are occupied, as shown below. Apply the trapezoid argument of Leitz et al.~\cite[Sec.~5.1, equations (4)--(5) and Proposition 5.3]{l} to $F$ in that strip of width $w-2$. If the two vertical end lengths sum to $h$, the other edges have total lattice length at most $2(w-2)$, and the end trapezoid lies in $F$. Hence
+\[
+ r\le h+2(w-2),\qquad 2A(P)\ge (w-2)h.
+\]
+Using Pick and eliminating $h$ yields $A(P)\ge (1-1/(w-1))I-(w-2)$. At width four the interior hull has width two for large $I$ by \cite[Theorem 4]{cc}, since the exceptional dilated simplex has bounded count at fixed width. Castryck and Cools \cite[Lemma 9]{cc2} give $r-4\ge (I-r-1)-1$, or $A(P)\le 3I/4-3/2$. These earlier estimates already imply the width-four gap coefficient as an upper bound. The general leading estimates follow from elementary concavity of section lengths, as in \cite[Lemma 2.6]{b}. We make no priority claim for the inequalities.
+
+\section{Section estimate}
+
+An integral unimodular coordinate change makes a primitive minimizing form the first coordinate, by Bezout's identity. Translate to $0\le x\le w$ with both endpoints attained. Let $L_i$ be the length of the vertical section at $i=0,\ldots,w$. Convexity makes this a nonnegative concave sequence, since interpolating any two sections gives an interval contained in the intermediate section. Put
+\[
+ S=\sum_{i=1}^{w-1}L_i,\qquad q=L_1+L_{w-1}.
+\]
+At each interior integer column the open interval contains a number of integers within one of its length, so $|I-S|\le w-1$.
+
+If $I>2(w-1)^2+w-1$, the greatest interior length exceeds $2(w-1)$. Joining a maximizing section to the two ends shows that every interior length exceeds two. Each column therefore has interior lattice points, and the section of their full convex hull there has length between $L_i-2$ and $L_i$. The hull has only integer vertex abscissae, so its upper and lower boundaries interpolate linearly between consecutive integer columns from $1$ to $w-1$. Trapezoidal integration gives
+\[
+ S-q/2-2(w-2)\le A(P)\le S-q/2.
+\]
+
+To estimate $q$, decompose the sequence into its endpoint chord and nonnegative multiples of the unit tents
+\[
+ T_j(i)=\min\{i/j,(w-i)/(w-j)\},\qquad 1\le j<w.
+\]
+Indeed the downward change of first difference at $j$ is nonnegative, and the corresponding change of $T_j$ is $1/j+1/(w-j)$. Matching these changes leaves an affine sequence with the prescribed endpoints. The chord, if nonzero, has $q/(2S)=1/(w-1)$. A tent has $S=w/2$ by summing two arithmetic progressions, and $q=1/j+1/(w-j)$. Consequently $q/(2S)$ is a weighted average of numbers between $1/d$ and $1/(w-1)$, with weights proportional to the component sums. It follows that
+\[
+ (1-1/(w-1))S-2(w-2)\le A(P)\le (1-1/d)S.
+\]
+For two polygons the stated bound now holds with additive error at most $4w-6$ in the large-count range. For the excluded counts $A(P)\le S$ follows by integration of the outer sections between columns $1$ and $w-1$, since the outer vertices also have integer abscissae. Thus the error in the theorem is uniformly bounded for each $w$.
+
+Widths one and two allow at most one interior column. For width three, if both columns are occupied the hull area is $(I-2)/2$, by averaging the two vertical lattice spans over a unit interval. If an interior column is empty its section has length at most one, so concavity bounds the other interior length by two and $I$ by two. This proves the minimality assertion once sharpness is shown.
+
+\section{Matching triangles and pentagons}
+
+Set $m=\lfloor w/2\rfloor$ and let $b$ be a positive multiple of $\operatorname{lcm}(w-1,m,w-m)$. For $j=1,m$ take
+\[
+ Q_j=\operatorname{conv}\{(0,0),(w,0),(j,b+1)\}.
+\]
+These are type B triangles in Hamm \cite[Definition 1.1]{h}, with the second width $b+1>w$. Indeed $m\ge2$ does not divide $w-1$ when $w$ is even, and $w-m$ does not divide $w-1$ when $w$ is odd. Thus $b>w-1$. A form with nonzero vertical coefficient has range at least $b+1$ by comparing the apex with its vertical projection on the base. The horizontal range is $w$. Both sloping edges are primitive by divisibility, so both triangles have cyclic lengths $(w,1,1)$, the same area and a common interior count $I_T=bw/2$.
+
+At each interior integer column $i$, heights strictly between zero and $(b+1)T_j(i)$ are precisely the integers $1,\ldots,bT_j(i)$ when restricted to lattice points. The same conclusion holds at the apex column because the top endpoint is excluded. Concavity of this upper profile and its integral breakpoints show that these spans give the interior hull. Integrating $bT_j(x)-1$ from $1$ to $w-1$ gives
+\[
+ A(Q_j)=I_T\left(1-\frac1{j(w-j)}\right)-(w-2).
+\]
+The difference between $j=1$ and $j=m$ is exactly $C_w I_T$.
+
+Now add the segment from $(0,0)$ to $(0,1)$ by Minkowski addition. For $j=1,m$ the resulting pentagon has vertices in order
+\[
+ (0,0),\ (w,0),\ (w,1),\ (j,b+2),\ (0,1).
+\]
+All turns are positive. The horizontal range is $w$. A form with nonzero vertical coefficient has range at least $b+2$ by comparing the apex to its vertical projection on the base. Width is therefore $w$. The two sloping edges have vertical rise in absolute value $b+1$, coprime to both horizontal spans since each divides $b$. Thus both sequences are $(w,1,1,1,1)$. The outer area $w+w(b+1)/2$ is independent of $j$, proving Ehrhart equality.
+
+The roof height at column $i$ is $1+(b+1)T_j(i)$. Because $bT_j(i)$ is integral and $0<T_j(i)\le1$ for interior columns, the interior lattice points there run from height one to $1+bT_j(i)$ inclusive. The top profile is concave, so these very spans determine the hull. Summation and integration give
+\[
+ I=w-1+bw/2,\qquad
+ A_j=\frac{bw}2\left(1-\frac1{j(w-j)}\right).
+\]
+In particular the gap equals the claimed coefficient times $I-(w-1)$, proving sharpness of the leading term. For $w=4$ and $b=6k$ it equals $k$. The companion checker enumerates both families for $4\le w\le9$ and the first three eligible multiples, 36 triangles and 36 pentagons. The attached certificate records the pentagons and the two small examples below. The triangle check uses the formulas directly against enumerated hulls.
+
+\section{A smaller area difference}
+
+The following ordered pentagons have outer area eight and edge multiset $\{1,1,1,1,2\}$:
+\[
+ \begin{aligned}
+ P&=((0,0),(2,1),(4,3),(1,4),(0,1)),\\
+ Q&=((0,0),(1,0),(4,2),(2,4),(0,1)).
+ \end{aligned}
+\]
+Each has width four. Indeed the horizontal direction gives four. For nonzero coefficients of like sign, or one coefficient zero, the origin and the coordinate ranges give at least four. For opposite signs take the form $ax-by$ up to sign, with $a,b\ge1$. Vertex differences $(1,-3)$ in $P$ and $(2,-2)$ in $Q$ give ranges at least $a+3b$ and $2a+2b$. For the independent finite check, a form $rx+sy$ of range at most three has $|s|\le3$ from $(0,1)$ and $|r|\le3$ from the vertex with $x=4$ and $y\le3$. Testing the strict left half-planes of the edges at all 25 grid points gives interior hulls
+\[
+ ((1,1),(3,3),(1,3)),\quad ((1,1),(2,1),(3,2),(2,3),(1,2)).
+\]
+Their areas are $2$ and $5/2$. This finite example complements the unbounded family. The theorem concerns the leading coefficient, leaving the best additive error open.
+
+\begin{thebibliography}{9}
+\bibitem{r1} Castryck (2011). Moving Out the Edges of a Lattice Polygon. \url{https://doi.org/10.1007/s00454-011-9376-2}.
+\bibitem{r2} Cools, Lemmens (2019). Minimal Polygons with Fixed Lattice Width. \url{https://doi.org/10.1007/s00026-019-00431-0}.
+\bibitem{r3} Bohnert, Springer (2026). Classifying Rational Polygons with Small Denominator and Few Interior Lattice Points. \url{https://doi.org/10.1007/s00454-026-00822-0}.
+\bibitem{b} M. Bohnert. Area bounds for planar convex bodies containing a fixed number of interior integral points. \url{https://arxiv.org/abs/2305.11485}.
+\bibitem{cc} W. Castryck and F. Cools. Newton polygons and curve gonalities. \url{https://arxiv.org/abs/1106.3762}.
+\bibitem{cc2} W. Castryck and F. Cools. A combinatorial interpretation for Schreyer's tetragonal invariants. \url{https://arxiv.org/abs/1410.1692}.
+\bibitem{h} G. Hamm. Classification of lattice triangles by their two smallest widths. \url{https://arxiv.org/abs/2304.03007}.
+\bibitem{l} D. Leitz, R. Morrison, S. Newman-Taylor and V. X. Wang. The $d$-gonal locus in the moduli space of tropical plane curves. \url{https://arxiv.org/abs/2511.20805}.
+\end{thebibliography}
+\end{document}

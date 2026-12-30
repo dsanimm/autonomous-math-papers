@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{1em}
+\linespread{1.08}
+\raggedbottom
+\title{\vspace{-3em}Rank disagreement and the cost of stability\\[4pt]
+\large Sharp cardinality bounds for regular marriage markets}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}\date{\vspace{-3em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a two-sided market with equally long strict lists, we determine exactly
+how many agents stability can leave single under a budget on mutual rank
+differences. We count disagreement separately at every list cutoff. One
+simple market minimizes all these counts at once for any feasible number
+of singles. Under an additional cap on each rank difference the same
+market also minimizes the number of disagreeing pairs. The proof assigns
+ranks in aggregate and uses two bipartite edge colorings to realize
+the assignments without repeated partners. It works at the prescribed
+market size, including the smallest feasible sizes.
+\end{abstract}
+
+\section{The frontier}
+There are $n$ agents on each side of a simple $d$-regular bipartite
+acceptability graph, $1\le d\le n$. Each agent strictly ranks its neighbors
+from $1$ (best) to $d$ and prefers all of them to being single. A matching
+is stable if no edge has both endpoints preferring each other to their
+current outcomes. Stable matchings exist by deferred acceptance
+\cite{gs}. Hall's theorem gives a perfect matching without stability:
+the $d|S|$ edges from a set $S$ on the left require at least $|S|$
+neighbors. Hence a stable matching with $u$ singles on each side has
+cardinality ratio $(n-u)/n$.
+
+For every acceptable edge $e$, let $i_e,j_e$ be its two ranks. Count it
+in $D_k$ if exactly one rank is at most $k$. Write $G=\sum_e|i_e-j_e|$
+and $H=\#\{e:i_e\ne j_e\}$. These are statistics of the entire market.
+Fix an integer $L\ge1$ and require $|i_e-j_e|\le L$ everywhere.
+The cap is vacuous for $L\ge d-1$. Put $m=n-u$ and
+$t_k=\pos{ku-(k-1)m}$, where $\pos{x}=\max(x,0)$.
+
+\begin{theorem}\label{thm}
+An integer $0\le u\le n$ is attainable exactly when
+\[
+                  m\ge d,\qquad du\le(d-1)m.                 \tag{1}
+\]
+At each such $u$ the minima over all support graphs and rankings
+are attained simultaneously:
+\[
+ \min D_k=2t_k\ (1\le k<d),\qquad
+ \min G=2\sum_{k=1}^{d-1}t_k,\qquad
+ \min H=2\sum_{\substack{1\le k<d\\ k\equiv 1\bmod L}}t_k. \tag{2}
+\]
+There is an attaining market with a unique stable matching.
+\end{theorem}
+Even if every pair agrees on rank to within one place, the worst
+cardinality loss without an aggregate budget remains possible.
+The distinction is how often that one-place difference occurs.
+Section~4 gives the exact inverse formula for a prescribed budget.
+\newpage
+\section{Counting and realization}
+\subsection{The obstruction at each cutoff}
+Fix a stable matching. Two singles on opposite sides cannot be neighbors.
+Every neighbor of a single prefers its assigned partner to that single.
+Thus if $u>0$ there must be $d$ distinct matched agents on each side.
+If $u=0$, $m\ge d$ already holds.
+
+The singles on the left have $ku$ edges in their first $k$ positions.
+At a matched right agent, at most $k-1$ of its first $k$ positions can
+be occupied by singles. Indeed, if any such single occurs, the agent's
+partner occupies an earlier position. Thus at least $t_k$ of those $ku$
+edges cross cutoff $k$. At $k=d$ no edge can cross, giving (1).
+The singles on the right supply a disjoint collection, so $D_k\ge 2t_k$.
+
+Each edge crosses exactly $|i_e-j_e|$ consecutive cutoffs. Consequently
+$G=\sum_{k<d}D_k$, with the sum starting at one. An interval of at most
+$L$ consecutive cutoffs contains at most one member of
+$1,1+L,1+2L,\ldots$. Summing just those $D_k$ gives a lower bound on
+$H$. This proves all necessary inequalities.
+
+\subsection{From rank counts to people}
+We will prescribe edges between groups, giving each endpoint of each edge
+a rank. A rank specifies a position in a list. The person holding that
+list remains to be chosen. The following elementary splitting argument
+is related to graph detachment \cite{br}.
+
+\begin{lemma}\label{split}
+Suppose each nonempty group of size $s$ has exactly $s$ incidences of
+each rank $1,\ldots,d$. Suppose also that groups on opposite sides of
+sizes $s,q$ have at most $sq$ edges between them. Then all prescribed
+edges can be assigned to individuals, with every rank used once per
+person and no pair repeated.
+\end{lemma}
+\begin{proof}
+Fix a left group of size $s$. For each right group of size $q$, partition
+the edges to it arbitrarily into at most $q$ batches of size at most $s$.
+Make a bipartite multigraph with left ranks on one side and all these
+batches on the other. Each prescribed edge joins its left rank to its
+batch. The maximum degree is $s$. A proper $s$-edge-coloring assigns
+the $s$ left individuals. Each gets every rank once and sends at most
+$q$ edges to each right group of size $q$.
+
+After treating all left groups, take one right group of size $q$.
+Now join its ranks to the already assigned left individuals.
+The maximum degree is $q$, so a proper $q$-edge-coloring assigns the
+right individuals and excludes every repeated pair. Both colorings
+exist by K\H{o}nig's theorem: pad the two parts to equal size, pair
+degree deficits to make the multigraph regular, then repeatedly remove
+a perfect matching by Hall's theorem.
+\end{proof}
+\newpage
+\section{A construction attaining every bound}
+Assume (1). Put $h=m-u$. Then $h>0$ and $(d-1)h\ge u$.
+Think of $u$ slots at each rank on the single side as sending edges
+to the matched side. The receiving side has $m$ slots at each rank
+except rank one, reserved for partners. A diagonal assignment at ranks
+$2,\ldots,d$ would leave $h$ spare slots per rank but would strand all
+$u$ edges from rank one.
+
+\paragraph{Routing.}
+Start with $u$ edges at each diagonal entry $(i,i)$ of a $d$ by $d$
+table $F$, with sender ranks indexing rows. For each
+$a=1,1+L,1+2L,\ldots$ up to $d$, move $t_a=\pos{u-(a-1)h}$
+edges from $(a,a)$ to later columns in that row.
+For $a<j\le\min(a+L,d)$, send $t_{j-1}-t_j$ to column $j$.
+If $a+L\le d$, send an additional $t_{a+L}$ to column $a+L$.
+The amounts telescope to $t_a$, since $t_d=0$ in a shortened last
+interval. This also handles $a=d$ and $d=1$.
+
+Column one is empty because $t_1=u$. Each column $j\ge2$ receives
+$u+t_{j-1}-t_j\le u+h=m$. Indeed, at an interval endpoint the
+additional arrival $t_j$ replaces exactly the diagonal amount moved
+out of row $j$. Every off-diagonal edge moves forward by at most $L$.
+At each cutoff $k<d$, the row starting at the last $a\le k$ sends
+exactly $t_k$ edges past $k$, and no other row crosses it. Every moved
+edge crosses its starting cutoff $a$.
+
+\paragraph{Completing the market.}
+Use a copy of $F$ from the singles on each side to the matched group
+opposite. Omit empty groups. At every rank $j$ connect the remaining
+$m-\sum_i F_{ij}$ matched slots on one side to the same number at rank
+$j$ on the other. In particular there are $m$ mutual first choices.
+The group totals are $du$ between each single group and the opposite
+matched group and $dm-du$ between the matched groups. These are at
+most $um$ and $m^2$, respectively, since $d\le m$.
+Lemma~\ref{split} now realizes the table at the original size.
+
+The mutual first choices cover precisely the two matched groups.
+They are forced in any stable matching, and taking just these edges
+is stable since the singles have no edges to each other. The two
+tables give $2t_k$ crossings at each cutoff and exactly $2\sum_a t_a$
+unequal pairs. All remaining edges have equal ranks. This proves
+Theorem~\ref{thm}. \hfill$\square$
+
+\paragraph{An example with three sending rows.}
+For $(n,d,u,L)=(11,6,5,2)$, the five cutoff deficits are $5,4,3,2,1$.
+The table below shows the transfer from one side's singles. In particular,
+four arrivals in column three require moving three of its original five
+edges onward, since $m=6$.
+\[
+F=\begin{pmatrix}
+0&1&4&0&0&0\\
+0&5&0&0&0&0\\
+0&0&2&1&2&0\\
+0&0&0&5&0&0\\
+0&0&0&0&4&1\\
+0&0&0&0&0&5
+\end{pmatrix}
+\qquad
+\begin{aligned}
+ H&=2(5+3+1)=18,\\
+ G&=2(5+4+3+2+1)=30.
+\end{aligned}
+\]
+
+\newpage
+\section{Budget thresholds and other costs}
+\begin{corollary}\label{budget}
+For nonnegative budgets $B,C$ on $G,H$, respectively, let $U$ be the
+largest $u\in\{0,\ldots,n\}$ satisfying (1) for which the minima
+in (2) for $G,H$ are at most $B,C$. The worst stable-to-maximum ratio
+is $(n-U)/n$. With only the budget $G\le B$ one has
+\[
+ U=\min\left\{n-d,\ \left\lfloor\frac{(d-1)n}{2d-1}\right\rfloor,\
+ \min_{1\le k<d}\left\lfloor\frac{B+k(k-1)n}{2k^2}\right\rfloor
+ \right\},                                                    \tag{3}
+\]
+where an empty minimum is $+\infty$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm} gives necessity and common attainment. Under (1)
+the sequence $u-(i-1)h$ decreases, so summing its positive parts is
+equivalent to maximizing a prefix sum, allowing an empty prefix. Thus
+\[
+ 2\sum_{i=1}^{d-1}t_i
+ =\max_{0\le k<d}\big\{2k^2u-k(k-1)n\big\}.
+\]
+Solving each linear inequality gives (3).
+\end{proof}
+For $d\ge2$, a zero budget forces $u=0$. With no aggregate constraints,
+even $L=1$ allows the familiar ratio $d/(2d-1)$ at $n=2d-1$.
+For $L\ge d-1$ only $2u$ unequal edges are needed. In contrast,
+$L=1$ forces $H=G$.
+
+\paragraph{A finite example.}
+Let $n=13,d=6,u=6$. Then $m=7$, $h=1$, and (1) fails:
+there are $36$ requests for $35$ receiving slots. At $u=5$ we have
+$m=8,h=3$ and $(t_1,\ldots,t_5)=(5,2,0,0,0)$.
+The minimum gap budget is $14$. With $L=2$ the first row sends three
+edges to column two and two to column three, giving $H=10$.
+With $L=1$ we need $H=14$. Thus $B=14,C=10$ yield worst ratios
+$8/13$ for $L=2$ and $9/13$ for $L=1$.
+
+\paragraph{General costs.}
+For any symmetric nonnegative rank cost $c(i,j)$ vanishing on the
+diagonal, the minimum total cost at feasible $u$ is twice the minimum
+of $\sum_{ij} c(i,j)F_{ij}$ over nonnegative integer tables with row
+sums $u$, first column zero and column sums at most $m$. For a cap,
+forbid entries with $|i-j|>L$. Indeed each single group yields a
+feasible table by stability, and the completion in Section~3 works
+unchanged for two copies of any minimizing table. The same argument
+applies to arbitrary nonnegative weights on the cutoff counts.
+
+\newpage
+\section{Relation to earlier work}
+\paragraph{What is being charged?}
+Holzman and Samet \cite{hs} study rank differences within matched
+couples and the size of the core. Klijn, Walzl and Kah \cite{kwk}
+study rank gaps and core size under near mutual best rankings.
+In our attaining instances every matched couple ranks each other first.
+The entire loss in cardinality can therefore coexist with zero gap on
+all matched couples. The cost here includes the unused edges.
+
+Boehmer, Heeger and Szufa \cite{bhs,bhs2} use mutual attraction
+to compare and visualize instances. Their mutuality statistic in
+\cite[p.~1008]{bhs} sums absolute reciprocal rank differences over
+list positions. On the corresponding lists this counts each edge twice,
+giving $2G$. We use the edge convention throughout. Our question is
+how this input statistic constrains the number of singles when lists
+are incomplete and regular.
+
+\paragraph{Which optimum?}
+Bir\'o, Manlove and Mittal \cite{bmm} ask how few blocking pairs a
+maximum matching can have. Here stability is mandatory. The denominator
+permits arbitrary acceptable pairs. The degree bound in (1) is the
+standard maximal-matching count for regular bipartite graphs, also
+given by Eden, Feige and Feldman \cite[Proposition 3.1]{eff}.
+Their Remark 3.2 also gives the extremal support graph at $n=2d-1$.
+Here the joint finite minimum at every cutoff is attained even with a
+rank-gap cap, under the feasibility conditions above. We vary
+the support graph as well as the rankings. A particular fixed graph
+can impose stricter constraints. For example, disjoint complete
+$d$-by-$d$ blocks always clear under stability, since any deficient
+block would contain two neighboring singles.
+
+\section{Finite checks}
+We exhaust all strict preferences on two cubic supports. At $n=4$ the
+support omits a diagonal from the complete graph between the sides.
+At $n=5$ label both sides $0,\ldots,4$. Each of $0,1,2$ is adjacent to
+its namesake and to $3,4$, and each of $3,4$ to $0,1,2$. The table
+counts profiles, with ``tight'' requiring equality at all cutoffs.
+\begin{center}
+\begin{tabular}{crrrr}
+\hline
+$n$ & Profiles & $u=1$ & $u=2$ & Tight (all $u$)\\
+\hline
+4 & 1,679,616 & 147,168 & 0 & 120\\
+5 & 60,466,176 & 14,256,000 & 82,944 & 2,808\\
+\hline
+\end{tabular}
+\end{center}
+The Rust program decodes base-six preference profiles, runs deferred
+acceptance, checks for blocking pairs and tests (1), the cutoff bounds,
+the gap identity and the budget ratio by integer arithmetic. Sixteen
+workers divide profile identifiers by residue. There were no violations.
+These two supports alone cannot test the general realization lemma.
+
+\newpage
+\section{Independent checks and certificate scope}
+The separate Python falsifier uses two methods. First it enumerates all
+labeled regular supports, profiles and acceptable partial matchings
+for $n\le3$, and for $n=4$ with $d\le2$. It tests each unused edge
+for blocking directly. Among 2,685,866 candidate matchings in 70,129
+markets it finds 85,179 stable matchings. The attainable counts of
+singles and minimum total gaps agree with the formulas. Second, a
+dynamic program assigns one sending position at a time, retaining the
+remaining capacities in columns $2,\ldots,d$. It allows moves in both
+directions, minimizing first the number moved and then the total gap.
+For $2\le d\le6$, $d\le m\le8$, feasible $u>0$ and $1\le L<d$, all
+275 optima agree with the one-sided versions of (2).
+
+The certificate lists both sides' ordered neighbors for 336 parameter
+choices. It includes all feasible $(n,d,u)$ through $n=9$ with each
+$L=1,\ldots,\max(1,d-1)$, the tight degree examples $n=2d-1$,
+$u=d-1$ for $d=6,9,16$, and $(n,d,u)=(22,11,10)$ with all nontrivial
+and vacuous cap representatives. The verifier checks simple reciprocal
+lists, forced mutual first pairs, absence of single--single edges,
+the cap and all three minima. It verifies concrete witnesses.
+The unbounded argument is the proof in Sections~2 and~3.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{br} M.~A. Bahmanian and C.~A. Rodger.
+Multiply balanced edge colorings of multigraphs.
+\emph{J. Graph Theory}. \doi{10.1002/jgt.20617}.
+\bibitem{bmm} P. Bir\'o, D.~F. Manlove and S. Mittal.
+Size versus stability in the marriage problem.
+\emph{Theoret. Comput. Sci.}, 2010. \doi{10.1016/j.tcs.2010.02.003}.
+\bibitem{bhs} N. Boehmer, K. Heeger and S. Szufa.
+A map of diverse synthetic stable roommates instances.
+\emph{AAMAS}, 2023. \doi{10.65109/yhgd6761}.
+\bibitem{bhs2} N. Boehmer, K. Heeger and S. Szufa.
+A map of diverse synthetic stable matching instances.
+\emph{JAIR}, 2024. \doi{10.1613/jair.1.15213}.
+\bibitem{eff} A. Eden, U. Feige and M. Feldman. Max-min greedy matching.
+\emph{Theory of Computing} 18(6), 2022.
+\href{https://theoryofcomputing.org/articles/v018a006/}{Article and full text}.
+\bibitem{gs} D. Gale and L.~S. Shapley. College admissions and the stability of marriage.
+\emph{Amer. Math. Monthly}, 1962. \doi{10.1080/00029890.1962.11989827}.
+\bibitem{hs} R. Holzman and D. Samet.
+Matching of like rank and the size of the core in the marriage problem.
+\emph{Games Econ. Behav.}, 2014. \doi{10.1016/j.geb.2014.10.003}.
+\bibitem{kwk} F. Klijn, M. Walzl and C. Kah.
+Almost mutually best in matching markets: rank gaps and size of the core.
+\emph{Soc. Choice Welf.} \doi{10.1007/s00355-021-01312-3}.
+\end{thebibliography}
+\endgroup
+\end{document}

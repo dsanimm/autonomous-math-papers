@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\N}{N_z(W,k)}
+\newcommand{\doi}[1]{\url{doi:#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The exact number of states for a sliding\\matroid rank threshold}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+A stream names elements of a finite matroid. How many states suffice to
+decide, after every prefix, whether its last $W$ letters have rank at
+least $k$? We determine the minimum exactly. Scan backwards and record
+the ages at which the span grows, together with its successive flats.
+A rank-$j$ rise matters precisely up to age $W-k+j-1$, and the last rise
+to $k$ needs no flat. The resulting records are exactly the distinguishable
+states. Their number is a polynomial in $W-k$ whose coefficients in a
+binomial basis count chains of flats. Allowing an idle letter raises the
+degree by one. The formula specializes to distinct letters, vector span
+and graph connectivity.
+\end{abstract}
+
+\section{The experiment defined by a window}
+Consider a stream of edges on four named vertices. Repetitions are
+allowed. The question after each arrival is whether the most recent
+seven edges connect the vertices. Keeping the ordered edges would use
+$6^7$ different full windows. Even knowing the connected components of
+the present window is insufficient: two connected windows may disagree
+after the next expiry. We will obtain exactly $367$ states including
+the empty history. Permitting an idle update changes this to $931$.
+
+Let $M$ have finite ground set $E$, rank function $\rk$, and rank $R$.
+Every element is available as an input symbol. For a word $h$, write
+$S_t(h)$ for the set of letters in its last $\min(t,|h|)$ positions.
+The output is
+\[
+                 b(h)={\bf1}\{\rk S_W(h)\ge k\}.
+\]
+Here $W\ge1$ and $k\ge0$ are integers. A deterministic Moore machine
+has a fixed initial state, a transition on each letter and an output
+attached to each state, including the initial one. There is no clock,
+external expiry notification or exempt warm-up period. We count reachable
+states, allowing parameter-dependent transition tables. Thus the fixed
+number of persistent bits required is the ceiling of the binary logarithm
+of the minimum state count. Update time and table size are separate costs.
+
+A loop is a letter of singleton rank zero. It advances the clock. Put
+$z=1$ if a loop is available and $z=0$ otherwise. Adding a fresh loop
+models an idle update. It is distinct from the absence of an update.
+
+\newpage
+\section{Statement and the age cut}
+Write $\cl A=\{x:\rk(A\cup\{x\})=\rk A\}$ and call a closed set a flat.
+We use the elementary matroid facts that adjoining a letter increases
+rank by at most one, closure is increasing and idempotent, and a set of
+rank below $R$ admits a rank-increasing letter. In particular replacing
+a set by its closure preserves rank after adjoining any other set.
+Let $f_j$ count chains
+\[
+ \cl\varnothing=F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_j,
+ \qquad \rk F_i=i,\qquad f_0=1 .
+\]
+The $f_j$ count chains, not just their endpoints. Adjoining a loop
+adds it to every flat and preserves these numbers.
+
+\begin{theorem}\label{thm}
+For $1\le k\le\min(W,R)$ the minimum number of states is
+\[
+\boxed{\displaystyle
+  \N=1+\sum_{r=1}^{k} f_{\min(r,k-1)}
+                     {W-k+r-1+z\choose r-1+z}.}
+\]
+For $k=0$ or $k>\min(W,R)$ the answer is one.
+\end{theorem}
+
+Number ages from zero at the newest letter. Scan the active window
+backwards. When rank first reaches $j$, denote the current age by
+$a_j$ and the closure by $F_j$. Stop at $k$. Retain just the rises
+satisfying
+\begin{equation}\label{cut}
+                a_j\le W-k+j-1 .
+\end{equation}
+Keep the age of every retained rise and its flat if $j<k$. Denote this
+record by $P(h)$, of length $r$. Since $a_j-(j-1)$ is nondecreasing,
+the retained rises form a prefix. A missing rise has no age. An empty
+record is allowed. The output is one exactly when $r=k$.
+
+\paragraph{Why a rise can be too late.}
+If the $j$th rise is still present after $d$ more letters, then
+$d\le W-1-a_j$. A rise beyond the cut leaves fewer than $k-j$ new
+slots. Even using older letters cannot rescue it: each extra old
+position costs one new slot and buys at most one rank. The following
+argument makes that trade precise.
+
+\begin{lemma}\label{suff}
+Equal records imply equal outputs after every common continuation.
+\end{lemma}
+\begin{proof}
+A continuation of length $d\ge W$ erases the past. For $d<W$, let
+$t=W-d$ and put $s=\rk S_t(h)$. The new rank is that of $S_t(h)$
+united with the continuation's support.
+
+\newpage
+If $s\ge k$, the record has its $k$th rise at age $<t$, which is
+both necessary and sufficient for this case. Otherwise, if $s+d\ge k$
+and $s>0$, then
+\[
+         a_s\le t-1=W-d-1\le W-k+s-1 .
+\]
+Consequently all $s$ rises in these $t$ positions are recorded. More
+explicitly, let $u$ count retained rises of age $<t$. If $u+d<k$, the
+preceding implication forces $s+d<k$, so the answer is zero. If
+$u+d\ge k$, then $s\ge u$ implies $s+d\ge k$ and hence $u=s$,
+including $s=0$. The flat $F_u$ is available, with $F_0$ fixed.
+It suffices to adjoin the continuation's support to that flat and
+test the resulting rank. This computes the output from the record.
+\end{proof}
+
+\section{A distinguishing continuation for each disagreement}
+Call two histories equivalent if they have the same output after every
+common continuation, including the empty one. We next prove necessity
+of every field of the record. Padding a continuation is delicate when
+the alphabet has no loop.
+
+\begin{lemma}\label{nec}
+Different records have a distinguishing continuation of length at
+most $W-1$.
+\end{lemma}
+\begin{proof}
+Let $j$ be the first differing entry, treating absence as a difference.
+Call the history with the smaller age $A$ and the other $B$, taking
+absence as infinity. In a tie use either order. Set
+\[
+       a=a_j(A),\qquad d=W-1-a\ \ge\ k-j .
+\]
+After exactly $d$ letters, the surviving old positions have ages
+through $a$ in the original histories. Their supports $X=S_{a+1}(A)$
+and $Y=S_{a+1}(B)$ have $\rk X=j$. If the ages differ, $\rk Y<j$:
+a rise by age $a$ would itself have passed the cut. If they agree,
+$\rk Y=j$ and $\cl X\ne\cl Y$, necessarily with $j<k$.
+
+First suppose $j<k$. In the unequal-rank case choose $k-j$ letters
+successively raising the rank of $X$ to $k$. Starting from $Y$ those
+letters reach at most $k-1$. In the equal-rank case take as first
+letter any $x\in\cl Y\setminus\cl X$. Such a letter exists since
+distinct equal-rank flats are incomparable. It raises only the rank
+on the $X$ side. Complete to rank $k$ there, again using $k-j$
+letters in total. Each construction is possible since $R\ge k$.
+Repeat the first chosen letter until length $d$ is attained; repetitions
+do not change the support.
+
+\newpage
+It remains to treat $j=k$. No additional rank is needed on the $X$
+side. If $d=0$ the current outputs differ. Otherwise repeat a loop if
+available. Without loops, repeat any member of $Y$ if $Y$ is nonempty.
+If $Y$ is empty, $B$ is the empty history since $a+1\ge1$.
+In a loopless alphabet a nonempty $A$ has a retained first rise at
+zero, so the first difference would be $j=1$ and $a=0$. Thus $k=1$
+in this exceptional case, and the empty continuation already separates
+the histories.
+\end{proof}
+
+\section{Realization, transitions and counting}
+A proposed nonempty record specifies increasing ages satisfying
+\eqref{cut} and a chain through rank $\min(r,k-1)$. In the loopless
+case require $a_1=0$. For each specified flat take one letter of
+$F_i\setminus F_{i-1}$. This generates $F_i$ over $F_{i-1}$, since the
+new closure is contained in $F_i$ and has its rank. When $r=k$, take
+the last letter anywhere outside $F_{k-1}$. Install these letters at
+their specified ages in a word of length $W$. Fill all remaining
+positions with a loop, or in the loopless case with the rank-one
+letter at age zero. All such fillers in the latter case occur after
+that letter in the backwards scan. The resulting record is the one
+specified. Use the empty word for the empty record.
+
+Fix an ordering of $E$ and take the least eligible letter for every
+choice above. Write $H(P)$ for this representative. An explicit
+transition and output rule is
+\[
+       \delta(P,x)=P\bigl(H(P)x\bigr),\qquad o(P)={\bf1}\{r=k\},
+\]
+where the scan ignores positions older than $W-1$. By
+Lemma~\ref{suff}, $h$ and $H(P(h))$ are equivalent. Equivalence is
+preserved by appending $x$, so Lemma~\ref{nec} gives equal successor
+records. This proves the upper bound by induction from the empty
+record. Conversely any two histories reaching a common deterministic
+state are equivalent. Lemma~\ref{nec} forces all realized records to
+occupy distinct states.
+
+For fixed $r>0$, choosing $r$ ages from $0,\ldots,W-k+r-1$ is
+sufficient: strict increase forces every earlier bound. A loopless
+alphabet fixes the first choice at zero. The two counts are therefore
+$\binom{W-k+r}{r}$ and $\binom{W-k+r-1}{r-1}$, respectively. Choices
+of flats are independent of ages. Including one empty record gives
+Theorem~\ref{thm}; the excluded thresholds are constant predicates.
+\hfill$\square$
+
+\newpage
+\section{What the count reveals}
+
+\paragraph{Distinct letters.}
+For the free matroid on $m$ letters the rank is the support size.
+Each step chooses one previously unused letter, so
+$f_j=m!/(m-j)!$. For $k=2$, $m,W\ge2$ and no idle symbol, the formula reduces
+to $1+m+m(W-1)=1+mW$. A nonempty state specifies the latest letter and
+the age of the first different letter, or that none is present.
+That different letter's identity is immaterial. More generally the
+$k$th distinct letter contributes time but no label.
+
+\paragraph{Connectivity.}
+For all edges of the complete graph on $n\ge2$ vertices, the graphic
+matroid rank is $n$ minus the component count, including isolated
+vertices. Closure fills in every edge within each component. Thus
+a rank step merges two blocks of a partition, and
+\[
+          f_j=\prod_{i=0}^{j-1}\binom{n-i}{2}.
+\]
+The threshold $k=n-1$ tests connectivity. In the opening example
+$f_1=6$ and $f_2=18$. At $W=7$ the nonempty records split by
+length into $6,90,270$ without idle updates, or $30,270,630$
+with them. Keeping which particular edges made each merge would
+overcount. For instance, after the edge $12$, either $13$ or $23$
+as the next older edge gives the same second flat.
+
+\paragraph{Vector span.}
+Allow all nonzero vectors in $\mathbb F_q^m$, optionally also zero.
+A flat corresponds to a subspace. Over a fixed $i$-space there are
+$(q^{m-i}-1)/(q-1)$ choices of a one-dimensional extension, by
+counting lines in the quotient. Hence
+\[
+             f_j=\prod_{i=0}^{j-1}\frac{q^{m-i}-1}{q-1}.
+\]
+For $m=k=3,q=2$ the first two factors are seven and three.
+At $W=7$, allowing zero gives $1+35+315+735=1086$ states.
+Forbidding zero gives $1+7+105+315=428$.
+
+\paragraph{Recovering flags from space.}
+For fixed $M,k$ in the nonconstant range, $N_z(W,k)-1$ is a
+polynomial in $W-k$ of degree $k-1+z$, with leading coefficient
+$f_{k-1}/(k-1+z)!$. In fact the state counts recover every $f_j$
+through $k-1$: the binomial terms have distinct degrees, so their
+coefficients are unique. Telescoping Pascal's identity also yields
+\[
+       N_1(W,k)-1=\sum_{v=k}^W \bigl(N_0(v,k)-1\bigr)
+\]
+when the two alphabets differ by the addition of a loop to a
+loopless matroid. Thus one extra letter changes the growth law
+even though the flat chains are the same.
+
+\newpage
+\section{Context and finite checks}
+Datar et al.~\cite{datar} developed sliding-window statistics, including
+approximate counting. For a fixed matroid and threshold the underlying
+property is a regular language: on the whole word one can simply
+accumulate its closure, identifying all ranks at least $k$. Ganardi
+et al.~\cite{query,auto,reg} give general space classifications for regular
+languages on sliding windows. Their path summaries \cite[Sec.~3.3]{reg}
+record changes of component and their timings. Applied to the reverse
+scan here they can track flat changes. Recent distinct letters are
+also used in counting \cite{distinct}. We ask for the exact quotient at
+each width, using the actual short prefix before the window fills.
+The age cutoff and exact-length continuation test give its minimum size.
+
+Crouch, McGregor and Stubbs~\cite{graph} maintain recent forests for
+sliding-window connectivity, replacing old edges on cycles. Their
+construction already exploits the order of expirations. Chen, Nguyen
+and Zhang~\cite{sub} consider submodular optimization with matroid
+constraints on windows. Here only a Boolean rank test is required,
+and the lower bound permits arbitrary state encodings. These
+comparisons do not establish publication priority.
+
+\paragraph{Reproducible finite evidence.}
+For binary dimension three and $W=7,k=3$, a Rust enumeration tries
+each full history and each next letter. It compares a transition
+from the canonical representative with a scan of the true successor
+and tests rank independently by checking for a vector outside a
+two-dimensional span. Across $8^8+7^8=22{,}542{,}017$ streams there
+were no disagreements. The loopless full histories realize 427
+states; only the empty state is missing. A separate continuation
+truth-table check covered 272 parameter cases, including parallel
+elements and the V\'amos matroid.
+
+The companion certificate labels all histories of lengths zero through
+$W$ in shortlex order for $W,k\in\{1,2,3,4\}$ and both binary
+three-dimensional alphabets above. Its verifier starts with the output
+partition computed by subset sums, repeatedly splits classes by the
+vector of successor classes, and compares the stable labels and count.
+There are 34,456 history labels. These checks are finite; the two
+lemmas and realization argument supply the general proof.
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{2pt}
+\bibitem{datar} M. Datar, A. Gionis, P. Indyk and R. Motwani.
+Maintaining stream statistics over sliding windows. SIAM J. Comput., 2002.
+\doi{10.1137/S0097539701398363}.
+\bibitem{query} M. Ganardi, D. Hucke and M. Lohrey.
+Querying regular languages over sliding windows. FSTTCS, 2016.
+\doi{10.4230/LIPIcs.FSTTCS.2016.18}.
+\bibitem{auto} M. Ganardi, D. Hucke, D. K\"onig, M. Lohrey and K. Mamouras.
+Automata theory on sliding windows. STACS, 2018.
+\doi{10.4230/LIPIcs.STACS.2018.31}.
+\bibitem{reg} M. Ganardi, D. Hucke, M. Lohrey, K. Mamouras and T. Starikovskaya.
+Regular languages in the sliding window model. TheoretiCS, 2025.
+\doi{10.46298/theoretics.25.8}.
+\bibitem{distinct} W. Zhang, Y. Zhang, M. A. Cheema and X. Lin.
+Counting distinct objects over sliding windows. ADC, 2010.
+\url{https://www.cse.unsw.edu.au/~lxue/paper/adc10.pdf}.
+\bibitem{graph} M. Crouch, A. McGregor and D. Stubbs.
+Dynamic graphs in the sliding-window model. ESA, 2013.
+\doi{10.1007/978-3-642-40450-4_29}.
+\bibitem{sub} J. Chen, H. L. Nguyen and Q. Zhang.
+Submodular maximization over sliding windows. 2016 preprint.
+\doi{10.48550/arXiv.1611.00129}.
+\end{thebibliography}
+\end{document}
+
