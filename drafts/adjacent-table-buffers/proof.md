@@ -1,6 +1,8 @@
 # How many spare units let adjacent exchanges connect tables?
 
-**OPEN QUESTION / CANDIDATE PROOF · Unconfirmed and unscored.** Cross-family review is pending. Prior art is unresolved. No priority or verified theorem is claimed. See the [overview, checks and referee questions](README.md).
+**OPEN REVIEW DRAFT · OPEN QUESTION / CANDIDATE PROOF**
+
+**Unconfirmed and unscored.** Cross-family review is pending. Prior art is unresolved. No priority or verified theorem is claimed. See the [overview, checks and referee questions](README.md).
 
 ## 1. Setting and proposed bounds
 
@@ -26,7 +28,8 @@ $$
 The proposed equality cases are as follows, with $P_n$ denoting the path on $n$ vertices.
 
 * If $G$ has diameter three and a dominating edge (every other vertex is adjacent to at least one endpoint), and $H=P_n$, both minima should be $n$. This includes every diameter-three tree. Indeed, on a longest path of length three, any vertex off the path must attach to a middle vertex at distance one, or a longer path would exist.
-* On $P_m,P_n$ the lower bound becomes $m+n-4$. We propose equality for both minima when $\min(m,n)\le4$, with a binary buffer. This argument leaves sharpness for paths with both sizes at least five unresolved.
+* On $P_m,P_n$ the lower bound becomes $m+n-4$. We propose equality for both minima with a binary buffer if $\min(m,n)\le4$ or $\lvert m-n\rvert\le2$. For path pairs the remaining cases here have both sizes at least five and a difference of at least three.
+* Starting from two paths of the same size $q+2$ with $q\ge1$, add any number of leaves at the neighbors of the original endpoints in either graph. Section 7 proposes that both minima remain $2q$.
 
 ## 2. Why two tokens suffice, and why polynomials enter
 
@@ -130,11 +133,88 @@ Finally put all centers into a fixed order across their slots. The two orientati
 
 For diameter three, Section 3 gives $3+(n-1)-2=n$, matching the proposed construction. In particular the four-row path has this dominating edge. The short three-column stock above has multiplicity, but for a four-row path with two or three columns the transposed two- or three-row construction is binary. Transposition preserves the moves and the polynomial formulation, completing the proposed small-path cases.
 
-## 6. Prior work and scope
+## 6. Squares and rectangles whose sides differ by one or two
+
+The idea is to build three rectangles together. Each time we add an outer row or column, a spare in the overlap lets us switch between two smaller problems. For a square, the resulting buffer has two units on each interior diagonal cell. We then spread those units to obtain a binary placement.
+
+Use integer intervals including both endpoints. Write $(i,j)$ for one spare at that cell and add tables with $+$. Call two buffers **equivalent** if legal moves connect them. Equivalence preserves universality. Transform the first buffer into the second with the requested tokens left in place, perform their exchange, then undo the buffer transformation. Any other unused entries can also stay in place.
+
+### Joining two overlapping intervals
+
+Use columns $[0,L]$, with $L\ge2$, and keep the row graph fixed. Suppose $K$ is universal on the interior columns $[1,L-1]$. A single column requires no moves. Suppose interior columns $a,b$ and a row label $r$ satisfy both conditions below.
+
+* $K+(r,a)$ is universal on the left interval $[0,L-1]$.
+* $K+(r,b)$ is universal on the right interval $[1,L]$.
+
+We propose that **any** row label $h$ makes $K+(r,a)+(h,b)$ universal on $[0,L]$. The placement with $a,b$ interchanged in the added pair is equivalent by an interior exchange using $K$.
+
+For a request contained in either shorter interval, put the spares in the needed order, use the corresponding shorter buffer and undo the change of order. The only remaining request exchanges $p$ at column $0$ with $s$ at $L$. Leave $K$ implicit and distinguish four slots, even when $a=b$.
+
+| Step | Slot at $0$ | Slot at $a$ | Slot at $b$ | Slot at $L$ | Buffer used for this step |
+|---|---|---|---|---|---|
+| Start | $p$ | $r$ | $h$ | $s$ | |
+| 1 | $h$ | $r$ | $p$ | $s$ | Left |
+| 2 | $h$ | $p$ | $r$ | $s$ | Interior |
+| 3 | $h$ | $s$ | $r$ | $p$ | Right |
+| 4 | $h$ | $r$ | $s$ | $p$ | Interior |
+| 5 | $s$ | $r$ | $h$ | $p$ | Left |
+
+The left exchanges keep $r$ at $a$ as part of the buffer, while the right exchange uses $r$ at $b$. Each interior exchange uses just $K$ as its buffer. Swapping equal labels or two slots in one column has no effect on the table. The same argument works along rows, with columns as labels.
+
+### Three constructions by simultaneous induction
+
+For each $q\ge1$ take rows $[0,q+1]$. For $q\ge2$ let $D_q$ have one unit at $(1,1)$ and $(q,q)$ and two at each $(i,i)$ with $1<i<q$. Set $D_1=0$. All unlisted cells are zero. Our induction proposes universality for the following three buffers.
+
+| Buffer | Columns | Spare count |
+|---|---|---:|
+| $D_q$ | $[1,q]$ | $2q-2$ |
+| $C_q=D_q+(q,q)$ | $[1,q+1]$ | $2q-1$ |
+| $T_q(h)=D_q+(1,1)+(h,q)$ for every row $h$ | $[0,q+1]$ | $2q$ |
+
+Write $N_q=T_q(q)$ for the double diagonal. We also require that each of $D_q,N_q$ can be moved to its column reflection $j\mapsto q+1-j$ using only cells in $[1,q]^2$. For these symmetric diagonal weights, reflection in the row order gives the same table. Use $N_0=0$ on a two-by-two square. A rectangle exchange there is already legal, and no moves are needed for reflection.
+
+**Base case.** For $q=1$, $D_1$ has just one column. For $C_1$ the spare at $(1,1)$ serves three rows on two columns. Adjacent labels can swap directly. For the two outside labels exchange the spare with the label in column 2, then exchange the label originally in column 1 with the middle label now in column 2. For $T_1(h)$ join the two three-by-two rectangles using $K=0$ and $r=a=b=1$. The needed reflections are identities.
+
+Now suppose $q\ge2$ and assume the statements for smaller indices. Put two units at each $(i,i)$ for $2\le i\le q-1$ to form $E$. This is $N_{q-2}$ translated onto $[1,q]^2$. In particular it is universal there and can be reflected within $[2,q-1]^2$. For $q=2$ this reflection is empty.
+
+**First construct $D_q$.** Join along rows, with columns $[1,q]$ and interior buffer $E$. On rows $[0,q]$ the buffer $E+(1,1)$ is $C_{q-1}$. On rows $[1,q+1]$, reflecting just $E$ in $E+(q,1)$ produces the row reflection of that same $C_{q-1}$. Thus the common column label is 1, with interior row positions 1 and $q$. Taking the free column label to be $q$ gives $E+(1,1)+(q,q)=D_q$. To reflect $D_q$, use $E$ to exchange the two end units, then reflect $E$.
+
+**Next construct $C_q$.** Join along rows with columns $[1,q+1]$. The interior buffer is $F=E+(q,q)$ on rows $[1,q]$. In coordinates $(i',j')=(q+1-j,q+1-i)$ it is $C_{q-1}$, so it is universal. The two shorter problems have the common column label $q$.
+
+* On rows $[1,q+1]$, $F+(q,q)$ is a translated $N_{q-1}$.
+* On rows $[0,q]$, take $F+(1,q)$ and reflect just $E$. Use coordinates $i'=q-i$, $j'=j-1$. The doubles from $E$ become diagonal at indices $1,\ldots,q-2$. The other two units become $(0,q-1)$ and $(q-1,q-1)$. This is $T_{q-1}(0)$, including when $q=2$.
+
+Use the interchanged order of the added pair in the joining step. Add $(q,q)$ and $(1,1)$ to $F$ to obtain $C_q$.
+
+**Finally construct $T_q(h)$.** Join along columns using $D_q$ in the interior. On the left, $D_q+(1,1)$ is $C_q$ reflected in both coordinates by $(i,j)\mapsto(q+1-i,q+1-j)$. On the right, reflecting just $D_q$ in $D_q+(1,q)$ gives the row reflection of $C_q$. The common row label is 1. The join therefore gives $T_q(h)$ for every $h$.
+
+To reflect $N_q$, use $D_q$ to exchange the two additional end units at $(1,1),(q,q)$ and then reflect $D_q$. The first exchange stays within $[1,q]^2$ because the outside rows have zero totals and the rectangle for $D_q$ uses only the interior columns. This completes the induction.
+
+### Converting the spares to zeros and ones
+
+For $q\ge2$ use $D_q,C_q,N_q$ respectively. In each run of double diagonal positions, pair consecutive positions from the start of the run. For each pair exchange one unit from each diagonal cell onto the other diagonal of their adjacent square. If an odd run leaves a final double, exchange it with its preceding neighbor, which still holds one unit. For a run of length one, use a neighboring single instead. Such a neighbor exists in these constructions whenever there is a lone double. Each used adjacency is distinct, so the new off-diagonal entries are all one. The diagonal entries are now at most one. Reversing these moves recovers the initial buffer.
+
+For $q=1$ use $C_1$ for three by two and $T_1(0)$ for three by three. Two by two needs no spares. The one-column case is only an induction aid. Thus for $m,n\ge2$ with $\lvert m-n\rvert\le2$, the three widths $q,q+1,q+2$ at height $q+2$, their transposes and the two-by-two case give the proposed binary upper bound $m+n-4$. Section 3 gives the same lower bound for polynomial witnesses over any field.
+
+The [constructive checker](square_walks.py) undoes the binary conversion, generates the requested exchange and reapplies the conversion. It checks every move and the full restored table. See the [finite results and limitations](README.md) for the tested sizes.
+
+## 7. Extra leaves in the square case
+
+Start with two paths $[0,q+1]$ for $q\ge1$. In either or both graphs, attach any number of additional leaves to vertex 1 or vertex $q$. The original endpoints remain. In each graph the diameter is still $q+1$. A new leaf has the same distances to the interior as the endpoint it copies, and two leaves at the same neighbor are distance two apart. We propose that a binary buffer of mass $2q$ still suffices. Together with the diameter bound this would give equality for both minima.
+
+**Extending a join.** Replace either outer endpoint of the joined interval by a nonempty group of leaves at its neighbor. The two added spares lie at interior positions on the joining axis. For a request using at most one leaf from each group, choose that leaf as representative, choosing an arbitrary representative for an unused group. Apply the original construction on the resulting path.
+
+For two requested positions in the same group, put the common spare in the order required by the shorter interval on that side. The other spare supplies a temporary interior slot. Exchange the first leaf with that slot, the second leaf with it, and the first with it again. Each exchange needs just one leaf and restores the shorter buffer. The three exchanges swap the two requested labels and restore the temporary label. Undo any initial reordering.
+
+**Applying the extension in both directions.** First enlarge the row graphs in the final row joins for $D_q$ and $C_q$. Their interior buffers and shorter problems on representatives do not change. For $q=1$ one column is vacuous and the center spare on two columns works on any star, since a request involves at most two leaves. The reflections of $D_q$ still take place entirely in the original interior block.
+
+Now perform the $T_q(h)$ column join with the enlarged row graph. Its reflected copies of $C_q$ can use the leaf counts in reversed order, since the argument works for any counts on the two sides. The column join itself can add extra column leaves by the same temporary-slot argument. When $q=1$ the two attachment vertices coincide and one can partition the leaves into two nonempty groups using the original endpoints. Use a chosen row leaf for $h$ in that case. For $q\ge2$ use $N_q$ and the same binary conversion as in Section 6. The path checker does not test this corollary.
+
+## 8. Prior work and scope
 
 * [Chen, Dinwoodie, Dobra and Huber, *Lattice Points, Contingency Tables, and Sampling*, Theorem 3.1, pp. 9–10](https://sites.stat.washington.edu/adobra/Files/Papers/contmath2005.pdf#page=9) give the related two-row connectivity result with allowances in zero-sum columns. Here a single buffer has to work before the margins are known.
 * [Ene, Herzog, Hibi and Qureshi, *The binomial edge ideal of a pair of graphs*, Lemma 2.1 and its proof](https://arxiv.org/pdf/1203.2775#page=4) establish the relevant minimal prime and saturation by the product of the variables.
 * [Shen and Zhu, *The v-number of generalized binomial edge ideals of some graphs*, Theorem 3.3](https://arxiv.org/pdf/2603.29516#page=5) give the local v-number at the empty-set prime when one graph is complete. This includes the two-row setting.
 * [Holroyd et al., *Chip-Firing and Rotor-Routing on Directed Graphs*, Section 2](https://arxiv.org/pdf/0801.3306#page=4) provide background on stabilization and the abelian property.
 
-The parts proposed for review are the joint distance projection and coefficient argument for graph pairs, and the matching routing construction for a dominating edge and a path. This list is not an exhaustive novelty search.
+The parts proposed for review include the joint distance projection and coefficient argument for graph pairs, the dominating-edge construction, the overlapping-interval induction for squares and nearby rectangles, and its extension to extra leaves. This list is not an exhaustive novelty search.
