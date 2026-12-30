@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183449}
+\definecolor{cold}{HTML}{006C67}
+\definecolor{hot}{HTML}{AF3D20}
+\definecolor{pale}{HTML}{E3EAF0}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rad}{\rho}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\vspace{-2em}When identical delay histories hide opposite stability\\[3pt]
+\large Two fixed-gain constructions for a scalar recurrence}
+\author{\textsf{\small OPEN REVIEW DRAFT\quad AI-generated\quad Unconfirmed and unscored}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+At gain $1/\sqrt2$, for every period $N\ge82$, two primitive schedules
+of delays one and two agree on the counts of all cyclic factors through
+length $\lfloor N/2\rfloor-33$. Their period spectral radii lie below
+$0.8$ and above $1.5$. A second construction separates growth rates
+\emph{per time step}. For any fixed fraction below one half, one
+algebraic gain suffices for all large periods. A single set of factor
+counts then admits rates sampling an interval across the stability
+boundary. We quantify the sensitivity to gain error in both examples.
+\end{abstract}
+
+\section{What can a histogram of histories decide?}
+Fix a gain $a>0$. Repeat a finite word $w$ on the alphabet $\{1,2\}$ to
+specify $d_t$ in
+\[
+ x_{t+1}=x_t-a x_{t-d_t}.
+\]
+A length-$k$ history is a contiguous block starting at any of the $N=|w|$
+positions, with wraparound. The histogram records its multiplicity but
+forgets its location. A primitive word has least period $N$. Let $\rad(w)$
+be the spectral radius of one period acting on $(x_t,x_{t-1},x_{t-2})$.
+Strict stability means $\rad<1$, and $\rad>1$ gives an unstable direction.
+Our per-step rate is $N^{-1}\log\rad$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\node[anchor=west,text=ink] at (0,1.8) {Period 2,000 \quad Same counts through length 803 \quad First difference at 804};
+\foreach \y/\split/\n/\m/\col/\desc in {1.03/4.97/248/249/cold/{below $10^{-15}$},0.05/4.01/200/297/hot/{above $50$}}{
+ \fill[pale] (0,\y) rectangle (10,\y+.53);
+ \fill[\col] (0,\y) rectangle (.095,\y+.53);
+ \fill[\col] (\split,\y) rectangle (\split+.16,\y+.53);
+ \node[text=ink] at ({(\split+.095)/2},\y+.265){$\n$ copies of $1122$};
+ \node[text=ink] at ({(\split+10.16)/2},\y+.265){$\m$ copies of $1122$};
+ \node[anchor=west,text=\col] at (10.22,\y+.265){$\rho$ \desc};
+}
+\node[anchor=west,text=ink] at (0,-.4) {Colored marks insert five and seven extra ones. Their widths are exaggerated.};
+\end{tikzpicture}
+\end{center}
+The figure uses the exact cubic gain of Section~\ref{example}. Rounding
+it to six decimal places makes both displayed schedules unstable.
+
+The earlier \href{https://github.com/dsanimm/autonomous-math-papers/blob/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-s/02-delay-equation-stability/paper.md}{\emph{Opposite stability with matching cyclic histories}}
+allowed its separating gain to vary
+with period. Here the gain is chosen first. The problem is related to
+$k$-abelian equivalence of words \cite{words}, stability under switching
+constraints \cite{automata} and restrictions on sliding frequencies
+\cite{freq}. We compare individual schedules with \emph{equal} cyclic
+multiplicities. We do not assert an optimal reconstruction threshold
+or historical priority.
+
+\newpage
+\section{Moving a block without changing local counts}
+\begin{lemma}\label{gap}
+Fix nonempty words $B_1,B_2,U$, and a prefix $P$ of $U$ (possibly empty).
+In the cyclic word $B_1 U^i P B_2 U^j P$, keep $i+j$ fixed. All splits
+with both gaps $U^iP,U^jP$ of length at least $k-1$ give the same
+length-$k$ histogram and hence all shorter histograms.
+\end{lemma}
+\begin{proof}
+No window meets both marked blocks. Windows meeting a given block are
+specified by the offset of the start relative to that block. All use
+the same left and right contexts of length $k-1$. A gap of length $g$
+has $g-k+1$ remaining windows, each a factor of $UU\cdots$ with a
+specified starting phase. Adding a copy of $U$ adds exactly one of each
+phase and removing one subtracts the same list. The two changes cancel.
+Summing over right extensions gives every shorter count.
+\end{proof}
+
+For words starting in $1$, write $M(w)$ for the leading two-by-two
+block of the period matrix. Each step shifts the last two coordinates
+and has first row $(1,-a,0)$ or $(1,0,-a)$. The first step kills the
+third input column. Thus $M(uv)=M(v)M(u)$ for two such words, and the
+only omitted eigenvalue is zero.
+
+\section{A single gain for every period from 82 onwards}
+\begin{theorem}\label{rotation}
+At $a_0=1/\sqrt2$ and every $N\ge82$, two primitive words of length
+$N$ have the same counts through $\lfloor N/2\rfloor-33$ and satisfy
+$\rad(w_s)<4/5$ and $\rad(w_u)>3/2$.
+\end{theorem}
+Set $U=122$. Choose the unique word $V$ in the following table for
+which $m=(N-2b)/3$ is an integer, where $b=|V|$. The last two columns
+are used in the proof. Every decimal bound in the table is strict.
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+$b$ & $V$ & $v=\det M(V)$ & Range of $D$\\
+\midrule
+9  & $112211221$   & $\sqrt2/4$       & $(1.791,1.792)$\\
+10 & $1122211221$  & $(1+\sqrt2)/8$   & $(1.971,1.972)$\\
+11 & $11222112221$ & $(4+3\sqrt2)/32$ & $(1.639,1.640)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $w_q=V U^i V U^j$, with $i=(m-q)/2,\ j=(m+q)/2$, taking
+\[
+ q\in\{2,6,8,16\}\quad(m\text{ even}),\qquad
+ q\in\{1,3,5,11,13\}\quad(m\text{ odd}).
+\]
+Here $i\ge2$. Each $V$ gives a cluster of three occurrences of $11$,
+including one across the right boundary. Their two internal spacings
+are $4$ or $5$. The two intercluster spacings are $3i+1$ and $3j+1$,
+both larger and distinct. The unique longest spacing proves primitivity.
+
+Move the first $1$ of each $V$ into the preceding gap. For two splits with
+smaller short exponent $i$, Lemma~\ref{gap} gives equality through
+$3i+2\ge N/2-33$. The word $1(122)^i11$ occurs only for that smaller
+exponent, since it marks consecutive $11$ starts at distance $3i+1$.
+
+\newpage
+\subsection*{Why four or five splits suffice}
+Put $L=M(U)=\left(\begin{smallmatrix}1-a&-2a\\1&-2a\end{smallmatrix}\right)$
+and $B=M(V)$. At $a_0$, $\det L=1$ and $2\cos t=\tr L=1-3a_0$ with
+$0<t<\pi$. Define
+\[
+ J=\frac{L-I\cos t}{\sin t},\qquad
+ R=\frac{(\tr B)^2+(\tr(JB))^2}{2},\qquad D=R-2v.
+\]
+Then $\det M(w_q)=v^2$, and for a number $z_m$ independent of $q$,
+\begin{equation}\label{cos}
+ \tr M(w_q)=z_m+D\cos(qt),\qquad |z_m|\le R.
+\end{equation}
+Indeed $J^2=-I$. In real coordinates identifying $J$ with multiplication
+by $\mathrm i$, $B$ acts by $z\mapsto u z+w\bar z$. Its determinant is
+$|u|^2-|w|^2$, and $\tr B=2\Re u$, $\tr(JB)=-2\Im u$. Composing
+$L^j B L^i B$ gives trace
+$2\Re(u^2 e^{\mathrm i mt})+2|w|^2\cos(qt)$, proving \eqref{cos}.
+
+For ease of checking, the following entries differ from the cosines by
+less than $0.00001$. Compute them with $c_0=1$, $c_1=(1-3a_0)/2$,
+$c_{r+1}=2c_1c_r-c_{r-1}$. Both tables follow by arithmetic in
+$\mathbb Q(\sqrt2)$ using the step rows above.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ even &16&2&8&6&\\
+$\cos(qt)$ & $-.99519$ & $-.37132$ & $.04905$ & $.90917$ &\\
+\midrule
+$q$ odd &13&1&5&11&3\\
+$\cos(qt)$ & $-.99321$ & $-.56066$ & $-.16492$ & $.26078$ & $.97703$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each row the extremes reach below $-.993$ and above $.909$.
+The largest adjacent gap is below $.861$. For every $|z_m|\le D+2v$
+the smallest absolute trace is therefore at most
+\[
+ \max\{.861D/2,\ 2v+.091D\}<.8+v^2/.8.
+\]
+The first term covers points between sample values of $D\cos(qt)$,
+the second the two remaining ends. The largest absolute trace is at
+least half the spread, hence greater than $.951D>1.5+v^2/1.5$.
+The last inequalities use the three respective rows of the first table.
+For a real quadratic with roots of product $v^2$ and sum $T$, the
+spectral radius lies below (above) $r>v$ exactly when $|T|$ lies below
+(above) $r+v^2/r$. This follows by distinguishing conjugate roots from
+real roots and using the monotonicity of $x+v^2/x$ for $x>v$.
+This proves Theorem~\ref{rotation}.\hfill$\square$
+
+\paragraph{What happens between periods.}
+These are uniform \emph{period} margins. All traces are bounded and the
+determinants are bounded away from zero. Consequently all the per-step
+rates in this construction tend to zero.
+
+\newpage
+\section{Separating the rates per step}
+\begin{theorem}\label{rates}
+For each $0<c<1/2$ there are a fixed algebraic gain $a$, real numbers
+$L_-<0<L_+$ and a constant $K$ with the following property. For every
+sufficiently large $N$, a family of primitive words of length $N$ has
+identical cyclic counts through $\lfloor cN\rfloor$. Each point of
+$[L_-,L_+]$ is within $K/N$ of the per-step rate of a word in this family.
+\end{theorem}
+
+\subsection*{Choosing the gain once}
+Fix $c<\beta<1/2$. Write
+\[
+ C=M(1)=\begin{pmatrix}1&-a\\1&0\end{pmatrix},\qquad
+ A=-M(1122)=\begin{pmatrix}3a-1&a-a^2\\2a-1&a\end{pmatrix}.
+\]
+For $a$ in a small interval just below $2^{-1/3}$, the eigenvalues
+$\lambda,\mu$ of $A$ satisfy
+\begin{equation}\label{range}
+ \lambda>1>\mu>0,\quad d=\lambda\mu=2a^3<1,\quad
+ \lambda^{1-\beta}\mu^\beta>1.
+\end{equation}
+At the endpoint $d=1$ and $\tr A=4a-1>2$, giving these strict spectral
+inequalities by continuity, except that $d<1$ requires moving left.
+
+In an eigenbasis of $A$ let $f_h=(C^h)_{11}$. We can choose a fixed
+integer $h\ge5$ and a gain in this interval with $f_h=0$. Indeed the
+eigenvalues of $C$ are $\sqrt a\exp(\pm\mathrm i t)$ with
+$t=\arccos(1/(2\sqrt a))$ strictly increasing. For sufficiently large
+$h$, the range of $ht$ contains two consecutive multiples of $\pi$.
+There $C^h=\pm a^{h/2}I$, with opposite signs. The expression
+\[
+ f_h=\frac{\tr(AC^h)-\mu\tr(C^h)}{\lambda-\mu}
+\]
+is continuous, so it vanishes in between. At such a gain,
+$F=\tr(AC^h)$ and $G=\tr(C^h)$ satisfy
+$F^2-(4a-1)FG+2a^3G^2=0$. This is a nonzero polynomial in $a$,
+since at $1/4$ it is $F^2+G^2/32>0$ by $G=2(1/2)^h$. The gain is
+therefore algebraic.
+
+\subsection*{Fitting all residues of the period}
+Fix this $h$ and $a$. For each $N$, take $r\in\{1,2,3,4\}$ making
+$N-2h-r$ divisible by four. Choose $\ell=h+r$ or $h+r+4$ so
+$\sin(\ell t)\ne0$. At least one works since $4t$ lies strictly
+between $\pi$ and $2\pi$ in our interval. Use
+\[
+ m=(N-h-\ell)/4,\qquad
+ W_p=1^h(1122)^p1^\ell(1122)^{m-p},\qquad
+ \lceil\beta m\rceil\le p\le\lfloor m/2\rfloor .
+\]
+The unique longest run of ones has length $\ell+2$. This proves
+primitivity for large $N$.
+
+\newpage
+\subsection*{Exact local agreement and the global growth rate}
+Move the first two ones of each exceptional run $1^h,1^\ell$ to the
+end of the preceding gap. Lemma~\ref{gap} with prefix $11$ gives
+equality through $4p+3$ when comparing $p$ to any larger split.
+This exceeds $\lfloor cN\rfloor$ for large $N$ since $\beta>c$.
+The factor $1(1122)^p111$ occurs only for the smaller split. Its
+initial and final triples of ones require consecutive exceptional
+runs with just that spacing.
+
+In the eigenbasis of $A$ put $B=C^h$ and $E=C^\ell$. Their off-diagonal
+entries are proportional with a nonzero ratio. Indeed $B_{11}=0$ and
+$\det B=a^h>0$, so both its off-diagonal entries are nonzero. The
+Cayley--Hamilton formula expresses each $C^j$ as a linear combination
+of $C,I$, with coefficient of $C$ equal to
+$a^{(j-1)/2}\sin(jt)/\sin t$. Thus
+$\gamma=B_{12}E_{21}=B_{21}E_{12}\ne0$. Set $\delta=B_{22}E_{22}$.
+
+For $W_p$, remove the harmless sign $(-1)^m$ from the projected
+matrix. The determinant and trace are
+\begin{align}
+ \Delta &= a^{h+\ell}d^m,\notag\\
+ T &= \gamma\big(\lambda^{m-p}\mu^p+\mu^{m-p}\lambda^p\big)
+           +\delta\mu^m. \label{cancel}
+\end{align}
+The normally dominant term $\lambda^m B_{11}E_{11}$ vanishes exactly.
+For $p\le m/2$ the first summand inside the parentheses dominates
+the second, and $\mu^m/(\lambda^{m-p}\mu^p)\le(\mu/\lambda)^{m/2}$.
+The two mixed terms have the same sign. Only finitely many $\ell$
+can arise, so uniformly over the splits, $|T|$ is between positive
+constant multiples of $\lambda^{m-p}\mu^p$ for all large $m$.
+
+The bounds $|T|/2\le\rad\le\max(|T|,\sqrt{\Delta})$ follow from the
+two roots. Since $\sqrt{\Delta}\le\lambda^{m-p}\mu^p$, we get
+\begin{equation}\label{rate}
+ \frac{\log\rad(W_p)}{N}
+ =\frac{(m-p)\log\lambda+p\log\mu}{N}+O(N^{-1}).
+\end{equation}
+The leading expression decreases by $\log(\lambda/\mu)/N$ per unit
+increment of $p$. As $m=N/4+O(1)$, its two endpoint values are within
+$O(N^{-1})$ of
+\[
+ L_+=\tfrac14\log(\lambda^{1-\beta}\mu^\beta)>0,\qquad
+ L_-=\tfrac18\log d<0.
+\]
+This proves Theorem~\ref{rates}. The two extreme splits suffice to
+obtain opposite stability with margins per step.\hfill$\square$
+
+A rule given only $a,N$ and these counts must give the same decision
+for the whole family. For the two extreme schedules, chosen with equal
+probability, even a randomized binary decision based only on that
+information has error probability $1/2$.
+
+\newpage
+\section{A cubic gain and the cost of rounding}\label{example}
+For $h=5$ use the root $a_*$ of
+\[
+ 9a^3-13a^2+6a-1=0,\qquad .758914<a_*<.758915 .
+\]
+The polynomial increases across this bracket and changes sign. Here
+$G=5a^2-5a+1$, $F=-3a^4+22a^3-25a^2+9a-1$, and elimination gives
+\[
+ F^2-(4a-1)FG+2a^3G^2
+ =a^4(a-1)(9a^3-13a^2+6a-1).
+\]
+On this bracket $G>0$ and $0<F/G<1$, so $F/G=\mu$ at the root.
+The two roots of $x^2-(4a-1)x+2a^3$ lie in $(1.420,1.421)$ and
+$(.615,.616)$. Thus $\lambda^3\mu^2>1$ and we may take $\beta=2/5$.
+For $\ell=6,7,8,9$ we have $\sin(\ell t)\ne0$ and
+$\sin((\ell-5)t)\ne0$ since $.959<t<.960$. Take the unique such
+$\ell$ fitting $N$, and compare $p=\lceil N/10\rceil$ to
+$p=\lfloor m/2\rfloor$. Their limiting per-step multipliers are
+approximately $1.004098$ and $.983334$, respectively.
+
+\subsection*{Which parts persist if the gain changes?}
+Define the tolerance of a given pair at its specified gain as the
+largest symmetric radius (supremum) on which both strict stability
+labels persist. The two constructions have different scales.
+
+\paragraph{Rotation.}
+Theorem~\ref{rotation} gives tolerance of order $N^{-1}$ for its chosen
+pair. For $|a-a_0|\le 1/N$ the powers $L^j$, $0\le j\le N$, stay
+bounded uniformly for large $N$. Indeed $\det L=2a^2$ and
+$L/\sqrt{\det L}$ has determinant one and trace bounded away from
+$\pm2$. Its powers are bounded by the sine formula used above, while
+$(2a^2)^{j/2}$ stays bounded. Differentiating the product bounds the
+derivative of $L^j$ by $O(j)$, and hence those of the trace and
+determinant by $O(N)$. The strict margins in Theorem~\ref{rotation}
+therefore give a lower bound of order $1/N$. In the other direction,
+at $a=a_0+K/N$ the determinant is
+$\det(M(V))^2(2a^2)^m$. Along each residue class it tends to
+$v^2\exp(2K/(3a_0))$, greater than one for a sufficiently large fixed
+$K$. Stability then fails for every split.
+
+\paragraph{Cancellation.}
+For the explicit cubic pair the tolerance is of order
+$\lambda(a_*)^{-m}$. To see this, restore the term
+$\lambda^m f_5 f_\ell$ in \eqref{cancel}. The simple root of the
+elimination polynomial gives $f_5'(a_*)\ne0$, since the other factor
+$F-\lambda G$ is nonzero there. Also $f_\ell(a_*)\ne0$, by applying
+Cayley--Hamilton to $C^{\ell-5}$ in $C^5 C^{\ell-5}$ and using
+$\sin((\ell-5)t)\ne0$ and $B_{12}C_{21}\ne0$.
+
+\newpage
+Write $a=a_*+s\lambda(a_*)^{-m}$ for bounded real $s$. For the
+balanced split, $\lambda(a)^m/\lambda(a_*)^m\to1$ and the mixed
+terms still decay exponentially. The signed trace is therefore
+\[
+ s f_5'(a_*)f_\ell(a_*)+o(1)
+\]
+uniformly on bounded $s$ intervals, with determinant tending to zero.
+For the other split the mixed terms still grow exponentially, and
+the restored term is bounded. Taking first a small and then a large
+fixed bound on $|s|$ proves the stated tolerance order, since there
+are just four possible $\ell$. Neither family establishes a fixed
+positive tolerance in gain as the periods grow.
+
+\section{Finite checks}
+Run \texttt{python -I -B -S verify.py} with Python 3.10 or later. The
+checker uses the original recurrence on two basis histories. The
+third basis history maps to zero on the first step. For each schedule
+it retains the top two coordinates and compares the two nontrivial
+roots with a rational radius $r$. Writing $T,\Delta$ for the actual
+trace and determinant of this two-dimensional block, the strict
+inside test requires all three numbers
+\[
+ r^2-rT+\Delta,\qquad r^2+rT+\Delta,\qquad r^2-\Delta
+\]
+to be positive. A negative value proves strict escape. The code uses
+integer coefficients in the power basis of $2a_0$ or $9a_*$ and
+rational root brackets to certify signs. It also checks primitivity
+and compares the actual cyclic histograms.
+
+\begin{center}
+\begin{tabular}{rrrll}
+\toprule
+$N$ & $\ell$ & Matched through & Exact gain $a_*$ & Gain $.758914$\\
+\midrule
+2000 & 7 & 803 & $\rad_s<10^{-15},\ \rad_u>50$ & both unstable\\
+2001 & 8 & 807 & $\rad_s<10^{-15},\ \rad_u>50$ & both unstable\\
+2002 & 9 & 807 & $\rad_s<10^{-15},\ \rad_u>50$ & both unstable\\
+2003 & 6 & 807 & $\rad_s<10^{-15},\ \rad_u>50$ & both unstable\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $a_0$ the checker covers all 715 candidate schedules for $82\le
+N\le240$. It checks the first unequal length between consecutive
+splits ordered by $q$. The finite comparisons illustrate the proofs
+and do not establish statements about all periods.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{words} J. Cassaigne, J. Karhum\"aki, S. Puzynina and M. A. Whiteland.
+\href{https://doi.org/10.3233/FI-2017-1553}{$k$-Abelian equivalence and rationality}.
+Fundamenta Informaticae 154 (2017).
+\bibitem{automata} M. Philippe, R. Essick, G. E. Dullerud and R. M. Jungers.
+\href{https://doi.org/10.1016/j.automatica.2016.05.015}{Stability of discrete-time switching systems with constrained switching sequences}.
+Automatica 72 (2016).
+\bibitem{freq} V. Kozyakin.
+\href{https://arxiv.org/abs/1403.5050}{Matrix products with constraints on the sliding block relative frequencies of different factors}.
+Linear Algebra and its Applications 457 (2014), 244--260.
+\end{thebibliography}
+\end{document}

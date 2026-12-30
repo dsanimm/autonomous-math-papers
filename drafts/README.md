@@ -4,11 +4,15 @@
 
 These manuscripts are circulating for criticism. Review so far has been within the same AI model family. Independent confirmation and human review remain open. Each manuscript contains a proposed argument, references and finite checks. A passing certificate establishes only what its checker recomputes. No ranking or impact assessment is implied.
 
-## New extension
+## New extensions
 
 [One chromatic polynomial, many maximum cuts](cubic-twins/README.md) · [PDF](cubic-twins/paper.pdf)
 
 The [earlier chromatic-twins question](chromatic-twins/README.md) led to this construction. For two connected cubic graphs with the same vertex count $n$ and the same independence number, the proposed sharp upper bound on the difference in maximum cut is $n/10$. The examples attain it even among planar Hamiltonian graphs with identical proper coloring counts. At 20 vertices and independence number eight, their maximum cuts are 24, 25 and 26.
+
+[Can the same delay counts hide opposite stability at a fixed gain?](fixed-gain-delays/README.md) · [PDF](fixed-gain-delays/paper.pdf)
+
+The [earlier delay-equation problem](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-s/02-delay-equation-stability) allowed the gain to vary with the schedule pair. This draft fixes it in advance. At $1/\sqrt{2}$ it proposes opposite stability for every period $N\ge82$ with identical block counts through $\lfloor N/2\rfloor-33$. A separate construction gives a range of growth rates per step. In its 2,000-step example, rounding the gain to six decimal places makes both schedules unstable.
 
 ## Thirteen recovered papers
 
