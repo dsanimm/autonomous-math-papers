@@ -20,7 +20,7 @@ $$
 
 The reference lists are the roots with multiplicity of $T_d(2x-1)=1$ and $T_d(2x-1)=-1$, with $T_d$ the Chebyshev polynomial. Moment matching makes the two monic parameter polynomials differ by a constant. The draft uses the near equality of their Chebyshev bounds to control the locations and multiplicities of the roots. Moving the two levels inward splits roots near an interior extremum at square-root scale, even for fixed $d$.
 
-The stability statement follows easily from known facts. A short argument in the draft, using only interlacing of the roots and the first identity of the proof, halves the bound on the total squared error and works for every $\delta<1/(2d)$.
+The stability statement follows easily from known facts. A short argument in the draft, using interlacing of each root list with the roots of the common derivative and the first identity of the proof, halves the bound on the total squared error and works for every $\delta<1/(2d)$.
 
 ## Boundary and checks
 

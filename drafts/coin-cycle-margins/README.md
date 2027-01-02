@@ -40,7 +40,7 @@ For a fair coin alone, the leading margin is $2^{-s}/4$. The interval stays fixe
 ## What earlier work already gives
 
 - **Most of the 18-letter result follows quickly from earlier work.** The classical overlap formula, stated for every bias by [Drexel, Peng and Richey](https://arxiv.org/abs/2409.19195) (Theorem 2.3), gives it in a short argument once the 18-letter examples are known. The table of leading values, its two periods and the constant $1/4$ need further arguments.
-- [Chen (1989)](https://doi.org/10.2307/1427778) puts all words with one, two or three ones (or as many zeros) in one circle for a fair coin. His theorem excludes equal numbers of zeros and ones, the only case studied here.
+- [Chen (1989)](https://doi.org/10.2307/1427778) gives a fair-coin circle for each fixed length $n\ge4$ and count $k\in\{1,2,3,n-3,n-2,n-1\}$ with $2k\ne n$, covering all length-$n$ words with exactly $k$ ones. His theorem excludes equal numbers of zeros and ones, the only case studied here.
 - [Riis (2026)](https://arxiv.org/abs/2612.33153) studies cycles when each player has an independent coin, and asks how large the smallest of the three advantages can be in that model. [Riis and Paterson (2026)](https://arxiv.org/abs/2601.16580) compare mean waits with race odds for independent coins.
 
 The ban on related words matters. Repeat 011001 and take length-242 windows starting at offsets 0, 2 and 4. They meet every other condition, including equal mean waits, and their leading margin on $[1/3,2/3]$ is $1/20$, more than four times the largest value in the table. The first and third windows are related by reversal with exchange of zeros and ones.

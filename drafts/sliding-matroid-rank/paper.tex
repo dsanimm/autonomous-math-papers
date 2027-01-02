@@ -19,7 +19,7 @@
 \begin{abstract}
 A stream names elements of a finite matroid. How many states suffice to
 decide, after every prefix, whether its last $W$ letters have rank at
-least $k$? We determine the minimum exactly. Scan backwards and record
+least $k$? We determine the minimum exactly. Outside $1\le k\le\min(W,R)$ one state suffices. In that range, scan backwards and record
 the ages at which the span grows, together with its successive flats.
 A rank-$j$ rise matters precisely up to age $W-k+j-1$, and the last rise
 to $k$ needs no flat. The resulting records are exactly the distinguishable
@@ -301,10 +301,7 @@ the matroid to rank $k$ and let $G_t(h)$ be the closure of the last $t$
 letters of $h$. After $d<W$ further letters the output depends only on
 those letters and $G_{W-d}(h)$. Distinct flats $X,Y$ with
 $\rk X\ge\rk Y$ and $\rk X<k$ are separated by $d$ letters exactly when
-$\rk X+d\ge k$, by extending $X$ as in Lemma~\ref{nec}. Histories whose
-flats at some $t\ge1$ have rank $k$ and lower rank are separated as in the
-last paragraph of that proof. So $G_t(h)$
-matters exactly when $\rk G_t(h)+W-t\ge k$. The rise to rank $j$ first
+$\rk X+d\ge k$, by extending $X$ as in Lemma~\ref{nec}. For $1\le t\le W$ put $d=W-t$. If one flat has rank $k$ and the other has lower rank, use the empty continuation for $d=0$. For $d>0$ repeat a letter of the lower flat if possible. If it is empty, the alphabet is loopless and the lower history is empty. For $k>1$ repeat any letter, and for $k=1$ the current outputs already differ. Thus $\rk G_t(h)+W-t\ge k$ tests whether some length-$d$ continuation can accept from that suffix. For necessity of each retained rise, apply the separation argument at the first record disagreement as in Lemma~\ref{nec}. The rise to rank $j$ first
 appears at $t=a_j+1$, which gives \eqref{cut}. Counting ages and chains
 gives the formula.
 

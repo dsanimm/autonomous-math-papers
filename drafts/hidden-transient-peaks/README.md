@@ -29,7 +29,7 @@ We found no earlier statement of the main result, but several parts are known or
 
 - [Polyak, Shcherbakov and Smirnov](https://arxiv.org/abs/1803.00808), Theorem 2.1, already give the sequence used for the late peak and its peak time, which has order $d/(1-R)$.
 - [Ransford (2007)](https://doi.org/10.1137/060658126) reproduces a 1993 theorem of Greenbaum and Trefethen. If the Frobenius norms of $(zI-A)^{-1}$ and $(zI-B)^{-1}$ agree for every complex $z$, then all energies agree. Eigenvalues and singular values carry less information. In the operator norm, Ransford builds matrices with identical pseudospectra and unrelated norms of powers from the second up to any chosen one.
-- [Adjé (2021)](https://arxiv.org/abs/2006.09897) computes an upper bound on the time of a peak for a given system. It depends on that system and not only on $d$ and $R$.
+- [Adjé (2021)](https://arxiv.org/abs/2006.09897) uses a positive value of the centered objective to bound how far one must search for a peak of a given system. The bound depends on that system and not only on $d$ and $R$.
 
 The manuscript lists two further related papers.
 

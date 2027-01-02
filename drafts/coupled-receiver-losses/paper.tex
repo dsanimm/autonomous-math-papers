@@ -268,16 +268,12 @@ letters.
 
 Dolev, Lynch, Pinter, Stark and Weihl~\cite{dl} established the
 classical real-valued problem, including trimmed selection and
-convergence lower bounds. With $c(m,k)=\lfloor(m-1)/k\rfloor+1$, their
-Theorems 3 and 4 give the lower bounds $1/c(n-2t,t)$ for full rows and
-$1/c(n-3t,2t)$ for rows of $n-t$ values, for cautious functions of the
-received multiset, and their averaging rules attain both. These are
+convergence lower bounds. With $c(m,k)=\lfloor(m-1)/k\rfloor+1$, for cautious functions of the received multiset their Theorem 3 gives the lower bound $1/c(n-2t,t)$ for full rows when $n\ge3t+1$, and their Theorem 4 gives $1/c(n-3t,2t)$ for rows of $n-t$ values when $n\ge5t+1$. Their averaging rules attain both bounds in those ranges. These are
 already the values of Theorem~\ref{main} at $s=0$ and, for independent
 losses, at $s=f$. Independent losses with general $s$ follow in a few
 lines. If each receiver discards entries until $n-s$ remain, two rows
 differ in at most $f+s$ entries, and their Lemma 5 gives the ratio
-$1/c(n-2f-s,f+s)=1/\lceil(n-2f-s)/(f+s)\rceil$. Their chain with steps of
-$f+s$ gives the matching lower bound for such functions. Fekete~\cite{fek} studied optimal asymptotic
+$1/c(n-2f-s,f+s)=1/\lceil(n-2f-s)/(f+s)\rceil$. For the matching multiset lower bound, put $m=n-s$ and $d=\lceil(m-2f)/(f+s)\rceil$. Use binary rows with $s$ losses and $x_i=\min\{f+i(f+s),m-f\}$ visible ones for $0\le i\le d$. Each successive pair satisfies Lemma~\ref{edge} with $a=b=s$, since $f\le x_i<x_{i+1}\le m-f$ and $x_{i+1}-x_i\le f+s$. Choose self-bit zero except at the final row, where it is one. Each pair occurs with correct input diameter one. The first and last multisets force outputs zero and one by unanimity, so some step costs at least $1/d$. This includes $d=1$. Fekete~\cite{fek} studied optimal asymptotic
 rates for several failure models. Plunkett and Fekete gave algorithms
 and lower bounds for mixed processor faults and for send omissions
 \cite{mix,send}. A sender budget ties missing messages to a set of
@@ -296,11 +292,7 @@ Schmid's perception-based model~\cite{sch} is especially close in
 considering the observations of two nonfaulty processes for single-round
 agreement. It already counts receive omissions over each pair of
 receivers (Definition 10) and trims by an amount that depends on the
-receiver's own number of omissions. Its Theorem 2, restricted to $f$
-arbitrary node faults and to receive omissions $a,b$ at the two receivers,
-guarantees at least $n-3f-(a+b)$ pairs of correct inputs that cover the
-two results. Requiring this number to be positive is the sufficient side
-of the threshold $n>3f+\max(a+b)$ in Theorem~\ref{main}. That report has
+receiver's own number of omissions. Under its own hypotheses, Theorem 2 gives a related count of at least $n-3f-a-b$ covering interval pairs in the case of $f$ arbitrary faults and $a,b$ additional receive omissions. Definition 10, equation (10), requires $n\ge3f+2s+1$ for a uniform receive cap $s$ in this case. For our coupled threshold one can argue directly. In each row discard the $f$ smallest and $f$ largest real entries and take the midpoint of the remaining range $[l_i,u_i]$. These intervals lie in the correct input range. At least $n-a-f$ entries in row one are at least $l_1$, and at least $n-b-f$ in row two are at most $u_2$. Their sender sets share at least $n-a-b-3f$ correct senders. If this is positive then $l_1\le u_2$, and symmetrically $l_2\le u_1$. The intervals intersect, so their midpoints differ by at most half the correct input diameter. That report has
 no optimal ratio and no lower bound over all rules. Biely, Schmid and
 Weiss~\cite{bsw} also treat hybrid link
 and process failures for synchronous consensus. Schmid, Weiss and
@@ -309,11 +301,7 @@ and rounds for exact consensus when the affected incoming and outgoing
 links of every process are bounded (we have read only the abstract).
 
 The lower bound by a chain of indistinguishable executions is also an
-established method. F\"ugger, Nowak and Schwarz~\cite{fns} prove that no
-asymptotic consensus algorithm has a contraction ratio per round below
-$1/(D'+1)$, for an arbitrary set of communication graphs on
-which exact consensus is unsolvable. Here $D'$ is the largest number of
-indistinguishability steps needed to connect two of its graphs. Their
+established method. F\"ugger, Nowak and Schwarz~\cite{fns} give a lower bound $1/(D'+1)$ on the asymptotic contraction rate of consensus algorithms when exact consensus is unsolvable. Here $D'$ is the network model's $\alpha$-diameter (Definitions 15 and 22 and Theorem 5 of the preprint), possibly infinite. Their
 model has no equivocating processes. Li~\cite{li} determines the exact
 one-round factor of trimmed means with shared rank weights when the weight
 of each report is capped. The abstract, the only part we have read,

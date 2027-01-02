@@ -47,7 +47,7 @@ For $1/2\le t\le1$ both universal lower bounds are zero. Sections 2–3 count di
 
 ## What was already known
 
-Products of this kind are well studied. Earlier papers show that a product keeps the cover-free property ([Idalino and Moura, Theorem 1](https://arxiv.org/abs/2202.09264), crediting Li et al.) and the signature-code property for the weighted adder channel ([Fan et al., Construction 2](https://arxiv.org/abs/1905.10180)). Those statements give no distances. [Wu and Zhao](https://zbmath.org/6613656) treat products of separable matrices with an error parameter. We have read only the summary, so an OR distance bound for products may already be there.
+Products of this kind are well studied. Earlier papers show that a product keeps the cover-free property ([Idalino and Moura, Theorem 1](https://arxiv.org/abs/2202.09264), crediting Li et al.) and give a weighted-adder $q$-signature code by multiplying a $q$-superimposed code by a $q$-signature code containing zero after removing its zero word ([Fan et al., Construction 2](https://arxiv.org/abs/1905.10180)). Those statements give no distances. [Wu and Zhao](https://zbmath.org/6613656) treat products of separable matrices with an error parameter. We have read only the summary, so an OR distance bound for products may already be there.
 
 A short product argument, given in Section 5, already yields the sum-ranking threshold $11/30$. It gives the OR ranking only for $t<1/4$. The case count adds exact preservation through $22/75$ and the OR threshold $2/5$. The construction adds sharpness. The two masks are standard: $S$ is a Singer difference set and $P$ is a Paley difference set.
 

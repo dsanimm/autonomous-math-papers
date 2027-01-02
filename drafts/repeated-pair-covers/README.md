@@ -10,7 +10,7 @@ A second AI model family checked the main argument on 2 January 2027 and found t
 
 The main comparison follows easily from earlier work. [Goemans (1995), Theorem 3](https://math.mit.edu/~goemans/PAPERS/Goemans-1995-WorstCaseComparisonOfValidInequalitiesForTheTSP.pdf) gives the worst cost ratio between two covering problems as a maximum over single inequalities. Applying it to the known odd-set description of whole-panel plans gives the formulas here. The draft adds the constants for this problem. We found no earlier paper that states them.
 
-- [Demange and Deng (2010), Theorem 3](https://doi.org/10.3390/g1030299) show that the full cost can be shared at all prices exactly when the fractional covering polyhedron is integral.
+- [Demange and Deng (2010), Theorem 3](https://doi.org/10.3390/g1030299) show that for unit demands the full cost can be shared at all prices exactly when the fractional covering polyhedron is integral.
 - [Xiao, Lu and Fang (2021), Theorem 8](https://arxiv.org/abs/2107.01442) give an approximate sharing guarantee for the corresponding matching games, using the shortest odd cycle and the smallest capacity.
 - [Park, Kim and Kim (2013)](https://doi.org/10.1007/s10878-012-9484-9) study games where each vertex must be covered several times. We have not read this paper, so its overlap with the cost-sharing section is unresolved.
 

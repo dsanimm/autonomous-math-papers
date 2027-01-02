@@ -290,9 +290,11 @@ positive row sums. This follows by differencing \(K\) in \eqref{gap}.
 A quadratic with nonpositive off-diagonal entries and nonnegative row
 sums is L\(^\natural\)-convex \cite[Theorem 1.1]{MM}. In the gap
 coordinates this is the multimodularity of Hajek \cite{Ha}, by
-\cite[Remark 2.5]{MM}. For such a function a point is a global integer
-minimum as soon as no common unit step of any set of coordinates improves
-it. This is Murota's theorem \cite[Theorem 7.18]{Mu}, quoted in
+\cite[Remark 2.5]{MM}. Work in the site positions and give infeasible positions cost
+\(+\infty\). The constraints only bound positions and their differences,
+so the function stays L\(^\natural\)-convex. A feasible point is then a
+global minimum as soon as no feasible shift of a nonempty set of sites by
+\(+1\), or by \(-1\), improves it. This is Murota's theorem \cite[Theorem 7.18]{Mu}, quoted in
 \cite[Theorem 1.3]{MMTT}, at scaling unit one. Efficient minimization
 algorithms are known for this class \cite{MMTT}. Hence the exact optimum for any
 given \(N\) and \(k\), on either side of the threshold, is computable by
@@ -301,8 +303,7 @@ standard methods. Only a closed form is missing above it.
 The same theorem gives a shorter route to optimality once
 Lemma \ref{positive} is known. The particle energy is again
 L\(^\natural\)-convex, and moving the end particles out to \(0\) and
-\(md\) only lowers it. Shift a set \(S\) of interior particles of
-\(x^*\) one step to the left. The energy changes by \(2(1-r)D\) with
+\(md\) only lowers it. Shift a nonempty set \(S\) of interior particles of \(x^*\) one step to the left. The energy changes by \(2(1-r)D\) with
 \[
  D=\frac1r\sum_{i\in S,\;j<i,\;j\notin S}t^{i-j}
    -\sum_{i\in S,\;j>i,\;j\notin S}t^{j-i}.

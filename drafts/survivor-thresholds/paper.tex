@@ -122,18 +122,12 @@ different error model. Our claims concern exact gradients and a finite
 minimax comparison. Priority remains unresolved.
 
 Variable steps on quadratics are classical. Adsuara et al.\ \cite{srj}
-show that the optimal scheduled relaxation Jacobi method is a Richardson
-iteration with variable steps, and they discuss orderings of the steps,
+identify the optimal scheduled relaxation Jacobi method with variable-step Richardson iteration on the diagonally preconditioned system, and they discuss orderings of the steps,
 including that of Lebedev and Finogenov. No steps are lost there.
-Altschuler and Parrilo \cite[Theorem 1.2]{arcsine} show that independent
-random steps with arcsine-distributed inverses reach the accelerated rate
-on separable strongly convex functions. If erasures are fixed without
-seeing those steps, the surviving steps are again independent with the
-same law, so the same rate holds per survivor. Our adversary instead
+For a fixed separable, $1$-strongly convex, $K$-smooth objective and a fixed nonoptimal start, Altschuler and Parrilo \cite[Theorem 1.2]{arcsine} take independent inverse steps with the arcsine law on $[1,K]$. The $r$th root of the relative Euclidean error after $r$ steps converges almost surely to $(\sqrt K-1)/(\sqrt K+1)$. Any fixed infinite subsequence of surviving slots has the same product law, so the limit holds as the survivor count tends to infinity. Our adversary instead
 chooses the erasures after seeing a fixed schedule. In approximation
 theory, Farkas, Nagy and R\'ev\'esz \cite[Theorem 1.2]{bojanov} show that
-a unique ordered set of nodes minimizes the maximum of a weighted product
-$w(x)\prod_i|x-x_i|^{r_i}$ on an interval. The exponents there are fixed
+for fixed positive $r_1,\ldots,r_n$ on a nondegenerate compact interval $[a,b]$, a unique tuple $a\le x_1\le\cdots\le x_n\le b$ minimizes the maximum of $w(x)\prod_i|x-x_i|^{r_i}$ when $w$ is nonnegative, upper semicontinuous and positive at $n$ distinct interior points and at least one further point of $[a,b]$. The exponents there are fixed
 before $x$ is chosen. Here the adversary chooses which factors to keep at
 each eigenvalue, and that theorem does not cover the resulting maximum.
 

@@ -481,21 +481,18 @@ appeared in \emph{Frontiers of Algorithmics} (2023) and
 versions.
 
 \paragraph{Derivation from Goemans's theorem.}
-Let $Q=\{x\ge0:a_i^\top x\ge\gamma_i\}$ with nonnegative data.
-Goemans [4, Theorem~3] shows that the largest ratio of
-$\min_{x\in Q}w^\top x$ to $\min_{x\in P}w^\top x$ over nonnegative
-$w$ is $\max_i\gamma_i/d_i$, where $d_i=\min_{x\in P}a_i^\top x$.
-He notes that the proof does not need $P$ to contain $Q$.
+Use the row comparison of Goemans [4, Theorem~3 and the remark following it] in the following form. Write $Q=\{x\ge0:a_i^\top x\ge\gamma_i\}$ with nonnegative data, omitting rows with $\gamma_i=0$. In our applications $P$ is a nonempty region in the nonnegative orthant, each $d_i=\min_{x\in P}a_i^\top x$ is attained and positive, and positive prices give positive attained minima. Then
+\[
+ \sup_{w>0}\frac{\min_{x\in Q}w^\top x}{\min_{x\in P}w^\top x}
+ =M:=\max_i\gamma_i/d_i .
+\]
+Indeed $Mx\in Q$ for every $x\in P$. Conversely take $w=a_i+\eta\mathbf1$ with $\eta>0$. The numerator is at least $\gamma_i$ and the denominator tends to $d_i$ as $\eta\downarrow0$, by testing a fixed row minimizer. This requires no containment and no convention for $0/0$.
 
 For Theorem~\ref{main} let $Q$ be the hull of Lemma~\ref{hull} at
 demand $rb$, divided by $r$. Take $P$ to be the fractional region, or
 the corresponding hull at demand $sb$ divided by $s$. The half-unit
 bounds of Section~4 give the constants $d_i$ that matter. The star
-construction there shows that the maximum is at least one. For
-Theorem~\ref{shares} let $P$ be the upward closure of the vectors
-$\sum_T\lambda_Tx^T$, whose minimum cost is $Z_r(w)$ by linear
-programming duality. For Theorem~\ref{different} let $P$ be the hull at
-demand $b$. The count with $\nu_b$ then gives each $d_i$. The proofs in
+construction there shows that the maximum is at least one. For Theorem~\ref{shares} take $Q$ to be the undivided hull at $rb$. Let $P$ be the upward closure of the convex hull of all $\sum_T\lambda_Tx^T$ with $\lambda_T\ge0$, $\sum_{T\ni v}\lambda_T\ge1$ for every $v$, and $x^T$ any integer cover of the demands of $T$ at level $r$. For nonnegative prices, minimizing first over the covers and then over the weights gives $Z_r(w)$ by LP duality. Thus the row comparison gives $\sup C_r/Z_r$, whose reciprocal is the required guarantee. For Theorem~\ref{different} take $Q,P$ to be the hulls at $a,b$ respectively. The count with $\nu_b$ gives each $d_i$. The proofs in
 the preceding sections are direct versions of this argument.
 
 Lu, Xiao and Fang obtain their upper bound from a related scaling lemma
@@ -504,8 +501,7 @@ integrality gap is the smallest factor by which every fractional point
 can be scaled to dominate a convex combination of integer points.
 
 \paragraph{Related cooperative games.}
-Demange and Deng [5, Theorem~3] show that a covering game has a nonempty
-core at all prices exactly when its fractional polyhedron is integral.
+For a binary incidence matrix with one unit required per player, Demange and Deng [5, Theorem~3] show that the covering game has a nonempty core at all prices exactly when its fractional covering polyhedron is integral.
 They apply this to edge-cover games through the work of Ding, Feng and
 Zang. This is the case in which the full cost is always recoverable.
 For the packing counterpart, Xiao, Lu and Fang [6, Theorem~8] give a

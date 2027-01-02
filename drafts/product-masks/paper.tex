@@ -198,9 +198,7 @@ differences modulo $M$. A nonzero shift of the third coordinate
 therefore aligns at most one ordered pair of layers, giving at most
 five intersection points, below $r$. The product group is cyclic
 of order $12M$. The family $B$ consists of all its translates.
-For $t=0$ take a one-point mask. Here $L=1$ is forced for a family of
-all translates, since two marks of one mask always lie together in two
-distinct translates. Both bounds then equal the base distances, because
+For $t=0$ take a one-point mask. Here $L=1$ is forced for a family of all translates. If the mask contains distinct marks $x,y$, the translate by $x-y$ shares $x$ with the original, giving positive overlap between different shift indices. Both bounds then equal the base distances, because
 $\OR(A),\SUM(A)\le d\le2w$.
 
 \subsection*{Comparisons attaining each minimum}
@@ -344,8 +342,7 @@ packing, without products.
 Products of this kind are well studied. The Kronecker product of two
 $d$-cover-free families is again $d$-cover-free, as stated in Theorem 1
 of \cite{kron} and credited there to Li et al.\ and to Idalino and Moura.
-The product of a superimposed code with a signature code is a signature
-code for the weighted adder channel \cite[Construction 2]{signature}.
+For a $q$-superimposed code $U$ and a $q$-signature code $V$ containing the zero word, Fan et al.\ construct the $q$-signature code $U\otimes(V\setminus\{0\})$ for the weighted adder channel \cite[Construction 2]{signature}.
 Neither statement gives a distance. The summary of \cite{descartes} says
 that the product of two $(\bar d,z)$-disjunct matrices is again one. In
 the usual convention $z$ counts rows that must differ, so that paper

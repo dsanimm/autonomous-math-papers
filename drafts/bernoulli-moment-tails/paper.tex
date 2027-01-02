@@ -153,11 +153,7 @@ squared angular bound proves the claim.
 
 \paragraph{A shorter argument with better constants.}
 The stability statement follows in a few lines from interlacing and the
-first identity of the proof. Let $c>0$. Both polynomials are real-rooted
-with the same derivative, so each of the $d$ monotone pieces between
-consecutive critical points contains one root of each. Read from the
-largest down, the $2d$ roots form $d+1$ groups of sizes $1,2,\ldots,2,1$,
-alternately from $p$ and $q$. If $\delta<1/(2d)$, every term of
+first identity of the proof. Let $c>0$. By Rolle's theorem the roots of the common derivative interlace each root list, counting multiplicity. Indeed, a root of multiplicity $h$ supplies $h-1$ derivative roots there and each gap supplies one, exhausting degree $d-1$. A repeated derivative root would therefore be a root of both polynomials, impossible since $P_q-P_p=c$. The $d-1$ distinct critical points cut the real line into $d$ closed monotonicity intervals, including the two outer rays. Each contains one root of each polynomial, with a double root counted once on either side. On the rightmost interval $P_p$ is increasing and the two levels are $0$ and $-c$, so from right to left the order is $p,q$. Monotonicity reverses at every critical point, giving the successive pairs $p,q\mid q,p\mid p,q\mid\cdots$. Thus the alternating groups have sizes $1,2,\ldots,2,1$. If $\delta<1/(2d)$, every term of
 $\sum(1-\sigma\cos(d\theta))=2d\delta$ is below one, so each $\theta$ lies
 within $\pi/(2d)$ of a unique node $j\pi/d$ with $(-1)^j=\sigma$. This
 rounding preserves order and neighboring groups have opposite signs, so the

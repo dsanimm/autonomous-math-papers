@@ -22,7 +22,7 @@ A schedule of least period $N$ specifies the delays. Count each block of consecu
 
 ## What was already known
 
-If two matrices may be chosen freely, the same effect follows in a few lines from a published example. [Amorim, Durães and Melo](https://arxiv.org/abs/2501.19286) attribute it to Kifer, and [Bochi](https://arxiv.org/abs/2503.23054) gives it for periodic sequences. One matrix stretches one direction and shrinks another, and a rare rotation swaps the two directions and cancels the growth. The fact that moving a block preserves local counts is also [known for ordinary words](https://arxiv.org/abs/1605.03319). This draft adds a version inside one scalar recurrence, where a single number sets both matrices, together with explicit periods, match lengths and sensitivity to gain error.
+If two matrices may be chosen freely, the same effect follows in a few lines from a published example. [Amorim, Durães and Melo](https://arxiv.org/abs/2501.19286) attribute it to Kifer, and [Bochi](https://arxiv.org/abs/2503.23054) gives it for periodic sequences. One matrix stretches one direction and shrinks another, and a rare rotation swaps the two directions and cancels the growth. For ordinary words, a [known switching rule](https://arxiv.org/abs/1605.03319) already says when two blocks can trade places without changing the counts of length $k$. The same $k-1$ letters must start at both blocks, and the same $k-1$ letters must follow both. This draft adds a version inside one scalar recurrence, where a single number sets both matrices, together with explicit periods, match lengths and sensitivity to gain error.
 
 ## Two proposed constructions
 

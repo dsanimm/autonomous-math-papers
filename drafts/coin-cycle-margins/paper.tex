@@ -123,8 +123,7 @@ requires control of additional overlaps as well as the longest one.
 
 \newpage
 \section{From races to shifts}
-For length-$n$ words of equal composition, define a shift $j$ from $X$
-to $Y$ when the suffix of $X$ of length $n-j$ is the prefix of $Y$
+In each race assume distinct targets. Equal targets would always tie and could not yield a positive margin. For length-$n$ words of equal composition, allowing $X=Y$ in the overlap notation, define a shift $j$ from $X$ to $Y$ when the suffix of $X$ of length $n-j$ is the prefix of $Y$
 of that length, with $0\le j<n$. Define the payout
 \[
  L(X,Y)=\sum_{j\text{ a shift from }X\text{ to }Y}\pr(X[0:j]),
@@ -517,9 +516,7 @@ at every bias and calls the martingale argument folklore.
 martingales the probability that each of finitely many words appears first
 (we have read only the abstract).
 \href{https://doi.org/10.2307/1427778}{Chen (1989)}
-orders certain fixed-composition families for the fair coin. He puts all
-words with one, two or three ones, or as many zeros, in one circle when
-the numbers of ones and zeros differ. This excludes the balanced words
+orders certain fixed-composition families for the fair coin. For each $n\ge4$ and each fixed $k\in\{1,2,3,n-3,n-2,n-1\}$ with $2k\ne n$, he puts all length-$n$ words with exactly $k$ ones in one circle. This excludes the balanced words
 studied here. He reports that
 \href{https://doi.org/10.1016/0047-259X(84)90027-7}{Chen and Lin (1984)},
 which we have not opened, prove a result that rules out one circle
@@ -533,18 +530,14 @@ words that form cycles. His closing questions ask how large the smallest
 of the three advantages can be, which is the question here for a
 different model.
 \href{https://arxiv.org/abs/2601.16580}{Riis and Paterson (2026)} show
-for independent coins that the order of mean waits and the order of race
-odds agree for all pairs of words only when the coin is fair. Starting a
-word with a run of zeros that cannot recur is a known way to avoid
-borders and overlaps between words. Theorem 3.1 of
+that for independent coins with ties broken uniformly at random, a shorter mean wait implies a win probability above $1/2$ for every pair of nonempty words if and only if the coin is fair. One standard way to prevent proper prefix--suffix matches within and between binary codewords is to start each with the same run of zeros, forbid that run at every later start, and end each word in a one. Theorem 3.1 of
 \href{https://arxiv.org/abs/1209.0236}{Chee, Kiah, Purkayastha and Wang (2013)}
 proves it for codes. Our unbordered blocks use the same device. Priority
 is unresolved.
 
 \paragraph{What follows quickly.}
 Most of Theorem~\ref{all} is a short consequence of the overlap formula.
-A margin bounded below and equal border lengths bound the first shift on
-each edge. Closing the circle then leaves finitely many periods, and the
+For fixed $I$, equal border lengths and a margin at least $c>0$ independent of $n$ bound the first shift on each edge for all sufficiently large $n$. Closing the circle then leaves finitely many periods, and the
 three dropped-block probabilities multiply to $v$ when the circle goes
 round once. This gives the product bound, which the 18-letter examples
 attain. The table, its two periods and the constant $1/4$ need the further
