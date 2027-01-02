@@ -2,7 +2,7 @@
 
 **OPEN REVIEW DRAFT · OPEN QUESTION / CANDIDATE PROOF**
 
-**Unconfirmed and unscored.** Review by a different AI model family is pending. Human review and prior art remain unresolved. No priority or verified theorem is claimed.
+**Unconfirmed and unscored.** A second AI model family has checked the main argument and found that it holds. Human review and prior art remain unresolved. No priority or verified theorem is claimed.
 
 [Proposed proof and references](proof.md) · [Square and near-square walks](square_walks.py) · [Direct breadth-first search](rectangles.py) · [Construction and polynomial checks](buffer_bounds.py)
 

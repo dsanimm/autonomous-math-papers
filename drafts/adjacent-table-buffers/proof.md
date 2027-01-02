@@ -2,7 +2,7 @@
 
 **OPEN REVIEW DRAFT · OPEN QUESTION / CANDIDATE PROOF**
 
-**Unconfirmed and unscored.** Cross-family review is pending. Prior art is unresolved. No priority or verified theorem is claimed. See the [overview, checks and referee questions](README.md).
+**Unconfirmed and unscored.** A second AI model family has checked the main argument and found that it holds. Prior art is unresolved. No priority or verified theorem is claimed. See the [overview, checks and referee questions](README.md).
 
 ## 1. Setting and proposed bounds
 
@@ -98,7 +98,12 @@ If $d<D-2$, the two sides occupy disjoint stable-vector classes. Summing the req
 
 **A shorter route by linkage.** The same bound follows in a few lines from known facts. Let $D\ge3$ and let $K=k(\lambda,\mu)$ have one independent variable $\lambda_r$ per row and $\mu_c$ per column. In $K[t_0,\ldots,t_D]$ put $J_D=(t_{i-1}t_{i+1}-t_i^2:0<i<D)$, and let $P_D$ be the ideal of the rational normal curve of degree $D$. Send $X_{rc}$ to $\lambda_r\mu_c t_{\ell(r,c)}$. Each generator of $J$ goes to zero or to a unit times a generator of $J_D$, and $U-V$ goes to a unit times $u=t_0t_D-t_at_b$. A witness $f$ of degree $d$ lies outside $P$. Its image $g$ lies outside $P_D$, since setting $t_i=\tau^i$ evaluates $f$ at a generic rank-one matrix. Also $gu\in J_D$.
 
-The $D-1$ generators of $J_D$ have only the minimal primes $P_D$ and $Q_D=(t_1,\ldots,t_{D-1})$, both of height $D-1$. Hence $J_D$ is a complete intersection and has no embedded primes. It agrees with $P_D$ once the variables are inverted, so $J_D=P_D\cap Q'$ with $Q'$ primary to $Q_D$. Since $u\in P_D$ and $u\notin Q_D$, we get $(J_D:u)=Q'=(J_D:P_D)$. By linkage, $(J_D:P_D)/J_D$ is the canonical module of $K[t_0,\ldots,t_D]/P_D$ shifted so that its degree one part sits in degree $D-2$. That module starts in degree one. As $g$ represents a nonzero element of the quotient, $d\ge D-2$.
+The $D-1$ generators of $J_D$ have only the minimal primes $P_D$ and $Q_D=(t_1,\ldots,t_{D-1})$, both of height $D-1$. Hence $J_D$ is a complete intersection and has no embedded primes. It agrees with $P_D$ once the variables are inverted, so $J_D=P_D\cap Q'$ with $Q'$ primary to $Q_D$. Since $u\in P_D$ and $u\notin Q_D$, we get $(J_D:u)=Q'=(J_D:P_D)$. Here is the graded linkage calculation. Put $S=K[t_0,\ldots,t_D]$, $A=S/J_D$, $B=S/P_D$, with $M(s)_j=M_{j+s}$. The Koszul resolution on the $D-1$ quadrics gives $\operatorname{Ext}^i_S(A,S(-D-1))=0$ except at $i=D-1$, where it gives $A(D-3)$. Thus graded change of rings (only one nonzero row) gives
+$$
+\omega_B=\operatorname{Ext}^{D-1}_S(B,S(-D-1))
+=\operatorname{Hom}_A(B,A(D-3))=((J_D:P_D)/J_D)(D-3).
+$$
+Indeed $B=K[x^D,x^{D-1}y,\ldots,y^D]$ is free over $K[x^D,y^D]$ on $1$ and $x^{D-i}y^i$ for $1\le i<D$, by reducing exponents modulo $D$. Hence it is Cohen–Macaulay with Hilbert series $(1+(D-1)z)/(1-z)^2$. Dualizing a graded free resolution over $S$ gives $H_{\omega_B}(z)=H_B(z^{-1})=((D-1)z+z^2)/(1-z)^2$, since only Ext in codimension $D-1$ survives. Thus the quotient starts in degree $1+D-3=D-2$. As $g$ represents a nonzero element of the quotient, $d\ge D-2$.
 
 ## 4. Two and three rows on a path
 
@@ -229,7 +234,7 @@ Now perform the $T_q(h)$ column join with the enlarged row graph. Its reflected 
 * [Chen, Dinwoodie and Yoshida, *Markov chains, quotient ideals, and connectivity with positive margins*, Proposition 0.4.1 and Example 4.2](https://faculty.nps.edu/ryoshida/pdf/pistone6.pdf) give an ideal-quotient test for connectivity when all margins exceed a bound. For three-by-three tables and adjacent moves they report that margins of at least one do not suffice and margins of at least two do.
 * [Kahle, Rauh and Sullivant, *Positive margins and primary decomposition*](https://arxiv.org/abs/1201.2591) study when strictly positive margins make a given set of moves connect all tables, mainly for graphical models.
 * [Yoshida and Barnhill, *Connecting tables with allowing negative cell counts*, Proposition 12](https://arxiv.org/abs/2205.07167) show that moves connecting all tables with positive margins connect every table once entries may fall to $-1$, which amounts to one spare in every cell.
-* Peskine and Szpiro, *Liaison des variétés algébriques. I* (1974), is the source of the linkage isomorphism used at the end of Section 3. We read it as restated in [Pandey and Tarasova, *Linkage and F-regularity of determinantal rings*, Proposition 2.2](https://arxiv.org/abs/2211.07922), not in the original.
+* Peskine and Szpiro, *Liaison des variétés algébriques. I* (1974), is the source of the linkage isomorphism used at the end of Section 3. We consulted the local version in [Pandey and Tarasova, Proposition 2.2(2)](https://arxiv.org/abs/2211.07922). Section 3 computes the grading separately.
 * [Holroyd et al., *Chip-Firing and Rotor-Routing on Directed Graphs*, Section 2](https://arxiv.org/pdf/0801.3306#page=4) provide background on stabilization and the abelian property.
 
 The parts proposed for review include the joint distance projection and coefficient argument for graph pairs (an elementary proof of a bound that also follows by linkage), the dominating-edge construction, the overlapping-interval induction for squares and nearby rectangles, and its extension to extra leaves. This list is not an exhaustive novelty search.
