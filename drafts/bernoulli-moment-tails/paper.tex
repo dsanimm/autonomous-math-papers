@@ -14,15 +14,18 @@
 \maketitle
 
 \begin{abstract}
-Two sums of $d$ independent Bernoulli variables with equal moments
-through degree $d-1$ have a one-dimensional vector of tail differences.
-Its signs alternate unless the laws agree. We transfer the Chebyshev
+If two sums of $d$ independent Bernoulli variables have equal moments
+through degree $d-1$, their vector of tail differences is a multiple of
+one fixed vector. The signs alternate unless the laws agree. We transfer the Chebyshev
 bound for the ideal Prouhet--Tarry--Escott constant to sharp simultaneous
 tail and total variation bounds. We then prove a stability statement.
 If a single tail gap attains a fraction $1-\delta$ of its maximum,
 where $\delta<1/(8\pi^2d^2)$, each parameter multiset can be matched
 to the corresponding extremal multiset with root-mean-square error
 at most $\pi\sqrt{\delta}/(2d)$. The square-root exponent is optimal.
+The sharp bound and its equality case are already known. The stability
+statement follows easily from known facts, and the short argument given
+after the proof has a better constant and a wider range.
 \end{abstract}
 
 \section{One missing moment}
@@ -39,7 +42,20 @@ laws, and the parameters may range across the entire interval.
 The associated parameter problem is the real analogue of an ideal
 Prouhet--Tarry--Escott problem, for which the integer case is studied
 in \cite{ideal}. The sharp polynomial bound and equality configuration
-are given by Niedbala Giraudin~\cite[Theorem 1 and Remark 5]{ng}, who bounds the constant by $4(R/4)^d$ for diameter $R$. Section 4 of that work studies integer families approaching equality in particular degrees. Our question is how a measured deficit limits the displacement of all real parameters at any degree. We include a proof to derive
+are given by Niedbala Giraudin~\cite[Theorem 1 and Remarks 4 and 5]{ng}, who bounds the constant by $4(R/4)^d$ for diameter $R$. Section 4 of that work studies integer families approaching equality in particular degrees. Our question is how a measured deficit limits the displacement of all real parameters at any degree.
+The extremal pair is also known in the Bernoulli setting. Diakonikolas,
+Kane and Stewart~\cite[Proposition B.1]{dks} take the roots of
+$T_d(2x-1)\mp1$ as parameters, show that the first $d-1$ moments agree,
+and find a gap of $4^{1-d}$ in the probability that all $d$ trials succeed.
+They do not show that this gap is the largest possible. Chen
+Shuwen~\cite[Identities 10 and 11]{chen} states the same configuration and
+conjectures that it is extremal for the ratio of the two largest entries.
+Werby~\cite[Theorem 1.1 and Lemma 2.4]{werby} proves that conjecture, with
+its equality case, through the band structure of the two level sets.
+Sun~\cite[Lemma 5.1]{sun} shows that integer configurations with the same
+alternating groups have pair centers near the Chebyshev points when the
+pairs are narrow, with an inexplicit constant. We found none of these
+stating a bound in terms of the deficit. We include a proof to derive
 a quantitative estimate on the individual Bernoulli parameters.
 
 \begin{lemma}\label{gap}
@@ -135,6 +151,22 @@ Finally $x=(1+\cos\theta)/2$ is $1/2$-Lipschitz. Applying this to the
 squared angular bound proves the claim.
 \end{proof}
 
+\paragraph{A shorter argument with better constants.}
+The stability statement follows in a few lines from interlacing and the
+first identity of the proof. Let $c>0$. Both polynomials are real-rooted
+with the same derivative, so each of the $d$ monotone pieces between
+consecutive critical points contains one root of each. Read from the
+largest down, the $2d$ roots form $d+1$ groups of sizes $1,2,\ldots,2,1$,
+alternately from $p$ and $q$. If $\delta<1/(2d)$, every term of
+$\sum(1-\sigma\cos(d\theta))=2d\delta$ is below one, so each $\theta$ lies
+within $\pi/(2d)$ of a unique node $j\pi/d$ with $(-1)^j=\sigma$. This
+rounding preserves order and neighboring groups have opposite signs, so the
+$d+1$ groups fill the $d+1$ nodes in order and the multiplicities are correct.
+Since $1-\cos u\ge4u^2/\pi^2$ for $|u|\le\pi/2$, the sum of squared angular
+errors is at most $\pi^2\delta/(2d)$. The left side in
+Theorem~\ref{stable} is therefore at most $\pi^2\delta/(8d)$ for all
+$\delta<1/(2d)$.
+
 \section{Sharpness and examples}
 Lemma~\ref{gap} and Theorem~\ref{stable} give sharp absolute gaps
 $4^{1-d}\binom{d-1}{k-1}$ simultaneously, and sharp total variation
@@ -170,6 +202,9 @@ $d+1$ integers through degree 256 and checks each transformed polynomial separat
 The stability proof uses no numerical root approximations.
 
 \begin{thebibliography}{9}
+\bibitem{chen} Chen Shuwen, A survey of the Prouhet--Tarry--Escott
+problem and its generalizations, preprint (2025).
+\href{https://arxiv.org/abs/2506.11429}{arXiv:2506.11429}.
 \bibitem{ideal} D. Coppersmith, M. Mossinghoff, D. Scheinerman and
 J. VanderKam, Ideal solutions in the Prouhet--Tarry--Escott problem,
 \emph{Math. Comp.} 93 (2024), 2473--2501. \doi{10.1090/mcom/3917}.
@@ -179,11 +214,21 @@ Learning Poisson binomial distributions, \emph{Algorithmica} 72
 \bibitem{covers} C. Daskalakis and C. Papadimitriou, Sparse covers for
 sums of indicators, \emph{Probab. Theory Related Fields} 162 (2015),
 679--705. \doi{10.1007/s00440-014-0582-8}.
+\bibitem{dks} I. Diakonikolas, D. M. Kane and A. Stewart, Optimal
+learning via the Fourier transform for sums of independent integer random
+variables, preprint (2015).
+\href{https://arxiv.org/abs/1505.00662}{arXiv:1505.00662}.
 \bibitem{ng} D. Niedbala Giraudin, A Chebyshev bound for the constant
 in the Prouhet--Tarry--Escott problem, preprint (2026).
 \url{https://hexagonmath.org/pdf/2611.00618v1}.
 \bibitem{tail} N. Peres, A. R. Lee and U. Keich, Exactly computing
 the tail of the Poisson-binomial distribution, \emph{ACM Trans.
 Math. Software} 47 (2021), 1--19. \doi{10.1145/3460774}.
+\bibitem{sun} Z. Sun, Exact intervals and arithmetic structure in Fuchs'
+extremal problem, preprint (2026).
+\url{https://hexagonmath.org/2611.00126v2}.
+\bibitem{werby} T. Werby, A sharp bound for the top gap of ideal
+Prouhet--Tarry--Escott solutions over the nonnegative reals, preprint (2026).
+\url{https://hexagonmath.org/2612.02971v2}.
 \end{thebibliography}
 \end{document}

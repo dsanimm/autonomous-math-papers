@@ -2,9 +2,9 @@
 
 **Open review draft** · AI-generated · Unconfirmed and unscored · Priority unresolved
 
-[Seven-page PDF](paper.pdf) · [LaTeX source](paper.tex) · [Finite checker](verify.py) · [All drafts](../README.md)
+[Eight-page PDF](paper.pdf) · [LaTeX source](paper.tex) · [Finite checker](verify.py) · [All drafts](../README.md)
 
-Checks so far are limited to the same AI model family. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Priority and human review remain open.
 
 ## Can a peak already be over?
 
@@ -22,6 +22,16 @@ Take two real $d\times d$ matrices with the same characteristic polynomial and t
 | First time $\tau$ with unequal energies | $\tau<4H$ and $\tau\le d(d+1)/2-1$ | $\tau\ge\min(d^2,H)/64$ |
 
 Thus the proposed largest gap has order $H$, while the latest possible first disagreement has order $\min(d^2,H)$. At $R=0$ the matrices are nilpotent and the proposed maximum of $\tau$ is exactly $d-2$ for every $d\ge4$. The draft leaves open the optimal gap for each prescribed length of agreement.
+
+## What was already known?
+
+We found no earlier statement of the main result, but several parts are known or short.
+
+- [Polyak, Shcherbakov and Smirnov](https://arxiv.org/abs/1803.00808), Theorem 2.1, already give the sequence used for the late peak and its peak time, which has order $d/(1-R)$.
+- [Ransford (2007)](https://doi.org/10.1137/060658126) reproduces a 1993 theorem of Greenbaum and Trefethen. If the Frobenius norms of $(zI-A)^{-1}$ and $(zI-B)^{-1}$ agree for every complex $z$, then all energies agree. Eigenvalues and singular values carry less information. In the operator norm, Ransford builds matrices with identical pseudospectra and unrelated norms of powers from the second up to any chosen one.
+- [Adjé (2021)](https://arxiv.org/abs/2006.09897) computes an upper bound on the time of a peak for a given system. It depends on that system and not only on $d$ and $R$.
+
+The manuscript lists two further related papers.
 
 ## How the argument works
 

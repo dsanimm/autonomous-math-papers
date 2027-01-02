@@ -20,7 +20,11 @@ messages may be erased at each correct receiver. The best worst-case
 diameter ratio is $1/2$. If only two erasures are available in total,
 the ratio improves to $1/3$, although every individual receiver has the
 same possible observations. We give the exact ratio for any symmetric
-downward-closed set of feasible pairs of loss counts. An optimal rule
+downward-closed set of feasible pairs of loss counts, assuming that every
+pair of masks with feasible counts can occur. For losses that are
+independent across receivers, the value for rules that see only the
+received multiset follows in a few lines from the 1986 analysis of Dolev
+et al. The joint loss budget is what is added here. An optimal rule
 averages ranks chosen from the local loss count. A matching lower bound
 uses binary executions and allows arbitrary deterministic dependence on
 identities. A weighted path argument reduces the formula to alternating
@@ -264,7 +268,16 @@ letters.
 
 Dolev, Lynch, Pinter, Stark and Weihl~\cite{dl} established the
 classical real-valued problem, including trimmed selection and
-convergence lower bounds. Fekete~\cite{fek} studied optimal asymptotic
+convergence lower bounds. With $c(m,k)=\lfloor(m-1)/k\rfloor+1$, their
+Theorems 3 and 4 give the lower bounds $1/c(n-2t,t)$ for full rows and
+$1/c(n-3t,2t)$ for rows of $n-t$ values, for cautious functions of the
+received multiset, and their averaging rules attain both. These are
+already the values of Theorem~\ref{main} at $s=0$ and, for independent
+losses, at $s=f$. Independent losses with general $s$ follow in a few
+lines. If each receiver discards entries until $n-s$ remain, two rows
+differ in at most $f+s$ entries, and their Lemma 5 gives the ratio
+$1/c(n-2f-s,f+s)=1/\lceil(n-2f-s)/(f+s)\rceil$. Their chain with steps of
+$f+s$ gives the matching lower bound for such functions. Fekete~\cite{fek} studied optimal asymptotic
 rates for several failure models. Plunkett and Fekete gave algorithms
 and lower bounds for mixed processor faults and for send omissions
 \cite{mix,send}. A sender budget ties missing messages to a set of
@@ -272,12 +285,41 @@ processes. Our erasures may instead strike arbitrary slots of correct
 senders, even when the faulty set is fixed. Kieckhafer and
 Azadmanesh~\cite{ka,om} analyzed mixed-mode voting and the use of
 omissive behavior. Exploiting missing reports is therefore an established
-idea.
+idea. The same authors' asynchronous fault models~\cite{ak} also separate
+omissive from transmissive faults and give tighter fault-tolerance bounds
+(we have read only the abstract). Fekete~\cite{fa} gives a round-by-round
+algorithm for asynchronous systems with omission or crash failures and
+proves it optimal even among rules that use information from other rounds
+(we have read the 1987 conference version).
 
 Schmid's perception-based model~\cite{sch} is especially close in
 considering the observations of two nonfaulty processes for single-round
-agreement. Biely, Schmid and Weiss~\cite{bsw} also treat hybrid link
-and process failures for synchronous consensus. The specific result
+agreement. It already counts receive omissions over each pair of
+receivers (Definition 10) and trims by an amount that depends on the
+receiver's own number of omissions. Its Theorem 2, restricted to $f$
+arbitrary node faults and to receive omissions $a,b$ at the two receivers,
+guarantees at least $n-3f-(a+b)$ pairs of correct inputs that cover the
+two results. Requiring this number to be positive is the sufficient side
+of the threshold $n>3f+\max(a+b)$ in Theorem~\ref{main}. That report has
+no optimal ratio and no lower bound over all rules. Biely, Schmid and
+Weiss~\cite{bsw} also treat hybrid link
+and process failures for synchronous consensus. Schmid, Weiss and
+Keidar~\cite{swk} give impossibility results and lower bounds on processes
+and rounds for exact consensus when the affected incoming and outgoing
+links of every process are bounded (we have read only the abstract).
+
+The lower bound by a chain of indistinguishable executions is also an
+established method. F\"ugger, Nowak and Schwarz~\cite{fns} prove that no
+asymptotic consensus algorithm has a contraction ratio per round below
+$1/(D'+1)$, for an arbitrary set of communication graphs on
+which exact consensus is unsolvable. Here $D'$ is the largest number of
+indistinguishability steps needed to connect two of its graphs. Their
+model has no equivocating processes. Li~\cite{li} determines the exact
+one-round factor of trimmed means with shared rank weights when the weight
+of each report is capped. The abstract, the only part we have read,
+mentions equivocation but no losses.
+
+The specific result
 here is the optimum over all local decision maps for an arbitrary
 downward-closed relation on two loss counts, including the reduction
 to one alternating pair. Neither the rank method nor pairwise fault
@@ -320,7 +362,7 @@ the first crossing and feasible steps of the matching chain. These
 finite checks complement the proof and do not establish its universal
 quantifiers.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \small
 \bibitem{dl} D. Dolev, N. Lynch, S. Pinter, E. Stark and W. Weihl.
 Reaching approximate agreement in the presence of faults.
@@ -336,9 +378,27 @@ agreement with mixed-mode faults. IEEE TPDS, 1994. \doi{10.1109/71.262588}.
 \bibitem{om} R. Kieckhafer and M. Azadmanesh. Exploiting omissive faults
 in synchronous approximate agreement. IEEE TC, 2000. \doi{10.1109/12.888039}.
 \bibitem{sch} U. Schmid. A perception-based fault model for single-round
-agreement algorithms. 2001.
+agreement algorithms. Technical Report 183/1-108, Department of Automation,
+TU Wien, October 2000, revised August 2001.
+\url{https://web.archive.org/web/2010/http://www.auto.tuwien.ac.at/Projects/SynUTC/documents/tr_183_1-108.ps}.
+Presented in part as: How to model link failures: a perception-based fault
+model. DSN, 2001. \doi{10.1109/DSN.2001.941391}.
 \bibitem{bsw} M. Biely, U. Schmid and B. Weiss. Synchronous consensus
 under hybrid process and link failures. TCS, 2011.
 \doi{10.1016/j.tcs.2010.09.032}.
+\bibitem{ak} M. Azadmanesh and R. Kieckhafer. New hybrid fault models for
+asynchronous approximate agreement. IEEE TC, 1996. \doi{10.1109/12.494101}.
+\bibitem{fa} A. Fekete. Asynchronous approximate agreement. Information and
+Computation, 1994. \doi{10.1006/inco.1994.1094}. Conference version: PODC,
+1987. \doi{10.1145/41840.41846}.
+\bibitem{swk} U. Schmid, B. Weiss and I. Keidar. Impossibility results and
+lower bounds for consensus under link failures. SIAM J. Comput., 2009.
+\doi{10.1137/S009753970443999X}.
+\bibitem{fns} M. F\"ugger, T. Nowak and M. Schwarz. Tight bounds for
+asymptotic and approximate consensus. JACM, 2021. \doi{10.1145/3485242}.
+Preprint 1705.02898.
+\bibitem{li} C. Li. Optimal one-round contraction for rank-weighted
+Byzantine approximate agreement under per-report influence caps. Zenodo,
+2026. \doi{10.5281/zenodo.24693269}.
 \end{thebibliography}
 \end{document}

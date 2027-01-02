@@ -4,7 +4,7 @@
 
 [Eleven-page PDF](paper.pdf) · [LaTeX source](paper.tex) · [Finite checker](verify.py) · [All drafts](../README.md)
 
-Two readings so far come from the same AI model family. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Priority and human review remain open.
 
 ## When does varying the step size help?
 
@@ -15,6 +15,8 @@ The [earlier bare-majority paper](https://github.com/dsanimm/autonomous-math-pap
 The objective is a quadratic with a real symmetric positive definite Hessian whose eigenvalues lie in $[1,K]$. Step sizes are positive and fixed before any erasures. An erased slot leaves the iterate unchanged. The next surviving step uses the exact gradient at the current iterate.
 
 With $m$ surviving slots, the best constant step $2/(K+1)$ gives a worst-case Euclidean error factor of $((K-1)/(K+1))^m$. Divide the schedule's worst-case factor over all allowed spectra and all sets of $m$ surviving slots by that benchmark. A ratio below one is a **gain**.
+
+The model, the benchmark, the first version of the compression step and the question all come from that earlier paper. Nearby results treat different settings. [Altschuler and Parrilo](https://arxiv.org/abs/2412.05790) use random steps, which cover erasures fixed without seeing the steps. [Farkas, Nagy and Révész](https://arxiv.org/abs/2112.10169) minimize the largest product of weighted distances when the exponents are fixed in advance. Here the erasures are chosen after the schedule is known.
 
 ## Four separate bands for 30 slots
 

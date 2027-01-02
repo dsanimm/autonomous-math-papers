@@ -22,12 +22,15 @@
 \begin{abstract}
 Three balanced words race in pairs on a common stream of biased
 coin flips. We maximize the smallest winning margin over the three races
-and a fixed closed interval of biases inside $(0,1)$. With common border
+and a fixed closed interval of biases inside $(0,1)$. No two words may be
+related by reversal, exchange of 0 and 1, or both. With common border
 lengths, every sufficiently long optimum comes from a repeating pattern
 of length at most 18. On the middle third the limiting answer depends
 on length with period 120. Requiring identical mean waiting times
 changes that period to 840. Forbidding borders altogether changes the
 scale to exponential decay, for which we give a sharp equivalent.
+Most of the length-18 result follows quickly from the classical overlap
+formula once the 18-letter examples are known.
 \end{abstract}
 
 \section{One stream, three fresh races}
@@ -145,8 +148,9 @@ Equating them gives \eqref{race}. One may first stop at a finite
 cutoff. At most $n$ stakes survive, each bounded by the reciprocal
 target probability, and disjoint blocks give a geometric tail.
 For a single target the mean is $D_X/\pr(X)$. A race strictly shortens
-each single wait in expectation and both outcomes have positive
-probability, giving $A,B>0$.
+each single wait in expectation, so $D_X>L(Y,X)$ and $D_Y>L(X,Y)$, and
+hence $A+B>0$. Since $\win_p(X,Y)A=\win_p(Y,X)B$ with both probabilities
+positive, $A,B>0$.
 
 \paragraph{A test for equal means.}
 With common border lengths, equal means for all biases are equivalent
@@ -498,13 +502,62 @@ $f_s(1-O_a(b^{n/6}))/4$. This proves Theorem~\ref{no}.
 The question here is the size of the weakest edge. Earlier project
 notes cover \href{https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/coin-word-cycles-every-bias}{all-bias cycles}
 and \href{https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/results/which-coin-words-can-cycle}{which letter counts permit them}.
+The first of these notes already studies balanced words with identical
+border lengths, no two related by reversal with bit exchange. It says
+that it reconstructed those restrictions from a summary of a manuscript
+it had not seen.
+
 The overlap method is classical. See
-\href{https://doi.org/10.1016/0097-3165(81)90005-4}{Guibas and Odlyzko (1981)}
+\href{https://doi.org/10.1016/0097-3165(81)90005-4}{Guibas and Odlyzko (1981)},
+which we have not opened,
 and \href{https://arxiv.org/abs/2409.19195}{Drexel, Peng and Richey}
-on biased races. \href{https://doi.org/10.2307/1427778}{Chen (1989)}
-orders certain fixed-composition families for the fair coin.
+on biased races. Theorem 2.3 of the latter states the formula \eqref{race}
+at every bias and calls the martingale argument folklore.
+\href{https://doi.org/10.1214/aop/1176994578}{Li (1980)} computes by
+martingales the probability that each of finitely many words appears first
+(we have read only the abstract).
+\href{https://doi.org/10.2307/1427778}{Chen (1989)}
+orders certain fixed-composition families for the fair coin. He puts all
+words with one, two or three ones, or as many zeros, in one circle when
+the numbers of ones and zeros differ. This excludes the balanced words
+studied here. He reports that
+\href{https://doi.org/10.1016/0047-259X(84)90027-7}{Chen and Lin (1984)},
+which we have not opened, prove a result that rules out one circle
+through all balanced words.
 \href{https://arxiv.org/abs/2107.06952}{Phillips and Hildebrand}
-study optimal strategies in a two-player game. Priority is unresolved.
+study optimal strategies in a two-player game.
+
+When each player has an independent coin of the same bias,
+\href{https://arxiv.org/abs/2612.33153}{Riis (2026)} finds the shortest
+words that form cycles. His closing questions ask how large the smallest
+of the three advantages can be, which is the question here for a
+different model.
+\href{https://arxiv.org/abs/2601.16580}{Riis and Paterson (2026)} show
+for independent coins that the order of mean waits and the order of race
+odds agree for all pairs of words only when the coin is fair. Starting a
+word with a run of zeros that cannot recur is a known way to avoid
+borders and overlaps between words. Theorem 3.1 of
+\href{https://arxiv.org/abs/1209.0236}{Chee, Kiah, Purkayastha and Wang (2013)}
+proves it for codes. Our unbordered blocks use the same device. Priority
+is unresolved.
+
+\paragraph{What follows quickly.}
+Most of Theorem~\ref{all} is a short consequence of the overlap formula.
+A margin bounded below and equal border lengths bound the first shift on
+each edge. Closing the circle then leaves finitely many periods, and the
+three dropped-block probabilities multiply to $v$ when the circle goes
+round once. This gives the product bound, which the 18-letter examples
+attain. The table, its two periods and the constant $1/4$ need the further
+arguments above.
+
+\paragraph{How much the symmetry condition matters.}
+Repeat \texttt{011001} and start at $0,2,4$. At $n=242$ these windows meet
+every condition on $M_n$ and $E_n$ except one: the first and third are
+related by reversal with bit exchange. The blocks between starts are
+balanced, so the leading margin on every edge is $G(t,t^3)=t/(2(2+t))$,
+with minimum $1/20$ on the middle third. This is more than four times the
+largest value $1/83$ in the table. The optima in Theorem~\ref{third}
+therefore depend strongly on excluding related words.
 
 The bounds fix the bias interval before taking $n$ large. They give
 no uniform convergence as it approaches zero or one. The included

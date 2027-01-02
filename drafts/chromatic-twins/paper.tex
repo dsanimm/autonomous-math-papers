@@ -10,7 +10,7 @@
 
 \begin{abstract}
 
-Among simple graphs with the same degree multiset and chromatic polynomial, the first discrepancy in the minimum number of vertices whose removal destroys all odd cycles occurs at order seven. A pair of biconnected graphs attains this order. A clique join makes the discrepancy arbitrarily large at any prescribed lower bound on vertex connectivity. A separate construction preserves maximum degree four and chromatic number three.
+Among simple graphs with the same degree multiset and chromatic polynomial, the first discrepancy in the minimum number of vertices whose removal destroys all odd cycles occurs at order seven. A pair of biconnected graphs attains this order. A clique join makes the discrepancy arbitrarily large at any prescribed lower bound on vertex connectivity. A separate construction preserves maximum degree four and chromatic number three. These statements follow easily from earlier work apart from a small finite check. The polynomial equalities are instances of a known theorem on graphs glued from polygons, and the amplifications use standard product rules.
 
 \end{abstract}
 \section*{Introduction}
@@ -19,9 +19,13 @@ The chromatic polynomial $P_G(z)$ counts proper colorings with $z$ labeled color
 
 \section*{Related work}
 
-Chromatic equivalence [1,4] and chromatic vertex stability [2] provide two perspectives on the question. On a graph of chromatic number three, the minimum deletion lowering that number equals $\tau$. Knor, Petru\v{s}evski and \v{S}krekovski [3, Theorems 3 and 9] give graphs of maximum degree four and chromatic number three in which ordinary vertex stability is two and independent vertex stability is three. Cambie, Haslegrave and Kang [6, Remark 10] obtain an unbounded gap between these parameters within a graph. We compare the same deletion parameter across two graphs of matching degrees and chromatic polynomial.
+Chromatic equivalence [1,4] and chromatic vertex stability [2] provide two perspectives on the question. On a graph of chromatic number three, the minimum deletion lowering that number equals $\tau$. Knor, Petru\v{s}evski and \v{S}krekovski [3, Theorems 1.2 and 2.1] give graphs of maximum degree four and chromatic number three in which ordinary vertex stability is two and independent vertex stability is three. Cambie, Haslegrave and Kang [6, Remark 10] obtain an unbounded gap between these parameters within a graph. We compare the same deletion parameter across two graphs of matching degrees and chromatic polynomial.
 
-The chromatic equality also follows from the clique-overlap rule of Xu [5, Theorem 2]. Each small witness is assembled from three triangles and one square by edge overlaps. In the chain construction a connecting square is glued to an edge of each neighboring copy. The point is to preserve degrees while separating deletion costs, and to determine the first order where that is possible. Without the degree requirement two disjoint triangles and a diamond with a disjoint edge already give costs two and one with common polynomial $z^2(z-1)^2(z-2)^2$.
+The chromatic equalities are not new. Peng [7, Theorem 1] shows that the chromatic polynomial of a graph built by gluing cycles along edges depends only on the number of chordless cycles of each length. This covers both small witnesses and the chains below, which are all glued from triangles and squares with equal counts. Peng credits the converse for cycles of one common length to Chao and Li. The chromatic equality also follows from the clique-overlap rule of Xu [5, Theorem 2]. Each small witness is assembled from three triangles and one square by edge overlaps. In the chain construction a connecting square is glued to an edge of each neighboring copy. The point is to preserve degrees while separating deletion costs, and to determine the first order where that is possible. Without the degree requirement two disjoint triangles and a diamond with a disjoint edge already give costs two and one with common polynomial $z^2(z-1)^2(z-2)^2$.
+
+If the witnesses need only be connected, order seven is reached by an even simpler standard route. Connected graphs with the same blocks have the same chromatic polynomial. Writing $ij$ for the edge joining $i$ and $j$, the graphs with edges 01 02 12 03 04 34 15 56 and 01 02 12 34 35 45 03 06 each consist of two triangles and two bridges, and both have degrees $(1,2,2,2,2,3,4)$. The triangles share a vertex in the first graph and are disjoint in the second, so the costs are one and two. Disjoint copies multiply polynomials and add costs, which already makes the gap unbounded at maximum degree four and chromatic number three. What remains specific to this note is the finite check below order seven, the biconnected pair and the degree-preserving chain.
+
+Noy [8, Lemma 3.8] lists parameters that the chromatic polynomial does determine, including the numbers of vertices, edges, components and triangles, the girth and the chromatic number. The deletion cost is not on that list. By contrast, Stanley's chromatic symmetric function [9, Proposition 2.4] records the number of partitions into independent sets for every list of block sizes. By the formula for $\tau$ used below, it therefore determines $\tau$.
 
 \section*{Theorem}
 
@@ -106,4 +110,10 @@ Minimality uses a finite computation. The two amplifications preserve different 
 \noindent [5] Shaoji Xu. Classes of chromatically equivalent graphs and polygon trees. Discrete Mathematics 133 (1994), 267--278. \url{https://doi.org/10.1016/0012-365X(94)90033-7}\par
 
 \noindent [6] Stijn Cambie, John Haslegrave and Ross J. Kang. When removing an independent set is optimal for reducing the chromatic number. European Journal of Combinatorics 115 (2024), 103781. \url{https://arxiv.org/abs/2203.13833}\par
+
+\noindent [7] Y. H. Peng. On the chromatic uniqueness of certain trees of polygons. Journal of the Australian Mathematical Society, Series A 55 (1993), 403--410. \url{https://doi.org/10.1017/S1446788700034121}. The result of C. Y. Chao and N. Z. Li, On trees of polygons, Archiv der Mathematik 45 (1985), 180--185, \url{https://doi.org/10.1007/BF01270490}, is cited here as described by Peng and was not opened.\par
+
+\noindent [8] Marc Noy. Graphs determined by polynomial invariants. Theoretical Computer Science 307 (2003), 365--384. \url{https://web.mat.upc.edu/marc.noy/uploads/2013/05/poly-unique.pdf}\par
+
+\noindent [9] Richard P. Stanley. A symmetric function generalization of the chromatic polynomial of a graph. Advances in Mathematics 111 (1995), 166--194. \url{https://doi.org/10.1006/aima.1995.1020}\par
 \end{document}

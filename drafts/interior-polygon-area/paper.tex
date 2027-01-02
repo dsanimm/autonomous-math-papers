@@ -9,7 +9,7 @@
 
 \begin{abstract}
 
-We ask how far apart the areas of two interior lattice hulls can be if the outer polygons have equal Ehrhart polynomial, lattice width and cyclic lattice edge lengths. At fixed width $w\ge4$ the optimal linear coefficient in the common interior count is $1/(w-1)-1/\lfloor w^2/4\rfloor$. Triangles with common edge lengths realize the coefficient exactly along an infinite sequence. Adding a vertical segment gives matched pentagons. At width four they realize every positive integer gap. A separate pair realizes half a unit.
+We ask how far apart the areas of two interior lattice hulls can be if the outer polygons have equal Ehrhart polynomial, lattice width and cyclic lattice edge lengths. At fixed width $w\ge4$ the optimal linear coefficient in the common interior count is $1/(w-1)-1/\lfloor w^2/4\rfloor$. Triangles with common edge lengths realize the coefficient exactly along an infinite sequence. Adding a vertical segment gives matched pentagons. At width four they realize every positive integer gap. A separate pair realizes half a unit. The coefficient follows easily from earlier work. One of its two terms is a published theorem of Castryck applied to the interior hull, the other is a short concavity estimate, and the triangles are equality cases. What we add is that these extremes can share all the outer data.
 
 \end{abstract}
 \section{Invariants and result}
@@ -36,7 +36,9 @@ For large $I$ the first and last interior columns in a width direction are occup
 \[
  r\le h+2(w-2),\qquad 2A(P)\ge (w-2)h.
 \]
-Using Pick and eliminating $h$ yields $A(P)\ge (1-1/(w-1))I-(w-2)$. At width four the interior hull has width two for large $I$ by \cite[Theorem 4]{cc}, since the exceptional dilated simplex has bounded count at fixed width. Castryck and Cools \cite[Lemma 9]{cc2} give $r-4\ge (I-r-1)-1$, or $A(P)\le 3I/4-3/2$. These earlier estimates already imply the width-four gap coefficient as an upper bound. The general leading estimates follow from elementary concavity of section lengths, as in \cite[Lemma 2.6]{b}. We make no priority claim for the inequalities.
+Using Pick and eliminating $h$ yields $A(P)\ge (1-1/(w-1))I-(w-2)$. This bound, with the same constant, is already contained in Castryck \cite[Theorem 8]{r1}. That theorem says that a two-dimensional lattice polygon of lattice width $\ell$ with $g$ interior and $R$ boundary lattice points satisfies $(\ell-1)R\le 2g+2(\ell^2-1)$. Apply it to $F$ with $\ell=w-2$, $R=r$ and $g=I-r$ to get $r\le 2I/(w-1)+2(w-3)$, which is the bound by Pick. Castryck also remarks that it follows from a trapezoid in the width strip. The bound of Leitz et al. as stated carries a further correction for column vectors, and only their trapezoid count is used here.
+
+Haase and Schicho prove related bounds in terms of the level $\ell$, which counts, with fractional refinements at the last step, how often one can pass to the interior hull. Their Onion-Skin Theorem \cite{hs1} gives $(2\ell-1)b\le 2i+9\ell^2-2$ for $b$ boundary and $i$ interior lattice points, and \cite[Theorem 5]{hs2} extends it to rational surfaces. Castryck and Cools \cite[Theorem 9.1]{cc3} show that the numbers of lattice points in the interior columns, each reduced by one, are the scrollar invariants of the corresponding curves when nonnegative. The column counts used below are thus known invariants. At width four the interior hull has width two for large $I$ by \cite[Theorem 4]{cc}, since the exceptional dilated simplex has bounded count at fixed width. Castryck and Cools \cite[Lemma 9]{cc2} give $r-4\ge (I-r-1)-1$, or $A(P)\le 3I/4-3/2$. These earlier estimates already imply the width-four gap coefficient as an upper bound. The general leading estimates follow from elementary concavity of section lengths, as in \cite[Lemma 2.6]{b}. We make no priority claim for the inequalities.
 
 \section{Section estimate}
 
@@ -92,7 +94,7 @@ In particular the gap equals the claimed coefficient times $I-(w-1)$, proving sh
 
 \section{A smaller area difference}
 
-The following ordered pentagons have outer area eight and edge multiset $\{1,1,1,1,2\}$:
+The following ordered pentagons have outer area eight, six interior lattice points and the same cyclic edge-length sequence $(2,1,1,1,1)$:
 \[
  \begin{aligned}
  P&=((0,0),(2,1),(4,3),(1,4),(0,1)),\\
@@ -105,13 +107,16 @@ Each has width four. Indeed the horizontal direction gives four. For nonzero coe
 \]
 Their areas are $2$ and $5/2$. This finite example complements the unbounded family. The theorem concerns the leading coefficient, leaving the best additive error open.
 
-\begin{thebibliography}{9}
-\bibitem{r1} Castryck (2011). Moving Out the Edges of a Lattice Polygon. \url{https://doi.org/10.1007/s00454-011-9376-2}.
+\begin{thebibliography}{99}
+\bibitem{r1} Castryck (2011). Moving Out the Edges of a Lattice Polygon. \url{https://doi.org/10.1007/s00454-011-9376-2}. Theorem 8 was read, and is numbered here, as reprinted in Chapter 2 of the author's 2017 habilitation, \url{https://pepite-depot.univ-lille.fr/LIBRE/HDR/2017/HDR2017LIL104.pdf}.
 \bibitem{r2} Cools, Lemmens (2019). Minimal Polygons with Fixed Lattice Width. \url{https://doi.org/10.1007/s00026-019-00431-0}.
 \bibitem{r3} Bohnert, Springer (2026). Classifying Rational Polygons with Small Denominator and Few Interior Lattice Points. \url{https://doi.org/10.1007/s00454-026-00822-0}.
 \bibitem{b} M. Bohnert. Area bounds for planar convex bodies containing a fixed number of interior integral points. \url{https://arxiv.org/abs/2305.11485}.
 \bibitem{cc} W. Castryck and F. Cools. Newton polygons and curve gonalities. \url{https://arxiv.org/abs/1106.3762}.
 \bibitem{cc2} W. Castryck and F. Cools. A combinatorial interpretation for Schreyer's tetragonal invariants. \url{https://arxiv.org/abs/1410.1692}.
+\bibitem{cc3} W. Castryck and F. Cools. Linear pencils encoded in the Newton polygon. \url{https://arxiv.org/abs/1402.4651}.
+\bibitem{hs1} C. Haase and J. Schicho. Lattice polygons and the number $2i+7$. \url{https://arxiv.org/abs/math/0406224}.
+\bibitem{hs2} C. Haase and J. Schicho. An inequality for adjoint rational surfaces. \url{https://arxiv.org/abs/1306.3389}.
 \bibitem{h} G. Hamm. Classification of lattice triangles by their two smallest widths. \url{https://arxiv.org/abs/2304.03007}.
 \bibitem{l} D. Leitz, R. Morrison, S. Newman-Taylor and V. X. Wang. The $d$-gonal locus in the moduli space of tropical plane curves. \url{https://arxiv.org/abs/2511.20805}.
 \end{thebibliography}

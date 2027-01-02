@@ -4,13 +4,13 @@
 
 [PDF](paper.pdf) · [LaTeX source](paper.tex) · [Exact finite checker](verify.py) · [All drafts](../README.md)
 
-Review so far is limited to the same AI model family. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Priority and human review remain open.
 
 ## The question
 
 Imagine a feedback rule that subtracts a fixed fraction of a past value at each step. A repeating schedule chooses whether to look back one step or two. If you know how often each short string of delays occurs, can you tell whether the system settles down?
 
-The [earlier delay-equation paper](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-s/02-delay-equation-stability) allowed the separating gain to depend on the pair of schedules. This draft asks whether **the gain can be chosen before the period**.
+The [earlier delay-equation paper](https://github.com/dsanimm/autonomous-math-papers/tree/307ff0ccad5b69f279c26308638035bdd5dc964a/tier-s/02-delay-equation-stability) allowed the separating gain to depend on the pair of schedules. It asked whether one gain can serve infinitely many periods. This draft asks whether **the gain can be chosen before the period**.
 
 The recurrence is
 
@@ -19,6 +19,10 @@ x_{t+1}=x_t-a x_{t-d_t},\qquad d_t\in\{1,2\}.
 $$
 
 A schedule of least period $N$ specifies the delays. Count each block of consecutive delays at every starting position, wrapping around the end. These counts omit where each block occurs. Let $\rho$ be the largest absolute eigenvalue of the map that advances the three starting values by one full period. Below one, all solutions decay. Above one, some initial values lead to growth.
+
+## What was already known
+
+If two matrices may be chosen freely, the same effect follows in a few lines from a published example. [Amorim, Durães and Melo](https://arxiv.org/abs/2501.19286) attribute it to Kifer, and [Bochi](https://arxiv.org/abs/2503.23054) gives it for periodic sequences. One matrix stretches one direction and shrinks another, and a rare rotation swaps the two directions and cancels the growth. The fact that moving a block preserves local counts is also [known for ordinary words](https://arxiv.org/abs/1605.03319). This draft adds a version inside one scalar recurrence, where a single number sets both matrices, together with explicit periods, match lengths and sensitivity to gain error.
 
 ## Two proposed constructions
 

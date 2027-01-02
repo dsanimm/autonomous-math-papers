@@ -54,8 +54,8 @@ For $0\le t\le1/2$,
  &\ge\min\{\SUM(A),\ 2w(1-t),\ w\max(4-10t,2-4t)\}.
 \end{align*}
 For each rational $t$ there is a single cyclic translation family $B$
-attaining both bounds for every $A$, allowing $L$ to scale. For
-$1/2\le t\le1$ the sharp universal lower bounds are both zero.
+attaining both bounds for every $A$. For $t>0$ its weight $L$ can be
+taken arbitrarily large. For $1/2\le t\le1$ the sharp universal lower bounds are both zero.
 \end{theorem}
 
 The two readouts are classical \cite{sqgt,mac}. The quantitative
@@ -198,7 +198,10 @@ differences modulo $M$. A nonzero shift of the third coordinate
 therefore aligns at most one ordered pair of layers, giving at most
 five intersection points, below $r$. The product group is cyclic
 of order $12M$. The family $B$ consists of all its translates.
-For $t=0$ simply take a one-point mask.
+For $t=0$ take a one-point mask. Here $L=1$ is forced for a family of
+all translates, since two marks of one mask always lie together in two
+distinct translates. Both bounds then equal the base distances, because
+$\OR(A),\SUM(A)\le d\le2w$.
 
 \subsection*{Comparisons attaining each minimum}
 Keeping a common label in all four columns realizes either base distance
@@ -326,9 +329,45 @@ An earlier manuscript in this project contained the two base examples
 and the sufficient coefficient $22/75$. This extension supplies the
 general product bounds, their simultaneous attainment and the ranking
 thresholds. The masks themselves are not claimed as new. The list $P$
-is the nonzero quadratic residues. Earlier work includes comparisons of
+is the nonzero quadratic residues, a Paley difference set. The list $S$
+is a Singer difference set: the complements of its translates are the
+31 nonzero words of a binary linear code of dimension five. Both
+families are standard \cite{merit}. Earlier work includes comparisons of
 difference sets via higher intersections \cite{mom}, minimum distances
 for related sum readouts \cite{noise} and union-free codes \cite{union}.
+The distance in \cite{noise} adds the sizes of the changes instead of
+counting changed rows. That paper also treats OR outputs, and its
+Proposition 4 bounds their distance from below using the overlaps in a
+packing, without products.
+
+\paragraph{Earlier work on products.}
+Products of this kind are well studied. The Kronecker product of two
+$d$-cover-free families is again $d$-cover-free, as stated in Theorem 1
+of \cite{kron} and credited there to Li et al.\ and to Idalino and Moura.
+The product of a superimposed code with a signature code is a signature
+code for the weighted adder channel \cite[Construction 2]{signature}.
+Neither statement gives a distance. The summary of \cite{descartes} says
+that the product of two $(\bar d,z)$-disjunct matrices is again one. In
+the usual convention $z$ counts rows that must differ, so that paper
+may already contain an OR distance bound for products. We have read
+only its summary.
+
+A short argument also gives part of the result. Let $D_0$ be the minimum
+output distance over different index sets of size at most two, for either
+readout. Given two different sets of at most two product columns, some
+first index $a$ carries different label sets on the two sides. The
+outputs of $B$ on those label sets differ in at least $D_0(B)$ rows. In
+each such row the active first indices differ, as sets for OR and with
+multiplicity for sums. The outputs of $A$ then differ in at least
+$D_0(A)$ rows. This includes a doubled index $a$ in a sum, which costs at
+least $w$ or $d$, both at least $D_0(A)$. Hence
+$D_0(A\otimes B)\ge D_0(A)D_0(B)$. Inclusion--exclusion gives
+$D_0(B)\ge L\min(1-t,2-4t)$ for $0\le t\le1/2$. For OR and sums $D_0$ is
+$(8,8)$ for $S$ and $(6,15)$ for $P$. So this argument already yields the
+sum-ranking threshold $11/30$, but the OR ranking only for $t<1/4$ and no
+exact preservation of the distances for $t>0$. The case count above
+supplies those improvements, and the construction supplies sharpness.
+
 We make no priority claim, no claim about performance under a particular
 noise distribution, and no inference about three or more selections.
 
@@ -353,7 +392,11 @@ columns on five rows, identifying row and column permutations. It
 takes three or four columns in the first family, and two, three or
 four in the second. It compares all pair outputs on all 720 products
 with the two lower bounds. These include second families that are
-not translation families.
+not translation families. Of the 720 products, 600 have $t\ge1/2$,
+where the lower bound is zero, 96 have $t=0$ and 24 have $t=1/3$ with
+only two second columns. Three or four second labels at $0<t<1/2$ are
+tested by exhaustive search only in the two 217-column examples at
+$t=1/3$.
 
 \paragraph{Larger sharp examples.}
 At eleven rational ratios the script constructs sparse cyclic masks
@@ -365,10 +408,10 @@ from the proof, with no exhaustive product search. The length estimate
 in Section 4 is an existence result and was not used to choose these
 sparse examples.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \small
 \bibitem{sqgt} A. Emad and O. Milenkovic.
-\href{https://arxiv.org/abs/1210.2484}{Semi-quantitative group testing}.
+\href{https://arxiv.org/abs/1210.2484}{Semi-quantitative group testing: A unifying framework for group testing with applications in genotyping}.
 arXiv:1210.2484.
 \bibitem{mac} A. G. Dyachkov, N. Polyanskii, V. Shchukin and I. Vorobyev.
 \href{https://arxiv.org/abs/1701.06085}{Separable codes for the symmetric multiple-access channel}.
@@ -382,5 +425,17 @@ arXiv:2405.06870.
 \bibitem{union} I. Vorobyev.
 \href{https://arxiv.org/abs/2108.13359}{Fast decoding of union-free codes}.
 arXiv:2108.13359.
+\bibitem{kron} T. B. Idalino and L. Moura.
+\href{https://arxiv.org/abs/2202.09264}{Structure-aware combinatorial group testing: a new method for pandemic screening}.
+arXiv:2202.09264.
+\bibitem{signature} J. Fan, Y. Gu, M. Hachimori and Y. Miao.
+\href{https://arxiv.org/abs/1905.10180}{Signature codes for weighted binary adder channel and multimedia fingerprinting}.
+arXiv:1905.10180.
+\bibitem{descartes} Q. Wu and Y. Zhao.
+\href{https://zbmath.org/6613656}{Descartes product of $(\bar d,z)$-separable matrices and its properties}.
+Math. Pract. Theory 45, No. 19 (2015), 301--304. Summary only.
+\bibitem{merit} C. G\"unther and K.-U. Schmidt.
+\href{https://arxiv.org/abs/1503.05858}{Merit factors of polynomials derived from difference sets}.
+arXiv:1503.05858.
 \end{thebibliography}
 \end{document}

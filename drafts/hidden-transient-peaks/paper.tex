@@ -21,12 +21,13 @@
 \begin{abstract}
 Given the spectrum and singular values, how long must an exact record
 of early Frobenius energies be to determine the peak time? In dimension
-$d$ with spectral radius bounded by $R<1$, the worst-case horizon has
+$d\ge22$ with spectral radius bounded by $R<1$, the worst-case horizon has
 order $\min(d^2,d/(1-R))$. The largest gap between peak times has
 order $d/(1-R)$. A single pair attains both orders, but can require
-very fine tuning. A second family matches the first $d-3$ powers and
+very fine tuning. For $d\ge8$ a second family matches the first $d-3$ powers and
 separates two competing peaks by a constant factor in height. For
-nilpotent matrices the latest possible first disagreement is $d-2$.
+nilpotent matrices of dimension $d\ge4$ the latest possible first
+disagreement is $d-2$.
 \end{abstract}
 
 \section{Two questions about the same observations}
@@ -172,7 +173,9 @@ $t\ge0$ to the square of $a_t=\binom ts r^{t-s}$, taken as zero
 for $t<s$. Each lower coefficient is bounded in $t$ because $r<1$.
 The consecutive ratio $a_t/a_{t-1}=rt/(t-s)$ for $t>s$ shows
 that $a_t$ peaks uniquely at $T$. Its maximum has a positive gap
-from every other value since $a_t\to0$.
+from every other value since $a_t\to0$. This sequence and its peak
+time are already in Polyak, Shcherbakov and Smirnov
+\cite[Theorem~2.1]{polyak}.
 
 The cycle energies are bounded independently of $W$. Reserve two
 more dimensions for a pulse and pad to dimension $d$ with zeros
@@ -354,12 +357,42 @@ of a Frobenius peak with an additional record of exact early energies.
 
 Peak effects in stable recurrences \cite{polyak}, spectral convergence
 bounds for power-bounded maps \cite{convergence}, and large ratios at
-two prescribed powers despite equal pseudospectra \cite{prescribed}
+two prescribed powers in the operator norm despite equal
+pseudospectra \cite{prescribed}
 are established topics. We do not claim priority for decay estimates
 or match pseudospectra. Our question couples delayed disagreement to
 the location of a unique peak. The constructions allow repeated
 eigenvalues and large matrix entries. A height margin between two
 times does not give robustness to entrywise perturbations.
+
+Several ingredients are known or short. Theorem~2.1 of \cite{polyak}
+already gives a peak time of order $d/(1-R)$ for one recurrence. The
+bound $d(d+1)/2-1$ is an application of Cayley--Hamilton, and the
+delay of order $d^2$ comes from two cycles of coprime lengths. We found
+no earlier statement of the question for matched pairs, or of one pair
+attaining both orders.
+
+\paragraph{Pseudospectra and the choice of norm.}
+Greenbaum and Trefethen \cite{gt} proved that if
+$\|(zI-A)^{-1}\|_F=\|(zI-B)^{-1}\|_F$ for every complex $z$, then
+$\|p(A)\|_F=\|p(B)\|_F$ for every polynomial $p$. Resolvent norms at
+all $z$ therefore fix every energy studied here, while eigenvalues and
+singular values do not. In the operator norm Ransford
+\cite[Theorem~1.1]{ransford} constructs two matrices with identical
+pseudospectra whose powers $2,\ldots,n$ have arbitrary prescribed
+positive submultiplicative norms. Fortier Bourque and Ransford
+\cite{sips} give a $4\times4$ pair for which $A-zI$ and $B-zI$ have
+equal singular values at every $z$ but $\|A^2\|\ne\|B^2\|$ in that norm.
+
+\paragraph{Bounds on peak time and height.}
+Adj\'e \cite{adje} computes, for a given convergent affine system with
+diagonalizable matrix, an integer beyond which a quadratic objective
+cannot reach its maximum. That bound depends on the instance and not
+only on $d$ and $R$. Ostrovskii and Shcherbakov \cite{amplitude}
+show that the largest amplitude at each time, over linear recurrences
+with bounded initial values and roots in a disc, is attained when all
+roots coincide on the boundary circle. They treat height, not the time
+of the peak for matched pairs.
 
 \begin{thebibliography}{9}
 \small
@@ -369,5 +402,22 @@ times does not give robustness to entrywise perturbations.
 \href{https://arxiv.org/abs/1301.4827}{Spectral convergence bounds for classical and quantum Markov processes}.
 \bibitem{prescribed} M. Ostermann.
 \href{https://arxiv.org/abs/2011.11154}{Pseudospectra and simultaneous power control}, Theorem 1.1.
+\bibitem{gt} A. Greenbaum and L. N. Trefethen.
+Do the pseudospectra of a matrix determine its behavior?
+Technical Report TR 93-1371, Computer Science Department, Cornell
+University, 1993, Theorem 3. Read through the statement and proof
+reproduced in \cite[Theorem~4.1]{ransford}.
+\bibitem{ransford} T. Ransford.
+\href{https://doi.org/10.1137/060658126}{On pseudospectra and power growth}.
+SIAM J. Matrix Anal. Appl. 29 (2007), 699--711.
+\bibitem{sips} M. Fortier Bourque and T. Ransford.
+\href{https://doi.org/10.1112/jlms/jdn085}{Super-identical pseudospectra}.
+J. London Math. Soc. 79 (2009), 511--528. Known to us only through
+its zbMATH review.
+\bibitem{adje} A. Adj\'e.
+\href{https://arxiv.org/abs/2006.09897}{Quadratic maximization of reachable values of affine systems with diagonalizable matrix}.
+J. Optim. Theory Appl. 189 (2021), 136--163.
+\bibitem{amplitude} D. M. Ostrovskii and P. S. Shcherbakov.
+\href{https://arxiv.org/abs/2508.13554}{Amplitude maximization in stable systems, Schur positivity, and some conjectures on polynomial interpolation}, Theorem 1.
 \end{thebibliography}
 \end{document}

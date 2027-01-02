@@ -76,7 +76,9 @@ These alternatives exhaust the stated integer parameters.
 The sum in \eqref{val} is
 \(t[m-(m+1)t+t^{m+1}]/(1-t)^2\).
 The theorem locates the exact loss of optimality of one prescription.
-We leave the general minimizer on the far side of the threshold open.
+We give no formula for the minimizer on the far side of the threshold.
+For given integers it can still be computed exactly by standard methods,
+as explained in the last section.
 
 \begin{corollary}
 For fixed \(B,a,d\) and admissible sign, the prescription works for every
@@ -262,12 +264,57 @@ to settle general drift placement or speed on the infinite line.
 
 In kernel language Alfonsi and Schied \cite{AS} minimize energy over
 measures of fixed mass on a real interval. Emmerich \cite{E} studies
-continuous particle locations, including endpoint clustering for the
-exponential potential. Here both the masses in the signed problem and
+continuous particle locations and reports endpoint clustering for the
+exponential potential, as a numerical observation for up to 20 points. Here both the masses in the signed problem and
 the particle locations after uncrossing are integral. The proposed
 contribution is the finite threshold and its use in the integer
 correction to the crossing time. Bibliographic searches cannot establish
 priority.
+
+For one-dimensional lattice gases with repulsive strictly convex pair
+interactions, Hubbard \cite{Hu} and Pokrovsky and Uimin \cite{PU} showed
+that the ground states are the most evenly spread configurations, as
+described by J\k{e}drzejewski and Mi\k{e}kisz \cite{JM}. There even spacing
+always wins. Our threshold comes from the free ends of a finite interval.
+Holmes, Holroyd and Ram\'irez \cite{HHR} study how the order of the
+transition probabilities in a cyclic birth-and-death chain affects its
+speed, and conjecture which order is slowest. Raposo \cite{Ra} proves that
+conjecture. Those results concern the slowest order on a cycle, not the
+fastest placement on a path.
+
+\paragraph{Discrete convex analysis.}
+The crossing time belongs to a well-studied class. As a function of the
+site positions, \(H\) is a quadratic whose matrix has entries
+\(-(1-r)^2r^{|u-v|-1}\) for \(u\ne v\), diagonal entries \(2(1-r)\) and
+positive row sums. This follows by differencing \(K\) in \eqref{gap}.
+A quadratic with nonpositive off-diagonal entries and nonnegative row
+sums is L\(^\natural\)-convex \cite[Theorem 1.1]{MM}. In the gap
+coordinates this is the multimodularity of Hajek \cite{Ha}, by
+\cite[Remark 2.5]{MM}. For such a function a point is a global integer
+minimum as soon as no common unit step of any set of coordinates improves
+it. This is Murota's theorem \cite[Theorem 7.18]{Mu}, quoted in
+\cite[Theorem 1.3]{MMTT}, at scaling unit one. Efficient minimization
+algorithms are known for this class \cite{MMTT}. Hence the exact optimum for any
+given \(N\) and \(k\), on either side of the threshold, is computable by
+standard methods. Only a closed form is missing above it.
+
+The same theorem gives a shorter route to optimality once
+Lemma \ref{positive} is known. The particle energy is again
+L\(^\natural\)-convex, and moving the end particles out to \(0\) and
+\(md\) only lowers it. Shift a set \(S\) of interior particles of
+\(x^*\) one step to the left. The energy changes by \(2(1-r)D\) with
+\[
+ D=\frac1r\sum_{i\in S,\;j<i,\;j\notin S}t^{i-j}
+   -\sum_{i\in S,\;j>i,\;j\notin S}t^{j-i}.
+\]
+For \(i\) in a maximal block \(\{p,\ldots,q\}\) of \(S\) the first sum is at
+least \(t^{i-p+1}/r\) and the second is at most \(t^{q-i+1}A_{m-1}\).
+Summing over each block shows that \(D\) is at least
+\(1/r-A_{m-1}\) times a positive number, with equality to
+\(t(1/r-A_{m-1})\) for \(S=\{1\}\). Right shifts follow by reflection.
+This recovers the threshold. Below it every such shift strictly raises the
+energy, which also gives uniqueness, since a second minimizer of an
+L\(^\natural\)-convex function would yield a unit shift of equal energy.
 
 \paragraph{Exact checks.}
 The following enumeration eliminates the hitting equations by first
@@ -293,7 +340,7 @@ checked 36,824 environments in 46 smaller parameter sets.
 The accompanying finite certificate checks 160 prescribed environments,
 the slope identities and the relocation costs. The proof uses no enumeration.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
 \setlength{\itemsep}{1pt}
 \bibitem{AS} A. Alfonsi and A. Schied. Capacitary measures for completely
 monotone kernels via singular control. \doi{10.1137/120862223}.
@@ -303,11 +350,39 @@ arrangement: maximizing the escape time of heterogeneous random walks.
 \bibitem{E} M. T. M. Emmerich. Critical phase transitions in minimum-energy
 configurations for the exponential kernel family \(e^{-|x-y|^q}\) on the
 unit interval. \doi{10.48550/arXiv.2603.28179}.
+\bibitem{Ha} B. Hajek. Extremal splittings of point processes.
+\emph{Math. Oper. Res.} 10 (1985), 543--556. \doi{10.1287/moor.10.4.543}.
+Cited here as described in \cite{MM}; not opened.
+\bibitem{HHR} M. Holmes, A. E. Holroyd and A. Ram\'irez. Cyclic products and
+optimal traps in cyclic birth and death chains.
+\emph{Electron. J. Combin.} 30 (2023), P2.52.
+\doi{10.48550/arXiv.2203.02443}.
+\bibitem{Hu} J. Hubbard. Generalized Wigner lattices in one dimension and some
+applications to tetracyanoquinodimethane (TCNQ) salts.
+\emph{Phys. Rev. B} 17 (1978), 494--505. \doi{10.1103/PhysRevB.17.494}.
+Cited here as described in \cite{JM}; not opened.
+\bibitem{JM} J. J\k{e}drzejewski and J. Mi\k{e}kisz. Ground states of lattice
+gases with ``almost'' convex repulsive interactions.
+\doi{10.48550/arXiv.cond-mat/9903163}.
 \bibitem{LS} A. Lampert and A. Shapira. On maximizing the speed of a random
 walk in fixed environments. \emph{Electron. Commun. Probab.} 18 (2013).
 \doi{10.1214/ECP.v18-2431}.
+\bibitem{MM} S. Moriguchi and K. Murota. Discrete Hessian matrix for
+L-convex functions. Mathematical Engineering Technical Report METR 2004--30,
+University of Tokyo (2004).
+\bibitem{MMTT} S. Moriguchi, K. Murota, A. Tamura and F. Tardella. Scaling,
+proximity, and optimization of integrally convex functions.
+\doi{10.48550/arXiv.1703.10705}.
+\bibitem{Mu} K. Murota. \emph{Discrete Convex Analysis}. SIAM (2003).
+\doi{10.1137/1.9780898718508}. Cited here as quoted in \cite{MMTT}; not opened.
+\bibitem{PU} V. L. Pokrovsky and G. V. Uimin. On the properties of monolayers
+of adsorbed atoms. \emph{J. Phys. C} 11 (1978), 3535--3549.
+\doi{10.1088/0022-3719/11/16/022}. Cited here as described in \cite{JM};
+not opened.
 \bibitem{PR} E. B. Procaccia and R. Rosenthal. The need for speed:
 maximizing the speed of random walk in fixed environments.
 \emph{Electron. J. Probab.} 17 (2012). \doi{10.1214/EJP.v17-1800}. Proposition numbering follows \doi{10.48550/arXiv.1109.0832}.
+\bibitem{Ra} G. Raposo. Circular rearrangement inequality and optimal cyclic
+birth and death chains. \doi{10.48550/arXiv.2609.11774}.
 \end{thebibliography}
 \end{document}

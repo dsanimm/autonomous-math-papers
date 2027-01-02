@@ -17,12 +17,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-In a two-sided market with equally long strict lists, we determine exactly
-how many agents stability can leave single under a budget on mutual rank
-differences. We count disagreement separately at every list cutoff. One
-simple market minimizes all these counts at once for any feasible number
-of singles. Under an additional cap on each rank difference the same
-market also minimizes the number of disagreeing pairs. The proof assigns
+In a two-sided market with $n$ agents per side, all with strict lists of
+the same length, we determine exactly how many agents on each side
+stability can leave single in the worst case, over acceptability graphs
+and rankings, under a budget on mutual rank differences. We count
+disagreement separately at every list cutoff. For each feasible number
+of singles and each cap on the individual rank differences, one simple
+market respecting the cap minimizes all these counts at once and also
+minimizes the number of disagreeing pairs. The market depends on the cap.
+Most of this follows from earlier work in a short argument: the limit on
+the number of singles was known, and the joint minima of the cutoff
+counts follow from a counting step and a known edge-coloring theorem.
+The minimum number of disagreeing pairs under a cap above one needs a
+further step. The proof assigns
 ranks in aggregate and uses two bipartite edge colorings to realize
 the assignments without repeated partners. It works at the prescribed
 market size, including the smallest feasible sizes.
@@ -47,12 +54,14 @@ The cap is vacuous for $L\ge d-1$. Put $m=n-u$ and
 $t_k=\pos{ku-(k-1)m}$, where $\pos{x}=\max(x,0)$.
 
 \begin{theorem}\label{thm}
-An integer $0\le u\le n$ is attainable exactly when
+Call an integer $0\le u\le n$ attainable if some market respecting the
+cap $L$ has a stable matching with $u$ singles on each side. This happens
+exactly when
 \[
                   m\ge d,\qquad du\le(d-1)m.                 \tag{1}
 \]
-At each such $u$ the minima over all support graphs and rankings
-are attained simultaneously:
+At each such $u$ the minima over all such markets (support graph and
+rankings) are attained simultaneously:
 \[
  \min D_k=2t_k\ (1\le k<d),\qquad
  \min G=2\sum_{k=1}^{d-1}t_k,\qquad
@@ -260,6 +269,33 @@ can impose stricter constraints. For example, disjoint complete
 $d$-by-$d$ blocks always clear under stability, since any deficient
 block would contain two neighboring singles.
 
+\paragraph{How much is new?}
+Much of Theorem~\ref{thm} follows quickly from known results. Eden, Feige
+and Feldman call the degree bound a known fact and point to Naor and
+Wajc \cite{nw}, whose tight greedy ratio $1-(d-1)/(k+d-1)$ for
+$(k,d)$-bounded graphs equals $d/(2d-1)$ at $k=d$. The cutoff bounds come
+from the short count in Section~2.1. For the table, send $u-t_k$ of the
+singles' rank-$k$ edges to rank $k$ and $t_k$ to rank $k+1$. This is the
+case $L=1$ of Section~3 and respects every cap. Lemma~\ref{split} follows
+by using twice that a bipartite multigraph has an equitable $k$-edge-coloring
+for every $k$. This is part of \cite[Theorem 2.1]{br}, credited there to
+the techniques of de Werra. Together these steps give the attainable $u$
+and the joint minima of all $D_k$ and $G$. They do not give the minimum of
+$H$ for $L\ge2$, which uses the longer moves in Section~3.
+
+\paragraph{Other work on the cost of stability.}
+Gutin, Neary and Yeo \cite{gny} show that every stable matching has at
+least half as many pairs as a largest acceptable matching and describe
+the preferences attaining one half, without a measure of disagreement.
+Boudreau and Knoblauch \cite{bk} bound a utilitarian price of stability
+and simulate how it varies with correlation and intercorrelation of the
+preferences. Their loss is measured in welfare, not in singles (we have
+read only the abstract). Chen, Skowron and Sorge \cite{css} show that if a
+stable matching leaves $s$ agents unmatched, a perfect matching that is
+stable after $\delta$ swaps in the preference lists requires
+$\delta\ge s/2$. Their budget measures changes to a given profile, not
+disagreement between the two sides.
+
 \section{Finite checks}
 We exhaust all strict preferences on two cubic supports. At $n=4$ the
 support omits a diagonal from the complete graph between the sides.
@@ -307,11 +343,12 @@ The unbounded argument is the proof in Sections~2 and~3.
 
 \begingroup
 \small
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}
 \bibitem{br} M.~A. Bahmanian and C.~A. Rodger.
 Multiply balanced edge colorings of multigraphs.
-\emph{J. Graph Theory}. \doi{10.1002/jgt.20617}.
+\emph{J. Graph Theory} 70 (2012), 297--317. \doi{10.1002/jgt.20617}.
+Read as \href{https://arxiv.org/abs/1710.03836}{arXiv:1710.03836}.
 \bibitem{bmm} P. Bir\'o, D.~F. Manlove and S. Mittal.
 Size versus stability in the marriage problem.
 \emph{Theoret. Comput. Sci.}, 2010. \doi{10.1016/j.tcs.2010.02.003}.
@@ -331,7 +368,19 @@ Matching of like rank and the size of the core in the marriage problem.
 \emph{Games Econ. Behav.}, 2014. \doi{10.1016/j.geb.2014.10.003}.
 \bibitem{kwk} F. Klijn, M. Walzl and C. Kah.
 Almost mutually best in matching markets: rank gaps and size of the core.
-\emph{Soc. Choice Welf.} \doi{10.1007/s00355-021-01312-3}.
+\emph{Soc. Choice Welf.} 57 (2021), 797--816. \doi{10.1007/s00355-021-01312-3}.
+\bibitem{bk} J. Boudreau and V. Knoblauch.
+Preferences and the price of stability in matching markets.
+\emph{Theory and Decision} 74 (2013), 565--589. \doi{10.1007/s11238-012-9319-2}.
+\bibitem{css} J. Chen, P. Skowron and M. Sorge.
+Matchings under preferences: strength of stability and trade-offs.
+\href{https://arxiv.org/abs/1902.10535}{arXiv:1902.10535}.
+\bibitem{gny} G.~Z. Gutin, P.~R. Neary and A. Yeo.
+Note on the size of a stable matching.
+\href{https://arxiv.org/abs/2505.24637}{arXiv:2505.24637}.
+\bibitem{nw} J. Naor and D. Wajc.
+Near-optimum online ad allocation for targeted advertising.
+\emph{ACM Trans. Econ. Comput.} 6(3--4), 2018. \doi{10.1145/3105447}.
 \end{thebibliography}
 \endgroup
 \end{document}

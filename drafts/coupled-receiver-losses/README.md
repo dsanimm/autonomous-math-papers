@@ -4,9 +4,11 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Quick verifier](dumb_verifier.py) · [All drafts](../README.md)
 
-Checks so far are from the same AI model family. Finite verification does not establish the general proof. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite verification does not establish the general proof. Priority and human review remain open.
 
 Nine processes exchange numbers. One process may send different numbers to different receivers. If each receiver can lose two messages independently, the draft gives a worst-case output spread of one half of the original spread. If only two messages can be lost in total, it gives one third. A single receiver cannot distinguish these budgets from its own possible observations.
+
+The one-half result, and the whole case of independent losses, follows in a few lines from a 1986 paper by Dolev, Lynch, Pinter, Stark and Weihl when rules use only the received values. What the draft adds is the joint loss budget.
 
 ## Candidate and assumptions
 
@@ -23,7 +25,7 @@ The rule averages ranks selected using the local loss count. The lower argument 
 
 ## Boundary and checks
 
-Schmid studied pairs of perceptions, and prior omission models already use missing reports. The question here is the optimum for a general relation on two counts. Fixed missing senders can violate the mask assumption. The proof does not cover multiple rounds with memory.
+Dolev and coauthors ([paper](https://groups.csail.mit.edu/tds/papers/Lynch/jacm86.pdf), Theorems 3 and 4) already give the exact ratio without losses and for independent losses with $s=f$, for cautious rules that use only the received multiset. Schmid ([report](https://web.archive.org/web/2010/http://www.auto.tuwien.ac.at/Projects/SynUTC/documents/tr_183_1-108.ps)) already counts omissions over pairs of receivers and trims by the local omission count, which gives the sufficient side of the threshold for a strict contraction. Prior omission models already use missing reports. Függer, Nowak and Schwarz ([preprint](https://arxiv.org/abs/1705.02898)) prove chain-length lower bounds for arbitrary loss patterns without equivocation. Li ([record](https://zenodo.org/records/24693269), abstract only read) gives a one-round optimum for capped rank weights, with no losses mentioned. The question here is the optimum for a general relation on two counts. Fixed missing senders can violate the mask assumption. The proof does not cover multiple rounds with memory.
 
 The quick check validates 1,488 rank-layer and loss-chain witnesses. The optional Python check measures distances in labeled binary observation graphs for 30 choices with $n\le6$. The Rust program checks the nine-process binary example with one fault and two total erasures, then writes the certificate and a separate summary.
 

@@ -4,9 +4,11 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Quick verifier](dumb_verifier.py) · [All drafts](../README.md)
 
-Checks so far are from the same AI model family. Finite verification does not establish the general proof. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite verification does not establish the general proof. Priority and human review remain open.
 
 Keep both ends of an integer interval and delete some interior points. When sums may reuse a surviving point, can one placement of the holes maximize the missing totals for every number of summands?
+
+The upper bounds on missing sums follow in a few lines from known counting lemmas of Freiman. The single placement that attains them all and the count for shifted generators are the further steps.
 
 ## Candidate and assumptions
 
@@ -28,7 +30,7 @@ For survivors $A$, the genus counts nonnegative integers that cannot be formed b
 
 ## Boundary and checks
 
-Freiman's Lemmas 4–5 distinguish two kinds of holes. Hellus, Hoa and Stückrad already give a threshold for eventual fullness. The draft asks for joint counts and simultaneous attainment, including the small shift $2k$. For $j\ge3$ alone the manuscript relaxes the density condition to $k\ge2t+1$ while retaining the space condition.
+Freiman's Lemma 2 and the definition after it distinguish two kinds of holes, and his Lemmas 4–5 give the reflection count used here. [Bardaji and Grynkiewicz](https://arxiv.org/abs/0904.3514) prove the same count for sums of two different sets. Hellus, Hoa and Stückrad already give a threshold for eventual fullness, and their argument gives the bound here with an extra factor $j$. The case $b=1$, $L=t$ also follows from curve theory, using a theorem of [Green and Lazarsfeld](http://www.numdam.org/item/CM_1988__67_3_301_0/). [Nagel](https://arxiv.org/abs/math/0209280) bounds the same counts for general curves. O'Neill and Pelayo give the genus for large shifts, and [Lee, O'Neill and Van Over](https://arxiv.org/abs/1712.06741) study when omitting generators leaves the largest gap unchanged. The draft asks for joint counts and simultaneous attainment, including the small shift $2k$. For $j\ge3$ alone the manuscript relaxes the density condition to $k\ge2t+1$ while retaining the space condition.
 
 The quick check verifies two linear identities and 312 explicit examples by forming sumsets and counting representable integers. The Rust census writes grouped extrema to standard output. The certificate builder is separate. The optional Python test uses shortest paths on residue classes.
 

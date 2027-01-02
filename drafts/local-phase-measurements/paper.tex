@@ -28,6 +28,9 @@ lag is strictly preferred. This includes the entire profile on full support.
 The reduction to a partition problem is exact even when the two quadratures
 are charged separately. Conjugate signals realize every partition at a cost of
 one changed scalar per crossing edge per repetition.
+The two-interval statement follows easily from earlier work. Once the readings
+are rewritten as a partition problem, it takes only Pruss's rearrangement theorem
+on the discrete circle and a short concavity argument.
 \end{abstract}
 
 \section{Measurement model and sharp profile}
@@ -57,7 +60,10 @@ $v=\lceil z/2\rceil$. Then
 \end{equation}
 The two terms are both counted when $u=v$. In cyclic order an attaining
 configuration consists of $s$ sites, $u$ zeros, $m-s$ sites and $v$ zeros,
-with different constant phase ratios on the two occupied intervals.
+with different constant phase ratios on the two occupied intervals
+and with phases chosen as in Lemma~\ref{lem:phase}, for example
+$y=\overline{x}$ with $x$ positive on one interval and $\mathrm i$ times
+positive on the other.
 \end{theorem}
 
 For example, take $n=17$, $m=14$, $r=4$ and one copy per lag.
@@ -81,17 +87,34 @@ and two-site masks already appear in \cite[Example 2]{ipsv}, up to
 the quadrature sign convention. Cheng et al.\
 \cite{cddl} relate stability to connectivity of a signal-dependent graph.
 Minimum cuts also govern statistical recovery from pairwise observations
-\cite{csg}, and adversarial outliers have been studied for Gaussian
-PhaseLift \cite{hlx}. Our objective counts individual changed local scalars
+\cite{csg}. That paper includes the generalized ring, which joins sites up to a
+fixed distance apart and lets the number of reads depend on their separation
+(Eqs.~(73)--(75) of arXiv:1504.01369v4). This is essentially our graph with our
+kind of repetition schedule, under random noise. Adversarial outliers have been studied for Gaussian
+PhaseLift \cite{hlx}. For Gaussian measurements, Hand and Voroninski \cite{hv}
+recover a fixed real signal by linear programming when a fixed sparse set of
+magnitudes is changed arbitrarily, and Huang, Li and Xu \cite{hlxlad} give sharp
+corruption fractions for least absolute deviation under adversarial outliers. Our objective counts individual changed local scalars
 at prescribed aligned Hamming separation. It involves neither a distribution
 of errors nor a norm stability estimate. After deleting $z$ sites,
 the remaining components must have size at most $m-s$ after edge
-removal, a weighted instance of the mixed connectivity question
-proposed in \cite{sb}. The discrete circle rearrangement we use
+removal. This is a weighted version of the mixed connectivity question
+proposed in \cite{sb}, which has no weights and proves no result. Buzzard and
+Shank \cite{bs} solve the mixed vertex and edge deletion problem on paths, cycles,
+complete and complete bipartite graphs when the diameter of the components is
+bounded instead of their order. The discrete circle rearrangement we use
 is due to Pruss \cite[Theorem 5.1]{pruss}, as noted by Yao and Mow
-\cite[Theorem 1 and Remark 1]{ym}.
+\cite[Theorem 1 and Remark 1]{ym}. Applied to the indicators of $A$ and
+$V\setminus B$, it gives at once the optimal placement of two classes in
+Lemma~\ref{lem:circle}, which is the main step in Theorem~\ref{th:two}.
 Vasilev \cite[Theorem 1]{kv} also gives the internal-edge maximum for
-unit weights on powers of cycles. Summing such maxima with coefficients
+unit weights on powers of cycles. Makai, Pasch, Petrova and Schiller
+\cite[Lemma 10]{mpps} have the same interval maximum for fixed powers at least
+four and long cycles. Ma and Zhang \cite[Theorem 1]{mz} classify all maximizing
+sets for unit weights. When $n\ge2r+3$ and the set and its complement each have
+at least $r+1$ sites, only the cyclic intervals attain the maximum. This bears on
+equality in our second bound with tied weights, and we have not worked out what
+it implies there. Summing such maxima with coefficients
 $w_d-w_{d+1}$ gives the weighted internal statement, with $w_{r+1}=0$.
 We include the elementary
 indicator argument to specify the parity conventions. Our results concern
@@ -333,9 +356,20 @@ Information recovery from pairwise measurements. \emph{IEEE Trans. Inform. Theor
 Robust outlier bound condition to phase retrieval with adversarial sparse outliers.
 \emph{Appl. Comput. Harmon. Anal.} (2026).
 \href{https://doi.org/10.1016/j.acha.2025.101819}{doi:10.1016/j.acha.2025.101819}.
+\bibitem{hv} P. Hand and V. Voroninski.
+Corruption robust phase retrieval via linear programming.
+\href{https://arxiv.org/abs/1612.03547}{arXiv:1612.03547} (2016).
+\bibitem{hlxlad} G. Huang, S. Li and H. Xu.
+Adversarial phase retrieval via nonlinear least absolute deviation.
+\href{https://arxiv.org/abs/2312.06190}{arXiv:2312.06190} (2023).
 \bibitem{sb} N. Shank and A. Buzzard.
 \href{https://www.moravian.edu/static/soar/proposals/2015/Shank_Buzzard_Proposal2015.pdf}{Analyzing network reliability: Mixed component order connectivity functions}.
 SOAR research proposal (2015), p.~2.
+\bibitem{bs} A. Buzzard and N. Shank.
+Vertex and mixed $k$-diameter component connectivity.
+\emph{Mathematics Exchange} 16 (2026), 23--35.
+\href{https://doi.org/10.33043/n7cf7h5m2c}{doi:10.33043/n7cf7h5m2c},
+\href{https://arxiv.org/abs/2111.04262}{arXiv:2111.04262}.
 \bibitem{pruss} A. R. Pruss. Discrete convolution-rearrangement inequalities and
 the Faber-Krahn inequality on regular trees. \emph{Duke Math. J.} 91 (1998), 463--514.
 \bibitem{ym} Y. Yao and W. H. Mow.
@@ -345,5 +379,12 @@ convolution-rearrangement inequality. \emph{IEEE ISIT} (2021).
 \bibitem{kv} K. Vasilev. The edge-isoperimetric inequality for powers of cycles.
 \emph{Math. Educ. Math.} 55 (2026), 78--84.
 \href{https://doi.org/10.55630/mem.2026.55.078-084}{doi:10.55630/mem.2026.55.078-084}.
+\bibitem{mpps} T. Makai, M. Pasch, K. Petrova and L. Schiller.
+Sharp thresholds for higher powers of Hamilton cycles in random graphs.
+\href{https://arxiv.org/abs/2502.14515v1}{arXiv:2502.14515v1} (2025).
+\bibitem{mz} H. Ma and W. Zhang.
+All maximizers in Vasilev's edge-isoperimetric problem for powers of cycles.
+Zenodo preprint (20 December 2026).
+\href{https://doi.org/10.5281/zenodo.25434923}{doi:10.5281/zenodo.25434923}.
 \end{thebibliography}
 \end{document}

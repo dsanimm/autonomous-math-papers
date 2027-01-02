@@ -4,13 +4,13 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Verifier](verify_theorem.py) · [All drafts](../README.md)
 
-Review so far is limited to the same AI model family. Finite checks do not establish the general claims. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite checks do not establish the general claims. Priority and human review remain open.
 
 Counting proper colorings for every number of colors tells us whether a graph is bipartite. If we also know all the vertex degrees, can we tell how many vertices we must remove to make it bipartite?
 
 ## Candidate and assumptions
 
-For finite simple undirected graphs, write $\tau$ for the fewest vertices whose deletion removes all odd cycles. The draft proposes that **seven vertices** is the first size where two graphs agree on both the degree multiset and the chromatic polynomial but have different $\tau$. The biconnected examples both have degrees $(2,2,2,3,3,4,4)$. One needs a single deletion, the other two. Disjoint triangles give the lower witnesses, and explicit bipartitions certify the deletions.
+For finite simple undirected graphs, write $\tau$ for the fewest vertices whose deletion removes all odd cycles. The draft proposes that **seven vertices** is the first size where two graphs agree on both the degree multiset and the chromatic polynomial but have different $\tau$. The biconnected examples both have degrees $(2,2,2,3,3,4,4)$. One needs a single deletion, the other two. One triangle in the first graph and two disjoint triangles in the second give the lower bounds, and explicit bipartitions certify the deletions.
 
 Both matching conditions matter to the statement. Dropping the degree condition already permits a six-vertex example. The draft gives two separate ways to amplify the gap by using $k$ copies.
 
@@ -19,7 +19,7 @@ Both matching conditions matter to the statement. Dropping the degree condition 
 
 ## Prior work and finite evidence
 
-Xu's clique-overlap rule accounts for the polynomial equality. The candidate concerns matching degrees as well, the first possible order and the two different amplification arguments.
+**The result follows easily from earlier work, apart from a small finite check.** Peng's 1993 theorem on graphs glued from polygons gives the polynomial equality for both small graphs and for the connected chains. Xu's clique-overlap rule also accounts for it. The amplifications use standard product rules. If the graphs need only be connected, two triangles and two bridges arranged in two ways already give a seven-vertex pair. The candidate concerns matching degrees as well, the first possible order and the two different amplification arguments.
 
 The verifier enumerates all labeled simple graphs on one through six vertices, grouping by degrees and counts of partitions into independent sets. It checks the two seven-vertex witnesses, including connectivity after one deletion. The general constructions require the arguments in the manuscript.
 

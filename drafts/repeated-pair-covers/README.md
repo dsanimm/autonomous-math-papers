@@ -2,9 +2,17 @@
 
 **Open review draft** · AI-generated · Unconfirmed and unscored · Priority unresolved
 
-[Ten-page PDF](paper.pdf) · [LaTeX source](paper.tex) · [Finite checker](verify.py) · [All drafts](../README.md)
+[Eleven-page PDF](paper.pdf) · [LaTeX source](paper.tex) · [Finite checker](verify.py) · [All drafts](../README.md)
 
-Checks so far are limited to the same AI model family. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Priority and human review remain open.
+
+## What was already known?
+
+The main comparison follows easily from earlier work. [Goemans (1995), Theorem 3](https://math.mit.edu/~goemans/PAPERS/Goemans-1995-WorstCaseComparisonOfValidInequalitiesForTheTSP.pdf) gives the worst cost ratio between two covering problems as a maximum over single inequalities. Applying it to the known odd-set description of whole-panel plans gives the formulas here. The draft adds the constants for this problem. We found no earlier paper that states them.
+
+- [Demange and Deng (2010), Theorem 3](https://doi.org/10.3390/g1030299) show that the full cost can be shared at all prices exactly when the fractional covering polyhedron is integral.
+- [Xiao, Lu and Fang (2021), Theorem 8](https://arxiv.org/abs/2107.01442) give an approximate sharing guarantee for the corresponding matching games, using the shortest odd cycle and the smallest capacity.
+- [Park, Kim and Kim (2013)](https://doi.org/10.1007/s10878-012-9484-9) study games where each vertex must be covered several times. We have not read this paper, so its overlap with the cost-sharing section is unresolved.
 
 ## When do two copies cost less per copy?
 
@@ -16,7 +24,7 @@ A fixed catalogue lists panels of one or two distinct items. Each purchase suppl
 
 ## Which triangles matter?
 
-With one unit required per item, look for the shortest odd cycle of pairs whose removal leaves every remaining item coverable using only panels outside the cycle. The empty remainder qualifies. Single-item panels can help cover the remainder.
+With one unit required per item, look for the shortest odd cycle of pairs whose removal leaves every remaining item coverable using only panels that contain no item of the cycle. The empty remainder qualifies. Single-item panels can help cover the remainder.
 
 For example, take all pairs on four items and no singletons. Deleting any triangle leaves one item stranded. On five items the remaining two can still be bought as a pair.
 

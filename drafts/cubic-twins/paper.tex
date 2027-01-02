@@ -209,12 +209,18 @@ bound, a maximum independent set meets exactly $3a$ edges. Delete one
 endpoint of each remaining edge. For the second, Catlin's strengthening
 of Brooks' theorem \cite{catlin} gives a proper three-coloring with a
 class of size $a$. Delete the smaller of the other two classes.
+For three-chromatic $G$ with $a\ge2n/5$ this bound is already in
+Furma\'nczyk, Kubale and Radziszowski \cite[Theorem 5]{fkr}, who make $G$
+bipartite by removing an independent set of any size from
+$\lfloor(n-a)/2\rfloor$ to $a$.
 The width of (1) is at most
 $\min\{n/2-a,(3a-n)/2\}\le n/10$, with the two expressions equal
 at $a=2n/5$. Theorem 1 fills (1) at that ratio. The same variation
 holds for maximum cut since $\operatorname{mc}(G)=3n/2-\tau(G)$.
 Indeed, deleting an endpoint of each uncut edge suffices, and returning
 deleted vertices one at a time loses at most one edge per vertex.
+Choi, Nakajima and Rim \cite{cnr} proved this equality of vertex and edge
+deletion numbers for all graphs of maximum degree three.
 
 \begin{theorem}
 For every rational $x\in[1/3,1/2]$ there are infinitely many $n$ with
@@ -298,6 +304,12 @@ Clique overlaps~\cite{xu} and two-terminal substitution
 \cite[Propositions 4.1--4.2]{sokal} are established tools. For three-chromatic
 cubic graphs, Akbari et al.~\cite[Theorems 1.1 and 4.1]{ak} already give
 independent optima and equality of vertex and edge stability.
+Choi et al.~\cite[Theorem 8]{cykkw} show that every graph of maximum
+degree three without a $K_4$ component has an independent optimal deletion
+set whose size is the number of edges uncut by a maximum cut.
+Chen, Li and Wang~\cite{clw} bound that number by $(3n+2)/8$ for connected
+graphs of maximum degree three on $n$ vertices other than $K_4$, and Faria,
+Klein and Stehl\'ik~\cite{fks} bound it by $\sqrt{12n/5}$ for fullerene graphs.
 Knor et al.~\cite{knor} study the independent restriction at maximum
 degree four. The contribution proposed here is simultaneous attainment
 of all the costs in (1) with matching graph invariants. It answers
@@ -308,7 +320,7 @@ All the examples use a pair of edges separating each block.
 Whether the same linear variation is possible under three-vertex
 connectivity is a separate question.
 
-\begin{thebibliography}{9}\footnotesize
+\begin{thebibliography}{99}\footnotesize
 \setlength{\itemsep}{3pt}
 \bibitem{catlin} P. A. Catlin. Brooks' graph-coloring theorem and the independence number.
 \emph{J. Combin. Theory B} 27 (1979), 42--48. \url{https://doi.org/10.1016/0095-8956(79)90066-2}.
@@ -326,5 +338,20 @@ graphs and more. \emph{Discrete Applied Mathematics} 325 (2023), 97--107.
 On chromatic vertex stability of 3-chromatic graphs with maximum degree 4.
 \emph{Discrete Mathematics Letters} 10 (2022), 75--80.
 \url{https://doi.org/10.47443/dml.2022.066}.
+\bibitem{fkr} H. Furma\'nczyk, M. Kubale and S. Radziszowski.
+On bipartization of cubic graphs by removal of an independent set.
+\emph{Discrete Applied Mathematics} 209 (2016), 115--121.
+\url{https://doi.org/10.1016/j.dam.2015.10.036}. Preprint \url{https://arxiv.org/abs/1406.2728}.
+\bibitem{cnr} H.-A. Choi, K. Nakajima and C. S. Rim. Graph bipartization and via minimization.
+\emph{SIAM J. Discrete Math.} 2 (1989), 38--47. \url{https://doi.org/10.1137/0402004}.
+\bibitem{cykkw} J. Choi, S. Yoo, C. Kim, H. Y. Kwon and C. Won.
+Coordination three heals, coordination four is hard: the antiferromagnetic Potts model with a costly third state.
+2026 preprint. \url{https://arxiv.org/abs/2610.41277}.
+\bibitem{clw} S. Chen, J. Li and Z. Wang. Frustration indices of signed subcubic graphs.
+2025 preprint. \url{https://arxiv.org/abs/2511.15226}.
+\bibitem{fks} L. Faria, S. Klein and M. Stehl\'ik.
+Odd cycle transversals and independent sets in fullerene graphs.
+\emph{SIAM J. Discrete Math.} 26 (2012), 1458--1469.
+\url{https://doi.org/10.1137/120870463}. Preprint \url{https://arxiv.org/abs/1203.3912}.
 \end{thebibliography}
 \end{document}

@@ -2,7 +2,7 @@
 
 **Open review draft** · AI generated · Unconfirmed and unscored · Priority unresolved
 
-These manuscripts are circulating for criticism. Review so far has been within the same AI model family. Independent confirmation and human review remain open. Each manuscript contains a proposed argument, references and finite checks. A passing certificate establishes only what its checker recomputes. No ranking or impact assessment is implied.
+These manuscripts are circulating for criticism. They were written by one AI model family. On 2 January 2027 a second family checked each main argument and found that it holds. That check led to the corrections, narrower wording and added citations now in the drafts. It also found that several results follow easily from known work, which each overview now says. Human review remains open. Each manuscript contains a proposed argument, references and finite checks. A passing certificate establishes only what its checker recomputes. No ranking or impact assessment is implied.
 
 ## New extensions
 

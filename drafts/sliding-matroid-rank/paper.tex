@@ -23,10 +23,14 @@ least $k$? We determine the minimum exactly. Scan backwards and record
 the ages at which the span grows, together with its successive flats.
 A rank-$j$ rise matters precisely up to age $W-k+j-1$, and the last rise
 to $k$ needs no flat. The resulting records are exactly the distinguishable
-states. Their number is a polynomial in $W-k$ whose coefficients in a
-binomial basis count chains of flats. Allowing an idle letter raises the
+states. Apart from one state for the empty record, their number is a
+polynomial in $W-k$ whose coefficients in a binomial basis count chains
+of flats. Adding an idle letter to an alphabet without loops raises the
 degree by one. The formula specializes to distinct letters, vector span
-and graph connectivity.
+and graph connectivity. It follows easily from known facts: the
+Myhill--Nerode theorem, truncation of a matroid, and the path summaries
+and recent-edge forests already used for sliding windows. A limited search
+did not find the exact count at each width in print.
 \end{abstract}
 
 \section{The experiment defined by a window}
@@ -82,6 +86,8 @@ For $1\le k\le\min(W,R)$ the minimum number of states is
 For $k=0$ or $k>\min(W,R)$ the answer is one.
 \end{theorem}
 
+For the rest of the proof assume $1\le k\le\min(W,R)$; the other
+thresholds give constant outputs and one state.
 Number ages from zero at the newest letter. Scan the active window
 backwards. When rank first reaches $j$, denote the current age by
 $a_j$ and the closure by $F_j$. Stop at $k$. Retain just the rises
@@ -265,18 +271,42 @@ accumulate its closure, identifying all ranks at least $k$. Ganardi
 et al.~\cite{query,auto,reg} give general space classifications for regular
 languages on sliding windows. Their path summaries \cite[Sec.~3.3]{reg}
 record changes of component and their timings. Applied to the reverse
-scan here they can track flat changes. Recent distinct letters are
+scan here they can track flat changes. In fact, take as states the flats
+of the matroid truncated at rank $k$ and adjoin letters by closure. Each
+strongly connected component is then a single flat, and the path summary
+from $\cl\varnothing$ lists the flats met by the reverse scan with the ages
+at which they change. Our record is this summary without the rises beyond
+\eqref{cut} and without the length of the last run. Their construction is
+stated for windows of variable size, whereas we use windows of fixed size.
+Their fixed-size model \cite[Sec.~2.4]{reg} pads a short prefix with a letter
+of the alphabet, which we do not do. Recent distinct letters are
 also used in counting \cite{distinct}. We ask for the exact quotient at
 each width, using the actual short prefix before the window fills.
 The age cutoff and exact-length continuation test give its minimum size.
 
 Crouch, McGregor and Stubbs~\cite{graph} maintain recent forests for
 sliding-window connectivity, replacing old edges on cycles. Their
-construction already exploits the order of expirations. Chen, Nguyen
+construction already exploits the order of expirations. Anderson,
+Blelloch and Tangwongsan~\cite[Lemma~5.1, Theorem~5.2]{abt} use the
+recency-weighted forest to report the exact number of components of the
+window, and hence its graphic rank, in $O(n)$ space. Chen, Nguyen
 and Zhang~\cite{sub} consider submodular optimization with matroid
 constraints on windows. Here only a Boolean rank test is required,
 and the lower bound permits arbitrary state encodings. These
 comparisons do not establish publication priority.
+
+\paragraph{A short derivation from known facts.}
+The minimal states are the Myhill--Nerode classes of histories. Truncate
+the matroid to rank $k$ and let $G_t(h)$ be the closure of the last $t$
+letters of $h$. After $d<W$ further letters the output depends only on
+those letters and $G_{W-d}(h)$. Distinct flats $X,Y$ with
+$\rk X\ge\rk Y$ and $\rk X<k$ are separated by $d$ letters exactly when
+$\rk X+d\ge k$, by extending $X$ as in Lemma~\ref{nec}. Histories whose
+flats at some $t\ge1$ have rank $k$ and lower rank are separated as in the
+last paragraph of that proof. So $G_t(h)$
+matters exactly when $\rk G_t(h)+W-t\ge k$. The rise to rank $j$ first
+appears at $t=a_j+1$, which gives \eqref{cut}. Counting ages and chains
+gives the formula.
 
 \paragraph{Reproducible finite evidence.}
 For binary dimension three and $W=7,k=3$, a Rust enumeration tries
@@ -299,6 +329,10 @@ lemmas and realization argument supply the general proof.
 
 \begin{thebibliography}{9}\footnotesize
 \setlength{\itemsep}{2pt}
+\bibitem{abt} D. Anderson, G. E. Blelloch and K. Tangwongsan.
+Work-efficient batch-incremental minimum spanning trees with applications
+to the sliding-window model. SPAA, 2020, 51--61.
+\doi{10.1145/3350755.3400241}. Preprint \url{https://arxiv.org/abs/2002.05710}.
 \bibitem{datar} M. Datar, A. Gionis, P. Indyk and R. Motwani.
 Maintaining stream statistics over sliding windows. SIAM J. Comput., 2002.
 \doi{10.1137/S0097539701398363}.

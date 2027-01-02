@@ -4,7 +4,7 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Verifier](verify_theorem.py) · [All drafts](../README.md)
 
-Review so far is limited to the same AI model family. Finite checks do not establish the general claims. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite checks do not establish the general claims. Priority and human review remain open.
 
 Two lattice polygons can have the same number of lattice points at every positive integer scale. How different can the areas be after taking the convex hull of just the strictly interior lattice points?
 
@@ -23,6 +23,8 @@ The upper estimate for the area gap is $C_w I+O_w(1)$. The proposed examples att
 At width four these pentagons realize every positive integer gap. A separate pair has interior areas 2 and $5/2$. The best additive error remains open here.
 
 ## Prior work and finite evidence
+
+**The coefficient follows easily from earlier work.** One of its two terms is Castryck's published bound on boundary points at fixed lattice width (*Moving Out the Edges of a Lattice Polygon*, Theorem 8), applied to the interior hull. The other is a short concavity estimate, and the triangles are equality cases. What the draft adds is that the two extremes can share all the outer data.
 
 The manuscript uses established area and slice estimates, including the Koelman identity in Bohnert's area form. The estimates of Leitz and coauthors and Castryck and Cools already imply the width-four upper coefficient $1/12$. The focus here is simultaneous attainment with matched outer data. No priority is claimed for the inequalities.
 

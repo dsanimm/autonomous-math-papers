@@ -28,7 +28,7 @@ Choose positive gradient steps before an adversary deletes some of them.
 When can the remaining steps beat the best constant step for every
 spectrum in $[1,K]$? For 30 slots we obtain a reversal. The least
 survivor count is $20,21,20,21$ on four successive small bands of
-condition numbers. On the first band, beating the constant at 20
+the spectral bound $K$. On the first band, beating the constant at 20
 requires three distinct step sizes. We give an exact test in the relative
 spacings of the steps and rational certificates excluding all schedules
 in the negative cases. Near $K=1.6$, keeping two thirds of $3r$ steps
@@ -77,7 +77,7 @@ Attainable upper bound on $\W$ & $0.97$ & $0.32$ & $0.96$ & $0.30$\\
 \end{center}
 The size count is the minimum number of distinct steps giving a gain.
 Each upper bound is strict. No assertion is made about the intervening
-condition numbers.
+values of $K$.
 \end{theorem}
 
 \begin{theorem}[Exactly two thirds]\label{th:23}
@@ -120,6 +120,22 @@ Chebyshev schedule. Our adversary may leave an arbitrary subset.
 Partial random matrix-vector products \cite{partial} also lead to a
 different error model. Our claims concern exact gradients and a finite
 minimax comparison. Priority remains unresolved.
+
+Variable steps on quadratics are classical. Adsuara et al.\ \cite{srj}
+show that the optimal scheduled relaxation Jacobi method is a Richardson
+iteration with variable steps, and they discuss orderings of the steps,
+including that of Lebedev and Finogenov. No steps are lost there.
+Altschuler and Parrilo \cite[Theorem 1.2]{arcsine} show that independent
+random steps with arcsine-distributed inverses reach the accelerated rate
+on separable strongly convex functions. If erasures are fixed without
+seeing those steps, the surviving steps are again independent with the
+same law, so the same rate holds per survivor. Our adversary instead
+chooses the erasures after seeing a fixed schedule. In approximation
+theory, Farkas, Nagy and R\'ev\'esz \cite[Theorem 1.2]{bojanov} show that
+a unique ordered set of nodes minimizes the maximum of a weighted product
+$w(x)\prod_i|x-x_i|^{r_i}$ on an interval. The exponents there are fixed
+before $x$ is chosen. Here the adversary chooses which factors to keep at
+each eigenvalue, and that theorem does not cover the resulting maximum.
 
 \newpage
 \section{Removing the outer variables}
@@ -492,7 +508,9 @@ schedules above are witnesses, without a claim of optimal gain.
 
 The gaps in Theorem~\ref{th:23} disappear at large horizons.
 There is a general reason for this, even for schedules whose
-step counts have no simple divisibility pattern.
+step counts have no simple divisibility pattern. The proof follows
+Fekete's standard subadditivity argument, with a bounded correction for
+the leftover slots.
 
 \begin{proposition}\label{prop:limit}
 Fix $K>1$ and a rational survival fraction $a/b$ in lowest terms
@@ -587,9 +605,22 @@ ICML, PMLR \textbf{139} (2021).
 \bibitem{partial}
 V.~Kalantzis, Y.~Xi, L.~Horesh and Y.~Saad.
 \href{https://arxiv.org/abs/2407.01098}{Straggler-tolerant stationary methods for linear systems}.
-arXiv:2407.01098 (2024).
+arXiv:2407.01098 (2024). Journal version: \emph{SIAM J. Sci. Comput.},
+\href{https://doi.org/10.1137/24m1673346}{doi:10.1137/24m1673346}.
 \bibitem{basu}
 S.~Basu.
 \href{https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf}{Algorithms in real algebraic geometry: a survey}, Section~2.
+\bibitem{srj}
+J.~E.~Adsuara, I.~Cordero-Carri\'on, P.~Cerd\'a-Dur\'an, V.~Mewes and M.~A.~Aloy.
+\href{https://arxiv.org/abs/1607.03712}{On the equivalence between the Scheduled Relaxation Jacobi method and Richardson's non-stationary method}.
+arXiv:1607.03712 (2016).
+\bibitem{arcsine}
+J.~M.~Altschuler and P.~A.~Parrilo.
+\href{https://arxiv.org/abs/2412.05790}{Acceleration by random stepsizes: hedging, equalization, and the arcsine stepsize schedule}.
+arXiv:2412.05790.
+\bibitem{bojanov}
+B.~Farkas, B.~Nagy and Sz.~Gy.~R\'ev\'esz.
+\href{https://arxiv.org/abs/2112.10169}{On the weighted Bojanov--Chebyshev problem and the sum of translates method of Fenton}.
+arXiv:2112.10169.
 \end{thebibliography}
 \end{document}

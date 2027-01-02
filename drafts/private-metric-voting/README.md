@@ -4,7 +4,7 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Quick verifier](dumb_verifier.py) · [All drafts](../README.md)
 
-Checks so far are from the same AI model family. Finite verification does not establish the general proof. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite verification does not establish the general proof. Priority and human review remain open.
 
 Voters rank two candidates, but their distances to the candidates are unknown. How much can the expected total distance to the winner increase when changes to a block of ballots must have limited influence on the outcome?
 
@@ -16,9 +16,11 @@ There are $n\ge2$ strict rankings of two candidates. The cost of a candidate is 
 
 The draft proposes an exact finite optimization. After averaging over voter names, support counts at distance at most $b$ are neighbors. Two bounds on cost propagate from opposite ends of a shortest path. Splitting that path produces a lower witness, and the proposed monotone probability rule meets the resulting constraints. For even $n\ge4$, $b=1$ and $\delta=1/n$, the predicted threshold for retaining distortion two is $A\ge1+2/n$.
 
+**The general formula follows easily from earlier work.** It takes a few lines once the closed form of Torkamani and coauthors for private mechanisms with two outputs is combined with the two-candidate cost bound of Anshelevich and Postl.
+
 ## Boundary and checks
 
-Anshelevich and Postl give the nonprivate two-candidate guarantee. Sakaue and coauthors give a one-sided necessary privacy bound for one ballot. Probability propagation on graphs is also known. The proposed step is optimizing both metric constraints together. Three candidates or disclosure of the random seed fall outside the argument.
+Anshelevich and Postl give the nonprivate two-candidate guarantee. Sakaue and coauthors give a one-sided necessary privacy bound for one ballot. Probability propagation on graphs is also known, including its closed form at every distance (Torkamani and coauthors, [preprint](https://arxiv.org/abs/2310.20486)). Desfontaines and coauthors ([preprint](https://arxiv.org/abs/2006.03684)) already solve the recurrence behind the finite-distortion condition and give the exact count at which a private probability can reach one. Ebrahimi and Tofighi Mohammadi ([paper](https://doi.org/10.1109/IWCIT62550.2024.10553044), abstract only read) test in polynomial time whether a partly specified private mechanism extends to all the data. The proposed step is optimizing both metric constraints together. Three candidates or disclosure of the random seed fall outside the argument.
 
 The quick check covers 342 rational cases, checking probabilities and a tight inequality or an infeasibility witness. The Rust search scans the central-count test. A separate solver writes the certificate. The optional SciPy linear program tests finite instances numerically, including labeled profiles.
 

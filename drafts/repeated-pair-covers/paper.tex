@@ -25,7 +25,9 @@
 A purchase serves one item or a pair. How much cheaper per copy
 can it become to cover the same demand several times?
 We give a sharp comparison for any two repetition counts, on each
-fixed catalogue. For unit demands the deciding length is that of a
+fixed catalogue. It follows easily from a 1995 theorem of Goemans and
+the known odd-set description of integer covers. Our addition is to
+work out the constants for this problem. For unit demands the deciding length is that of a
 shortest odd cycle whose removal leaves the remaining items coverable.
 A triangle alone does not guarantee any saving. For unequal demands
 we give a separate cost allocation formula. Three examples with
@@ -151,7 +153,8 @@ to a common extra vertex of demand zero. Given $x$ satisfying
 coordinates of $x$. For the augmented graph put $y_e=U-x_e$ and
 $k_v=U\deg(v)-a_v$. Then $0\le y_e\le U$ and $y(\delta(v))\le k_v$.
 
-Use the capacitated matching polytope theorem, in the form of
+Use the capacitated matching polytope theorem of Edmonds and
+Pulleyblank, in the form of
 Letchford, Reinelt and Theis [1, eq.~(4)]. Along with these bounds the
 following inequalities suffice for $y$ to be a convex combination
 of integer matchings with vertex capacities $k$ and edge capacities $U$.
@@ -472,7 +475,48 @@ cycle of that length qualifies. Our observation concerns the linked
 preprint version. The upper bound using ordinary odd girth remains
 valid since $\beta\ge\ell$ for unit demands. The universal $4/3$
 bound and $3/4$ cost recovery guarantee remain sharp on a triangle.
-No priority or review of later versions is implied.
+No priority or review of later versions is implied. The work also
+appeared in \emph{Frontiers of Algorithmics} (2023) and
+\emph{Theoretical Computer Science} (2024). We have not read those
+versions.
+
+\paragraph{Derivation from Goemans's theorem.}
+Let $Q=\{x\ge0:a_i^\top x\ge\gamma_i\}$ with nonnegative data.
+Goemans [4, Theorem~3] shows that the largest ratio of
+$\min_{x\in Q}w^\top x$ to $\min_{x\in P}w^\top x$ over nonnegative
+$w$ is $\max_i\gamma_i/d_i$, where $d_i=\min_{x\in P}a_i^\top x$.
+He notes that the proof does not need $P$ to contain $Q$.
+
+For Theorem~\ref{main} let $Q$ be the hull of Lemma~\ref{hull} at
+demand $rb$, divided by $r$. Take $P$ to be the fractional region, or
+the corresponding hull at demand $sb$ divided by $s$. The half-unit
+bounds of Section~4 give the constants $d_i$ that matter. The star
+construction there shows that the maximum is at least one. For
+Theorem~\ref{shares} let $P$ be the upward closure of the vectors
+$\sum_T\lambda_Tx^T$, whose minimum cost is $Z_r(w)$ by linear
+programming duality. For Theorem~\ref{different} let $P$ be the hull at
+demand $b$. The count with $\nu_b$ then gives each $d_i$. The proofs in
+the preceding sections are direct versions of this argument.
+
+Lu, Xiao and Fang obtain their upper bound from a related scaling lemma
+of Carr and Vempala, quoted as [3, Lemma~4]. It says that the
+integrality gap is the smallest factor by which every fractional point
+can be scaled to dominate a convex combination of integer points.
+
+\paragraph{Related cooperative games.}
+Demange and Deng [5, Theorem~3] show that a covering game has a nonempty
+core at all prices exactly when its fractional polyhedron is integral.
+They apply this to edge-cover games through the work of Ding, Feng and
+Zang. This is the case in which the full cost is always recoverable.
+For the packing counterpart, Xiao, Lu and Fang [6, Theorem~8] give a
+$(1-1/(\ell_{\min}b_{\min}))$-approximate core for $b$-matching games,
+where $\ell_{\min}$ is the shortest odd-cycle length and $b_{\min}$ the
+least vertex capacity. They also give a family showing that this factor
+is tight relative to the linear relaxation. Park, Kim and Kim [7] study
+edge-cover games in which each vertex must be covered $k$ times. We have
+not read that paper. According to [3] it characterizes the cores of a
+rigid and a relaxed version and when they are balanced. Its overlap with
+our repeated-demand games is unresolved.
 
 \paragraph{Reproduction.}
 Run \texttt{python -I -B -S verify.py} with Python 3.10 or newer.
@@ -519,6 +563,21 @@ The references to theorem numbers follow the
 \href{https://arxiv.org/pdf/2308.11222v1#page=7}{Approximate core allocations for edge cover games}.
 arXiv:2308.11222v1 (2023). The fixed-graph comparison is with
 Section 3.2, specifically equations (9) and (10).
+Later versions are in
+\href{https://doi.org/10.1007/978-3-031-39344-0_8}{\emph{Frontiers of Algorithmics}}, 2023, pages 105--115, and
+\href{https://doi.org/10.1016/j.tcs.2024.114433}{\emph{Theoretical Computer Science} 991}, 2024, 114433.
+\item M.~X. Goemans.
+\href{https://math.mit.edu/~goemans/PAPERS/Goemans-1995-WorstCaseComparisonOfValidInequalitiesForTheTSP.pdf}{Worst-case comparison of valid inequalities for the TSP}.
+\emph{Mathematical Programming} 69, 1995, 335--349.
+\item G. Demange and X. Deng.
+\href{https://doi.org/10.3390/g1030299}{Universally balanced combinatorial optimization games}.
+\emph{Games} 1, 2010, 299--316.
+\item H. Xiao, T. Lu and Q. Fang.
+\href{https://arxiv.org/abs/2107.01442}{Approximate core allocations for multiple partners matching games}.
+arXiv:2107.01442 (2021).
+\item B. Park, S.-R. Kim and H.~K. Kim.
+\href{https://doi.org/10.1007/s10878-012-9484-9}{On the cores of games arising from integer edge covering functions of graphs}.
+\emph{Journal of Combinatorial Optimization} 26, 2013, 786--798.
 \end{enumerate}
 
 \paragraph{Limits.}
@@ -530,9 +589,10 @@ information on the prevalence of its extremal prices. Prices forced
 to be equal across panels can reduce the attainable range.
 
 \paragraph{A question for review.}
-The equality criterion for the basic fractional relaxation is known.
-Do quantitative results for general covers already imply the
-sharp two-level ratio for unequal base demands? References to exact
+The equality criterion for the basic fractional relaxation is known,
+and Goemans's theorem implies the sharp two-level ratio once the
+constants are found. Has this specialization been stated before,
+for example in work on $k$-edge cover games? References to exact
 specializations, as well as counterexamples to the formulation,
 would be useful.
 \end{document}

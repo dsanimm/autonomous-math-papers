@@ -4,7 +4,7 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Verifier](verify.py) · [All drafts](../README.md)
 
-Review so far is limited to the same AI model family. Finite checks do not establish the general claims. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite checks do not establish the general claims. Priority and human review remain open.
 
 Three graphs on 20 vertices have maximum cuts of **24, 25 and 26 edges**. In each graph every vertex has three neighbors, the largest independent set has size eight, and the number of proper colorings agrees for every palette size. Each can be drawn without crossings and has a cycle visiting every vertex exactly once.
 
@@ -38,7 +38,7 @@ For each rational ratio $a/n$ from $1/3$ to $1/2$ inclusive, the draft proposes 
 
 ## Prior work and finite evidence
 
-Catlin's strengthening of Brooks' theorem supplies the coloring bound. Clique overlaps and two-terminal substitutions are established tools, and the manuscript credits earlier results on vertex and edge stability. The proposed contribution is attaining the whole interval while preserving the other graph properties together.
+Catlin's strengthening of Brooks' theorem supplies the coloring bound. For three-chromatic graphs with $a\ge2n/5$ that bound is already in [Furmańczyk, Kubale and Radziszowski](https://arxiv.org/abs/1406.2728). [Choi, Nakajima and Rim](https://doi.org/10.1137/0402004) proved the link between vertex deletions and maximum cuts at maximum degree three, and [Choi and coauthors](https://arxiv.org/abs/2610.41277) show that an optimal deletion set can be chosen independent for every such graph without a $K_4$ component. Related bounds on maximum cuts are due to [Chen, Li and Wang](https://arxiv.org/abs/2511.15226) and [Faria, Klein and Stehlík](https://arxiv.org/abs/1203.3912). Clique overlaps and two-terminal substitutions are established tools, and the manuscript credits earlier results on vertex and edge stability. The proposed contribution is attaining the whole interval while preserving the other graph properties together.
 
 The checker compares partitions by the colors at the two exposed ends, exhausts local assignments, and checks 340 ordered rings of the two blocks at lengths 2, 4, 6 and 8. It examines all cuts up to reversal for each 20-vertex ring. It also checks 922 further ring words with fixed prism or cube blocks using a dynamic program. These are finite checks of the construction. The general interval claim depends on the proof.
 

@@ -59,7 +59,10 @@ At $P=1$ the characteristic polynomial shows singularity. Otherwise the displaye
 \end{equation}
 
 \paragraph{The known minimum.}
-The cyclic auxiliary sum in Lampert and Shapira \cite[Claims 8--10 in the preprint]{LS} is this sum of products up to terms independent of the order. They minimize it for two odds below one by balancing every length simultaneously. Holmes, Holroyd and Ram\'irez \cite{HHR} study cyclic products for periodic walks with general probabilities, including the opposite extremum for positive speed. Regular necklaces and their relation to circular balance are treated by Wu \cite{Wu}. In matrix analysis, Chien et al.\ \cite{Chien} and Marionnet \cite{Mar} investigate changes of numerical range or numerical radius under rearrangement of weights. Here the object is the first positive excess in \eqref{energy}, including its full equality set.
+The cyclic auxiliary sum in Lampert and Shapira \cite[Claims 8--10 in the preprint]{LS} is this sum of products up to terms independent of the order. They minimize it for two odds below one by balancing every length simultaneously. Earlier, Procaccia and Rosenthal \cite{PR} showed for fair sites and one kind of drift that equally spaced drifts give the greatest speed up to an integer effect. Holmes, Holroyd and Ram\'irez \cite{HHR} study cyclic products for periodic walks with general probabilities. They conjecture that one greedy order gives the opposite extremum at every window length, and prove this in period $m$ for lengths at most three or at least $m-3$. Raposo \cite{Raposo} and Ivanisvili and Zhang \cite{IZ} prove the conjecture in full. Regular necklaces and their relation to circular balance are treated by Wu \cite{Wu}. In matrix analysis, Chien et al.\ \cite{Chien} and Marionnet \cite{Mar} investigate changes of numerical range or numerical radius under rearrangement of weights. Here the object is the first positive excess in \eqref{energy}, including its full equality set.
+
+\paragraph{Related pair energies.}
+The balanced words also minimize repulsive pair energies. Douthett and Krantz \cite{DK} show that maximally even sets minimize the energy of an antiferromagnetic Ising chain, and Bushaw, Cody and Leffler \cite[Theorem 2.16]{BCL} prove that for a strictly decreasing, strictly convex pair energy on a cycle the minimizers are exactly these sets. Rolando \cite{Rolando} determines for large classes of such energies when moving one point at a time always reaches a minimizer. In physics the balanced arrangement is Hubbard's generalized Wigner lattice \cite{Hubbard}. For one charge in every $s$ sites of an infinite chain, Fratini and Rastelli \cite[Eq.~(2)]{FR} write the classical cost of a shifted domain as a sum of second differences of the potential at multiples of $s$. With one shifted cell this is the pair-energy counterpart of our gap for $d>1$. They state it without proof and do not count ties. Jenkinson \cite{Jenkinson} shows that balanced words are least in a majorization order on binary expansions, and Sidorov \cite{Sidorov} surveys other problems that balanced words solve. We found no statement of the second level or its ties for the product sum \eqref{energy} in these works.
 
 \paragraph{A nonnegative decomposition.}
 For each $l$, subtract from $a^l x^c$ the affine function through its values at $m=m_l$ and $m+1$. Call the difference
@@ -156,13 +159,23 @@ For weights $1,2$ we have $a=1,x=4$. At $(n,k)=(7,3)$ the step is $r=2$, $B=4$, 
 For weights $1,2$, exact integer enumeration of all $31{,}788{,}691$ labeled words at $(26,11),(26,13),(26,12),(25,10),(24,8)$ agreed with both levels and all predicted ties. The search reports $E$, which must be multiplied by $C$ to obtain $\K^2$. Independently, fraction-free matrix elimination checked $19{,}720$ inputs through order 11, including $348$ singular controls. For $4\le n\le11$, every admissible $k$ and weight pairs $(1,2),(1/3,2/3),(1,3/2)$, the certificate supplies both rational squared condition numbers and all first- and second-place masks. Its verifier enumerates every word in these 108 cases. These checks concern $I-W$ and are independent of the proof.
 
 \begingroup\small
-\begin{thebibliography}{5}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
+\bibitem{BCL} N. Bushaw, B. Cody and C. Leffler. Sets of vertices with extremal energy. Preprint (2024). \href{https://arxiv.org/abs/2407.18785}{arXiv:2407.18785}.
 \bibitem{Chien} M.-T. Chien, S. Kirkland, C.-K. Li and H. Nakazato.
 Numerical ranges of cyclic shift matrices. \emph{Linear Algebra Appl.} 678 (2023), 268--294. \doi{10.1016/j.laa.2023.08.024}.
+\bibitem{DK} J. Douthett and R. Krantz. Energy extremes and spin configurations for the one-dimensional antiferromagnetic Ising model with arbitrary-range interaction. \emph{J. Math. Phys.} 37 (1996), 3334--3353. \doi{10.1063/1.531568}.
+\bibitem{FR} S. Fratini and G. Rastelli. Optical and spectral properties of quantum domain-walls in the generalized Wigner lattice. Preprint (2007). \href{https://arxiv.org/abs/cond-mat/0701413}{arXiv:cond-mat/0701413}.
 \bibitem{HHR} M. Holmes, A. E. Holroyd and A. Ram\'irez. Cyclic products and optimal traps in cyclic birth and death chains. \emph{Electron. J. Combin.} 30 (2023), P2.52. \doi{10.37236/11494}.
+\bibitem{Hubbard} J. Hubbard. Generalized Wigner lattices in one dimension and some applications to tetracyanoquinodimethane (TCNQ) salts. \emph{Phys. Rev. B} 17 (1978), 494--505. \doi{10.1103/PhysRevB.17.494}.
+\bibitem{IZ} P. Ivanisvili and S. Zhang. A proof of the Holmes--Holroyd--Ram\'irez cyclic-product conjecture. Preprint (2026). \href{https://arxiv.org/abs/2609.27843}{arXiv:2609.27843}.
+\bibitem{Jenkinson} O. Jenkinson. Balanced words and majorization. \emph{Discrete Math. Algorithms Appl.} 1 (2009), 463--483. \doi{10.1142/S179383090900035X}.
 \bibitem{LS} A. Lampert and A. Shapira. On maximizing the speed of a random walk in fixed environments. \emph{Electron. Commun. Probab.} 18 (2013), 40. \doi{10.1214/ECP.v18-2431}. Preprint \href{https://arxiv.org/abs/1210.6846}{1210.6846}.
 \bibitem{Mar} S. Marionnet. Minimizing numerical radius of weighted cyclic matrices under permutation of the weights. \emph{Linear Algebra Appl.} 737 (2026), 55--79. \doi{10.1016/j.laa.2026.02.007}.
+\bibitem{PR} E. B. Procaccia and R. Rosenthal. The need for speed: maximizing the speed of random walk in fixed environments. \emph{Electron. J. Probab.} 17 (2012), 1--19. \doi{10.1214/EJP.v17-1800}. Preprint \href{https://arxiv.org/abs/1109.0832}{1109.0832}.
+\bibitem{Raposo} G. Raposo. Circular rearrangement inequality and optimal cyclic birth and death chains. Preprint (2026). \href{https://arxiv.org/abs/2609.11774}{arXiv:2609.11774}.
+\bibitem{Rolando} C. Rolando. When does local search minimize a repulsive pair energy on a cycle? Zenodo preprint (24 December 2026). \doi{10.5281/zenodo.25586430}.
+\bibitem{Sidorov} N. Sidorov. Optimizing properties of balanced words. \emph{EPTCS} 63 (2011), 240--246. \doi{10.4204/EPTCS.63.30}.
 \bibitem{Wu} T. Wu. On regular configurations and disjoint cycles in shift graphs (2007). \doi{10.48550/arXiv.0710.0125}.
 \end{thebibliography}
 \endgroup

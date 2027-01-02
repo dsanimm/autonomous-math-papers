@@ -4,7 +4,7 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Certificate](certificate.json) · [Quick verifier](dumb_verifier.py) · [All drafts](../README.md)
 
-Checks so far are from the same AI model family. Finite verification does not establish the general proof. Independent confirmation and human review remain open.
+A second AI model family checked the main argument on 2 January 2027 and found that it holds. Finite verification does not establish the general proof. Priority and human review remain open.
 
 A random walk starts at zero, steps right there, and stops at $N$. Most interior sites are fair. At a fixed number of sites the walk is more likely to step right. Where should those sites go to minimize the mean crossing time?
 
@@ -20,11 +20,11 @@ $$
 r\sum_{j=0}^{m-2}r^{dj}.
 $$
 
-Below one the draft proposes that this prescription is the unique optimum and gives its mean crossing time. Above one, moving the correction from index $d$ to $d-1$ improves the prescription. **The general optimum above the threshold remains open here.** The argument rewrites integer rounding errors as interacting corrections and compares their discrete costs.
+Below one the draft proposes that this prescription is the unique optimum and gives its mean crossing time. Above one, moving the correction from index $d$ to $d-1$ improves the prescription. **The draft gives no formula for the optimum above the threshold.** For given numbers that optimum can still be computed exactly by standard discrete convex minimization. The argument rewrites integer rounding errors as interacting corrections and compares their discrete costs.
 
 ## Boundary and checks
 
-Procaccia and Rosenthal give the real optimum and the quadratic penalty. This candidate treats the specified integer lengths only. It does not settle arbitrary path lengths or speed on the infinite line.
+Procaccia and Rosenthal give the real optimum and the quadratic penalty. Their objective is a quadratic of the kind studied in discrete convex analysis (Murota), where a layout that no common unit step of a set of sites improves is already a global optimum. Once the corrections are known to share one sign, that theorem gives a shorter proof of the threshold, which the manuscript sketches. This candidate treats the specified integer lengths only. It does not settle arbitrary path lengths or speed on the infinite line.
 
 The quick check recomputes hitting times, auxiliary sums and the cost of the proposed relocation for 160 records. It does not exhaust all layouts for those records. The separate Rust census compares every layout on six selected inputs.
 
