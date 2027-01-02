@@ -19,6 +19,8 @@ For a grid of $m$ rows and $n$ columns with both sides at least two, the propose
 
 In each case the draft gives a placement with at most one spare per cell. The proposed lower bound allows multiple spares in a cell. Sharpness remains open here when both sides are at least five and differ by at least three.
 
+Part of this follows from earlier work. The lower bound is a short consequence of standard linkage theory in commutative algebra. The polynomial version of the two-row count was already known. The four-by-four count of four spares follows from a 1998 result of Diaconis, Eisenbud and Sturmfels together with that lower bound. We found no earlier source for the placements on the other grids. [Section 8 of the proof](proof.md) lists the sources.
+
 For example, a five-by-five square would need just six spares. Start with two units at each of the three interior diagonal cells. Exchange one unit from each of the first two of those cells, then do the same for the last two. The resulting placement is shown below.
 
 ~~~text
@@ -68,7 +70,7 @@ python -B rectangles.py
 python -B buffer_bounds.py
 ~~~
 
-A separate check by the same model family found no defect in the cases examined. This is **not independent scientific confirmation**. The finite checks below can expose bad placements or routes. They cannot establish the general argument.
+A separate check by the same model family found no defect in the cases examined. A second AI model family checked the main argument on 2 January 2027 and found that it holds. It also supplied the corrections and earlier sources added then. No person has reviewed the proof. The finite checks below can expose bad placements or routes. They cannot establish the general argument.
 
 ### Squares and neighboring sizes
 
